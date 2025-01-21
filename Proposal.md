@@ -16,4 +16,5 @@ Internal code name: **Sirloin**
 Our project will be an online casino with fake money. 
 ### Datasets
 - [Nike shoes sales](https://www.kaggle.com/datasets/ulrikthygepedersen/nike-shoes-sales)
-- 
+- [Watches](https://www.kaggle.com/datasets/anas123siddiqui/watches-of-all-ranges)
+- Gift Cards - Custom made
