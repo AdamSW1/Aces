@@ -12,3 +12,8 @@ Software Company name: **Gold Chip Inc.** \
 Project Name: **Ace's** \
 Internal code name: **Sirloin** 
 
+## Project Summary
+Our project will be an online casino with fake money. 
+### Datasets
+- [Nike shoes sales](https://www.kaggle.com/datasets/ulrikthygepedersen/nike-shoes-sales)
+- 
