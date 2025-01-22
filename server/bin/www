@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+import app from '../app.js';
+// import { db } from '../db/db.js';
+
+const PORT = process.env.PORT || 3000;
+// const DB_NAME = process.env.DB_NAME;
+
+// try {
+//   await db.connect(DB_NAME);
+// } catch (e) {
+//   console.error('Could not connect to database');
+//   console.dir(e);
+//   process.exit();
+// }
+app.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}!`);
+});
+process.on('SIGINT', ()=>{
+  console.error('SIGINT signal received: closing http server');
+  server.close(()=>{
+    console.error('HTTP server close');
+  });
+});
