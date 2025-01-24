@@ -68,3 +68,54 @@ How the software satisfies the needs of this user profile:
 
 -As an admin, i want to be able to know specific game information and user information.
 *Our site will provide admins access to data only they can see which will show which games have the highest win percentage, etc...*
+
+
+### Mocking
+
+#### Main UI
+![MainUI](image.png) \
+- Profile picture on the top left brings you to your profile page
+- Lootbox icon in the top right brings you to the lootbox page
+- Clicking any of the games will bring you to that specific game
+- Leaderboard will show the sites biggest loser
+
+#### Game UI
+![GameUI](image-1.png) \
+Games: 
+- Uno: 
+    - First place - + x2
+    - Second place - + x0.5
+    - Third place - Nothing
+    - Fourth place - Nothing
+    - If a bot wins: House wins everything
+- Solitaire:
+    - Vegas Solitaire uses a standard 52 card deck 1 time for 1 Card draw
+    - Twenty eight Cards will be dealt to the Tableau in 7 columns, with the number of cards increasing from 1 to 7 from left to right. 
+    - All cards are facing down except the top card which will be facing up.
+    - win game: Foundation is full
+    - lose: the stock is reset 3 times or there aren't any possible moves
+- Roulette:
+    - The first step is to place your bets. You can place your chips on the numbers or color of your choice. There are several different types of bets you can make in roulette. The most straightforward bet is a straight-up bet, where you bet on a single number. You can also bet on a group of numbers, like the first 12, second 12, or third 12. You can also bet on odd or even numbers or red or black.
+
+    - Secondly, the dealer the dealer will spin the wheel and drop the ball. The ball will eventually land on one of the numbered slots on the wheel. If the ball lands on a number or color that you bet on, you win.
+
+    - Finally, once the ball has landed, the dealer will announce the winning number and pay out any winnings! If you lose, the dealer will collect your chips.
+
+- Blackjack
+- Slots machine
+
+- The leaderboard of the page will show the top money of the specific game
+
+
+### Lootbox UI
+![LootBox](image-2.png)
+- You will be able to choose a lootbox
+- When a lootbox is chosen, it will show the loot available on the side
+- You will be able to open the lootboxes which will scroll randomly to choose an item
+
+### Profile page
+![ProfilePage](image-3.png)
+- You will be able to see you profile image, username and amount of money
+- You will see all the items you won in the inventory and sell them
+- You will be able to see all the transaction you've done in the past
+- You will be able to see the your stats. (Total hour, money earned, top games played, etc.)
