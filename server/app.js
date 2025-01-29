@@ -1,12 +1,12 @@
 import express from 'express';
-import router from './routers/routers.js';
+import router from './routers/routers.mjs';
 import compression from 'compression';
 
 const app = express();
 
 app.use(compression());
 
-app.use();
+app.use('/api', router);
 
 // // Add browser caching
 // app.use(function (req, res, next) {
