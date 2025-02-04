@@ -1,11 +1,12 @@
-import HelloWorld from './components/HelloWorld'
+import HelloWorld from './components/MainPage'
 import './App.css'
+import MainPage from './components/MainPage'
 
 function App() {
 
   return (
     <>
-      <HelloWorld/>
+      <MainPage/>
     </>
   )
 }
