@@ -1,0 +1,31 @@
+#main-flex {
+  display: flex;
+}
+
+table  {
+  border: 1px black solid;
+}
+
+#table-headers td {
+  border-bottom: 1px solid black;
+}
+
+#table-headers td:first-of-type {
+  border-right: 1px solid black;
+}
+
+.gold {
+  background-color: gold;
+}
+
+.silver {
+  background-color: silver;
+}
+
+.bronze {
+  background-color: #cd7f32;
+}
+
+#leaderboard h2 {
+  margin: 0px
+}
