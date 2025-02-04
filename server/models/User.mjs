@@ -1,8 +1,16 @@
-import mongoose, {Schema, model} from 'mongoose';
+import {Schema, model} from 'mongoose';
+import Item from './Item.mjs';
 
-const CommentSchema = new Schema({
+const UserSchema = new Schema({
+  userid: {type: Number, required: true},
   name: {type: String, required: true},
-  DOB: {type: Date, required: true},
-  balance: {type: Number, required: false},
-  
+  age: {type: Number, required: true, min: 18},
+  balance: {type: Number},
+  favGames: {type: [String]},
+  inventory: {type: [{Item}]}
+
 });
+
+const User = model('User', UserSchema);
+
+export default User;
