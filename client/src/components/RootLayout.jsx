@@ -6,7 +6,6 @@ export function RootLayout() {
       <>
       {/* Top menu goes here, before the outlet */}
         <Header />
-        <div>menu</div>
         <Outlet />
       </>
     );
