@@ -1,7 +1,11 @@
 import express from 'express';
-import HelloWorld from './controllers.mjs';
+import {getUserByName, HelloWorld} from './controllers.mjs';
 const router = express.Router();
 
 router.get('/HelloWorld', HelloWorld);
+
+router.get('/users/:username', getUserByName);
+
+
 
 export default router;
