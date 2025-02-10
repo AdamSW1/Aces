@@ -1,5 +1,8 @@
 import { getShoesData } from './readFile.mjs';
 import Item from '../models/Item.mjs';
+import Game from '../models/Game.mjs';
+import Score from '../models/Score.mjs';
+import User from '../models/User.mjs';
 
 
 async function getShoes() {
@@ -15,5 +18,54 @@ async function getShoes() {
   }
 }
 
-export {getShoes};
+async function createItem() {
+  const item = [{name: 'shoe', price: 200, images: ['link']}];
+  try {
+    console.log(item);
+    await Item.insertMany(item); 
+    console.log('Users have been successfully added to the database!');
+  } catch (error) {
+    console.error('Error inserting users:', error);
+  }
+}
+
+async function createGames() {
+  const games = [{name: 'Blackjack'}, {name: 'Solitaire'}, {name: 'Roulette'}, 
+    {name: 'Slots'}, {name: 'Uno'}];
+  try {
+    console.log(games);
+    await Game.insertMany(games);
+    console.log('Games have been inserted to the database!');
+  } catch (error) {
+    console.error('Error inserting games: ', error);
+  }
+}
+
+async function createScores() {
+  const scores = [{gameId: '67aa665e278280c55215319b', 
+    userId: '67aa687b343845eb495fc347', score: 200}, 
+  {gameId: '67aa665e278280c55215319a', userId: '67aa687b343845eb495fc347', score: 400}];
+  try {
+    console.log(scores);
+    await Score.insertMany(scores);
+    console.log('scores have been inserted to the database!');
+  } catch (error) {
+    console.error('Error inserting scores: ', error);
+  }
+}
+
+async function createUsers() {
+  const users = [{name: 'Rida', age: 18, balance: 200, 
+    favGames: ['67aa665e278280c55215319b'], 
+    inventory: ['67aa665e278280c55215319f']}];
+  try {
+    console.log(users);
+    await User.insertMany(users);
+    console.log('Users have been inserted to the database!');
+  } catch (error) {
+    console.error('Error inserting Users: ', error);
+  }
+}
+
+export {getShoes, createGames, createScores, createUsers, createItem}; 
 

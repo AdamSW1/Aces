@@ -1,9 +1,14 @@
-import { getShoes } from './seed.mjs';
+import { getShoes, createGames, createItem, createScores, createUsers } from './seed.mjs';
 import { start } from '../bin/www';
 try {
   start();
   await Promise.all([
-    getShoes()
+    // createGames(),
+    // createItem(),
+    createScores(),
+    // createUsers()
+    // getShoes()
+
   ]);
 } catch (e) {
   console.error('could not seed');

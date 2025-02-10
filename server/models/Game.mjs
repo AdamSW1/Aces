@@ -1,8 +1,7 @@
 import {Schema, model} from 'mongoose';
 
 const GameSchema = new Schema({
-  name: { type: String, required: true },
-  scores: {type: [{String, Number}]}
+  name: { type: String, required: true }
 });
 
 const Game = model('Game', GameSchema);
