@@ -1,7 +1,7 @@
 import { createBrowserRouter , RouterProvider } from 'react-router-dom';
 import { RootLayout } from './components/RootLayout';
-//import HelloWorld from './components/HelloWorld'
 import './App.css'
+import GameScreen from './components/common/game/gameScreen.jsx';
 
 function App() {
 
@@ -22,6 +22,10 @@ function App() {
         {
           path: "profile",
           element: <div>User profile page</div>
+        },
+        {
+          path: "test",
+          element: <GameScreen />
         }
       ]
     }
