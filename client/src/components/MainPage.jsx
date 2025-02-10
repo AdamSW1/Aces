@@ -10,11 +10,27 @@ export default function MainPage() {
         <div id="game-section">
           <h2> Games </h2>
           <div id="game-menu">
+          <div className="column">
+            <div className="game">
+              <h2> Solitaire </h2>
+            </div>
+            <div className="game">
+              <h2> Blackjack </h2>
+            </div>
+          </div>
+          <div className="column">
           <div className="game">
-            <h2> Solitaire </h2>
+            <h2> TBA </h2>
           </div>
           <div className="game">
-            <h2> Blackjack </h2>
+            <h2> TBA </h2>
+          </div>
+          </div>
+          <div className="column">
+          <div className="game">
+            <h2> TBA </h2>
+          </div>
+
           </div>
         </div>
         </div>
