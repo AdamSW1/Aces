@@ -1,9 +1,28 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: none;
+  outline: none;
+}
+
+#root {
+  width: 100%;
+}
+
 #main-flex {
   display: flex;
+  justify-content: space-around;
+}
+
+#leaderboard {
+  width: 25%;
 }
 
 table  {
   border: 1px black solid;
+  width: 100%;
 }
 
 #table-headers td {
@@ -26,6 +45,19 @@ table  {
   background-color: #cd7f32;
 }
 
-#leaderboard h2 {
-  margin: 0px
+#game-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+}
+
+.game {
+  border: 3px solid black;
+  padding: 5px;
+  border-radius: 25%;
+}
+
+#game-section h2 {
+  padding: 5px;
 }
