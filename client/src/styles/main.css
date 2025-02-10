@@ -18,19 +18,22 @@
 
 #leaderboard {
   width: 25%;
+  margin-left: 50px;
+  margin-right: 50px;
+  
 }
 
 table  {
-  border: 1px black solid;
+  border: 1px solid white;
   width: 100%;
 }
 
 #table-headers td {
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid white;
 }
 
 #table-headers td:first-of-type {
-  border-right: 1px solid black;
+  border-right: 1px solid white;
 }
 
 .gold {
@@ -54,7 +57,7 @@ table  {
 }
 
 .game {
-  border: 3px solid black;
+  border: 3px solid white;
   padding: 5px;
   border-radius: 25%;
   width: 50%;
@@ -70,4 +73,10 @@ h2 {
   padding-bottom: 10px;
   width: 100%;
   justify-content: space-around;
+}
+
+#game-section {
+  flex: 2;
+  margin-left: 50px;
+  margin-right: 50px;
 }
