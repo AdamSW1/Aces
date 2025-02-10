@@ -1,7 +1,8 @@
 import {Schema, model} from 'mongoose';
 
 const UserSchema = new Schema({
-  name: { type: String, required: true },
+  name: { type: String, required: true, unique: true },
+  email: {type: String, required: true, unique: true},
   age: { type: Number, required: true, min: 18 },
   balance: { type: Number },
   favGames: [{ type: Schema.Types.ObjectId, ref: 'Game' }],  
