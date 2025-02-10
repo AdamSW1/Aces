@@ -32,4 +32,34 @@ async function getUserByName(req, res){
   }
 }
 
-export {getUserByName, HelloWorld};
+async function getUsers(req, res){
+  try {
+    const userData = await User.find();
+
+    if (userData.length === 0) {
+      return res.status(404).json({ status: 404, message: 'User not found' });
+    }
+
+    res.json({userData}); 
+  }catch (e) {
+    console.error(`Error while fetching users: `, e.message);
+    res.status(500).json({ status: 500, message: 'Server error while fetching users' });
+  }
+}
+
+async function getGames(req, res) {
+  try {
+    const games = await Game.find();
+
+    if (games.length === 0) {
+      return res.status(404).json({ status: 404, message: 'Games not found' });
+    }
+
+    res.json({games}); 
+  }catch (e) {
+    console.error(`Error while fetching games: `, e.message);
+    res.status(500).json({ status: 500, message: 'Server error while fetching games' });
+  }
+}
+
+export {getUserByName, HelloWorld, getUsers, getGames};
