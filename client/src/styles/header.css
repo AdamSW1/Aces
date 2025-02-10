@@ -1,0 +1,29 @@
+header{
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #b70e0e;
+}
+
+header img{
+  cursor: pointer;
+  width: 8em;
+}
+
+#pfp-image, #lootbox-image{
+  position: relative;
+  margin: 1em, 0;
+}
+
+#pfp-image{
+  left: 1%;
+  width: 6em
+}
+#logo-image{
+  width: 15%;
+}
+
+#lootbox-image{
+  right: 1%;
+}
