@@ -48,7 +48,7 @@ default:
 build-frontend:
   stage: build
   script:
-    - export VITE_GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID
+    # - export VITE_GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID
     - cd client && npm run build
   artifacts:
     expire_in: 1 days
@@ -102,8 +102,8 @@ deploy:
   script:
     #set env variables on Azure
     # - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings WEBSITE_RUN_FROM_PACKAGE=0"
-    - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings ATLAS_URI=$ATLAS_URI"
-    - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings AZURE_SAS=$AZURE_SAS"
+    # - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings ATLAS_URI=$ATLAS_URI"
+    # - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings AZURE_SAS=$AZURE_SAS"
     - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID"
     # add any additional env variables that are in your .env file as CI variables and here
     #finally upload the zip file
