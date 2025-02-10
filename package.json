@@ -7,8 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "cd server && npm run prod",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
-    "lintcli": "cd client && npx eslint .",
-    "lintser": "cd server && npx eslint ."
+    "lintcli": "cd client && npm run lint .",
+    "lintser": "cd server && npm run lint ."
   },
   "author": "",
   "license": "ISC",

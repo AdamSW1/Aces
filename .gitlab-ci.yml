@@ -39,11 +39,17 @@ default:
    # The --prefer-offline option makes npm avoid fetching a module from the package repository unless it's missing from the cache
    - cd server && npm ci --cache .npm --prefer-offline && cd ../client && npm ci --cache .npm --prefer-offline && cd ..
 
-# lint:
-#   stage: lint
-#   script:
-#     - npm run lint
-#   allow_failure: false
+server-lint:
+  stage: lint
+  script:
+    - npm run lintser
+  allow_failure: false
+
+client-lint:
+  stage: lint
+  script:
+    - npm run lintcli
+  allow_failure: false
 
 build-frontend:
   stage: build
@@ -56,11 +62,11 @@ build-frontend:
     paths:
       - client/dist
 
-# test:
-#   stage: test
-#   script:
-#     - cd server && npm run test
-#   allow_failure: false
+test:
+  stage: test
+  script:
+    - cd server && npm run test
+  allow_failure: false
 
 # https://learn.microsoft.com/en-us/azure/app-service/deploy-run-package
 # https://maciejz.dev/gitlab-ci-cd-series-deploying-angular-application-to-azure-storage-static-app/
@@ -69,6 +75,8 @@ build-frontend:
 
 build-app-archive:
   stage: release
+  rules:
+    - if: $CI_COMMIT_TAG
   variables:
     #name the zip file that is created
     RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_SHORT_SHA.zip
@@ -91,6 +99,8 @@ build-app-archive:
 
 deploy:
   stage: deploy
+  rules:
+    - if: $CI_COMMIT_TAG
   image:  mcr.microsoft.com/azure-cli
   variables:
     #the zip file that was created
@@ -101,11 +111,9 @@ deploy:
     - "az login --allow-no-subscriptions --service-principal -u $AZ_SP_ID -p $AZ_SP_SECRET --tenant $AZ_TENANT"
   script:
     #set env variables on Azure
-    # - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings WEBSITE_RUN_FROM_PACKAGE=0"
     - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings ATLAS_URI=$ATLAS_URI"
     # - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID"
     # - "az webapp config appsettings set --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --settings AZURE_SAS=$AZURE_SAS"
     # add any additional env variables that are in your .env file as CI variables and here
     #finally upload the zip file
     - "az webapp deploy --type zip --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --src-path $RELEASE_FILE"
-    # - "az webapp deployment source config-zip --resource-group $RESOURCE_GROUP_NAME --name $APP_NAME --src $RELEASE_FILE"
