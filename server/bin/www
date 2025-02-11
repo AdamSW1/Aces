@@ -4,7 +4,7 @@ import server from '../app.js';
 // import setup from '../websocket/server.js'
 dotenv.config();
 const dbUrl = process.env.ATLAS_URI;
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 function start(){
   console.log("Server Starting");
