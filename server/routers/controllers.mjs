@@ -3,7 +3,6 @@ import Game from '../models/Game.mjs';
 import Item from '../models/Item.mjs';
 import Score from '../models/Score.mjs';
 
-
 async function HelloWorld(req, res) {
   try{
     res.status(200).json({'result': 'Hello World'});
@@ -62,4 +61,39 @@ async function getGames(req, res) {
   }
 }
 
-export {getUserByName, HelloWorld, getUsers, getGames};
+async function getItems(req, res) {
+  const name = req.params.name;
+  try {
+    const itemData = await Item.find({name: name});
+    if (itemData.length === 0) {
+      return res.status(404).json({ status: 404, message: 'Items not found' });
+    }
+    res.json({itemData});
+  } catch (e){
+    console.error(`Error while fetching items: `, e.message);
+    res.status(500).json({ status: 500, message: 'Server error while fetching items' });
+  }
+}
+
+async function getScores(req, res) {
+  const game = req.params.gameName;
+  const user = req.params.userName;
+  try {
+    const gameData = await Game.find({name: game});
+    const userData = await User.find({name: user});
+    if (gameData === 0 || userData === 0){
+      return res.status(404).json({ status: 404, message: 'scores not found' });
+    }
+    const scores = await Score.findOne({gameId: gameData[0]._id, 
+      userId: userData[0]._id});
+    if (!scores) {
+      return res.status(404).json({ status: 404, message: 'scores not found' });
+    }
+    res.json({scores});
+  } catch (e) {
+    console.error(`Error while fetching scores: `, e.message);
+    res.status(500).json({ status: 500, message: 'Server error while fetching scores' });
+  }
+}
+
+export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores};

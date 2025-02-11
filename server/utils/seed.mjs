@@ -43,8 +43,8 @@ async function createGames() {
 
 async function createScores() {
   const scores = [{gameId: '67aa665e278280c55215319b', 
-    userId: '67aa687b343845eb495fc347', score: 200}, 
-  {gameId: '67aa665e278280c55215319a', userId: '67aa687b343845eb495fc347', score: 400}];
+    userId: '67aa7b35f3785b2f21441955', score: 200}, 
+  {gameId: '67aa665e278280c55215319a', userId: '67aa7b35f3785b2f21441955', score: 400}];
   try {
     console.log(scores);
     await Score.insertMany(scores);
