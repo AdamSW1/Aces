@@ -63,6 +63,13 @@ table  {
   width: 50%;
 }
 
+.game:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  background-color: gray;
+  transition: background-color 0.3s ease; 
+}
+
 h2 {
   padding: 5px;
 }
