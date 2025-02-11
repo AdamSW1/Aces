@@ -17,9 +17,6 @@ const server = http.createServer(app);
 //   next();
 // });
 
-
-// app.use('/api', router);
-// //caching static files
-// app.use(express.static('../client/dist/', {maxAge: 1209600}));
+app.use(express.static('../client/dist/'));
 
 export default server;
