@@ -2,6 +2,7 @@ import { createBrowserRouter , RouterProvider } from 'react-router-dom';
 import { RootLayout } from './components/RootLayout';
 import './App.css'
 import GameScreen from './components/common/game/gameScreen.jsx';
+import MainPage from './components/MainPage'
 
 function App() {
 
@@ -15,7 +16,7 @@ function App() {
           index: true,
           element:
             <div>
-              <p>Home Page component</p>
+              <MainPage></MainPage>
             </div>
         },
         // add an object for each additional page

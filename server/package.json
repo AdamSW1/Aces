@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon ./bin/www"
+    "test": "mocha --timeout 10000",
+    "dev": "nodemon ./bin/www",
+    "prod": "node ./bin/www",
+    "lint": "eslint ."
   },
   "type": "module",
   "author": "",
@@ -13,8 +15,11 @@
   "dependencies": {
     "compression": "^1.7.5",
     "csv-parser": "^3.1.0",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "server": "file:"
+    "http-errors": "^2.0.0",
+    "mongodb": "^6.13.0",
+    "mongoose": "^8.9.6"
   },
   "devDependencies": {
     "chai": "^5.1.2",
