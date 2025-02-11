@@ -1,15 +1,76 @@
+import {useEffect, useState } from 'react';
+import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import GameCard from "./card";
 import GameSection from "./gameSection";
 
+
+// Handles placing the cards in their respective sections
+function renderSquares(cards) {
+	const sections = [];
+
+	const foundationCards = cards.filter(card => card.location == "foundation");
+	const tableauCards = cards.filter(card => card.location == "tableau");
+	const stockCards = cards.filter(card => card.location == "stockPile");
+	
+	const foundationSection =
+	<GameSection id="foundation" location="foundation" key="foundationSection">
+		{Object.entries(foundationCards).map(card => {
+			return card[1].component
+		})}
+	</GameSection>
+
+
+	const tableauSection =
+	<GameSection id="tableau" location="tableau" key="tableauSection">
+		{Object.entries(tableauCards).map(card => {
+			return card[1].component
+		})}
+	</GameSection>
+
+	const stockSection =
+	<GameSection id="stockPile" location="stockPile" key="stockPileSection">
+		{Object.entries(stockCards).map(card => {
+			return card[1].component
+		})}
+	</GameSection>
+
+	sections.push([foundationSection, stockSection, tableauSection])
+	
+	return sections;
+}
+
 export default function GameScreen(){
+
+	// The cards themselved
+	// location is where they start when the page renders
+  const [cards, setCards] = useState([
+    {component: <GameCard text="hello" key="helloCard" location="foundation"/>, location: "foundation"},
+    {component: <GameCard text="hey" key="heyCard"  location="stockPile"/>, location: "stockPile"},
+    {component: <GameCard text="hi" key="hiCard"  location="tableau"/>, location: "tableau"},
+  ])
+  
+	// Handles the action of dropping a card 
+	useEffect(() => {
+		return monitorForElements({
+			onDrop({ source, location }) {
+				const destination = location.current.dropTargets[0];
+				if (!destination) {
+					return;
+				}
+				const destinationLocation = destination.data.location;
+				const sourceText = source.data.text;
+
+				const card = cards.find((c) => c.component.props.text == sourceText);
+				const restOfCards = cards.filter((c) => c !== card);
+
+        setCards([...restOfCards,{ component: card.component, location: destinationLocation }]);
+			},
+		});
+	}, [cards]);
+
   return(
     <>
-      <GameSection>
-        <GameCard text="Hello"/>
-      </GameSection>
-      <GameSection>
-        <GameCard text="hi" />
-      </GameSection>
+      {renderSquares(cards)}
     </>
   );
 }
