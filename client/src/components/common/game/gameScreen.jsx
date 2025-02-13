@@ -2,7 +2,7 @@ import {useEffect, useState } from 'react';
 import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import GameCard from "./card";
 import GameSection from "./gameSection";
-
+import Shuffle from "shuffle"
 
 // Handles placing the cards in their respective sections
 function renderSquares(cards) {
@@ -40,11 +40,13 @@ function renderSquares(cards) {
 }
 
 export default function GameScreen(){
-
+  var deck = Shuffle.shuffle();
+  var card = deck.draw();
+  console.log(card);
 	// The cards themselved
 	// location is where they start when the page renders
   const [cards, setCards] = useState([
-    {component: <GameCard text="hello" key="helloCard" location="foundation"/>, location: "foundation"},
+    {component: <GameCard text={`${card.description + " " + card.suit}`} key="helloCard" location="foundation"/>, location: "foundation"},
     {component: <GameCard text="hey" key="heyCard"  location="stockPile"/>, location: "stockPile"},
     {component: <GameCard text="hi" key="hiCard"  location="tableau"/>, location: "tableau"},
   ])
