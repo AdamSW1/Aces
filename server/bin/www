@@ -1,23 +1,37 @@
-#!/usr/bin/env node
-import app from '../app.js';
-// import { db } from '../db/db.js';
-
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+import server from '../app.js';
+// import setup from '../websocket/server.js'
+dotenv.config();
+const dbUrl = process.env.ATLAS_URI;
 const PORT = process.env.PORT || 3000;
-// const DB_NAME = process.env.DB_NAME;
 
-// try {
-//   await db.connect(DB_NAME);
-// } catch (e) {
-//   console.error('Could not connect to database');
-//   console.dir(e);
-//   process.exit();
-// }
-app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}!`);
-});
-process.on('SIGINT', ()=>{
-  console.error('SIGINT signal received: closing http server');
-  server.close(()=>{
-    console.error('HTTP server close');
+function start(){
+  console.log("Server Starting");
+}
+
+async function startMongoose(){
+  try {
+   // setup(server)
+    await mongoose.connect(dbUrl, 
+    //the dbname is required!
+      {dbName: 'Aces'}
+    
+    );
+    console.log("connected to mongoosedb");
+     
+  
+  } catch (e){
+    console.error('could not connect');
+    console.dir(e);
+    process.exit();
+  }
+  server.listen(PORT, () => {
+    console.log(`Server listening on port: ${PORT}`);
   });
-});
+  
+}
+
+startMongoose();
+export {start}
+
