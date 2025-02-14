@@ -8,18 +8,6 @@ const app = express();
 app.use(express.json());
 app.use(compression());
 
-app.use('/api', router);
-
-const server = http.createServer(app);
-
-// // Add browser caching
-// app.use(function (req, res, next) {
-//   res.set('Cache-control', 'public, max-age=1209600');
-//   next();
-// });
-
-app.use(express.static('../client/dist/'));
-
 
 let secure = true;
 if (app.get('env') === 'development' || app.get('env') === 'test') {
@@ -37,5 +25,19 @@ app.use(session({
     sameSite: 'strict'
   }
 }));
+
+app.use('/api', router);
+
+const server = http.createServer(app);
+
+// // Add browser caching
+// app.use(function (req, res, next) {
+//   res.set('Cache-control', 'public, max-age=1209600');
+//   next();
+// });
+
+app.use(express.static('../client/dist/'));
+
+
 
 export default server;
