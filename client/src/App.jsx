@@ -3,6 +3,7 @@ import { RootLayout } from './components/RootLayout';
 //import HelloWorld from './components/HelloWorld'
 import './App.css'
 import MainPage from './components/MainPage'
+import GamePage from './components/GamePage';
 
 function App() {
 
@@ -21,8 +22,8 @@ function App() {
         },
         // add an object for each additional page
         {
-          path: "profile",
-          element: <div>User profile page</div>
+          path: "blackjack",
+          element: <GamePage></GamePage>
         }
       ]
     }
