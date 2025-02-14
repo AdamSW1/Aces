@@ -1,6 +1,6 @@
 import express from 'express';
 import {getUserByName, HelloWorld, getUsers, 
-  getGames, getItems, getScores} from './controllers.mjs';
+  getGames, getItems, getScores, addUserToDatabase} from './controllers.mjs';
 const router = express.Router();
 
 router.get('/HelloWorld', HelloWorld);
@@ -14,6 +14,8 @@ router.get('/games', getGames);
 router.get('/items/:name', getItems);
 
 router.get('/scores/:userName/:gameName', getScores);
+
+router.get('/addUser', addUserToDatabase);
 
 
 export default router;

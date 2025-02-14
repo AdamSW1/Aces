@@ -96,4 +96,19 @@ async function getScores(req, res) {
   }
 }
 
-export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores};
+async function addUserToDatabase(req, res) {
+  const newUser = req.body;
+  try {
+    const userToAdd = new User({
+      name:newUser.name, email:newUser.email, age:newUser.age, 
+      balance: newUser.balance, favGames: newUser.favGames, inventory: newUser.inventory
+    });
+    await userToAdd.save();
+    res.json({userToAdd}); 
+  } catch (e) {
+    console.error(`Error while saving the user ${newUser.username}: `, e.message);
+    res.status(500).json({ status: 500, message: 'Server error while adding new User' });
+  }
+}
+
+export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase};
