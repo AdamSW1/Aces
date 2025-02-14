@@ -2,6 +2,11 @@ import User from '../models/User.mjs';
 import Game from '../models/Game.mjs';
 import Item from '../models/Item.mjs';
 import Score from '../models/Score.mjs';
+import {OAuth2Client} from 'google-auth-library';
+import dotenv from 'dotenv';
+import session from 'express-session';
+dotenv.config();
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 async function HelloWorld(req, res) {
   try{
@@ -96,4 +101,43 @@ async function getScores(req, res) {
   }
 }
 
-export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores};
+const users = new Array();
+async function login(req, res) {
+  if (!req.body.token) {
+    return res.status(400).json({ error: 'Token is required' });
+  }
+  const {token} = req.body;
+  const ticket = await client.verifyIdToken({
+    idToken: token,
+    audience: process.env.GOOGLE_CLIENT_ID
+  });
+  if (!ticket) {
+    return res.sendStatus(401);
+  } 
+  const { name, email, picture } = ticket.getPayload();
+  const user = {'name' : name, 'email': email, 'picture': picture};
+  const existsAlready = users.findIndex(element => element.email === email);
+  if (existsAlready < 0) {
+    users.push(user);
+  } else {
+    users[existsAlready] = user;
+  }
+
+  req.session.regenerate(function(err) {
+    if (err) {
+      return res.sendStatus(500);
+    }
+    req.session.user = user;
+    res.json({user: user});
+  });
+};
+
+function isAuthenticated(req, res, next) {
+  if (!req.session.user){
+    return res.sendStatus(401);
+  }
+  next();
+}
+
+
+export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, login, isAuthenticated};
