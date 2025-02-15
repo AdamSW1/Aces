@@ -100,7 +100,6 @@ async function getScores(req, res) {
   }
 }
 
-const users = new Array();
 async function login(req, res) {
   if (!req.body.token) {
     return res.status(400).json({ error: 'Token is required' });
@@ -114,21 +113,40 @@ async function login(req, res) {
     return res.sendStatus(401);
   } 
   const { name, email, picture } = ticket.getPayload();
-  const user = {'name' : name, 'email': email, 'picture': picture};
-  const existsAlready = users.findIndex(element => element.email === email);
-  if (existsAlready < 0) {
-    users.push(user);
-  } else {
-    users[existsAlready] = user;
+  try {
+    const existsAlready = await User.findOne( {email} );
+
+    if(existsAlready) {
+      req.session.regenerate(function(err) {
+        if (err) {
+          return res.sendStatus(500);
+        }
+        req.session.user = { name, email, picture };
+        res.json({ user: { name, email, picture } });
+      });
+    } else {
+      const newUser = new User({
+        name,
+        email,
+        age: 18,
+        balance: 999999,
+        favGames: [],
+        inventory: []
+      });
+      await newUser.save();
+      req.session.regenerate(function (err) {
+        if (err) {
+          return res.sendStatus(500);
+        }
+        req.session.user = { name, email, picture };
+        res.json({ user: { name, email, picture } });
+      });
+    }
+  } catch(e) {
+    console.error('Error while logging in the user: ', e.message);
+    res.status(500).json({ status: 500, message: 'Server error during login' });
   }
 
-  req.session.regenerate(function(err) {
-    if (err) {
-      return res.sendStatus(500);
-    }
-    req.session.user = user;
-    res.json({user: user});
-  });
 };
 
 function isAuthenticated(req, res, next) {
