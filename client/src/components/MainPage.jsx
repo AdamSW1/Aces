@@ -1,11 +1,13 @@
 // import { useEffect, useState } from 'react';
 import '../styles/main.css';
+import Login from './common/Login';
 
 export default function MainPage() {
   // const [text, setText] = useState({});
 
   return (
     <>
+      <Login/>
       <div id="main-flex">
         <div id="game-section">
           <h2> Games </h2>
