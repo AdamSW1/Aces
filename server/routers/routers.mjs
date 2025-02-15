@@ -1,10 +1,7 @@
 import express from 'express';
 import {getUserByName, HelloWorld, getUsers, 
-<<<<<<< HEAD
-  getGames, getItems, getScores, login, isAuthenticated} from './controllers.mjs';
-=======
-  getGames, getItems, getScores, addUserToDatabase} from './controllers.mjs';
->>>>>>> 791eebf613260429c9d9d5574f4408e42c50c323
+  getGames, getItems, getScores, login, 
+  isAuthenticated, addUserToDatabase} from './controllers.mjs';
 const router = express.Router();
 
 router.get('/HelloWorld', HelloWorld);
