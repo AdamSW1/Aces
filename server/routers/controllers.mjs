@@ -4,7 +4,6 @@ import Item from '../models/Item.mjs';
 import Score from '../models/Score.mjs';
 import {OAuth2Client} from 'google-auth-library';
 import dotenv from 'dotenv';
-import session from 'express-session';
 dotenv.config();
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 

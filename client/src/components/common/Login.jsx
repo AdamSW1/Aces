@@ -25,6 +25,7 @@ export default function Login() {
       alert("Failed to login");
       return;
     }
+
     setUsername(data.user.name);
 
   }
@@ -50,12 +51,10 @@ export default function Login() {
 
   return (
     <div className='login'>
-       <h2>Welcome {username ? username : "Anonymous"}</h2>
        {!username && <GoogleLogin
         onSuccess={handleLogin}
         onError={handleError} /> }
         {username && <button onClick={handleLogout}>Logout</button> } 
-        <button onClick={protectedRoute}>Test protected</button>
     </div>
   )
 }
