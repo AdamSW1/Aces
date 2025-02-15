@@ -93,4 +93,41 @@ describe('API Route Tests', () => {
       stubUser.restore();
     });
   });
+
+  describe('Get /api/users/username', () => {
+    before(() => {
+      stubUser.resolves([{
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        age: 18,
+        balance: 100,
+        favGames: null,
+        inventory: null
+      }]);
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await request(server).get('/api/users/Danny');
+      
+      expect(response.body.userData).to.deep.equal([{
+        name: 'Danny', 
+        email: 'Dan@gmail.com', 
+        age: 18, 
+        balance: 100,
+        favGames: null,
+        inventory: null
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await request(server).get('/api/users/Danny');
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await request(server).get('/api/users/Danny');
+      expect(response.type).to.equal('application/json');
+    });
+    after(() => {
+      stubUser.restore();
+    });
+  });
 });
