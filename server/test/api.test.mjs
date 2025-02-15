@@ -16,6 +16,9 @@ const assert = chai.assert;
 
 
 describe('API Route Tests', () => {
+
+
+
   describe('GET HelloWorld test', () => {
     it ('should respond with Hello World', async ()=>{
       const response = await request(server).get('/api/HelloWorld');
@@ -57,9 +60,6 @@ describe('API Route Tests', () => {
       const response = await request(server).get('/api/users');
       expect(response.type).to.equal('application/json');
     });
-    after(() => {
-      stubUser.restore();
-    });
   });
 
   describe('Get /api/games', () => {
@@ -89,16 +89,13 @@ describe('API Route Tests', () => {
       const response = await request(server).get('/api/games');
       expect(response.type).to.equal('application/json');
     });
-    after(() => {
-      stubUser.restore();
-    });
   });
 
   describe('Get /api/users/username', () => {
     before(() => {
       stubUser.resolves([{
-        name: 'Danny',
-        email: 'Dan@gmail.com',
+        name: 'Rida',
+        email: 'Rida@gmail.com',
         age: 18,
         balance: 100,
         favGames: null,
@@ -107,11 +104,10 @@ describe('API Route Tests', () => {
     });
 
     it('should respond with a json array', async () => {
-      const response = await request(server).get('/api/users/Danny');
-      
+      const response = await request(server).get('/api/users/Rida');
       expect(response.body.userData).to.deep.equal([{
-        name: 'Danny', 
-        email: 'Dan@gmail.com', 
+        name: 'Rida', 
+        email: 'Rida@gmail.com', 
         age: 18, 
         balance: 100,
         favGames: null,
@@ -119,15 +115,40 @@ describe('API Route Tests', () => {
       }]);
     });
     it('should respond with status code 200', async () => {
-      const response = await request(server).get('/api/users/Danny');
+      const response = await request(server).get('/api/users/Rida');
       expect(response.statusCode).to.equal(200);
     });
     it('should respond with a application/type json', async () => {
-      const response = await request(server).get('/api/users/Danny');
+      const response = await request(server).get('/api/users/Rida');
       expect(response.type).to.equal('application/json');
     });
-    after(() => {
-      stubUser.restore();
+  });
+
+  describe('Get /api/items/:name', () => {
+    before(() => {
+      stubItem.resolves([{
+        name: 'shoe',
+        price: 100,
+        images: null
+      }]);
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await request(server).get('/api/items/shoe');
+      
+      expect(response.body.itemData).to.deep.equal([{
+        name: 'shoe',
+        price: 100,
+        images: null
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await request(server).get('/api/items/shoe');
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await request(server).get('/api/items/shoe');
+      expect(response.type).to.equal('application/json');
     });
   });
 });

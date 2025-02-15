@@ -18,8 +18,8 @@ async function HelloWorld(req, res) {
 async function getUserByName(req, res){
   const username = req.params.username;
   try {
+    console.log('Fetching user from DB:', username);
     const userData = await User.find({name: username});
-
     if (userData.length === 0) {
       return res.status(404).json({ status: 404, message: 'User not found' });
     }
