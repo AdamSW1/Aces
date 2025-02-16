@@ -60,36 +60,62 @@ function createInitialLayout(deck) {
 	return cards;
 }
 
+function renderGameLayout(cards) {
 	const sections = [];
 
-	const foundationCards = cards.filter(card => card.location == "foundation");
-	const tableauCards = cards.filter(card => card.location == "tableau");
-	const stockCards = cards.filter(card => card.location == "stockPile");
-	
-	const foundationSection =
-	<GameSection id="foundation" location="foundation" key="foundationSection">
-		{Object.entries(foundationCards).map(card => {
-			return card[1].component
-		})}
-	</GameSection>
+	// Stock pile
+	const stockCards = cards.filter(card => card.location === "stock");
+	const stockSection = (
+		<GameSection id="stock" location="stock" key="stockSection">
+			{stockCards.length > 0 ? stockCards[0].component : null}
+		</GameSection>
+	);
 
+	// foundation piles
+	const foundationPiles = [];
+	for (let i = 0; i < 4; i++) {
+		const foundationCards = cards.filter(card => card.location === `foundation-${i}`);
+		foundationPiles.push(
+			<GameSection
+				id={`foundation-${i}`}
+				location={`foundation-${i}`}
+				key={`foundationSection-${i}`}
+			>
+				{foundationCards.map(card => card.component)}
+			</GameSection>
+		);
+	}
 
-	const tableauSection =
-	<GameSection id="tableau" location="tableau" key="tableauSection">
-		{Object.entries(tableauCards).map(card => {
-			return card[1].component
-		})}
-	</GameSection>
+	// tableau piles
+	const tableauPiles = [];
+	for (let i = 0; i < 7; i++) {
+		const tableauCards = cards.filter(card => card.location === `tableau-${i}`);
+		tableauPiles.push(
+			<GameSection
+				id={`tableau-${i}`}
+				location={`tableau-${i}`}
+				key={`tableauSection-${i}`}
+			>
+				{tableauCards.map(card => card.component)}
+			</GameSection>
+		);
+	}
 
-	const stockSection =
-	<GameSection id="stockPile" location="stockPile" key="stockPileSection">
-		{Object.entries(stockCards).map(card => {
-			return card[1].component
-		})}
-	</GameSection>
+	sections.push(
+		<div key="top" className="top-row">
+			{stockSection}
+			<div className="foundations">
+				{foundationPiles}
+			</div>
+		</div>
+	);
 
-	sections.push([foundationSection, stockSection, tableauSection])
-	
+	sections.push(
+		<div key="tableau" className="tableau">
+			{tableauPiles}
+		</div>
+	);
+
 	return sections;
 }
 
