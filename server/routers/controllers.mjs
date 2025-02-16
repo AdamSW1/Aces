@@ -84,7 +84,7 @@ async function getScores(req, res) {
     if (gameData === 0 || userData === 0){
       return res.status(404).json({ status: 404, message: 'scores not found' });
     }
-    const scores = await Score.findOne({gameId: gameData[0]._id, 
+    const scores = await Score.find({gameId: gameData[0]._id, 
       userId: userData[0]._id});
     if (!scores) {
       return res.status(404).json({ status: 404, message: 'scores not found' });

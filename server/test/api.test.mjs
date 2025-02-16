@@ -5,6 +5,7 @@ import User from '../models/User.mjs';
 import Item from '../models/Item.mjs';
 import Score from '../models/Score.mjs';
 import Game from '../models/Game.mjs';
+import mongoose from 'mongoose';
 const stubUser = sinon.stub(User, 'find');
 const stubItem = sinon.stub(Item, 'find');
 const stubScore = sinon.stub(Score, 'find');
@@ -12,7 +13,7 @@ const stubGame = sinon.stub(Game, 'find');
 import server from '../app.js';
 
 const expect = chai.expect;
-const assert = chai.assert;
+// const assert = chai.assert;
 
 
 describe('API Route Tests', () => {
@@ -148,6 +149,39 @@ describe('API Route Tests', () => {
     });
     it('should respond with a application/type json', async () => {
       const response = await request(server).get('/api/items/shoe');
+      expect(response.type).to.equal('application/json');
+    });
+  });
+
+  describe('Get /api/scores/:userName/:gameName', () => {
+    let testGameId; 
+    let testUserId;
+    before(() => {
+      testGameId = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
+
+      stubScore.resolves([{
+        gameId: testGameId,
+        userId: testUserId,
+        score: 100
+      }]);
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await request(server).get('/api/scores/Rida/Blackjack');
+      
+      expect(response.body.scores).to.deep.equal([{
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        score: 100
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await request(server).get('/api/scores/Rida/Blackjack');
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await request(server).get('/api/scores/Rida/Blackjack');
       expect(response.type).to.equal('application/json');
     });
   });
