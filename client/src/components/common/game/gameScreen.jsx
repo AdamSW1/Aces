@@ -1,8 +1,9 @@
-import {useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
 import GameCard from "./card";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle"
+import './gameScreen.css';
 
 function createInitialLayout(deck) {
 	const cards = [];
@@ -119,42 +120,10 @@ function renderGameLayout(cards) {
 	return sections;
 }
 
-export default function GameScreen(){
-  var deck = Shuffle.shuffle();
-  var card1 = deck.draw();
-  var card2 = deck.draw();
-  var card3 = deck.draw();
-	// The cards themselved
-	// location is where they start when the page renders
-  const [cards, setCards] = useState([
-    {
-		component: <GameCard 
-		text={`${card1.description+card1.suit}`} 
-		key="helloCard" 
-		location="foundation" 
-		visible={false}
-		/>, 
-		location: "foundation"
-	},
-    {
-		component: <GameCard 
-		text={`${card2.description+card2.suit}`} 
-		key="heyCard"  
-		location="stockPile"
-		/>, 
-		location: "stockPile"
-	},
-    {
-		component: <GameCard 
-		text={`${card3.description+card3.suit}`} 
-		key="hiCard"  
-		location="tableau"
-		/>, 
-		location: "tableau"
-	},
-  ])
-  
-	// Handles the action of dropping a card 
+export default function GameScreen() {
+	const deck = Shuffle.shuffle();
+	const [cards, setCards] = useState(() => createInitialLayout(deck));
+
 	useEffect(() => {
 		return monitorForElements({
 			onDrop({ source, location }) {
@@ -166,27 +135,38 @@ export default function GameScreen(){
 				const sourceText = source.data.text;
 				const sourceVisibility = source.data.visible;
 
-				const card = cards.find((c) => c.component.props.text == sourceText);
+				const card = cards.find((c) => c.component.props.text === sourceText);
 				const restOfCards = cards.filter((c) => c !== card);
 
-        		const newCardComponent = <GameCard 
-				text={sourceText}
-				location={destinationLocation}
-				visible={sourceVisibility}
-				key={card.component.key}
-			/>;
+				const updatedCards = restOfCards.map(c => {
+					if (c.location === card.location) {
+						return {
+							...c,
+							component: <GameCard
+								{...c.component.props}
+								visible={true}
+							/>
+						};
+					}
+					return c;
+				});
 
-			setCards([...restOfCards, { 
-				component: newCardComponent, 
-				location: destinationLocation 
-			}]);
+				setCards([...updatedCards, {
+					component: <GameCard
+						text={sourceText}
+						location={destinationLocation}
+						visible={sourceVisibility}
+						key={card.component.key}
+					/>,
+					location: destinationLocation
+				}]);
 			},
 		});
 	}, [cards]);
 
-  return(
-    <>
-      {renderSquares(cards)}
-    </>
-  );
+	return (
+		<div className="game-board">
+			{renderGameLayout(cards)}
+		</div>
+	);
 }
