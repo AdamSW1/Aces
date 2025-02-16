@@ -19,8 +19,8 @@ export default function Login() {
         navigate("/setup", { state: { email: data.email } });
         return;
       }
-  
       setUsername(data.user.name);
+      navigate("/");
     } catch {
       alert("Failed to login");
     }
@@ -51,6 +51,7 @@ export default function Login() {
        {!username && <GoogleLogin
         onSuccess={handleLogin}
         onError={handleError} /> }
+        <h2>Welcome {username ? username : "Anonymous"}</h2>
     </div>
   )
 }

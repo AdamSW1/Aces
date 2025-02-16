@@ -116,10 +116,9 @@ async function login(req, res) {
     const user = await User.findOne({ email });
 
     if (user) {
-      if (!user.username || !user.age) {
+      if (!user.name || !user.age) {
         return res.json({ needsSetup: true, email });
       }
-
       return req.session.regenerate((err) => {
         if (err) {
           console.error('Session regeneration failed:', err);
@@ -128,7 +127,7 @@ async function login(req, res) {
 
         req.session.user = {
           id: user._id,
-          name: user.username,
+          name: user.name,
           email: user.email,
           picture: user.picture, 
           age: user.age,
