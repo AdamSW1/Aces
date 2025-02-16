@@ -1,0 +1,35 @@
+.game-board {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.foundations {
+    display: flex;
+    gap: 20px;
+}
+
+.tableau {
+    display: flex;
+    gap: 20px;
+}
+
+.game-section {
+    min-height: 150px;
+    width: 100px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Add overlapping effect for stacked cards */
+.game-section .gameCard:not(:first-child) {
+    margin-top: -120px;
+}
