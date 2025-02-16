@@ -42,7 +42,7 @@ function createInitialLayout(deck) {
 
 	// Put the rest in the stock pile
 	const stockCards = [];
-	while (deck.length> 0) {
+	while (deck.length > 0) {
 		const card = deck.draw();
 		stockCards.push({
 			component: <GameCard
@@ -51,7 +51,7 @@ function createInitialLayout(deck) {
 				location="stock"
 				visible={false}
 			/>,
-			location: "stock"
+			location: "stockReserves"
 		});
 	}
 
@@ -64,11 +64,19 @@ function createInitialLayout(deck) {
 function renderGameLayout(cards) {
 	const sections = [];
 
-	// Stock pile
-	const stockCards = cards.filter(card => card.location === "stock");
-	const stockSection = (
-		<GameSection id="stock" location="stock" key="stockSection">
-			{stockCards.length > 0 ? stockCards[0].component : null}
+	// Stock reserves pile
+	const stockReservesCards = cards.filter(card => card.location === "stockReserves");
+	const stockReservesSection = (
+		<GameSection id="stockReserves" location="stockReserves" key="stockSection">
+			{stockReservesCards.length > 0 ? stockReservesCards[0].component : null}
+		</GameSection>
+	);
+
+	// Stock dealt Pile
+	const stockDealt = cards.filter(card => card.location === "stockDealt");
+	const stockDealtSection = (
+		<GameSection id="stockDealt" location="stockDealt" key="stockDealt">
+			{stockDealt.length > 0 ? stockDealt[0].component : null}
 		</GameSection>
 	);
 
@@ -104,7 +112,10 @@ function renderGameLayout(cards) {
 
 	sections.push(
 		<div key="top" className="top-row">
-			{stockSection}
+			<div id="stock">
+				{stockReservesSection}	
+				{stockDealtSection}
+			</div>
 			<div className="foundations">
 				{foundationPiles}
 			</div>
