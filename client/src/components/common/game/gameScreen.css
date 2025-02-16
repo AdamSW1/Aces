@@ -1,24 +1,34 @@
 .game-board {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(1, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 20px;
     padding: 20px;
 }
 
-.top-row {
+#top-row {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+#stock{
+    grid-column: 1 / 2;
     display: flex;
-    justify-content: space-between;
     gap: 20px;
 }
 
-.foundations {
+#foundations {
     display: flex;
     gap: 20px;
+    grid-column: 3 / 7;
 }
 
-.tableau {
+#tableau {
     display: flex;
     gap: 20px;
+    grid-column: 1;
 }
 
 .game-section {
@@ -27,6 +37,7 @@
     border: 2px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
     position: relative;
+    background-color: lightgray;
 }
 
 /* Add overlapping effect for stacked cards */

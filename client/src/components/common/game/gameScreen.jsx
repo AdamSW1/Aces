@@ -111,19 +111,19 @@ function renderGameLayout(cards) {
 	}
 
 	sections.push(
-		<div key="top" className="top-row">
+		<div key="top" id="top-row">
 			<div id="stock">
 				{stockReservesSection}	
 				{stockDealtSection}
 			</div>
-			<div className="foundations">
+			<div id="foundations">
 				{foundationPiles}
 			</div>
 		</div>
 	);
 
 	sections.push(
-		<div key="tableau" className="tableau">
+		<div key="tableau" id="tableau">
 			{tableauPiles}
 		</div>
 	);
