@@ -4,8 +4,62 @@ import GameCard from "./card";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle"
 
-// Handles placing the cards in their respective sections
-function renderSquares(cards) {
+function createInitialLayout(deck) {
+	const cards = [];
+
+	// Create tableau piles (7 columns)
+	for (let col = 0; col < 7; col++) {
+		// Each column gets col + 1 cards
+		for (let row = 0; row < col + 1; row++) {
+			const card = deck.draw();
+			// Only the top card in each pile should be visible
+			const isVisible = row === col;
+			cards.push({
+				component: <GameCard
+					text={`${card.description}${card.suit}`}
+					key={`tableau-${col}-${row}`}
+					location={`tableau-${col}`}
+					visible={isVisible}
+				/>,
+				location: `tableau-${col}`
+			});
+		}
+	}
+
+	// Create 4 foundation piles
+	for (let i = 0; i < 4; i++) {
+		cards.push({
+			component: <GameCard
+				text="2J"
+				key={`foundation-${i}`}
+				location={`foundation-${i}`}
+				visible={true}
+			/>,
+			location: `foundation-${i}`
+		});
+	}
+
+	// Put the rest in the stock pile
+	const stockCards = [];
+	while (deck.length> 0) {
+		const card = deck.draw();
+		stockCards.push({
+			component: <GameCard
+				text={`${card.description}${card.suit}`}
+				key={`stock-${card.description}${card.suit}`}
+				location="stock"
+				visible={false}
+			/>,
+			location: "stock"
+		});
+	}
+
+	// Add all stock cards to the cards array
+	cards.push(...stockCards);
+
+	return cards;
+}
+
 	const sections = [];
 
 	const foundationCards = cards.filter(card => card.location == "foundation");
