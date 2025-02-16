@@ -7,7 +7,6 @@ export default function MainPage() {
 
   return (
     <>
-      <Login/>
       <div id="main-flex">
         <div id="game-section">
           <h2> Games </h2>
