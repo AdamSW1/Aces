@@ -1,7 +1,8 @@
 import express from 'express';
 import {getUserByName, HelloWorld, getUsers, 
   getGames, getItems, getScores, login, 
-  isAuthenticated, addUserToDatabase} from './controllers.mjs';
+  isAuthenticated, addUserToDatabase,
+  register} from './controllers.mjs';
 const router = express.Router();
 
 router.get('/HelloWorld', HelloWorld);
@@ -17,6 +18,7 @@ router.get('/items/:name', getItems);
 router.get('/scores/:userName/:gameName', getScores);
 
 router.post('/auth', login);
+router.post('/register', register);
 
 router.get('/protected',
   isAuthenticated,
@@ -35,6 +37,5 @@ router.get('/logout', isAuthenticated, function (req, res) {
   });  
 });
 router.get('/addUser', addUserToDatabase);
-
 
 export default router;

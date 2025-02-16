@@ -104,50 +104,93 @@ async function login(req, res) {
   if (!req.body.token) {
     return res.status(400).json({ error: 'Token is required' });
   }
-  const {token} = req.body;
-  const ticket = await client.verifyIdToken({
-    idToken: token,
-    audience: process.env.GOOGLE_CLIENT_ID
-  });
-  if (!ticket) {
-    return res.sendStatus(401);
-  } 
-  const { name, email, picture } = ticket.getPayload();
-  try {
-    const existsAlready = await User.findOne( {email} );
 
-    if(existsAlready) {
-      req.session.regenerate(function(err) {
+  try {
+    const { token } = req.body;
+    const ticket = await client.verifyIdToken({
+      idToken: token,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+
+    const {email, picture } = ticket.getPayload();
+    const user = await User.findOne({ email });
+
+    if (user) {
+      if (!user.username || !user.age) {
+        return res.json({ needsSetup: true, email });
+      }
+
+      return req.session.regenerate((err) => {
         if (err) {
-          return res.sendStatus(500);
+          console.error('Session regeneration failed:', err);
+          return res.status(500).json({ error: 'Server error during login' });
         }
-        req.session.user = { name, email, picture };
-        res.json({ user: { name, email, picture } });
+
+        req.session.user = {
+          id: user._id,
+          name: user.username,
+          email: user.email,
+          picture: user.picture, 
+          age: user.age,
+        };
+
+        res.json({ user: req.session.user });
       });
-    } else {
-      const newUser = new User({
-        name,
-        email,
-        age: 18,
-        balance: 999999,
+    }
+
+    res.json({ needsSetup: true, email });
+  } catch (e) {
+    console.error('Error while logging in the user:', e.message);
+    res.status(500).json({ error: 'Server error during login' });
+  }
+}
+
+async function register(req, res) {
+  const { email, username, age } = req.body;
+  if (!email || !username || !age) {
+    return res.status(400).json({ error: 'Email, username, and age are required' });
+  }
+
+  try {
+    let user = await User.findOne({ email });
+
+    if (!user) {
+      user = new User({
+        name:username,
+        email:email,
+        age:age,
+        balance: 0,
         favGames: [],
         inventory: []
       });
-      await newUser.save();
-      req.session.regenerate(function (err) {
-        if (err) {
-          return res.sendStatus(500);
-        }
-        req.session.user = { name, email, picture };
-        res.json({ user: { name, email, picture } });
-      });
     }
-  } catch(e) {
-    console.error('Error while logging in the user: ', e.message);
-    res.status(500).json({ status: 500, message: 'Server error during login' });
-  }
 
-};
+    user.username = username;
+    user.age = age;
+    await user.save();
+
+    req.session.regenerate((err) => {
+      if (err) {
+        console.error('Session regeneration failed:', err);
+        return res.status(500).json({ error: 'Server error during registration' });
+      }
+
+      req.session.user = {
+        id: user._id,
+        name: user.username,
+        email: user.email,
+        picture: user.picture,
+        age: user.age,
+      };
+
+      res.json({ user: req.session.user, message: 'Profile updated successfully' });
+    });
+  } catch (e) {
+    console.error('Error while registering user:', e.message);
+    res.status(500).json({ error: 'Server error during registration' });
+  }
+}
+
 
 function isAuthenticated(req, res, next) {
   if (!req.session.user){
@@ -172,4 +215,4 @@ async function addUserToDatabase(req, res) {
 }
 
 export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
-  login, isAuthenticated};
+  login, isAuthenticated, register};
