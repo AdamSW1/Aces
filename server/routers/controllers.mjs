@@ -99,6 +99,7 @@ async function getScores(req, res) {
 async function addUserToDatabase(req, res) {
   const newUser = req.body;
   try {
+    console.log(newUser);
     const userToAdd = new User({
       name:newUser.name, email:newUser.email, age:newUser.age, 
       balance: newUser.balance, favGames: newUser.favGames, inventory: newUser.inventory

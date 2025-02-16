@@ -6,10 +6,6 @@ import Item from '../models/Item.mjs';
 import Score from '../models/Score.mjs';
 import Game from '../models/Game.mjs';
 import mongoose from 'mongoose';
-const stubUser = sinon.stub(User, 'find');
-const stubItem = sinon.stub(Item, 'find');
-const stubScore = sinon.stub(Score, 'find');
-const stubGame = sinon.stub(Game, 'find');
 import server from '../app.js';
 
 const expect = chai.expect;
@@ -31,7 +27,7 @@ describe('API Route Tests', () => {
 
   describe('Get /api/users', () => {
     before(() => {
-      stubUser.resolves([{
+      sinon.stub(User, 'find').resolves([{
         name: 'Danny',
         email: 'Dan@gmail.com',
         age: 18,
@@ -61,11 +57,15 @@ describe('API Route Tests', () => {
       const response = await request(server).get('/api/users');
       expect(response.type).to.equal('application/json');
     });
+
+    after(()=>{
+      sinon.restore();
+    });
   });
 
   describe('Get /api/games', () => {
     before(() => {
-      stubGame.resolves([{
+      sinon.stub(Game, 'find').resolves([{
         name: 'Blackjack'
       },
       {
@@ -90,11 +90,14 @@ describe('API Route Tests', () => {
       const response = await request(server).get('/api/games');
       expect(response.type).to.equal('application/json');
     });
+    after(()=>{
+      sinon.restore();
+    });
   });
 
   describe('Get /api/users/username', () => {
     before(() => {
-      stubUser.resolves([{
+      sinon.stub(User, 'find').resolves([{
         name: 'Rida',
         email: 'Rida@gmail.com',
         age: 18,
@@ -123,11 +126,14 @@ describe('API Route Tests', () => {
       const response = await request(server).get('/api/users/Rida');
       expect(response.type).to.equal('application/json');
     });
+    after(()=>{
+      sinon.restore();
+    });
   });
 
   describe('Get /api/items/:name', () => {
     before(() => {
-      stubItem.resolves([{
+      sinon.stub(Item, 'find').resolves([{
         name: 'shoe',
         price: 100,
         images: null
@@ -151,6 +157,9 @@ describe('API Route Tests', () => {
       const response = await request(server).get('/api/items/shoe');
       expect(response.type).to.equal('application/json');
     });
+    after(()=>{
+      sinon.restore();
+    });
   });
 
   describe('Get /api/scores/:userName/:gameName', () => {
@@ -160,7 +169,11 @@ describe('API Route Tests', () => {
       testGameId = new mongoose.Types.ObjectId();
       testUserId = new mongoose.Types.ObjectId();
 
-      stubScore.resolves([{
+      sinon.stub(Game, 'find').resolves([{ _id: testGameId, name: 'Blackjack' }]);
+
+      sinon.stub(User, 'find').resolves([{ _id: testUserId, name: 'Danny' }]);
+
+      sinon.stub(Score, 'find').resolves([{
         gameId: testGameId,
         userId: testUserId,
         score: 100
@@ -183,6 +196,36 @@ describe('API Route Tests', () => {
     it('should respond with a application/type json', async () => {
       const response = await request(server).get('/api/scores/Rida/Blackjack');
       expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('post /api/addUser', () => {
+    let newUser;
+    before(() => {
+      newUser = {
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        age: 18,
+        balance: 100,
+        favGames: null,
+        inventory:null
+      };
+      sinon.stub(User.prototype, 'save').resolves(new User(newUser));
+    });
+
+    it('should add a new user and return the created user', async () => {
+      
+
+      // eslint-disable-next-line max-len
+      const response = await request(server).post('/api/addUser').send(newUser).set('Content-Type', 'application/json');
+      expect(response.status).to.equal(200);
+      expect(response.body.userToAdd).to.deep.include(newUser);
+    });
+    after(()=>{
+      sinon.restore();
     });
   });
 });
