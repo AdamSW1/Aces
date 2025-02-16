@@ -27,9 +27,7 @@ export default function GameSection({ children, location }) {
 
 	return (
 	<div key={location + "section"} >
-		<h2>{location}</h2>
 		<div 
-			
 			id={location}
 			className="game-section" 
 			style={{ backgroundColor: getColor(isDraggedOver) }} ref={ref}>
