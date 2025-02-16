@@ -3,6 +3,8 @@ import { RootLayout } from './components/RootLayout';
 import './App.css'
 import GameScreen from './components/common/game/gameScreen.jsx';
 import MainPage from './components/MainPage'
+import Login from './components/common/Login.jsx';
+import Setup from './components/common/Setup.jsx';
 
 function App() {
 
@@ -27,7 +29,15 @@ function App() {
         {
           path: "test",
           element: <GameScreen />
-        }
+        },
+        {
+          path: "register",
+          element: <Login />
+        },
+        {
+          path: "setup",
+          element: <Setup />
+        },
       ]
     }
   ]);
