@@ -15,7 +15,7 @@ router.get('/items/:name', getItems);
 
 router.get('/scores/:userName/:gameName', getScores);
 
-router.get('/addUser', addUserToDatabase);
+router.post('/addUser', addUserToDatabase);
 
 
 export default router;
