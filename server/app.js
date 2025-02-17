@@ -7,7 +7,11 @@ const app = express();
 
 app.use(compression());
 
+app.use(express.json());
+
 app.use('/api', router);
+
+
 
 const server = http.createServer(app);
 
