@@ -35,3 +35,8 @@ main {
   background-color: white;
   min-height: 25vh;
 }
+
+.gameCard{
+  width: 4em;
+  margin-right: 5px;
+}
