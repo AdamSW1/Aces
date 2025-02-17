@@ -3,6 +3,7 @@ import { RootLayout } from './components/RootLayout';
 import './App.css'
 import GameScreen from './components/common/game/gameScreen.jsx';
 import MainPage from './components/MainPage'
+import BlackjackPage from './components/BlackjackPage.jsx';
 
 function App() {
 
@@ -27,6 +28,10 @@ function App() {
         {
           path: "test",
           element: <GameScreen />
+        },
+        {
+          path: "blackjack",
+          element: <BlackjackPage />
         }
       ]
     }

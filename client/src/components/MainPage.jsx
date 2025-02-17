@@ -1,5 +1,6 @@
 // import { useEffect, useState } from 'react';
 import '../styles/main.css';
+import { Link } from 'react-router-dom';
 
 export default function MainPage() {
   // const [text, setText] = useState({});
@@ -14,9 +15,9 @@ export default function MainPage() {
             <div className="game">
               <h2> Solitaire </h2>
             </div>
-            <div className="game">
+            <Link to="/blackjack" className="game" >
               <h2> Blackjack </h2>
-            </div>
+            </Link>
           </div>
           <div className="column">
           <div className="game">
