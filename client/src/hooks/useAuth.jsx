@@ -1,0 +1,48 @@
+// /src/hooks/useAuth.tsx
+import { useState, createContext, useContext } from "react";
+
+// Create the context 
+const AuthContext = createContext(null);
+
+export const AuthProvider = ({ children }) => {
+
+	 // Using the useState hook to keep track of the value authed (if a 
+   // user is logged in)
+   const [authed, setAuthed] = useState(false);
+   const [username, setUsername] = useState("");
+   const [age, setAge] = useState(0);
+
+
+   const login = async (googleData) => {
+      try {
+         const res = await fetch("/api/auth", {
+           method: "POST",
+           body: JSON.stringify({ token: googleData.credential }),
+           headers: { "Content-Type": "application/json" }
+         });
+     
+         const data = await res.json();
+         setAuthed(true);
+         setUsername(data.user.name);
+         setAge(data.user.age);
+         // navigate("/");
+       } catch {
+         alert("Failed to login");
+       }
+   };
+
+   const logout = async () => {
+
+   };
+
+   return (
+			// Using the provider so that ANY component in our application can 
+			// use the values that we are sending.
+      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age }}>
+         {children}
+      </AuthContext.Provider>
+   );
+};
+
+// Finally creating the custom hook 
+export const useAuth = () => useContext(AuthContext);
