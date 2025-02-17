@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
@@ -6,11 +7,15 @@ import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 
 export default function BlackjackPage() {
-  // eslint-disable-next-line no-unused-vars
   const [deck, setDeck] = useState();
-  const [dealerCards, setDealerCards] = useState([])
-  const [playerCards, setPlayerCards] = useState([])
-
+  const [dealerCards, setDealerCards] = useState([]);
+  const [playerCards, setPlayerCards] = useState([]);
+  // Going to move this into its own component eventually
+  const [canHit, setCanHit] = useState(false);
+  const [canStand, setCanStand] = useState(false);
+  const [canDoubleDown, setCanDoubleDown] = useState(false);
+  const [isGameOver, setIsGameOver] = useState(true);
+  
   useEffect(() => {
     const newDeck = Shuffle.shuffle();
     setDealerCards(newDeck.draw(2));
@@ -25,19 +30,33 @@ export default function BlackjackPage() {
         <section id="blackjack-section">
           <h2> Dealer Cards </h2>
           {dealerCards.map((card, index) => {
-            return <GameCard
-              text={`${card.description}${card.suit}`}
-              key={card.description + "-" + card.suit}
-              visible={index != 0}
-            > </GameCard>
+            return (
+              <GameCard
+                text={`${card.description}${card.suit}`}
+                key={card.description + "-" + card.suit}
+                visible={index != 0}
+              >
+                {" "}
+              </GameCard>
+            );
           })}
           <h2> Player Cards </h2>
           {playerCards.map((card) => {
-            return <GameCard
-              text={`${card.description}${card.suit}`}
-              key={card.description + "-" + card.suit}
-            > </GameCard>
+            return (
+              <GameCard
+                text={`${card.description}${card.suit}`}
+                key={card.description + "-" + card.suit}
+              >
+                {" "}
+              </GameCard>
+            );
           })}
+          <div id="blackjack-buttons">
+            <button disabled={!isGameOver}> Start Game </button>
+            <button disabled={!canHit}> Hit </button>
+            <button disabled={!canStand}> Stand </button>
+            <button disabled={!canDoubleDown}> Double Down </button>
+          </div>
         </section>
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>

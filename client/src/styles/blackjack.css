@@ -4,18 +4,20 @@ main {
 
 #blackjack-page {
   display: flex;
-  flex: 2;
   align-items: start;
   justify-content: center;
   overflow: scroll;
 }
 
-#blackjack-page h1 {
-  padding-top:25px;
+main h1 {
+  padding-bottom: 1em
 }
 
 #blackjack-section {
   flex: 2;
+  border: 2px solid white;
+    margin-left: 50px;
+
 }
 
 #blackjack-leaderboard-and-chat {
@@ -39,4 +41,21 @@ main {
 .gameCard{
   width: 4em;
   margin-right: 5px;
+}
+
+#blackjack-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2em;
+
+}
+
+#blackjack-buttons button {
+  width: 25%;
+  margin-bottom: 1em;
+}
+
+#blackjack-buttons button:active {
+  background-color: lightgray;
 }
