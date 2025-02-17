@@ -1,0 +1,10 @@
+#blackjack-page {
+  display: flex;
+  flex: 2;
+  align-items: start;
+  justify-content: center;
+}
+
+#blackjack-page h1 {
+  padding-top:25px;
+}

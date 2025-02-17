@@ -1,8 +1,10 @@
 #root {
   margin: unset;
   text-align: center;
-  display: flex;
+  /*for now removed the flex layout for root, it was making spacing weird
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  */
   min-height: 100vh;
-  flex-direction: column;
-  justify-content: space-between;
 }

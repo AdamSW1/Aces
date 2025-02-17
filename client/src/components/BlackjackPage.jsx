@@ -1,10 +1,21 @@
 import '../styles/main.css';
+import '../styles/blackjack.css'
+import Leaderboard from './Leaderboard';
 
 export default function BlackjackPage() {
 
   return (
-    <div>
-      <h1> This is a test.... </h1>
+    <main>
+    <h1> Blackjack </h1>
+    <div id="main-flex">
+      <section id="blackjack-section">
+        <h2> Dealer Cards </h2>
+        <h2> Player Cards </h2>
+      </section>
+      <section id="blackjack-leaderboard">
+        <Leaderboard></Leaderboard>
+    </section>
     </div>
+    </main>
   );
 }
