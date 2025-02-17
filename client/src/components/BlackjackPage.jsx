@@ -12,8 +12,12 @@ export default function BlackjackPage() {
         <h2> Dealer Cards </h2>
         <h2> Player Cards </h2>
       </section>
-      <section id="blackjack-leaderboard">
+      <section id="blackjack-leaderboard-and-chat">
         <Leaderboard></Leaderboard>
+        <section id="chat-section">
+            <h2> Chat </h2>
+            <div id="chat"> </div>
+        </section>
     </section>
     </div>
     </main>
