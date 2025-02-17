@@ -10,7 +10,7 @@ export default function GameCard({ location, text, visible = true }) {
   useEffect(() => {
     const el = ref.current;
     //This card is not visible it is NOT draggable.
-    if (!visible) return;
+    // if (!visible) return;
     // makes the card draggable
     return draggable({
       element: el,

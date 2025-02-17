@@ -74,17 +74,21 @@ function renderGameLayout(cards) {
   const stockReservesCards = cards.filter(
     (card) => card.location === "stockReserves"
   );
+
   const stockReservesSection = (
     <GameSection id="stockReserves" location="stockReserves" key="stockSection">
       {stockReservesCards.length > 0 ? stockReservesCards[0].component : null}
     </GameSection>
   );
 
-  // Stock dealt Pile
+  // Stock dealt Pile this makes it so when you move another top card into this gamesection it shows the top one.
   const stockDealt = cards.filter((card) => card.location === "stockDealt");
+  const stockDealtTopCard =
+    stockDealt.length > 0 ? stockDealt[stockDealt.length - 1].component : null;
+
   const stockDealtSection = (
     <GameSection id="stockDealt" location="stockDealt" key="stockDealt">
-      {stockDealt.length > 0 ? stockDealt[0].component : null}
+      {stockDealtTopCard}
     </GameSection>
   );
 
@@ -158,33 +162,58 @@ export default function GameScreen() {
 
         const card = cards.find((c) => c.component.props.text === sourceText);
         const restOfCards = cards.filter((c) => c !== card);
-        //find the last index of where we moved the card from and reveal it.
-        const index = restOfCards.findLastIndex(
-          (c) => c.location === card.location
-        );
-        const updatedCards = restOfCards.map((c, i) =>
-          i === index
-            ? {
-                ...c,
-                component: <GameCard {...c.component.props} visible={true} />,
-              }
-            : c
-        );
-
-        setCards([
-          ...updatedCards,
-          {
-            component: (
-              <GameCard
-                text={sourceText}
-                location={destinationLocation}
-                visible={sourceVisibility}
-                key={card.component.key}
-              />
-            ),
-            location: destinationLocation,
-          },
-        ]);
+        //cards that get dropped into stockDealt has visibility = true
+        if (destinationLocation === "stockDealt") {
+          const updatedCards = restOfCards.map((c) =>
+            c === card
+              ? {
+                  ...c,
+                  component: <GameCard {...c.component.props} visible={true} />,
+                }
+              : c
+          );
+          setCards([
+            ...updatedCards,
+            {
+              component: (
+                <GameCard
+                  text={sourceText}
+                  location={destinationLocation}
+                  visible={true}
+                  key={card.component.key}
+                />
+              ),
+              location: destinationLocation,
+            },
+          ]);
+        } else {
+          //Cards visibility = true for the card above when the selected gets dropped somewhere else
+          const index = restOfCards.findLastIndex(
+            (c) => c.location === card.location
+          );
+          const updatedCards = restOfCards.map((c, i) =>
+            i === index
+              ? {
+                  ...c,
+                  component: <GameCard {...c.component.props} visible={true} />,
+                }
+              : c
+          );
+          setCards([
+            ...updatedCards,
+            {
+              component: (
+                <GameCard
+                  text={sourceText}
+                  location={destinationLocation}
+                  visible={sourceVisibility}
+                  key={card.component.key}
+                />
+              ),
+              location: destinationLocation,
+            },
+          ]);
+        }
       },
     });
   }, [cards]);
