@@ -54,7 +54,7 @@ function createInitialLayout(deck) {
           text={`${card.description}${card.suit}`}
           key={`stock-${card.description}${card.suit}`}
           location="stock"
-          visible={true}
+          visible={false}
         />
       ),
       location: "stockReserves",
@@ -159,12 +159,16 @@ export default function GameScreen() {
         const card = cards.find((c) => c.component.props.text === sourceText);
         const restOfCards = cards.filter((c) => c !== card);
         //find the last index of where we moved the card from and reveal it.
-        const index = restOfCards.findLastIndex((c) => c.location === card.location);
-        const updatedCards = restOfCards.map((c, i) => 
-          i === index ? { 
-            ...c, 
-            component: <GameCard {...c.component.props} visible={true} /> 
-          } : c
+        const index = restOfCards.findLastIndex(
+          (c) => c.location === card.location
+        );
+        const updatedCards = restOfCards.map((c, i) =>
+          i === index
+            ? {
+                ...c,
+                component: <GameCard {...c.component.props} visible={true} />,
+              }
+            : c
         );
 
         setCards([
