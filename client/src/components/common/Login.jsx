@@ -1,30 +1,9 @@
 import { GoogleLogin } from '@react-oauth/google';
 import { useState } from 'react';
-import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
 export default function Login() {
-  const [username, setUsername] = useState("");
-  const navigate = useNavigate();
 
-  const handleLogin = async (googleData) => {
-    try {
-      const res = await fetch("/api/auth", {
-        method: "POST",
-        body: JSON.stringify({ token: googleData.credential }),
-        headers: { "Content-Type": "application/json" }
-      });
-  
-      const data = await res.json();
-  
-      if (data.needsSetup) {
-        navigate("/setup", { state: { email: data.email } });
-        return;
-      }
-      setUsername(data.user.name);
-      navigate("/");
-    } catch {
-      alert("Failed to login");
-    }
-  };
+  const { login, username } = useAuth();
 
   const handleError = error => {
     alert("Error logging in");
@@ -32,7 +11,6 @@ export default function Login() {
 
   const handleLogout = async () => {
     await fetch("/api/logout");
-    setUsername("");
   }
 
   const protectedRoute = async () => {
@@ -49,9 +27,8 @@ export default function Login() {
   return (
     <div className='login'>
        {!username && <GoogleLogin
-        onSuccess={handleLogin}
+        onSuccess={login}
         onError={handleError} /> }
-        <h2>Welcome {username ? username : "Anonymous"}</h2>
     </div>
   )
 }
