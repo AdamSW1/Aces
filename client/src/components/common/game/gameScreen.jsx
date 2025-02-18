@@ -156,14 +156,6 @@ function renderGameLayout(cards) {
   return sections;
 }
 
-function canMove(  
-  start,
-  destination, 
-  card,
-  cardList
-){
-
-}
 
 export default function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();

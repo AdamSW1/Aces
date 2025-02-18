@@ -7,6 +7,66 @@ function getColor(isDraggedOver) {
 	}
 }
 
+function mapRankToNum(cardRank){
+	let rankNum
+	switch(cardRank){
+		case "One":
+		rankNum = 1;
+		break;
+		case "Two":
+		rankNum = 2;
+		break;
+		case "Three":
+		rankNum = 3;
+		break;
+		case "Four":
+		rankNum = 4;
+		break;
+		case "Five":
+		rankNum = 5;
+		break;
+		case "Six":
+		rankNum = 6;
+		break;
+		case "Seven":
+		rankNum = 7;
+		break;
+		case "Eight":
+		rankNum = 8;
+		break;
+		case "Nine":
+		rankNum = 9;
+		break;
+		case "Ten":
+		rankNum = 10;
+		break;
+		case "Jack":
+		rankNum = 11;
+		break;
+		case "Queen":
+		rankNum = 12;
+		break;
+		case "King":
+		rankNum = 13;
+		break;
+	}
+	return rankNum;
+}
+
+function canMove(  
+	start,
+	destination, 
+	sourceCardRank,
+	sourceCardSuit,
+	destinationCard
+){
+	const sourceCardRankNumber = mapRankToNum(sourceCardRank);
+	console.log(destinationCard)
+	const destinationCardRankNumber = mapRankToNum(destinationCard.props.rank);
+	console.log(sourceCardRankNumber);
+	console.log(destinationCardRankNumber);
+}
+
 export default function GameSection({ children, location }) {
 	const ref = useRef(null);
 	const [isDraggedOver, setIsDraggedOver] = useState(false);
@@ -17,11 +77,17 @@ export default function GameSection({ children, location }) {
 		return dropTargetForElements({
 			element: el,
 			getData: () => ({ location }),
+			canDrop: ({source}) =>{
+				if(!canMove(source.data.location, location, source.data.rank, source.data.suit, children[children.length -1])){
+					return true;
+				}
+				return true;
+			},
 			onDragEnter: () => setIsDraggedOver(true),
 			onDragLeave: () => setIsDraggedOver(false),
 			onDrop: () => setIsDraggedOver(false),
 		});
-	}, [location]);
+	}, [location, children]);
 
 
 	return (
