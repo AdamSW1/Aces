@@ -3,13 +3,9 @@ import { RootLayout } from './components/RootLayout';
 import './App.css'
 import GameScreen from './components/common/game/gameScreen.jsx';
 import MainPage from './components/MainPage'
-<<<<<<< HEAD
-import Login from './components/common/Login.jsx';
 import Setup from './components/common/Setup.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
-=======
 import BlackjackPage from './components/BlackjackPage.jsx';
->>>>>>> afd51a8b449abd7be2fff5453a136dff161654eb
 
 function App() {
 
