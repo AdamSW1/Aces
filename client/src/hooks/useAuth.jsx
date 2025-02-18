@@ -1,5 +1,5 @@
 // /src/hooks/useAuth.tsx
-import { useState, createContext, useContext } from "react";
+import { useState, createContext, useContext, useEffect } from "react";
 
 // Create the context 
 const AuthContext = createContext(null);
@@ -11,6 +11,28 @@ export const AuthProvider = ({ children }) => {
    const [authed, setAuthed] = useState(false);
    const [username, setUsername] = useState("");
    const [age, setAge] = useState(0);
+
+   useEffect(() => {
+      const fetchData = async () => {
+         try {
+            const response = await fetch("/api/checkSession");
+            if (response) {
+               const data = await response.json();
+               setAuthed(true);
+               setUsername(data.user.name);
+               if(data.user.age){
+                  setAge(data.user.age);
+               }
+            } else {
+               console.error("Error fetching data");
+            }
+         } catch (error) {
+            console.error("Fetch error:", error);
+         }
+      };
+   
+      fetchData();
+   }, []);
 
 
    const login = async (googleData) => {
