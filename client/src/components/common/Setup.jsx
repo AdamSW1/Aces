@@ -4,7 +4,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 export default function Setup() {
   const navigate = useNavigate();
-  const { email, setAge, setUsername } = useAuth();
+  const { email, refreshSession } = useAuth();
   
   const [name, setName] = useState("");
   const [age, setInputAge] = useState();
@@ -20,9 +20,7 @@ export default function Setup() {
     if (res.ok) {
       const sessionRes = await fetch("/api/checkSession");
       if (sessionRes.ok) {
-        const sessionData = await sessionRes.json();
-        setUsername(sessionData.user.name);
-        setAge(sessionData.user.age);
+        await refreshSession();
       }
       navigate("/");
     } else {

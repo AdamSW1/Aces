@@ -63,10 +63,27 @@ export const AuthProvider = ({ children }) => {
       setUsername("");
    };
 
+   const refreshSession = async () => {
+      try {
+        const response = await fetch("/api/checkSession");
+        if (response.ok) {
+          const data = await response.json();
+          setAuthed(true);
+          setUsername(data.user.name);
+          setAge(data.user.age);
+          setPicture(data.picture);
+          setEmail(data.user.email);
+        }
+      } catch (error) {
+        console.error("Error refreshing session:", error);
+      }
+    };
+    
+
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, setUsername, setAge }}>
+      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, refreshSession }}>
          {children}
       </AuthContext.Provider>
    );
