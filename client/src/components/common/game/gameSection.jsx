@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import './gameSection.css'
 
 function getColor(isDraggedOver) {
 	if (isDraggedOver) {
@@ -26,15 +25,12 @@ export default function GameSection({ children, location }) {
 
 
 	return (
-	<div key={location + "section"} >
-		<h2>{location}</h2>
-		<div 
-			
+		<div key={location + "section"}
 			id={location}
-			className="game-section" 
-			style={{ backgroundColor: getColor(isDraggedOver) }} ref={ref}>
-				{children}
-			</div>
-	</div>
+			className="game-section"
+			style={{ backgroundColor: getColor(isDraggedOver) }} ref={ref}
+		>
+			{children}
+		</div>
 	);
 }

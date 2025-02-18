@@ -34,6 +34,7 @@ router.get('/logout', isAuthenticated, function (req, res) {
     res.sendStatus(200);
   });  
 });
-router.get('/addUser', addUserToDatabase);
+
+router.post('/addUser', addUserToDatabase);
 
 export default router;

@@ -28,6 +28,8 @@ app.use(session({
 
 app.use('/api', router);
 
+
+
 const server = http.createServer(app);
 
 // // Add browser caching
