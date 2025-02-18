@@ -33,8 +33,7 @@ export const AuthProvider = ({ children }) => {
    
       fetchData();
    }, []);
-
-
+  
    const login = async (googleData) => {
       try {
          const res = await fetch("/api/auth", {
@@ -47,14 +46,15 @@ export const AuthProvider = ({ children }) => {
          setAuthed(true);
          setUsername(data.user.name);
          setAge(data.user.age);
-         // navigate("/");
        } catch {
          alert("Failed to login");
        }
    };
 
    const logout = async () => {
-
+      await fetch("/api/logout");
+      setAuthed(false);
+      setUsername("");
    };
 
    return (
