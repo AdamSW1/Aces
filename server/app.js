@@ -14,7 +14,7 @@ if (app.get('env') === 'development' || app.get('env') === 'test') {
   secure = false;
 }
 app.use(session({
-  secret: process.env.SECRET, 
+  secret: process.env.SECRET ?? 'UNSECURE', 
   name: 'id',
   saveUninitialized: false,
   resave: false,
