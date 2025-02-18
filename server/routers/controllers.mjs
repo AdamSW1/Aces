@@ -119,8 +119,11 @@ async function login(req, res) {
     const user = await User.findOneAndUpdate(
       {email: email}, 
       {name: name, email: email}, 
-      {upsert: true}
+      {upsert: true, returnDocument: 'after'}
     );
+    if (!user) {
+      return res.status(500).json({ message: 'Failed to create or retrieve user' });
+    }
     req.session.regenerate(err => {
       if (err) {
         return res.status(500).json({message: 'Failed to create token'});
@@ -131,7 +134,7 @@ async function login(req, res) {
         if (err) {
           return res.status(500).json({ message: 'Failed to save session' });
         }
-        res.json({user: user, picture: picture});
+        return res.json({user: user, picture: picture});
       });
     });
 
