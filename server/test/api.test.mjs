@@ -231,31 +231,31 @@ describe('API Route Tests', () => {
   describe('PUT /user/favGame', () => {
     let userStub; 
     let gameStub;
-  
+    let testGameId1;
+    let testGameId2;
+    let testUserId;
     before(() => {
       userStub = sinon.stub(User, 'findOneAndUpdate');
       gameStub = sinon.stub(Game, 'find');
+      testGameId1 = new mongoose.Types.ObjectId();
+      testGameId2 = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
     });
   
     it('should update users favorite games successfully', async () => {
       const reqBody = {
         userName: 'Noah',
-        gamesName: ['Game1', 'Game2']
+        gamesName: ['Blackjack', 'Solitaire']
       };
-  
-      const mockGames = [
-        [{ _id: '65d4c5c4b2e6d9f8e9a6d7f0' }],
-        [{ _id: '65d4c5c4b2e6d9f8e9a6d7f1' }]
-      ];
   
       const mockUser = {
-        _id: '65d4c5c4b2e6d9f8e9a6d7f2',
+        _id: testUserId.toString(),
         name: 'Noah',
-        favGames: ['65d4c5c4b2e6d9f8e9a6d7f0', '65d4c5c4b2e6d9f8e9a6d7f1']
+        favGames: [testGameId1.toString(), testGameId2.toString()]
       };
   
-      gameStub.onFirstCall().resolves(mockGames[0]);
-      gameStub.onSecondCall().resolves(mockGames[1]);
+      gameStub.onFirstCall().resolves([{ _id: testGameId1, name: 'Blackjack' }]);
+      gameStub.onSecondCall().resolves([{ _id: testGameId2, name: 'Solitaire' }]);
       userStub.resolves(mockUser);
   
       const res = await request(server).put('/api/user/favGame').send(reqBody);
@@ -295,6 +295,88 @@ describe('API Route Tests', () => {
       gameStub.rejects(new Error('Database error'));
   
       const res = await request(server).put('/api/user/favGame').send(reqBody);
+  
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
+    });
+
+    after(() => {
+      sinon.restore();
+    });
+  });
+
+  describe('PUT /user/inventory', () => {
+    let userStub; 
+    let itemStub;
+    let testItemId1;
+    let testItemId2;
+    let testUserId;
+    before(() => {
+      userStub = sinon.stub(User, 'findOneAndUpdate');
+      itemStub = sinon.stub(Game, 'find');
+      testItemId1 = new mongoose.Types.ObjectId();
+      testItemId2 = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
+    });
+  
+    it('should update users inventory successfully', async () => {
+      const reqBody = {
+        userName: 'Noah',
+        itemStub: ['Hummus', 'poop']
+      };
+  
+      const mockItems = [
+        [{ _id: testItemId1 }],
+        [{ _id: testItemId2 }]
+      ];
+  
+      const mockUser = {
+        _id: testUserId.toString(),
+        name: 'Noah',
+        inventory: [testItemId1.toString(), testItemId2.toString()]
+      };
+  
+      itemStub.onFirstCall().resolves(mockItems[0]);
+      itemStub.onSecondCall().resolves(mockItems[1]);
+      userStub.resolves(mockUser);
+  
+      const res = await request(server).put('/api/user/inventory').send(reqBody);
+  
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ user: mockUser });
+    });
+  
+    it('should return 400 if userName or itemsName is missing', async () => {
+      const res = await request(server).put('/api/user/inventory').send({ userName: 'Noah' });
+  
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ message: 'user name and item name are required' });
+    });
+  
+    it('should return 404 if user is not found', async () => {
+      const reqBody = {
+        userName: 'Noah',
+        itemsName: ['Hummus']
+      };
+  
+      itemStub.resolves([[{ _id: testItemId1.toString() }]]);
+      userStub.resolves(null);
+  
+      const res = await request(server).put('/api/user/inventory').send(reqBody);
+  
+      expect(res.status).to.equal(404);
+      expect(res.body).to.deep.equal({ message: 'User not found' });
+    });
+  
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        userName: 'Noah',
+        itemsName: ['Hummus']
+      };
+  
+      itemStub.rejects(new Error('Database error'));
+  
+      const res = await request(server).put('/api/user/inventory').send(reqBody);
   
       expect(res.status).to.equal(500);
       expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
