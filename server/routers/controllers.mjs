@@ -114,7 +114,7 @@ async function login(req, res) {
     return res.sendStatus(401);
   }
 
-  const { name, email } = ticket.getPayload();
+  const { name, email, picture } = ticket.getPayload();
   try {
     const user = await User.findOneAndUpdate(
       {email: email}, 
@@ -131,7 +131,7 @@ async function login(req, res) {
         if (err) {
           return res.status(500).json({ message: 'Failed to save session' });
         }
-        res.json({user: user});
+        res.json({user: user, picture: picture});
       });
     });
 

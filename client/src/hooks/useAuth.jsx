@@ -11,6 +11,7 @@ export const AuthProvider = ({ children }) => {
    const [authed, setAuthed] = useState(false);
    const [username, setUsername] = useState("");
    const [age, setAge] = useState(0);
+   const [picture, setPicture] = useState("");
 
    useEffect(() => {
       const fetchData = async () => {
@@ -20,6 +21,7 @@ export const AuthProvider = ({ children }) => {
                const data = await response.json();
                setAuthed(true);
                setUsername(data.user.name);
+               setPicture(data.picture);
                if(data.user.age){
                   setAge(data.user.age);
                }
@@ -43,9 +45,11 @@ export const AuthProvider = ({ children }) => {
          });
      
          const data = await res.json();
+         console.log(data);
          setAuthed(true);
          setUsername(data.user.name);
          setAge(data.user.age);
+         setPicture(data.picture)
        } catch {
          alert("Failed to login");
        }
@@ -60,7 +64,7 @@ export const AuthProvider = ({ children }) => {
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age }}>
+      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture }}>
          {children}
       </AuthContext.Provider>
    );
