@@ -2,12 +2,29 @@ import express from 'express';
 import router from './routers/routers.mjs';
 import http  from 'node:http';
 import compression from 'compression';
+import session from 'express-session';
 
 const app = express();
-
+app.use(express.json());
 app.use(compression());
 
-app.use(express.json());
+
+let secure = true;
+if (app.get('env') === 'development' || app.get('env') === 'test') {
+  secure = false;
+}
+app.use(session({
+  secret: process.env.SECRET ?? 'UNSECURE', 
+  name: 'id',
+  saveUninitialized: false,
+  resave: false,
+  cookie: { 
+    maxAge: 120000,
+    secure: secure,
+    httpOnly: true,
+    sameSite: 'strict'
+  }
+}));
 
 app.use('/api', router);
 
@@ -22,5 +39,7 @@ const server = http.createServer(app);
 // });
 
 app.use(express.static('../client/dist/'));
+
+
 
 export default server;

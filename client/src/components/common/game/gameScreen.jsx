@@ -1,79 +1,222 @@
-import {useEffect, useState } from 'react';
-import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { useEffect, useState } from "react";
+import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import GameCard from "./card";
 import GameSection from "./gameSection";
-import Shuffle from "shuffle"
+import Shuffle from "shuffle";
+import "./gameScreen.css";
 
-// Handles placing the cards in their respective sections
-function renderSquares(cards) {
-	const sections = [];
+function createInitialLayout(deck) {
+  const cards = [];
 
-	const foundationCards = cards.filter(card => card.location == "foundation");
-	const tableauCards = cards.filter(card => card.location == "tableau");
-	const stockCards = cards.filter(card => card.location == "stockPile");
-	
-	const foundationSection =
-	<GameSection id="foundation" location="foundation" key="foundationSection">
-		{Object.entries(foundationCards).map(card => {
-			return card[1].component
-		})}
-	</GameSection>
+  // Create tableau piles (7 columns)
+  for (let col = 0; col < 7; col++) {
+    // Each column gets col + 1 cards
+    for (let row = 0; row < col + 1; row++) {
+      const card = deck.draw();
+      // Only the top card in each pile should be visible
+      const isVisible = row === col;
+      cards.push({
+        component: (
+          <GameCard
+            text={`${card.description}${card.suit}`}
+            key={`tableau-${col}-${row}`}
+            location={`tableau-${col}`}
+            visible={isVisible}
+          />
+        ),
+        location: `tableau-${col}`,
+      });
+    }
+  }
 
+  // Create 4 foundation piles (Row 1 -> Col,2,3,4)
+  for (let i = 0; i < 4; i++) {
+    cards.push({
+      component: (
+        <GameCard
+          text="2J"
+          key={`foundation-${i}`}
+          location={`foundation-${i}`}
+          visible={true}
+        />
+      ),
+      location: `foundation-${i}`,
+    });
+  }
 
-	const tableauSection =
-	<GameSection id="tableau" location="tableau" key="tableauSection">
-		{Object.entries(tableauCards).map(card => {
-			return card[1].component
-		})}
-	</GameSection>
+  // Put the rest in the stock pile
+  const stockCards = [];
+  while (deck.length > 0) {
+    const card = deck.draw();
+    stockCards.push({
+      component: (
+        <GameCard
+          text={`${card.description}${card.suit}`}
+          key={`stock-${card.description}${card.suit}`}
+          location="stock"
+          visible={false}
+        />
+      ),
+      location: "stockReserves",
+    });
+  }
 
-	const stockSection =
-	<GameSection id="stockPile" location="stockPile" key="stockPileSection">
-		{Object.entries(stockCards).map(card => {
-			return card[1].component
-		})}
-	</GameSection>
+  // Add all stock cards to the cards array
+  cards.push(...stockCards);
 
-	sections.push([foundationSection, stockSection, tableauSection])
-	
-	return sections;
+  return cards;
 }
 
-export default function GameScreen(){
-  var deck = Shuffle.shuffle();
-  var card1 = deck.draw();
-  var card2 = deck.draw();
-  var card3 = deck.draw();
-	// The cards themselved
-	// location is where they start when the page renders
-  const [cards, setCards] = useState([
-    {component: <GameCard text={`${card1.description+card1.suit}`} key="helloCard" location="foundation"/>, location: "foundation"},
-    {component: <GameCard text={`${card2.description+card2.suit}`} key="heyCard"  location="stockPile"/>, location: "stockPile"},
-    {component: <GameCard text={`${card3.description+card3.suit}`} key="hiCard"  location="tableau"/>, location: "tableau"},
-  ])
-  
-	// Handles the action of dropping a card 
-	useEffect(() => {
-		return monitorForElements({
-			onDrop({ source, location }) {
-				const destination = location.current.dropTargets[0];
-				if (!destination) {
-					return;
-				}
-				const destinationLocation = destination.data.location;
-				const sourceText = source.data.text;
+function renderGameLayout(cards) {
+  const sections = [];
 
-				const card = cards.find((c) => c.component.props.text == sourceText);
-				const restOfCards = cards.filter((c) => c !== card);
-
-        setCards([...restOfCards,{ component: card.component, location: destinationLocation }]);
-			},
-		});
-	}, [cards]);
-
-  return(
-    <>
-      {renderSquares(cards)}
-    </>
+  // Stock reserves pile
+  const stockReservesCards = cards.filter(
+    (card) => card.location === "stockReserves"
   );
+
+  const stockReservesSection = (
+    <GameSection id="stockReserves" location="stockReserves" key="stockSection">
+      {stockReservesCards.length > 0 ? stockReservesCards[0].component : null}
+    </GameSection>
+  );
+
+  // Stock dealt Pile this makes it so when you move another top card into this gamesection it shows the top one.
+  const stockDealt = cards.filter((card) => card.location === "stockDealt");
+  const stockDealtTopCard =
+    stockDealt.length > 0 ? stockDealt[stockDealt.length - 1].component : null;
+
+  const stockDealtSection = (
+    <GameSection id="stockDealt" location="stockDealt" key="stockDealt">
+      {stockDealtTopCard}
+    </GameSection>
+  );
+
+  // foundation piles
+  const foundationPiles = [];
+  for (let i = 0; i < 4; i++) {
+    const foundationCards = cards.filter(
+      (card) => card.location === `foundation-${i}`
+    );
+    foundationPiles.push(
+      <GameSection
+        id={`foundation-${i}`}
+        location={`foundation-${i}`}
+        key={`foundationSection-${i}`}
+      >
+        {foundationCards.map((card) => card.component)}
+      </GameSection>
+    );
+  }
+
+  // tableau piles
+  const tableauPiles = [];
+  for (let i = 0; i < 7; i++) {
+    const tableauCards = cards.filter(
+      (card) => card.location === `tableau-${i}`
+    );
+    tableauPiles.push(
+      <GameSection
+        id={`tableau-${i}`}
+        location={`tableau-${i}`}
+        key={`tableauSection-${i}`}
+      >
+        {tableauCards.map((card) => card.component)}
+      </GameSection>
+    );
+  }
+
+  sections.push(
+    <div key="top" id="top-row">
+      <div id="stock">
+        {stockReservesSection}
+        {stockDealtSection}
+      </div>
+      <div id="foundations">{foundationPiles}</div>
+    </div>
+  );
+
+  sections.push(
+    <div key="tableau" id="tableau">
+      {tableauPiles}
+    </div>
+  );
+
+  return sections;
+}
+
+export default function GameScreen() {
+  const deck = Shuffle.shuffle();
+  const [cards, setCards] = useState(() => createInitialLayout(deck));
+
+  useEffect(() => {
+    return monitorForElements({
+      onDrop({ source, location }) {
+        const destination = location.current.dropTargets[0];
+        if (!destination) {
+          return;
+        }
+        const destinationLocation = destination.data.location;
+        const sourceText = source.data.text;
+        const sourceVisibility = source.data.visible;
+
+        const card = cards.find((c) => c.component.props.text === sourceText);
+        const restOfCards = cards.filter((c) => c !== card);
+        //cards that get dropped into stockDealt has visibility = true
+        if (destinationLocation === "stockDealt") {
+          const updatedCards = restOfCards.map((c) =>
+            c === card
+              ? {
+                  ...c,
+                  component: <GameCard {...c.component.props} visible={true} />,
+                }
+              : c
+          );
+          setCards([
+            ...updatedCards,
+            {
+              component: (
+                <GameCard
+                  text={sourceText}
+                  location={destinationLocation}
+                  visible={true}
+                  key={card.component.key}
+                />
+              ),
+              location: destinationLocation,
+            },
+          ]);
+        } else {
+          //Cards visibility = true for the card above when the selected gets dropped somewhere else
+          const index = restOfCards.findLastIndex(
+            (c) => c.location === card.location
+          );
+          const updatedCards = restOfCards.map((c, i) =>
+            i === index
+              ? {
+                  ...c,
+                  component: <GameCard {...c.component.props} visible={true} />,
+                }
+              : c
+          );
+          setCards([
+            ...updatedCards,
+            {
+              component: (
+                <GameCard
+                  text={sourceText}
+                  location={destinationLocation}
+                  visible={sourceVisibility}
+                  key={card.component.key}
+                />
+              ),
+              location: destinationLocation,
+            },
+          ]);
+        }
+      },
+    });
+  }, [cards]);
+
+  return <div className="game-board">{renderGameLayout(cards)}</div>;
 }

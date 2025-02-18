@@ -2,6 +2,10 @@ import User from '../models/User.mjs';
 import Game from '../models/Game.mjs';
 import Item from '../models/Item.mjs';
 import Score from '../models/Score.mjs';
+import {OAuth2Client} from 'google-auth-library';
+import dotenv from 'dotenv';
+dotenv.config();
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 async function HelloWorld(req, res) {
   try{
@@ -95,6 +99,58 @@ async function getScores(req, res) {
   }
 }
 
+async function login(req, res) {
+  const {token} = req.body;
+  if (!token) {
+    return res.sendStatus(400);
+  }
+
+  const ticket = await client.verifyIdToken({
+    idToken: token,
+    audience: process.env.GOOGLE_CLIENT_ID
+  });
+  if (!ticket) {
+    return res.sendStatus(401);
+  }
+
+  const { name, email, picture } = ticket.getPayload();
+  try {
+    const user = await User.findOneAndUpdate(
+      {email: email}, 
+      {name: name, email: email}, 
+      {upsert: true, returnDocument: 'after'}
+    );
+    if (!user) {
+      return res.status(500).json({ message: 'Failed to create or retrieve user' });
+    }
+    req.session.regenerate(err => {
+      if (err) {
+        return res.status(500).json({message: 'Failed to create token'});
+      }
+    
+      req.session.user = user;
+      req.session.save(err => {
+        if (err) {
+          return res.status(500).json({ message: 'Failed to save session' });
+        }
+        return res.json({user: user, picture: picture});
+      });
+    });
+
+  } catch (e) {
+    console.error('Error while logging in the user:', e.message);
+    res.status(500).json({ error: 'Server error during login' });
+  }
+}
+
+
+function isAuthenticated(req, res, next) {
+  if (!req.session.user){
+    return res.sendStatus(401);
+  }
+  next();
+}
+
 async function addUserToDatabase(req, res) {
   const newUser = req.body;
   try {
@@ -107,6 +163,40 @@ async function addUserToDatabase(req, res) {
   } catch (e) {
     console.error(`Error while saving the user ${newUser.username}: `, e.message);
     res.status(500).json({ status: 500, message: 'Server error while adding new User' });
+  }
+}
+
+function checkSession(req, res) {
+  res.json({user: req.session.user});
+}
+
+async function updateUser(req, res) {
+  const { email, name, age } = req.body;
+
+  if (!email || !name || age === undefined) {
+    return res.status(400).json({ message: 'Email, name, and age are required' });
+  }
+
+  try {
+    const user = await User.findOneAndUpdate(
+      { email: email },
+      { name: name, age: age },
+      { new: true }
+    );
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
   }
 }
 
@@ -128,20 +218,18 @@ async function updateUserInventory(req, res) {
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
-    // req.session.user = user;
-    // req.session.save(err => {
-    //   if (err) {
-    //     return res.status(500).json({ message: 'Failed to update session' });
-    //   }
-    //   res.json({ user: user });
-    // });
-
-    res.json({user});
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
   } catch (error) {
     console.error('Error updating user:', error.message);
     res.status(500).json({ error: 'Server error while updating user' });
   }
 }
 
-export {getUserByName, HelloWorld, getUsers, 
-  getGames, getItems, getScores, addUserToDatabase, updateUserInventory};
+export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
+  login, isAuthenticated, checkSession, updateUser, updateUserInventory};
