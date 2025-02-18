@@ -218,13 +218,89 @@ describe('API Route Tests', () => {
 
     it('should add a new user and return the created user', async () => {
       
-
       // eslint-disable-next-line max-len
       const response = await request(server).post('/api/addUser').send(newUser).set('Content-Type', 'application/json');
       expect(response.status).to.equal(200);
       expect(response.body.userToAdd).to.deep.include(newUser);
     });
     after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('PUT /user/favGame', () => {
+    let userStub; 
+    let gameStub;
+  
+    before(() => {
+      userStub = sinon.stub(User, 'findOneAndUpdate');
+      gameStub = sinon.stub(Game, 'find');
+    });
+  
+    it('should update users favorite games successfully', async () => {
+      const reqBody = {
+        userName: 'Noah',
+        gamesName: ['Game1', 'Game2']
+      };
+  
+      const mockGames = [
+        [{ _id: '65d4c5c4b2e6d9f8e9a6d7f0' }],
+        [{ _id: '65d4c5c4b2e6d9f8e9a6d7f1' }]
+      ];
+  
+      const mockUser = {
+        _id: '65d4c5c4b2e6d9f8e9a6d7f2',
+        name: 'Noah',
+        favGames: ['65d4c5c4b2e6d9f8e9a6d7f0', '65d4c5c4b2e6d9f8e9a6d7f1']
+      };
+  
+      gameStub.onFirstCall().resolves(mockGames[0]);
+      gameStub.onSecondCall().resolves(mockGames[1]);
+      userStub.resolves(mockUser);
+  
+      const res = await request(server).put('/api/user/favGame').send(reqBody);
+  
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ user: mockUser });
+    });
+  
+    it('should return 400 if userName or gamesName is missing', async () => {
+      const res = await request(server).put('/api/user/favGame').send({ userName: 'Noah' });
+  
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ message: 'user name and game name are required' });
+    });
+  
+    it('should return 404 if user is not found', async () => {
+      const reqBody = {
+        userName: 'Noah',
+        gamesName: ['Game1']
+      };
+  
+      gameStub.resolves([[{ _id: '65d4c5c4b2e6d9f8e9a6d7f0' }]]);
+      userStub.resolves(null);
+  
+      const res = await request(server).put('/api/user/favGame').send(reqBody);
+  
+      expect(res.status).to.equal(404);
+      expect(res.body).to.deep.equal({ message: 'User not found' });
+    });
+  
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        userName: 'Noah',
+        gamesName: ['Game1']
+      };
+  
+      gameStub.rejects(new Error('Database error'));
+  
+      const res = await request(server).put('/api/user/favGame').send(reqBody);
+  
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
+    });
+
+    after(() => {
       sinon.restore();
     });
   });

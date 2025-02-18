@@ -233,11 +233,9 @@ async function updateUserInventory(req, res) {
 
 async function updateUserFavGames(req, res) {
   const { userName, gamesName} = req.body;
-
   if (!userName || !gamesName ) {
     return res.status(400).json({ message: 'user name and game name are required' });
   }
-
   try {
     const gameData = await Promise.all(gamesName.map(game => Game.find({ name: game })));
     const gameIds = gameData.map(game => game[0]._id);
