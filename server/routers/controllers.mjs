@@ -110,36 +110,38 @@ async function addUserToDatabase(req, res) {
   }
 }
 
-async function updateUserFavGamesAndInventory(req, res) {
-  const { userName, gameName, itemName} = req.body;
+async function updateUserInventory(req, res) {
+  const { userName, itemsName} = req.body;
 
-  if (!gameName | !itemName ) {
-    return res.status(400).json({ message: 'Email, name, and age are required' });
+  if (!userName || !itemsName ) {
+    return res.status(400).json({ message: 'user name and item name are required' });
   }
 
   try {
-    const gameData = await Game.find({name: gameName});
-    const itemData = await Item.find({name: itemName});
+    const itemData = await Promise.all(itemsName.map(item => Item.find({ name: item })));
+    const itemId = itemData.map(item => item[0]._id);
     const user = await User.findOneAndUpdate(
       { name: userName },
-      { favGames: { $each: gameData }, inventory: { $each: itemData } }, 
+      { inventory: itemId }, 
       { new: true }
     );
-
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
-    req.session.user = user;
-    req.session.save(err => {
-      if (err) {
-        return res.status(500).json({ message: 'Failed to update session' });
-      }
-      res.json({ user: user });
-    });
+    // req.session.user = user;
+    // req.session.save(err => {
+    //   if (err) {
+    //     return res.status(500).json({ message: 'Failed to update session' });
+    //   }
+    //   res.json({ user: user });
+    // });
+
+    res.json({user});
   } catch (error) {
     console.error('Error updating user:', error.message);
     res.status(500).json({ error: 'Server error while updating user' });
   }
 }
 
-export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase};
+export {getUserByName, HelloWorld, getUsers, 
+  getGames, getItems, getScores, addUserToDatabase, updateUserInventory};
