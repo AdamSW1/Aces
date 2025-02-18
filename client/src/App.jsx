@@ -29,7 +29,7 @@ function App() {
         },
         {
           path: "test",
-          element: <ProtectedRoute authed={false} to={"/setup"}><GameScreen /></ProtectedRoute>
+          element: <ProtectedRoute authed={true} to={"/"}><GameScreen /></ProtectedRoute>
         },
         {
           path: "setup",
@@ -37,7 +37,7 @@ function App() {
         },
         {
           path: "blackjack",
-          element: <BlackjackPage />
+          element: <ProtectedRoute authed={true} to={"/"}><BlackjackPage /></ProtectedRoute>
         }
       ]
     }
