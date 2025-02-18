@@ -209,10 +209,41 @@ async function updateUserInventory(req, res) {
 
   try {
     const itemData = await Promise.all(itemsName.map(item => Item.find({ name: item })));
-    const itemId = itemData.map(item => item[0]._id);
+    const itemIds = itemData.map(item => item[0]._id);
     const user = await User.findOneAndUpdate(
       { name: userName },
-      { inventory: itemId }, 
+      { inventory: itemIds }, 
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
+  }
+}
+
+async function updateUserFavGames(req, res) {
+  const { userName, gamesName} = req.body;
+
+  if (!userName || !gamesName ) {
+    return res.status(400).json({ message: 'user name and game name are required' });
+  }
+
+  try {
+    const gameData = await Promise.all(gamesName.map(game => Game.find({ name: game })));
+    const gameIds = gameData.map(game => game[0]._id);
+    const user = await User.findOneAndUpdate(
+      { name: userName },
+      { favGames: gameIds }, 
       { new: true }
     );
     if (!user) {
@@ -232,4 +263,4 @@ async function updateUserInventory(req, res) {
 }
 
 export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
-  login, isAuthenticated, checkSession, updateUser, updateUserInventory};
+  login, isAuthenticated, checkSession, updateUser, updateUserInventory, updateUserFavGames};

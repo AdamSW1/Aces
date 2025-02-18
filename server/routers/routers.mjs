@@ -2,7 +2,7 @@ import express from 'express';
 import {getUserByName, HelloWorld, getUsers, 
   getGames, getItems, getScores, login, 
   isAuthenticated, addUserToDatabase, 
-  checkSession, updateUser, updateUserInventory} from './controllers.mjs';
+  checkSession, updateUser, updateUserInventory, updateUserFavGames} from './controllers.mjs';
 const router = express.Router();
 
 router.get('/HelloWorld', HelloWorld);
@@ -39,6 +39,8 @@ router.get('/logout', isAuthenticated, function (req, res) {
 router.post('/addUser', addUserToDatabase);
 
 router.put('/user/inventory', updateUserInventory);
+
+router.put('/user/favGame', updateUserFavGames);
 
 router.get('/checkSession', checkSession);
 
