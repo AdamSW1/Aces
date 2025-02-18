@@ -171,5 +171,35 @@ function checkSession(req, res) {
   res.json({user: req.session.user});
 }
 
+async function updateUser(req, res) {
+  const { email, name, age } = req.body;
+
+  if (!email || !name || age === undefined) {
+    return res.status(400).json({ message: 'Email, name, and age are required' });
+  }
+
+  try {
+    const user = await User.findOneAndUpdate(
+      { email: email },
+      { name: name, age: age },
+      { new: true }
+    );
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
+  }
+}
+
 export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
-  login, isAuthenticated, checkSession};
+  login, isAuthenticated, checkSession, updateUser};

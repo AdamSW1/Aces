@@ -1,7 +1,7 @@
 import express from 'express';
 import {getUserByName, HelloWorld, getUsers, 
   getGames, getItems, getScores, login, 
-  isAuthenticated, addUserToDatabase, checkSession} from './controllers.mjs';
+  isAuthenticated, addUserToDatabase, checkSession, updateUser} from './controllers.mjs';
 const router = express.Router();
 
 router.get('/HelloWorld', HelloWorld);
@@ -38,5 +38,7 @@ router.get('/logout', isAuthenticated, function (req, res) {
 router.post('/addUser', addUserToDatabase);
 
 router.get('/checkSession', checkSession);
+
+router.put('/user/update', updateUser);
 
 export default router;
