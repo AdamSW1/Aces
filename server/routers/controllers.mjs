@@ -18,7 +18,6 @@ async function HelloWorld(req, res) {
 async function getUserByName(req, res){
   const username = req.params.username;
   try {
-    console.log('Fetching user from DB:', username);
     const userData = await User.find({name: username});
     if (userData.length === 0) {
       return res.status(404).json({ status: 404, message: 'User not found' });
@@ -108,6 +107,38 @@ async function addUserToDatabase(req, res) {
   } catch (e) {
     console.error(`Error while saving the user ${newUser.username}: `, e.message);
     res.status(500).json({ status: 500, message: 'Server error while adding new User' });
+  }
+}
+
+async function updateUserFavGamesAndInventory(req, res) {
+  const { userName, gameName, itemName} = req.body;
+
+  if (!gameName | !itemName ) {
+    return res.status(400).json({ message: 'Email, name, and age are required' });
+  }
+
+  try {
+    const gameData = await Game.find({name: gameName});
+    const itemData = await Item.find({name: itemName});
+    const user = await User.findOneAndUpdate(
+      { name: userName },
+      { favGames: { $each: gameData }, inventory: { $each: itemData } }, 
+      { new: true }
+    );
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
   }
 }
 
