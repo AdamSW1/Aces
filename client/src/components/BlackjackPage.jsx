@@ -4,7 +4,7 @@ import Leaderboard from "./Leaderboard";
 import { useState, useEffect } from "react";
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
-import { hit } from "./utils/blackjack_utils.mjs";
+import { hit, resetBoard } from "./utils/blackjack_utils.mjs";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -53,12 +53,22 @@ export default function BlackjackPage() {
           <div id="blackjack-buttons">
             <button
               disabled={!isTurnOver}
-              onClick={() => setIsTurnOver(!isTurnOver)}
-            >
+              onClick={() => {
+                setIsTurnOver(!isTurnOver);
+                resetBoard(setPlayerCards, setDealerCards, deck, setDeck);
+              }}>
               Start Game
             </button>
-            <button disabled={isTurnOver} onClick={() => hit(playerCards, setPlayerCards, deck, setDeck)}> Hit </button>
-            <button disabled={isTurnOver}> Stand </button>
+            <button
+              disabled={isTurnOver}
+              onClick={() => hit(playerCards, setPlayerCards, deck, setDeck)}>
+              Hit
+            </button>
+            <button
+              disabled={isTurnOver}
+              onClick={() => setIsTurnOver(!isTurnOver)}>
+              Stand
+            </button>
             <button disabled={!canDoubleDown}> Double Down </button>
           </div>
         </section>
