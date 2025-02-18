@@ -17,8 +17,6 @@ export default function BlackjackPage() {
 
   useEffect(() => {
     const newDeck = Shuffle.shuffle();
-    setDealerCards(newDeck.draw(2));
-    setPlayerCards(newDeck.draw(2));
     setDeck(newDeck);
   }, []);
 
@@ -34,7 +32,7 @@ export default function BlackjackPage() {
                 <GameCard
                   text={`${card.description}${card.suit}`}
                   key={card.description + "-" + card.suit}
-                  visible={index != 0}
+                  visible={index != 0 || isTurnOver}
                 ></GameCard>
               );
             })}
