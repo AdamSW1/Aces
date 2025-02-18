@@ -4,16 +4,16 @@ import Leaderboard from "./Leaderboard";
 import { useState, useEffect } from "react";
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
+import { hit } from "./utils/blackjack_utils.mjs";
 
 export default function BlackjackPage() {
-  // eslint-disable-next-line no-unused-vars
   const [deck, setDeck] = useState();
   const [dealerCards, setDealerCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
   // Going to move this into its own component eventually
   // eslint-disable-next-line no-unused-vars
   const [canDoubleDown, setCanDoubleDown] = useState(false);
-  const [isGameOver, setIsGameOver] = useState(true);
+  const [isTurnOver, setIsTurnOver] = useState(true);
 
   useEffect(() => {
     const newDeck = Shuffle.shuffle();
@@ -52,13 +52,13 @@ export default function BlackjackPage() {
           </div>
           <div id="blackjack-buttons">
             <button
-              disabled={!isGameOver}
-              onClick={() => setIsGameOver(!isGameOver)}
+              disabled={!isTurnOver}
+              onClick={() => setIsTurnOver(!isTurnOver)}
             >
               Start Game
             </button>
-            <button disabled={isGameOver}> Hit </button>
-            <button disabled={isGameOver}> Stand </button>
+            <button disabled={isTurnOver} onClick={() => hit(playerCards, setPlayerCards, deck, setDeck)}> Hit </button>
+            <button disabled={isTurnOver}> Stand </button>
             <button disabled={!canDoubleDown}> Double Down </button>
           </div>
         </section>
