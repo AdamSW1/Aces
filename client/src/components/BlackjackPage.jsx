@@ -27,25 +27,29 @@ export default function BlackjackPage() {
       <h1> Blackjack </h1>
       <div id="main-flex">
         <section id="blackjack-section">
-          <h2> Dealer Cards </h2>
-          {dealerCards.map((card, index) => {
-            return (
-              <GameCard
-                text={`${card.description}${card.suit}`}
-                key={card.description + "-" + card.suit}
-                visible={index != 0}
-              ></GameCard>
-            );
-          })}
-          <h2> Player Cards </h2>
-          {playerCards.map((card) => {
-            return (
-              <GameCard
-                text={`${card.description}${card.suit}`}
-                key={card.description + "-" + card.suit}
-              ></GameCard>
-            );
-          })}
+          <div className="cards-section">
+            <h2> Dealer Cards </h2>
+            {dealerCards.map((card, index) => {
+              return (
+                <GameCard
+                  text={`${card.description}${card.suit}`}
+                  key={card.description + "-" + card.suit}
+                  visible={index != 0}
+                ></GameCard>
+              );
+            })}
+          </div>
+          <div className="cards-section">
+            <h2> Player Cards </h2>
+            {playerCards.map((card) => {
+              return (
+                <GameCard
+                  text={`${card.description}${card.suit}`}
+                  key={card.description + "-" + card.suit}
+                ></GameCard>
+              );
+            })}
+          </div>
           <div id="blackjack-buttons">
             <button
               disabled={!isGameOver}

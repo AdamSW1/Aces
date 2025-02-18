@@ -43,17 +43,23 @@ main h1 {
   margin-right: 5px;
 }
 
+.cards-section {
+  margin-top: 2em;
+  margin-bottom: 2em;
+  min-height: 8em;
+}
+
 #blackjack-buttons {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  margin-top: 2em;
-
+  margin: 1em;
 }
 
 #blackjack-buttons button {
   width: 25%;
-  margin-bottom: 1em;
+  margin: 1em;
+
 }
 
 #blackjack-buttons button:active {
