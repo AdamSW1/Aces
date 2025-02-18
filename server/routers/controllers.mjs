@@ -164,5 +164,9 @@ async function addUserToDatabase(req, res) {
   }
 }
 
+function checkSession(req, res) {
+  res.json({user: req.session.user});
+}
+
 export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
-  login, isAuthenticated};
+  login, isAuthenticated, checkSession};
