@@ -4,7 +4,7 @@ import Leaderboard from "./Leaderboard";
 import { useState, useEffect } from "react";
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
-import { hit, resetBoard, calculateTotal } from "./utils/blackjack_utils.mjs";
+import { hit, resetBoard } from "./utils/blackjack_utils.mjs";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -15,18 +15,12 @@ export default function BlackjackPage() {
   const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
   const [playerTotal, setPlayerTotal] = useState();
-  // eslint-disable-next-line no-unused-vars
   const [dealerTotal, setDealerTotal] = useState();
 
   useEffect(() => {
     const newDeck = Shuffle.shuffle();
     setDeck(newDeck);
   }, []);
-
-  // Not sure about this useEffect
-  useEffect(() => {
-    calculateTotal(playerCards, setPlayerTotal);
-  }, [playerCards]);
 
   return (
     <main>
@@ -63,14 +57,30 @@ export default function BlackjackPage() {
               disabled={!isTurnOver}
               onClick={() => {
                 setIsTurnOver(!isTurnOver);
-                resetBoard(setPlayerCards, setDealerCards, deck, setDeck);
+                resetBoard(
+                  setPlayerCards,
+                  setDealerCards,
+                  deck,
+                  setDeck,
+                  setPlayerTotal,
+                  setDealerTotal
+                );
               }}
             >
               Start Game
             </button>
             <button
               disabled={isTurnOver}
-              onClick={() => hit(playerCards, setPlayerCards, deck, setDeck)}
+              onClick={() =>
+                hit(
+                  playerCards,
+                  setPlayerCards,
+                  deck,
+                  setDeck,
+                  setPlayerTotal,
+                  setDealerTotal
+                )
+              }
             >
               Hit
             </button>

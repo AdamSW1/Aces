@@ -1,17 +1,26 @@
 // Utils file for Blackjack functions required to make the game work.
-export function hit(cards, setCards, deck, setDeck) {
+export function hit(cards, setCards, deck, setDeck, setTotal) {
   const newHand = [...cards, deck.draw(1)];
   setCards(newHand);
   setDeck(deck);
+  setTotal(calculateTotal(newHand));
 }
 
 // Starts a new round by resetting hands and dealing to both players.
-export function resetBoard(setPlayerCards, setDealerCards, deck, setDeck) {
+export function resetBoard(setPlayerCards, setDealerCards, deck, setDeck, setPlayerTotal, setDealerTotal) {
   deck.reset();
   deck.shuffle();
-  setDealerCards(deck.draw(2));
-  setPlayerCards(deck.draw(2));
+
+  const dealerHand = deck.draw(2);
+  const playerHand = deck.draw(2);
+
+  setDealerCards(dealerHand);
+  setPlayerCards(playerHand);
   setDeck(deck);
+
+  // Calculate value of dealers second card
+  setDealerTotal(calculateTotal([dealerHand[1]]));
+  setPlayerTotal(calculateTotal(playerHand));
 }
 
 // Takes an array of cards and calculates the total value of cards
@@ -40,5 +49,5 @@ export function calculateTotal(cards, setTotal){
     }
   }
 
-  setTotal(total);
+  return total;
 }
