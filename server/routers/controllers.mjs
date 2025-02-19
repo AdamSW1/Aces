@@ -260,5 +260,35 @@ async function updateUserFavGames(req, res) {
   }
 }
 
+async function updateUserBalance(req, res) {
+  const { userName, balance} = req.body;
+
+  if (!userName || balance === undefined ) {
+    return res.status(400).json({ message: 'user name and balance are required' });
+  }
+
+  try {
+    const user = await User.findOneAndUpdate(
+      { name: userName },
+      { balance: balance }, 
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
+  }
+}
+
 export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
-  login, isAuthenticated, checkSession, updateUser, updateUserInventory, updateUserFavGames};
+  login, isAuthenticated, checkSession, updateUser, 
+  updateUserInventory, updateUserFavGames, updateUserBalance};
