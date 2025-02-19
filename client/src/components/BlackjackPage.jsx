@@ -17,6 +17,7 @@ export default function BlackjackPage() {
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
 
+  // Initializes the deck
   useEffect(() => {
     const newDeck = Shuffle.shuffle();
     setDeck(newDeck);
@@ -28,6 +29,19 @@ export default function BlackjackPage() {
       setIsTurnOver(true);
     }
   }, [playerTotal]);
+
+
+  // This useEffect's dependency array is a bit long, maybe refactor. 
+  // Runs the dealers turn when player's is over.
+  useEffect(() => {
+    if (isTurnOver){
+      if (dealerTotal < 17){
+        hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
+      } else {
+        console.log("Payout!")
+      }
+    }
+  }, [isTurnOver, dealerTotal, dealerCards, deck]);
 
   return (
     <main>

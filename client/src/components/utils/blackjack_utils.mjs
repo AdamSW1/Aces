@@ -26,7 +26,6 @@ export function resetBoard(setPlayerCards, setDealerCards, deck, setDeck, setPla
 // Takes an array of cards and calculates the total value of cards
 export function calculateTotal(cards, setTotal){
   let total = 0;
-  console.log(cards);
   let numAces = 0;
   cards.forEach(card => {
     if (card.sort > 10 && card.sort < 14){
