@@ -22,6 +22,13 @@ export default function BlackjackPage() {
     setDeck(newDeck);
   }, []);
 
+  // Checks player total and ends turn when 21 or higher.
+  useEffect(() => {
+    if (playerTotal >= 21){
+      setIsTurnOver(true);
+    }
+  }, [playerTotal]);
+
   return (
     <main>
       <h1> Blackjack </h1>
