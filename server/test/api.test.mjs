@@ -381,6 +381,78 @@ describe('API Route Tests', () => {
       sinon.restore();
     });
   });
+
+  describe('PUT /user/update', () => {
+    let userStub; 
+    let testUserId;
+    beforeEach(() => {
+      userStub = sinon.stub(User, 'findOneAndUpdate');
+      testUserId = new mongoose.Types.ObjectId();
+    });
+  
+    it('should update user successfully', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age: 30
+      };
+  
+      const mockUser = {
+        _id: testUserId.toString(),
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age:'30'
+      };
+
+      userStub.resolves(mockUser);
+  
+      const res = await request(server).put('/api/user/update').send(reqBody);
+  
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ user: mockUser });
+    });
+  
+    it('should return 400 if name, email or age is missing', async () => {
+      const res = await request(server).put('/api/user/update').send({ name: 'Noah' });
+  
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ message: 'Email, name, and age are required' });
+    });
+  
+    it('should return 404 if user is not found', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age: 30
+      };
+  
+      userStub.resolves(null);
+  
+      const res = await request(server).put('/api/user/update').send(reqBody);
+  
+      expect(res.status).to.equal(404);
+      expect(res.body).to.deep.equal({ message: 'User not found' });
+    });
+  
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age: 30
+      };
+  
+      userStub.rejects(new Error('Database error'));
+  
+      const res = await request(server).put('/api/user/update').send(reqBody);
+  
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+  });
 });
 
 
