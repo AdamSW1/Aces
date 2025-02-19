@@ -44,9 +44,11 @@ main h1 {
 }
 
 .cards-section {
-  margin-top: 2em;
+  min-height: 9em;
+}
+
+.score {
   margin-bottom: 2em;
-  min-height: 8em;
 }
 
 #blackjack-buttons {
@@ -59,7 +61,7 @@ main h1 {
 #blackjack-buttons button {
   width: 25%;
   margin: 1em;
-
+  height: 2em;
 }
 
 #blackjack-buttons button:active {

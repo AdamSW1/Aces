@@ -4,7 +4,7 @@ import Leaderboard from "./Leaderboard";
 import { useState, useEffect } from "react";
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
-import { hit, resetBoard } from "./utils/blackjack_utils.mjs";
+import { hit, resetBoard, calculateTotal } from "./utils/blackjack_utils.mjs";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -14,11 +14,19 @@ export default function BlackjackPage() {
   // eslint-disable-next-line no-unused-vars
   const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
+  const [playerTotal, setPlayerTotal] = useState();
+  // eslint-disable-next-line no-unused-vars
+  const [dealerTotal, setDealerTotal] = useState();
 
   useEffect(() => {
     const newDeck = Shuffle.shuffle();
     setDeck(newDeck);
   }, []);
+
+  // Not sure about this useEffect
+  useEffect(() => {
+    calculateTotal(playerCards, setPlayerTotal);
+  }, [playerCards]);
 
   return (
     <main>
@@ -37,6 +45,7 @@ export default function BlackjackPage() {
               );
             })}
           </div>
+          <p className="score"> Dealer Total: {dealerTotal} </p>
           <div className="cards-section">
             <h2> Player Cards </h2>
             {playerCards.map((card) => {
@@ -48,23 +57,27 @@ export default function BlackjackPage() {
               );
             })}
           </div>
+          <p className="score"> Player Total: {playerTotal} </p>
           <div id="blackjack-buttons">
             <button
               disabled={!isTurnOver}
               onClick={() => {
                 setIsTurnOver(!isTurnOver);
                 resetBoard(setPlayerCards, setDealerCards, deck, setDeck);
-              }}>
+              }}
+            >
               Start Game
             </button>
             <button
               disabled={isTurnOver}
-              onClick={() => hit(playerCards, setPlayerCards, deck, setDeck)}>
+              onClick={() => hit(playerCards, setPlayerCards, deck, setDeck)}
+            >
               Hit
             </button>
             <button
               disabled={isTurnOver}
-              onClick={() => setIsTurnOver(!isTurnOver)}>
+              onClick={() => setIsTurnOver(!isTurnOver)}
+            >
               Stand
             </button>
             <button disabled={!canDoubleDown}> Double Down </button>

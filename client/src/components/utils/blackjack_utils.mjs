@@ -13,3 +13,32 @@ export function resetBoard(setPlayerCards, setDealerCards, deck, setDeck) {
   setPlayerCards(deck.draw(2));
   setDeck(deck);
 }
+
+// Takes an array of cards and calculates the total value of cards
+export function calculateTotal(cards, setTotal){
+  let total = 0;
+  console.log(cards);
+  let numAces = 0;
+  cards.forEach(card => {
+    if (card.sort > 10 && card.sort < 14){
+      total += 10
+    } else if (card.sort === 14){
+      total += 11 
+      numAces++;
+    } else {
+      total += card.sort;
+    }
+  }
+  );
+
+  // option to convert ace from value of 11 to 1 if over
+  for (let i = 0; i < numAces; i++){
+    if (total > 21){
+      total -= 10;
+    } else {
+      break;
+    }
+  }
+
+  setTotal(total);
+}
