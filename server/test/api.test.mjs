@@ -234,7 +234,7 @@ describe('API Route Tests', () => {
     let testGameId1;
     let testGameId2;
     let testUserId;
-    before(() => {
+    beforeEach(() => {
       userStub = sinon.stub(User, 'findOneAndUpdate');
       gameStub = sinon.stub(Game, 'find');
       testGameId1 = new mongoose.Types.ObjectId();
@@ -300,7 +300,7 @@ describe('API Route Tests', () => {
       expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
     });
 
-    after(() => {
+    afterEach(() => {
       sinon.restore();
     });
   });
@@ -311,9 +311,9 @@ describe('API Route Tests', () => {
     let testItemId1;
     let testItemId2;
     let testUserId;
-    before(() => {
+    beforeEach(() => {
       userStub = sinon.stub(User, 'findOneAndUpdate');
-      itemStub = sinon.stub(Game, 'find');
+      itemStub = sinon.stub(Item, 'find');
       testItemId1 = new mongoose.Types.ObjectId();
       testItemId2 = new mongoose.Types.ObjectId();
       testUserId = new mongoose.Types.ObjectId();
@@ -322,13 +322,8 @@ describe('API Route Tests', () => {
     it('should update users inventory successfully', async () => {
       const reqBody = {
         userName: 'Noah',
-        itemStub: ['Hummus', 'poop']
+        itemsName: ['Hummus', 'poop']
       };
-  
-      const mockItems = [
-        [{ _id: testItemId1 }],
-        [{ _id: testItemId2 }]
-      ];
   
       const mockUser = {
         _id: testUserId.toString(),
@@ -336,8 +331,8 @@ describe('API Route Tests', () => {
         inventory: [testItemId1.toString(), testItemId2.toString()]
       };
   
-      itemStub.onFirstCall().resolves(mockItems[0]);
-      itemStub.onSecondCall().resolves(mockItems[1]);
+      itemStub.onFirstCall().resolves([{ _id: testItemId1, name: 'Hummus' }]);
+      itemStub.onSecondCall().resolves([{ _id: testItemId2, name: 'poop' }]);
       userStub.resolves(mockUser);
   
       const res = await request(server).put('/api/user/inventory').send(reqBody);
@@ -382,8 +377,10 @@ describe('API Route Tests', () => {
       expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
     });
 
-    after(() => {
+    afterEach(() => {
       sinon.restore();
     });
   });
 });
+
+
