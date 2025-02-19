@@ -43,7 +43,7 @@ router.put('/user/inventory', updateUserInventory);
 
 router.put('/user/favGame', updateUserFavGames);
 
-router.put('/user/balance', updateUserFavGames);
+router.put('/user/balance', updateUserBalance);
 
 router.get('/checkSession', checkSession);
 

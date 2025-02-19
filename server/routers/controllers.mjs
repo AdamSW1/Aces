@@ -201,17 +201,17 @@ async function updateUser(req, res) {
 }
 
 async function updateUserInventory(req, res) {
-  const { userName, itemsName} = req.body;
+  const { email, itemsName} = req.body;
 
-  if (!userName || !itemsName ) {
-    return res.status(400).json({ message: 'user name and item name are required' });
+  if (!email || !itemsName ) {
+    return res.status(400).json({ message: 'email and item name are required' });
   }
 
   try {
     const itemData = await Promise.all(itemsName.map(item => Item.find({ name: item })));
     const itemIds = itemData.map(item => item[0]._id);
     const user = await User.findOneAndUpdate(
-      { name: userName },
+      { email: email },
       { inventory: itemIds }, 
       { new: true }
     );
@@ -232,15 +232,15 @@ async function updateUserInventory(req, res) {
 }
 
 async function updateUserFavGames(req, res) {
-  const { userName, gamesName} = req.body;
-  if (!userName || !gamesName ) {
-    return res.status(400).json({ message: 'user name and game name are required' });
+  const { email, gamesName} = req.body;
+  if (!email || !gamesName ) {
+    return res.status(400).json({ message: 'email and game name are required' });
   }
   try {
     const gameData = await Promise.all(gamesName.map(game => Game.find({ name: game })));
     const gameIds = gameData.map(game => game[0]._id);
     const user = await User.findOneAndUpdate(
-      { name: userName },
+      { email: email },
       { favGames: gameIds }, 
       { new: true }
     );
@@ -261,15 +261,15 @@ async function updateUserFavGames(req, res) {
 }
 
 async function updateUserBalance(req, res) {
-  const { userName, balance} = req.body;
+  const { email, balance} = req.body;
 
-  if (!userName || balance === undefined ) {
-    return res.status(400).json({ message: 'user name and balance are required' });
+  if (!email || balance === undefined ) {
+    return res.status(400).json({ message: 'email and balance are required' });
   }
 
   try {
     const user = await User.findOneAndUpdate(
-      { name: userName },
+      { email: email },
       { balance: balance }, 
       { new: true }
     );
