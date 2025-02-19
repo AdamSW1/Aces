@@ -218,8 +218,8 @@ describe('API Route Tests', () => {
 
     it('should add a new user and return the created user', async () => {
       
-      // eslint-disable-next-line max-len
-      const response = await request(server).post('/api/addUser').send(newUser).set('Content-Type', 'application/json');
+      const response = await request(server).post('/api/addUser').
+        send(newUser).set('Content-Type', 'application/json');
       expect(response.status).to.equal(200);
       expect(response.body.userToAdd).to.deep.include(newUser);
     });
@@ -244,12 +244,13 @@ describe('API Route Tests', () => {
   
     it('should update users favorite games successfully', async () => {
       const reqBody = {
-        userName: 'Noah',
+        email: 'Noah@gmail.com',
         gamesName: ['Blackjack', 'Solitaire']
       };
   
       const mockUser = {
         _id: testUserId.toString(),
+        email: 'Noah@gmail.com',
         name: 'Noah',
         favGames: [testGameId1.toString(), testGameId2.toString()]
       };
@@ -264,17 +265,17 @@ describe('API Route Tests', () => {
       expect(res.body).to.deep.equal({ user: mockUser });
     });
   
-    it('should return 400 if userName or gamesName is missing', async () => {
-      const res = await request(server).put('/api/user/favGame').send({ userName: 'Noah' });
+    it('should return 400 if email or gamesName is missing', async () => {
+      const res = await request(server).put('/api/user/favGame').send({ email: 'Noah@gmail.com' });
   
       expect(res.status).to.equal(400);
-      expect(res.body).to.deep.equal({ message: 'user name and game name are required' });
+      expect(res.body).to.deep.equal({ message: 'email and game name are required' });
     });
   
     it('should return 404 if user is not found', async () => {
       const reqBody = {
-        userName: 'Noah',
-        gamesName: ['Game1']
+        email: 'Noah@gmail.com',
+        gamesName: ['Blackjack']
       };
   
       gameStub.resolves([[{ _id: '65d4c5c4b2e6d9f8e9a6d7f0' }]]);
@@ -288,8 +289,8 @@ describe('API Route Tests', () => {
   
     it('should return 500 if there is a database error', async () => {
       const reqBody = {
-        userName: 'Noah',
-        gamesName: ['Game1']
+        email: 'Noah@gmail.com',
+        gamesName: ['Blackjack']
       };
   
       gameStub.rejects(new Error('Database error'));
@@ -321,12 +322,13 @@ describe('API Route Tests', () => {
   
     it('should update users inventory successfully', async () => {
       const reqBody = {
-        userName: 'Noah',
+        email: 'Noah@gmail.com',
         itemsName: ['Hummus', 'poop']
       };
   
       const mockUser = {
         _id: testUserId.toString(),
+        email: 'Noah@gmail.com', 
         name: 'Noah',
         inventory: [testItemId1.toString(), testItemId2.toString()]
       };
@@ -341,16 +343,17 @@ describe('API Route Tests', () => {
       expect(res.body).to.deep.equal({ user: mockUser });
     });
   
-    it('should return 400 if userName or itemsName is missing', async () => {
-      const res = await request(server).put('/api/user/inventory').send({ userName: 'Noah' });
+    it('should return 400 if email or itemsName is missing', async () => {
+      const res = await request(server).put('/api/user/inventory').
+        send({ email: 'Noah@gmail.com' });
   
       expect(res.status).to.equal(400);
-      expect(res.body).to.deep.equal({ message: 'user name and item name are required' });
+      expect(res.body).to.deep.equal({ message: 'email and item name are required' });
     });
   
     it('should return 404 if user is not found', async () => {
       const reqBody = {
-        userName: 'Noah',
+        email: 'Noah@gmail.com',
         itemsName: ['Hummus']
       };
   
@@ -365,7 +368,7 @@ describe('API Route Tests', () => {
   
     it('should return 500 if there is a database error', async () => {
       const reqBody = {
-        userName: 'Noah',
+        email: 'Noah@gmail.com',
         itemsName: ['Hummus']
       };
   
@@ -444,6 +447,78 @@ describe('API Route Tests', () => {
       userStub.rejects(new Error('Database error'));
   
       const res = await request(server).put('/api/user/update').send(reqBody);
+  
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+  });
+
+  describe('PUT /user/balance', () => {
+    let userStub; 
+    let testUserId;
+    beforeEach(() => {
+      userStub = sinon.stub(User, 'findOneAndUpdate');
+      testUserId = new mongoose.Types.ObjectId();
+    });
+  
+    it('should update user successfully', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        balance: 500
+      };
+  
+      const mockUser = {
+        _id: testUserId.toString(),
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        balance: 500
+      };
+
+      userStub.resolves(mockUser);
+  
+      const res = await request(server).put('/api/user/balance').send(reqBody);
+  
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ user: mockUser });
+    });
+  
+    it('should return 400 if name, email or balance is missing', async () => {
+      const res = await request(server).put('/api/user/balance').send({ email: 'Noah@gmail.com' });
+  
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ message: 'email and balance are required' });
+    });
+  
+    it('should return 404 if user is not found', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        balance: 500
+      };
+  
+      userStub.resolves(null);
+  
+      const res = await request(server).put('/api/user/balance').send(reqBody);
+  
+      expect(res.status).to.equal(404);
+      expect(res.body).to.deep.equal({ message: 'User not found' });
+    });
+  
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        balance: 500
+      };
+  
+      userStub.rejects(new Error('Database error'));
+  
+      const res = await request(server).put('/api/user/balance').send(reqBody);
   
       expect(res.status).to.equal(500);
       expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
