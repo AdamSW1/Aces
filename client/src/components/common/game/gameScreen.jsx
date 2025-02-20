@@ -192,6 +192,8 @@ export default function SolitaireGameScreen() {
               component: (
                 <GameCard
                   text={sourceText}
+                  rank={sourceRank}
+                  suit={sourceSuit}
                   location={destinationLocation}
                   visible={true}
                   key={card.component.key}
