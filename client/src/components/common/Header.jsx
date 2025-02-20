@@ -1,11 +1,14 @@
 import '../../styles/header.css';
 import Login from './Login';
+import { Link } from "react-router-dom";
 
 export default function Header(){
   return(
     <header id="header">
       <Login/>
-      <img id="logo-image" src="./assets/logo-temp.png"/>
+      <Link to={"/"} >
+        <img id="logo-image" src="./assets/logo-temp.png"/>
+      </Link>
       <img id="lootbox-image" src="./assets/lootbox.svg"/>
     </header>
   );
