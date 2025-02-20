@@ -20,8 +20,8 @@ main h1 {
 #blackjack-section {
   flex: 2;
   border: 2px solid white;
-    margin-left: 50px;
-
+  margin-left: 50px;
+  margin-bottom: 1em;
 }
 
 #blackjack-leaderboard-and-chat {

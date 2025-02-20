@@ -4,7 +4,7 @@ import Leaderboard from "./Leaderboard";
 import { useState, useEffect } from "react";
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
-import { hit, resetBoard } from "./utils/blackjack_utils.mjs";
+import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -26,31 +26,34 @@ export default function BlackjackPage() {
 
   // Checks player total and ends turn when 21 or higher.
   useEffect(() => {
-    if (playerTotal >= 21){
+    if (playerTotal >= 21) {
       setIsTurnOver(true);
     }
   }, [playerTotal]);
 
-
-  // This useEffect's dependency array is a bit long, maybe refactor. 
+  // This useEffect's dependency array is a bit long, maybe refactor.
   // Runs the dealers turn when player's is over.
   useEffect(() => {
-    console.log(dealerTotal);
-    if (isTurnOver && dealerTotal !== undefined){
-      if (dealerTotal < 17){
+    if (isTurnOver && dealerTotal !== undefined) {
+      if (dealerTotal < 17) {
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
-        setResultMessage("Player busts!")
+        determineWinner(playerTotal, dealerTotal, setResultMessage);
       }
     }
-  }, [isTurnOver, dealerTotal, dealerCards, deck]);
+  }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal]);
 
   return (
     <main>
       <h1> Blackjack </h1>
       <div id="main-flex">
         <section id="blackjack-section">
-        <p id="result" style={{ visibility: isTurnOver ? "visible" : "hidden" }}> {resultMessage} </p>
+          <p
+            id="result"
+            style={{ visibility: isTurnOver ? "visible" : "hidden" }}
+          >
+            {resultMessage}
+          </p>
           <div className="cards-section">
             <h2> Dealer Cards </h2>
             {dealerCards.map((card, index) => {
