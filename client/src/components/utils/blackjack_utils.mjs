@@ -7,7 +7,14 @@ export function hit(cards, setCards, deck, setDeck, setTotal) {
 }
 
 // Starts a new round by resetting hands and dealing to both players.
-export function resetBoard(setPlayerCards, setDealerCards, deck, setDeck, setPlayerTotal, setDealerTotal) {
+export function resetBoard(
+  setPlayerCards,
+  setDealerCards,
+  deck,
+  setDeck,
+  setPlayerTotal,
+  setDealerTotal
+) {
   deck.reset();
   deck.shuffle();
 
@@ -24,24 +31,23 @@ export function resetBoard(setPlayerCards, setDealerCards, deck, setDeck, setPla
 }
 
 // Takes an array of cards and calculates the total value of cards
-export function calculateTotal(cards, setTotal){
+export function calculateTotal(cards, setTotal) {
   let total = 0;
   let numAces = 0;
-  cards.forEach(card => {
-    if (card.sort > 10 && card.sort < 14){
-      total += 10
-    } else if (card.sort === 14){
-      total += 11 
+  cards.forEach((card) => {
+    if (card.sort > 10 && card.sort < 14) {
+      total += 10;
+    } else if (card.sort === 14) {
+      total += 11;
       numAces++;
     } else {
       total += card.sort;
     }
-  }
-  );
+  });
 
   // option to convert ace from value of 11 to 1 if over
-  for (let i = 0; i < numAces; i++){
-    if (total > 21){
+  for (let i = 0; i < numAces; i++) {
+    if (total > 21) {
       total -= 10;
     } else {
       break;

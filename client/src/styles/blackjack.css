@@ -10,7 +10,11 @@ main {
 }
 
 main h1 {
-  padding-bottom: 1em
+  padding-bottom: 0.5em
+}
+
+#result {
+  padding-top: 0.5em;
 }
 
 #blackjack-section {

@@ -16,6 +16,7 @@ export default function BlackjackPage() {
   const [isTurnOver, setIsTurnOver] = useState(true);
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
+  const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
 
   // Initializes the deck
   useEffect(() => {
@@ -34,11 +35,12 @@ export default function BlackjackPage() {
   // This useEffect's dependency array is a bit long, maybe refactor. 
   // Runs the dealers turn when player's is over.
   useEffect(() => {
-    if (isTurnOver){
+    console.log(dealerTotal);
+    if (isTurnOver && dealerTotal !== undefined){
       if (dealerTotal < 17){
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
-        console.log("Payout!")
+        setResultMessage("Player busts!")
       }
     }
   }, [isTurnOver, dealerTotal, dealerCards, deck]);
@@ -48,6 +50,7 @@ export default function BlackjackPage() {
       <h1> Blackjack </h1>
       <div id="main-flex">
         <section id="blackjack-section">
+        <p id="result" style={{ visibility: isTurnOver ? "visible" : "hidden" }}> {resultMessage} </p>
           <div className="cards-section">
             <h2> Dealer Cards </h2>
             {dealerCards.map((card, index) => {
