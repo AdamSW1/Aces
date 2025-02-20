@@ -2,6 +2,10 @@ import User from '../models/User.mjs';
 import Game from '../models/Game.mjs';
 import Item from '../models/Item.mjs';
 import Score from '../models/Score.mjs';
+import {OAuth2Client} from 'google-auth-library';
+import dotenv from 'dotenv';
+dotenv.config();
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 async function HelloWorld(req, res) {
   try{
@@ -18,7 +22,6 @@ async function HelloWorld(req, res) {
 async function getUserByName(req, res){
   const username = req.params.username;
   try {
-    console.log('Fetching user from DB:', username);
     const userData = await User.find({name: username});
     if (userData.length === 0) {
       return res.status(404).json({ status: 404, message: 'User not found' });
@@ -96,6 +99,58 @@ async function getScores(req, res) {
   }
 }
 
+async function login(req, res) {
+  const {token} = req.body;
+  if (!token) {
+    return res.sendStatus(400);
+  }
+
+  const ticket = await client.verifyIdToken({
+    idToken: token,
+    audience: process.env.GOOGLE_CLIENT_ID
+  });
+  if (!ticket) {
+    return res.sendStatus(401);
+  }
+
+  const { name, email, picture } = ticket.getPayload();
+  try {
+    const user = await User.findOneAndUpdate(
+      {email: email}, 
+      {name: name, email: email}, 
+      {upsert: true, returnDocument: 'after'}
+    );
+    if (!user) {
+      return res.status(500).json({ message: 'Failed to create or retrieve user' });
+    }
+    req.session.regenerate(err => {
+      if (err) {
+        return res.status(500).json({message: 'Failed to create token'});
+      }
+    
+      req.session.user = user;
+      req.session.save(err => {
+        if (err) {
+          return res.status(500).json({ message: 'Failed to save session' });
+        }
+        return res.json({user: user, picture: picture});
+      });
+    });
+
+  } catch (e) {
+    console.error('Error while logging in the user:', e.message);
+    res.status(500).json({ error: 'Server error during login' });
+  }
+}
+
+
+function isAuthenticated(req, res, next) {
+  if (!req.session.user){
+    return res.sendStatus(401);
+  }
+  next();
+}
+
 async function addUserToDatabase(req, res) {
   const newUser = req.body;
   try {
@@ -111,4 +166,129 @@ async function addUserToDatabase(req, res) {
   }
 }
 
-export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase};
+function checkSession(req, res) {
+  res.json({user: req.session.user});
+}
+
+async function updateUser(req, res) {
+  const { email, name, age } = req.body;
+
+  if (!email || !name || age === undefined) {
+    return res.status(400).json({ message: 'Email, name, and age are required' });
+  }
+
+  try {
+    const user = await User.findOneAndUpdate(
+      { email: email },
+      { name: name, age: age },
+      { new: true }
+    );
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
+  }
+}
+
+async function updateUserInventory(req, res) {
+  const { email, itemsName} = req.body;
+
+  if (!email || !itemsName ) {
+    return res.status(400).json({ message: 'email and item name are required' });
+  }
+
+  try {
+    const itemData = await Promise.all(itemsName.map(item => Item.find({ name: item })));
+    const itemIds = itemData.map(item => item[0]._id);
+    const user = await User.findOneAndUpdate(
+      { email: email },
+      { inventory: itemIds }, 
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
+  }
+}
+
+async function updateUserFavGames(req, res) {
+  const { email, gamesName} = req.body;
+  if (!email || !gamesName ) {
+    return res.status(400).json({ message: 'email and game name are required' });
+  }
+  try {
+    const gameData = await Promise.all(gamesName.map(game => Game.find({ name: game })));
+    const gameIds = gameData.map(game => game[0]._id);
+    const user = await User.findOneAndUpdate(
+      { email: email },
+      { favGames: gameIds }, 
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
+  }
+}
+
+async function updateUserBalance(req, res) {
+  const { email, balance} = req.body;
+
+  if (!email || balance === undefined ) {
+    return res.status(400).json({ message: 'email and balance are required' });
+  }
+
+  try {
+    const user = await User.findOneAndUpdate(
+      { email: email },
+      { balance: balance }, 
+      { new: true }
+    );
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        return res.status(500).json({ message: 'Failed to update session' });
+      }
+      res.json({ user: user });
+    });
+  } catch (error) {
+    console.error('Error updating user:', error.message);
+    res.status(500).json({ error: 'Server error while updating user' });
+  }
+}
+
+export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
+  login, isAuthenticated, checkSession, updateUser, 
+  updateUserInventory, updateUserFavGames, updateUserBalance};

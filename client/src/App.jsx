@@ -3,6 +3,8 @@ import { RootLayout } from './components/RootLayout';
 import './App.css'
 import SolitaireGameScreen from './components/common/game/gameScreen.jsx';
 import MainPage from './components/MainPage'
+import Setup from './components/common/Setup.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 import BlackjackPage from './components/BlackjackPage.jsx';
 
 function App() {
@@ -31,7 +33,7 @@ function App() {
         },
         {
           path: "blackjack",
-          element: <BlackjackPage />
+          element: <ProtectedRoute authed={true} to={"/"}><BlackjackPage /></ProtectedRoute>
         }
       ]
     }
