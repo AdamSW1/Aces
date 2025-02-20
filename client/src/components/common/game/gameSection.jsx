@@ -75,8 +75,13 @@ function canMove(
   destinationCard
 ) {
 
-  if (start === 'stockReserves' && destination === 'stockDealt') {
-    return true;
+  if (start === 'stockReserves') {
+    // Only allow moving from stockReserves to stockDealt
+    if (destination === 'stockDealt') {
+      return true;
+    }
+    // Block all other moves from stockReserves
+    return false;
   }
 
   if (!destinationCard) {
