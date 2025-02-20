@@ -37,8 +37,7 @@ function App() {
         },
         {
           path: "blackjack",
-          // element: <ProtectedRoute authed={true} to={"/"}><BlackjackPage /></ProtectedRoute>
-          element: <BlackjackPage />
+          element: <ProtectedRoute authed={true} to={"/"}><BlackjackPage /></ProtectedRoute>
         }
       ]
     }

@@ -57,6 +57,7 @@ export function calculateTotal(cards, setTotal) {
   return total;
 }
 
+// Checks who won the game and sets a message
 export function determineWinner(playerTotal, dealerTotal, setResultMessage) {
   if (playerTotal > 21) {
     setResultMessage("Player busts!");
