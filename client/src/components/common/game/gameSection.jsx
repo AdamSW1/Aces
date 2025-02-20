@@ -52,6 +52,7 @@ function mapRankToNum(cardRank) {
   }
   return rankNum;
 }
+
 function isNotSameColor(sourceCardSuit, destinationCardSuit) {
   const redSuits = new Set(["Heart", "Diamond"]);
   const blackSuits = new Set(["Spade", "Club"]);
@@ -65,6 +66,7 @@ function isNotSameColor(sourceCardSuit, destinationCardSuit) {
   console.log(`Result: ${result}`);
   return result;
 }
+
 function canMove(
   start,
   destination,
@@ -72,18 +74,26 @@ function canMove(
   sourceCardSuit,
   destinationCard
 ) {
+
+  if (start === 'stockReserves' && destination === 'stockDealt') {
+    return true;
+  }
+
+  if (!destinationCard) {
+    return false;
+  }
+
   const sourceCardRankNumber = mapRankToNum(sourceCardRank);
-  // console.log(destinationCard);
   const destinationCardRankNumber = mapRankToNum(destinationCard.props.rank);
-  // console.log("source ranknumber :" + sourceCardRankNumber);
-  // console.log("destination rank number: " + destinationCardRankNumber);
 
   if (
-    sourceCardRankNumber == destinationCardRankNumber - 1 &&
+    sourceCardRankNumber === destinationCardRankNumber - 1 &&
     isNotSameColor(sourceCardSuit, destinationCard.props.suit)
   ) {
     return true;
   }
+
+  return false;
 }
 
 export default function GameSection({ children, location }) {
@@ -97,18 +107,24 @@ export default function GameSection({ children, location }) {
       element: el,
       getData: () => ({ location }),
       canDrop: ({ source }) => {
+        let childCard;
+
+        if(children) childCard = children[children.length -1 ]
+        else childCard = null
+
         if (
           !canMove(
             source.data.location,
             location,
             source.data.rank,
             source.data.suit,
-            children[children.length - 1]
+            childCard
           )
         ) {
           return false;
         }
         return true;
+        
       },
       onDragEnter: () => setIsDraggedOver(true),
       onDragLeave: () => setIsDraggedOver(false),
