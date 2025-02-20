@@ -10,7 +10,7 @@ function getColor(isDraggedOver) {
 function mapRankToNum(cardRank) {
   let rankNum;
   switch (cardRank) {
-    case "One":
+    case "Ace":
       rankNum = 1;
       break;
     case "Two":
