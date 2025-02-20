@@ -85,6 +85,11 @@ function canMove(
   }
 
   if (!destinationCard) {
+    // EOnly allow placing a king on an empty tableau pile
+    if (destination.startsWith('tableau-')) {
+      return sourceCardRank === "King";
+    }
+
     return false;
   }
 
