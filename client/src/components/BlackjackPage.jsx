@@ -35,7 +35,7 @@ export default function BlackjackPage() {
   // Runs the dealers turn when player's is over.
   useEffect(() => {
     if (isTurnOver && dealerTotal !== undefined) {
-      if (dealerTotal < 17) {
+      if (dealerTotal <= 17) {
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
         determineWinner(playerTotal, dealerTotal, setResultMessage);
