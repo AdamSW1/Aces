@@ -29,7 +29,11 @@ function App() {
         },
         {
           path: "test",
-          element: <SolitaireGameScreen />
+          element: <ProtectedRoute authed={true} to={"/"}><SolitaireGameScreen /></ProtectedRoute>
+        },
+        {
+          path: "setup",
+          element: <Setup />
         },
         {
           path: "blackjack",
