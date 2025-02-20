@@ -21,7 +21,7 @@ function createInitialLayout(deck) {
             text={`${card.description}${card.suit}`}
             rank={card.description}
             suit={card.suit}
-            key={`tableau-${col}-${row}`}
+            key={`card-${card.description}${card.suit}`}
             location={`tableau-${col}`}
             visible={isVisible}
           />
@@ -39,7 +39,7 @@ function createInitialLayout(deck) {
           text="2J"
           rank="2"
           suit="J"
-          key={`foundation-${i}`}
+          key={`card-backing-foundation-${i}`}
           location={`foundation-${i}`}
           isDraggable={false}
         />
@@ -58,7 +58,7 @@ function createInitialLayout(deck) {
           text={`${card.description}${card.suit}`}
           rank={card.description}
           suit={card.suit}
-          key={`stock-${card.description}${card.suit}`}
+          key={`card-${card.description}${card.suit}`}
           location="stockReserves"
           visible={false}
         />
