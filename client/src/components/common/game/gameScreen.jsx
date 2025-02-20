@@ -19,6 +19,8 @@ function createInitialLayout(deck) {
         component: (
           <GameCard
             text={`${card.description}${card.suit}`}
+            rank={card.description}
+            suit={card.suit}
             key={`tableau-${col}-${row}`}
             location={`tableau-${col}`}
             visible={isVisible}
@@ -35,9 +37,11 @@ function createInitialLayout(deck) {
       component: (
         <GameCard
           text="2J"
+          rank="2"
+          suit="J"
           key={`foundation-${i}`}
           location={`foundation-${i}`}
-          visible={true}
+          isDraggable={false}
         />
       ),
       location: `foundation-${i}`,
@@ -52,8 +56,10 @@ function createInitialLayout(deck) {
       component: (
         <GameCard
           text={`${card.description}${card.suit}`}
+          rank={card.description}
+          suit={card.suit}
           key={`stock-${card.description}${card.suit}`}
-          location="stock"
+          location="stockReserves"
           visible={false}
         />
       ),
@@ -129,15 +135,20 @@ function renderGameLayout(cards) {
   sections.push(
     <div key="top" id="top-row">
       <div id="stock">
+        <h1>Stock</h1>
         {stockReservesSection}
         {stockDealtSection}
       </div>
-      <div id="foundations">{foundationPiles}</div>
+      <div id="foundations">
+        <h1>Foundation</h1>
+        {foundationPiles}
+        </div>
     </div>
   );
 
   sections.push(
     <div key="tableau" id="tableau">
+      <h1>Tableaus</h1>
       {tableauPiles}
     </div>
   );
@@ -145,7 +156,8 @@ function renderGameLayout(cards) {
   return sections;
 }
 
-export default function GameScreen() {
+
+export default function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
 
@@ -159,6 +171,8 @@ export default function GameScreen() {
         const destinationLocation = destination.data.location;
         const sourceText = source.data.text;
         const sourceVisibility = source.data.visible;
+        const sourceRank = source.data.rank;
+        const sourceSuit = source.data.suit;
 
         const card = cards.find((c) => c.component.props.text === sourceText);
         const restOfCards = cards.filter((c) => c !== card);
@@ -178,6 +192,8 @@ export default function GameScreen() {
               component: (
                 <GameCard
                   text={sourceText}
+                  rank={sourceRank}
+                  suit={sourceSuit}
                   location={destinationLocation}
                   visible={true}
                   key={card.component.key}
@@ -205,6 +221,8 @@ export default function GameScreen() {
               component: (
                 <GameCard
                   text={sourceText}
+                  rank={sourceRank}
+                  suit={sourceSuit}
                   location={destinationLocation}
                   visible={sourceVisibility}
                   key={card.component.key}

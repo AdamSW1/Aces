@@ -1,7 +1,7 @@
 import { createBrowserRouter , RouterProvider } from 'react-router-dom';
 import { RootLayout } from './components/RootLayout';
 import './App.css'
-import GameScreen from './components/common/game/gameScreen.jsx';
+import SolitaireGameScreen from './components/common/game/gameScreen.jsx';
 import MainPage from './components/MainPage'
 import Setup from './components/common/Setup.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -29,7 +29,7 @@ function App() {
         },
         {
           path: "test",
-          element: <ProtectedRoute authed={true} to={"/"}><GameScreen /></ProtectedRoute>
+          element: <ProtectedRoute authed={true} to={"/"}><SolitaireGameScreen /></ProtectedRoute>
         },
         {
           path: "setup",
