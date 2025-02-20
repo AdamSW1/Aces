@@ -91,11 +91,12 @@ function canMove(
   const sourceCardRankNumber = mapRankToNum(sourceCardRank);
   const destinationCardRankNumber = mapRankToNum(destinationCard.props.rank);
 
-  if (
-    sourceCardRankNumber === destinationCardRankNumber - 1 &&
-    isNotSameColor(sourceCardSuit, destinationCard.props.suit)
-  ) {
-    return true;
+  // If moving to the tableau cards must alternate and be descending
+  if (destination.startsWith('tableau-')) {
+    return (
+      sourceCardRankNumber === destinationCardRankNumber - 1 &&
+      isNotSameColor(sourceCardSuit, destinationCard.props.suit)
+    );
   }
 
   return false;
