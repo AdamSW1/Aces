@@ -1,5 +1,7 @@
 import express from 'express';
-import router from './routers/routers.mjs';
+import routerGet from './routers/getRouters.mjs';
+import routerPost from './routers/postRouters.mjs';
+import routerPut from './routers/putRouters.mjs';
 import http  from 'node:http';
 import compression from 'compression';
 import session from 'express-session';
@@ -26,7 +28,10 @@ app.use(session({
   }
 }));
 
-app.use('/api', router);
+app.use('/api', routerGet);
+app.use('/api', routerPost);
+app.use('/api', routerPut);
+
 
 
 
