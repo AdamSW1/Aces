@@ -28,8 +28,10 @@ function App() {
           element: <div>User profile page</div>
         },
         {
-          path: "test",
-          element: <ProtectedRoute authed={true} to={"/test"}><SolitaireGameScreen /></ProtectedRoute>
+          path: "solitaire",
+          element: <ProtectedRoute authed={true} to={"/"}>
+            <SolitaireGameScreen />
+            </ProtectedRoute>
         },
         {
           path: "setup",
