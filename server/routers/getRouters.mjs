@@ -1,11 +1,9 @@
 import express from 'express';
-import {getUserByName, HelloWorld, getUsers, 
+import {getUserByName, getUsers, 
   getGames, getItems, getScores, 
   isAuthenticated, addUserToDatabase, 
   checkSession} from '../controllers/controllers.mjs';
 const routerGet = express.Router();
-
-routerGet.get('/HelloWorld', HelloWorld);
 
 routerGet.get('/users/:username', getUserByName);
 
