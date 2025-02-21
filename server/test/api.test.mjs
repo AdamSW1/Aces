@@ -21,6 +21,7 @@ describe('API Route Tests', () => {
         email: 'Dan@gmail.com',
         age: 18,
         losses: 0,
+        pfp: 'picture Link',
         balance: 100,
         favGames: null,
         inventory: null
@@ -35,6 +36,7 @@ describe('API Route Tests', () => {
         email: 'Dan@gmail.com', 
         age: 18, 
         losses: 0,
+        pfp: 'picture Link',
         balance: 100,
         favGames: null,
         inventory: null
@@ -93,6 +95,7 @@ describe('API Route Tests', () => {
         email: 'Rida@gmail.com',
         age: 18,
         losses: 0,
+        pfp: 'picture Link',
         balance: 100,
         favGames: null,
         inventory: null
@@ -106,6 +109,7 @@ describe('API Route Tests', () => {
         email: 'Rida@gmail.com', 
         age: 18, 
         losses: 0,
+        pfp: 'picture Link',
         balance: 100,
         favGames: null,
         inventory: null
@@ -203,6 +207,7 @@ describe('API Route Tests', () => {
         email: 'Dan@gmail.com',
         age: 18,
         losses: 0,
+        pfp: 'picture Link',
         balance: 100,
         favGames: null,
         inventory:null
