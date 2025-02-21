@@ -7,99 +7,109 @@ import dotenv from 'dotenv';
 dotenv.config();
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
-async function HelloWorld(req, res) {
-  try{
-    res.status(200).json({'result': 'Hello World'});
-  }catch{
-    res.status(500).json({
-      statu: 'error',
-      statusCode: 500,
-      error: 'Error while retrieving data'
-    });
-  }
-}
-
-async function getUserByName(req, res){
+async function getUserByName(req, res, next){
   const username = req.params.username;
   try {
     const userData = await User.find({name: username});
     if (userData.length === 0) {
-      return res.status(404).json({ status: 404, message: 'User not found' });
+      const error =  new Error('User not found');
+      error.status = 404;
+      next(error);
     }
 
     res.json({userData}); 
   }catch (e) {
     console.error(`Error while fetching user for name ${username}: `, e.message);
-    res.status(500).json({ status: 500, message: 'Server error while fetching users' });
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
   }
 }
 
-async function getUsers(req, res){
+async function getUsers(req, res, next){
   try {
     const userData = await User.find();
 
     if (userData.length === 0) {
-      return res.status(404).json({ status: 404, message: 'User not found' });
+      const error =  new Error('User not found');
+      error.status = 404;
+      next(error);
     }
 
     res.json({userData}); 
   }catch (e) {
     console.error(`Error while fetching users: `, e.message);
-    res.status(500).json({ status: 500, message: 'Server error while fetching users' });
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
   }
 }
 
-async function getGames(req, res) {
+async function getGames(req, res, next) {
   try {
     const games = await Game.find();
 
     if (games.length === 0) {
-      return res.status(404).json({ status: 404, message: 'Games not found' });
+      const error =  new Error('Games not found');
+      error.status = 404;
+      next(error);
     }
 
     res.json({games}); 
   }catch (e) {
     console.error(`Error while fetching games: `, e.message);
-    res.status(500).json({ status: 500, message: 'Server error while fetching games' });
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
   }
 }
 
-async function getItems(req, res) {
+async function getItems(req, res, next) {
   const name = req.params.name;
   try {
     const itemData = await Item.find({name: name});
     if (itemData.length === 0) {
-      return res.status(404).json({ status: 404, message: 'Items not found' });
+      const error =  new Error('Items not found');
+      error.status = 404;
+      next(error);
     }
     res.json({itemData});
   } catch (e){
     console.error(`Error while fetching items: `, e.message);
-    res.status(500).json({ status: 500, message: 'Server error while fetching items' });
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
   }
 }
 
-async function getScores(req, res) {
+async function getScores(req, res, next) {
   const game = req.params.gameName;
   const user = req.params.userName;
   try {
     const gameData = await Game.find({name: game});
     const userData = await User.find({name: user});
     if (gameData === 0 || userData === 0){
-      return res.status(404).json({ status: 404, message: 'scores not found' });
+      const error =  new Error('Games or Users not found');
+      error.status = 404;
+      next(error);
     }
     const scores = await Score.find({gameId: gameData[0]._id, 
       userId: userData[0]._id});
     if (!scores) {
-      return res.status(404).json({ status: 404, message: 'scores not found' });
+      const error =  new Error('Scores not found');
+      error.status = 404;
+      next(error);
     }
     res.json({scores});
   } catch (e) {
     console.error(`Error while fetching scores: `, e.message);
-    res.status(500).json({ status: 500, message: 'Server error while fetching scores' });
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
   }
 }
 
-async function login(req, res) {
+async function login(req, res, next) {
   const {token} = req.body;
   if (!token) {
     return res.sendStatus(400);
@@ -121,17 +131,23 @@ async function login(req, res) {
       {upsert: true, returnDocument: 'after'}
     );
     if (!user) {
-      return res.status(500).json({ message: 'Failed to create or retrieve user' });
+      const error =  new Error('Failed to create or retrieve user');
+      error.status = 500;
+      next(error);
     }
     req.session.regenerate(err => {
       if (err) {
-        return res.status(500).json({message: 'Failed to create token'});
+        const error =  new Error('Failed to create token');
+        error.status = 500;
+        next(error);
       }
     
       req.session.user = user;
       req.session.save(err => {
         if (err) {
-          return res.status(500).json({ message: 'Failed to save session' });
+          const error =  new Error('Failed to save session');
+          error.status = 500;
+          next(error);
         }
         return res.json({user: user, picture: picture});
       });
@@ -139,7 +155,9 @@ async function login(req, res) {
 
   } catch (e) {
     console.error('Error while logging in the user:', e.message);
-    res.status(500).json({ error: 'Server error during login' });
+    const error =  new Error('Server error during login');
+    error.status = 500;
+    next(error);
   }
 }
 
@@ -151,7 +169,7 @@ function isAuthenticated(req, res, next) {
   next();
 }
 
-async function addUserToDatabase(req, res) {
+async function addUserToDatabase(req, res, next) {
   const newUser = req.body;
   try {
     const userToAdd = new User({
@@ -162,7 +180,9 @@ async function addUserToDatabase(req, res) {
     res.json({userToAdd}); 
   } catch (e) {
     console.error(`Error while saving the user ${newUser.username}: `, e.message);
-    res.status(500).json({ status: 500, message: 'Server error while adding new User' });
+    const error =  new Error('Server error while adding new User');
+    error.status = 500;
+    next(error);
   }
 }
 
@@ -170,11 +190,13 @@ function checkSession(req, res) {
   res.json({user: req.session.user});
 }
 
-async function updateUser(req, res) {
+async function updateUser(req, res,  next) {
   const { email, name, age, favGames, inventory, losses, balance } = req.body;
 
   if (!email) {
-    return res.status(400).json({ message: 'Email is required to identify the user' });
+    const error =  new Error('Email is required to identify the user');
+    error.status = 400;
+    next(error);
   }
 
   const updates = {};
@@ -194,21 +216,27 @@ async function updateUser(req, res) {
     );
 
     if (!user) {
-      return res.status(404).json({ message: 'User not found' });
+      const error =  new Error('User not found');
+      error.status = 404;
+      next(error);
     }
     req.session.user = user;
     req.session.save(err => {
       if (err) {
-        return res.status(500).json({ message: 'Failed to update session' });
+        const error =  new Error('Failed to update session');
+        error.status = 500;
+        next(error);
       }
       res.json({ user: user });
     });
-  } catch (error) {
-    console.error('Error updating user:', error.message);
-    res.status(500).json({ error: 'Server error while updating user' });
+  } catch (errorM) {
+    console.error('Error updating user:', errorM.message);
+    const error =  new Error('Server error while updating user');
+    error.status = 500;
+    next(error);
   }
 }
 
 
-export {getUserByName, HelloWorld, getUsers, getGames, getItems, getScores, addUserToDatabase, 
+export {getUserByName, getUsers, getGames, getItems, getScores, addUserToDatabase, 
   login, isAuthenticated, checkSession, updateUser};

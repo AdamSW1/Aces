@@ -14,17 +14,6 @@ const expect = chai.expect;
 
 describe('API Route Tests', () => {
 
-
-
-  describe('GET HelloWorld test', () => {
-    it ('should respond with Hello World', async ()=>{
-      const response = await request(server).get('/api/HelloWorld');
-      const body = response.body;
-      expect(response.status).to.be.equal(200);
-      expect(body.result).to.equal('Hello World');
-    });
-  });
-
   describe('Get /api/users', () => {
     before(() => {
       sinon.stub(User, 'find').resolves([{
