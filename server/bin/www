@@ -1,8 +1,8 @@
-import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+dotenv.config({ path: '../../.env' });
+import mongoose from 'mongoose';
 import server from '../app.js';
 // import setup from '../websocket/server.js'
-dotenv.config();
 const dbUrl = process.env.ATLAS_URI;
 const PORT = process.env.PORT || 3000;
 
