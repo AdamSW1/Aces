@@ -31,6 +31,7 @@ describe('API Route Tests', () => {
         name: 'Danny',
         email: 'Dan@gmail.com',
         age: 18,
+        losses: 0,
         balance: 100,
         favGames: null,
         inventory: null
@@ -44,6 +45,7 @@ describe('API Route Tests', () => {
         name: 'Danny', 
         email: 'Dan@gmail.com', 
         age: 18, 
+        losses: 0,
         balance: 100,
         favGames: null,
         inventory: null
@@ -101,6 +103,7 @@ describe('API Route Tests', () => {
         name: 'Rida',
         email: 'Rida@gmail.com',
         age: 18,
+        losses: 0,
         balance: 100,
         favGames: null,
         inventory: null
@@ -113,6 +116,7 @@ describe('API Route Tests', () => {
         name: 'Rida', 
         email: 'Rida@gmail.com', 
         age: 18, 
+        losses: 0,
         balance: 100,
         favGames: null,
         inventory: null
@@ -209,6 +213,7 @@ describe('API Route Tests', () => {
         name: 'Danny',
         email: 'Dan@gmail.com',
         age: 18,
+        losses: 0,
         balance: 100,
         favGames: null,
         inventory:null
