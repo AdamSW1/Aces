@@ -45,6 +45,14 @@ const server = http.createServer(app);
 
 app.use(express.static('../client/dist/'));
 
+app.use((req, res, next) => {
+  const error = new Error('Route not found');
+  error.status = 404;
+  next(error);
+});
 
+app.use((error, req, res, next) => {
+  return res.status(error.status).json({ message: error.message });
+});
 
 export default server;
