@@ -51,6 +51,7 @@ app.use((req, res, next) => {
   next(error);
 });
 
+// eslint-disable-next-line no-unused-vars
 app.use((error, req, res, next) => {
   return res.status(error.status).json({ message: error.message });
 });
