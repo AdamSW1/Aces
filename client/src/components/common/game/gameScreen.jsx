@@ -166,75 +166,130 @@ export default function SolitaireGameScreen() {
   useEffect(() => {
     return monitorForElements({
       onDrop({ source, location }) {
-        const destination = location.current.dropTargets[0];
-        if (!destination) {
-          return;
-        }
-        const destinationLocation = destination.data.location;
-        const sourceText = source.data.text;
-        const sourceVisibility = source.data.visible;
-        const sourceRank = source.data.rank;
-        const sourceSuit = source.data.suit;
+				const destination = location.current.dropTargets[0];
+				if (!destination) {
+					return;
+				}
+				const destinationLocation = destination.data.location;
+				const sourceText = source.data.text;
+				const sourceVisibility = source.data.visible;
+				const sourceRank = source.data.rank;
+				const sourceSuit = source.data.suit;
+				const sourceLocation = source.data.location;
+				
+				// For stock cards, handle normally
+				if (sourceLocation === "stockDealt" || sourceLocation === "stockReserves") {
+					const card = cards.find((c) => c.component.props.text === sourceText);
+					const restOfCards = cards.filter((c) => c !== card);
+					
+					//cards that get dropped into stockDealt has visibility = true
+					if (destinationLocation === "stockDealt") {
+						setCards([
+							...restOfCards,
+							{
+								component: (
+									<GameCard
+										text={sourceText}
+										rank={sourceRank}
+										suit={sourceSuit}
+										location={destinationLocation}
+										visible={true}
+										key={`card-${sourceRank}${sourceSuit}`}
+									/>
+								),
+								location: destinationLocation,
+							},
+						]);
+					} else {
+						// Handle other destinations
 
-        const card = cards.find((c) => c.component.props.text === sourceText);
-        const restOfCards = cards.filter((c) => c !== card);
-        //cards that get dropped into stockDealt has visibility = true
-        if (destinationLocation === "stockDealt") {
-          const updatedCards = restOfCards.map((c) =>
-            c === card
-              ? {
-                  ...c,
-                  component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
-                }
-              : c
-          );
-          setCards([
-            ...updatedCards,
-            {
-              component: (
-                <GameCard
-                  text={sourceText}
-                  rank={sourceRank}
-                  suit={sourceSuit}
-                  location={destinationLocation}
-                  visible={true}
-                  key={`card-${sourceRank}${sourceSuit}`}
-                />
-              ),
-              location: destinationLocation,
-            },
-          ]);
-        } else {
-          //Cards visibility = true for the card above when the selected gets dropped somewhere else
-          const index = restOfCards.findLastIndex(
-            (c) => c.location === card.location
-          );
-          const updatedCards = restOfCards.map((c, i) =>
-            i === index
-              ? {
-                  ...c,
-                  component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
-                }
-              : c
-          );
-          setCards([
-            ...updatedCards,
-            {
-              component: (
-                <GameCard
-                  text={sourceText}
-                  rank={sourceRank}
-                  suit={sourceSuit}
-                  location={destinationLocation}
-                  visible={sourceVisibility}
-                  key={`card-${sourceRank}${sourceSuit}`}
-                />
-              ),
-              location: destinationLocation,
-            },
-          ]);
-        }
-      },
+            //Cards visibility = true for the card above when the selected gets dropped somewhere else
+						const index = restOfCards.findLastIndex((c) => c.location === sourceLocation);
+						const updatedCards = restOfCards.map((c, i) =>
+							i === index
+								? {
+										...c,
+										component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
+									}
+								: c
+						);
+						
+						setCards([
+							...updatedCards,
+							{
+								component: (
+									<GameCard
+										text={sourceText}
+										rank={sourceRank}
+										suit={sourceSuit}
+										location={destinationLocation}
+										visible={sourceVisibility}
+										key={`card-${sourceRank}${sourceSuit}`}
+									/>
+								),
+								location: destinationLocation,
+							},
+						]);
+					}
+					return;
+				}
+				
+				// For tableau cards, handle single and multiple card moves
+				// Get all visible cards at or below the dragged card in the same tableau
+				const cardIndex = cards.findIndex(c => 
+					c.component.props.text === sourceText && 
+					c.component.props.location === sourceLocation
+				);
+
+				// If a card isn't found
+				if (cardIndex === -1) return; 
+				
+				// Find all visible cards in the same tableau column at or below the dragged card
+				const sameColumnCards = cards.filter((c, index) => {
+					const props = c.component.props;
+					return props.location === sourceLocation && 
+								 props.visible === true &&
+								 index >= cardIndex;
+				});
+				
+				// Remove the moving cards from the deck
+				const remainingCards = cards.filter(c => !sameColumnCards.some(
+					sc => sc.component.props.text === c.component.props.text && 
+								sc.component.props.location === c.component.props.location
+				));
+				
+				// Make the new top card visible if needed
+				const lastCardInSourceIndex = remainingCards.findLastIndex(c => 
+					c.component.props.location === sourceLocation
+				);
+				
+				const updatedRemainingCards = remainingCards.map((c, i) =>
+					i === lastCardInSourceIndex
+						? {
+								...c,
+								component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
+							}
+						: c
+				);
+				
+				// Add the moved cards to their new location
+				const movedCards = sameColumnCards.map(c => ({
+					...c,
+					component: (
+						<GameCard
+							text={c.component.props.text}
+							rank={c.component.props.rank}
+							suit={c.component.props.suit}
+							location={destinationLocation}
+							visible={true}
+							key={`card-${c.component.props.rank}${c.component.props.suit}`}
+						/>
+					),
+					location: destinationLocation,
+				}));
+				
+				setCards([...updatedRemainingCards, ...movedCards]);
+			},
     });
   }, [cards]);
 
