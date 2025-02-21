@@ -51,7 +51,7 @@ app.use((req, res, next) => {
   next(error);
 });
 
-app.use((error, req, res, next) => {
+app.use((error, req, res) => {
   return res.status(error.status).json({ message: error.message });
 });
 
