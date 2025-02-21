@@ -254,8 +254,8 @@ describe('API Route Tests', () => {
       expect(res.body).to.deep.equal({ user: mockUser });
     });
   
-    it('should return 400 if name, email or age is missing', async () => {
-      const res = await request(server).put('/api/user/update').send({ name: 'Noah' });
+    it('should return 400 if email is missing', async () => {
+      const res = await request(server).put('/api/user/update').send({  });
   
       expect(res.status).to.equal(400);
       expect(res.body).to.deep.equal({ message: 'Email is required to identify the user' });
@@ -288,7 +288,7 @@ describe('API Route Tests', () => {
       const res = await request(server).put('/api/user/update').send(reqBody);
   
       expect(res.status).to.equal(500);
-      expect(res.body).to.deep.equal({ error: 'Server error while updating user' });
+      expect(res.body).to.deep.equal({ message: 'Server error while updating user' });
     });
 
     afterEach(() => {
