@@ -1,8 +1,8 @@
-import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+dotenv.config();
+import mongoose from 'mongoose';
 import server from '../app.js';
 // import setup from '../websocket/server.js'
-dotenv.config();
 const dbUrl = process.env.ATLAS_URI;
 const PORT = process.env.PORT || 3000;
 
@@ -12,15 +12,15 @@ function start(){
 
 async function startMongoose(){
   try {
-   // setup(server)
-    await mongoose.connect(dbUrl, 
-    //the dbname is required!
-      {dbName: 'Aces'}
-    
-    );
-    console.log("connected to mongoosedb");
-     
-  
+    if (dbUrl){
+      // setup(server)
+      await mongoose.connect(dbUrl, 
+        //the dbname is required!
+          {dbName: 'Aces'}
+        
+        );
+        console.log("connected to mongoosedb");
+    }
   } catch (e){
     console.error('could not connect');
     console.dir(e);

@@ -1,0 +1,243 @@
+import User from '../models/User.mjs';
+import Game from '../models/Game.mjs';
+import Item from '../models/Item.mjs';
+import Score from '../models/Score.mjs';
+import {OAuth2Client} from 'google-auth-library';
+import dotenv from 'dotenv';
+dotenv.config();
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+async function getUserByName(req, res, next){
+  const username = req.params.username;
+  try {
+    const userData = await User.find({name: username});
+    if (userData.length === 0) {
+      const error =  new Error('User not found');
+      error.status = 404;
+      next(error);
+    }
+
+    res.json({userData}); 
+  }catch (e) {
+    console.error(`Error while fetching user for name ${username}: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+async function getUsers(req, res, next){
+  try {
+    const userData = await User.find();
+
+    if (userData.length === 0) {
+      const error =  new Error('User not found');
+      error.status = 404;
+      next(error);
+    }
+
+    res.json({userData}); 
+  }catch (e) {
+    console.error(`Error while fetching users: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+async function getGames(req, res, next) {
+  try {
+    const games = await Game.find();
+
+    if (games.length === 0) {
+      const error =  new Error('Games not found');
+      error.status = 404;
+      next(error);
+    }
+
+    res.json({games}); 
+  }catch (e) {
+    console.error(`Error while fetching games: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+async function getItems(req, res, next) {
+  const name = req.params.name;
+  try {
+    const itemData = await Item.find({name: name});
+    if (itemData.length === 0) {
+      const error =  new Error('Items not found');
+      error.status = 404;
+      next(error);
+    }
+    res.json({itemData});
+  } catch (e){
+    console.error(`Error while fetching items: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+async function getScores(req, res, next) {
+  const game = req.params.gameName;
+  const user = req.params.userName;
+  try {
+    const gameData = await Game.find({name: game});
+    const userData = await User.find({name: user});
+    if (gameData === 0 || userData === 0){
+      const error =  new Error('Games or Users not found');
+      error.status = 404;
+      next(error);
+    }
+    const scores = await Score.find({gameId: gameData[0]._id, 
+      userId: userData[0]._id});
+    if (!scores) {
+      const error =  new Error('Scores not found');
+      error.status = 404;
+      next(error);
+    }
+    res.json({scores});
+  } catch (e) {
+    console.error(`Error while fetching scores: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+async function login(req, res, next) {
+  const {token} = req.body;
+  if (!token) {
+    return res.sendStatus(400);
+  }
+
+  const ticket = await client.verifyIdToken({
+    idToken: token,
+    audience: process.env.GOOGLE_CLIENT_ID
+  });
+  if (!ticket) {
+    return res.sendStatus(401);
+  }
+
+  const { name, email, picture } = ticket.getPayload();
+  try {
+    const user = await User.findOneAndUpdate(
+      {email: email}, 
+      {name: name, email: email}, 
+      {upsert: true, returnDocument: 'after'}
+    );
+    if (!user) {
+      const error =  new Error('Failed to create or retrieve user');
+      error.status = 500;
+      next(error);
+    }
+    req.session.regenerate(err => {
+      if (err) {
+        const error =  new Error('Failed to create token');
+        error.status = 500;
+        next(error);
+      }
+    
+      req.session.user = user;
+      req.session.save(err => {
+        if (err) {
+          const error =  new Error('Failed to save session');
+          error.status = 500;
+          next(error);
+        }
+        return res.json({user: user, picture: picture});
+      });
+    });
+
+  } catch (e) {
+    console.error('Error while logging in the user:', e.message);
+    const error =  new Error('Server error during login');
+    error.status = 500;
+    next(error);
+  }
+}
+
+
+function isAuthenticated(req, res, next) {
+  if (!req.session.user){
+    return res.sendStatus(401);
+  }
+  next();
+}
+
+async function addUserToDatabase(req, res, next) {
+  const newUser = req.body;
+  try {
+    const userToAdd = new User({
+      name:newUser.name, email:newUser.email, age:newUser.age, losses: newUser.losses,  
+      pfp: newUser.pfp, balance: newUser.balance, 
+      favGames: newUser.favGames, inventory: newUser.inventory
+    });
+    await userToAdd.save();
+    res.json({userToAdd}); 
+  } catch (e) {
+    console.error(`Error while saving the user ${newUser.username}: `, e.message);
+    const error =  new Error('Server error while adding new User');
+    error.status = 500;
+    next(error);
+  }
+}
+
+function checkSession(req, res) {
+  res.json({user: req.session.user});
+}
+
+async function updateUser(req, res,  next) {
+  const { email, name, age, favGames, inventory, losses, balance } = req.body;
+
+  if (!email) {
+    const error =  new Error('Email is required to identify the user');
+    error.status = 400;
+    return next(error);
+  }
+
+  const updates = {};
+  if (name !== undefined) updates.name = name;
+  if (age !== undefined) updates.age = age;
+  if (favGames !== undefined) updates.favGames = favGames;
+  if (inventory !== undefined) updates.inventory = inventory;
+  if (losses !== undefined) updates.losses = losses;
+  if (balance !== undefined) updates.balance = balance;
+
+
+  try {
+    const user = await User.findOneAndUpdate(
+      { email: email },
+      { $set: updates},
+      { new: true }
+    );
+
+    if (!user) {
+      const error =  new Error('User not found');
+      error.status = 404;
+      return next(error);
+    }
+    req.session.user = user;
+    req.session.save(err => {
+      if (err) {
+        const error =  new Error('Failed to update session');
+        error.status = 500;
+        return next(error);
+      }
+      res.json({ user: user });
+    });
+  } catch (errorM) {
+    console.error('Error updating user:', errorM.message);
+    const error =  new Error('Server error while updating user');
+    error.status = 500;
+    return next(error);
+  }
+}
+
+
+export {getUserByName, getUsers, getGames, getItems, getScores, addUserToDatabase, 
+  login, isAuthenticated, checkSession, updateUser};
