@@ -104,13 +104,15 @@ function renderGameLayout(cards) {
     const foundationCards = cards.filter(
       (card) => card.location === `foundation-${i}`
     );
+    const foundationTopCard =
+      foundationCards.length > 0 ? foundationCards[foundationCards.length-1].component : null;
     foundationPiles.push(
       <GameSection
         id={`foundation-${i}`}
         location={`foundation-${i}`}
         key={`foundationSection-${i}`}
       >
-        {foundationCards.map((card) => card.component)}
+        {foundationTopCard}
       </GameSection>
     );
   }
@@ -182,7 +184,7 @@ export default function SolitaireGameScreen() {
             c === card
               ? {
                   ...c,
-                  component: <GameCard {...c.component.props} visible={true} />,
+                  component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
                 }
               : c
           );
@@ -196,7 +198,7 @@ export default function SolitaireGameScreen() {
                   suit={sourceSuit}
                   location={destinationLocation}
                   visible={true}
-                  key={card.component.key}
+                  key={`card-${sourceRank}${sourceSuit}`}
                 />
               ),
               location: destinationLocation,
@@ -211,7 +213,7 @@ export default function SolitaireGameScreen() {
             i === index
               ? {
                   ...c,
-                  component: <GameCard {...c.component.props} visible={true} />,
+                  component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
                 }
               : c
           );
@@ -225,7 +227,7 @@ export default function SolitaireGameScreen() {
                   suit={sourceSuit}
                   location={destinationLocation}
                   visible={sourceVisibility}
-                  key={card.component.key}
+                  key={`card-${sourceRank}${sourceSuit}`}
                 />
               ),
               location: destinationLocation,
