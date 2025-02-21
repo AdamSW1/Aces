@@ -49,6 +49,10 @@ function mapRankToNum(cardRank) {
     case "King":
       rankNum = 13;
       break;
+    default:
+      // For the joker cards used as bases for the foundation
+      rankNum = 0;
+      break;
   }
   return rankNum;
 }
@@ -80,11 +84,23 @@ function canMove(
     if (destination === 'stockDealt') {
       return true;
     }
+
     // Block all other moves from stockReserves
     return false;
   }
 
-  if (!destinationCard) {
+  if (!destinationCard || 
+    destinationCard.key && destinationCard.key.startsWith('card-backing')) {
+    // Only allow placing a king on an empty tableau pile
+    if (destination.startsWith('tableau-')) {
+      return sourceCardRank === "King";
+    }
+
+    // For empty foundation piles, only allow Aces
+    if (destination.startsWith('foundation-')) {
+      return sourceCardRank === "Ace";
+    }
+
     return false;
   }
 
@@ -96,6 +112,14 @@ function canMove(
     return (
       sourceCardRankNumber === destinationCardRankNumber - 1 &&
       isNotSameColor(sourceCardSuit, destinationCard.props.suit)
+    );
+  }
+
+  // For foundation moves: same suit, ascending order
+  if (destination.startsWith('foundation-')) {
+    return (
+      sourceCardRankNumber === destinationCardRankNumber + 1 &&
+      sourceCardSuit === destinationCard.props.suit
     );
   }
 
@@ -115,7 +139,14 @@ export default function GameSection({ children, location }) {
       canDrop: ({ source }) => {
         let childCard;
 
-        if(children) childCard = children[children.length -1 ]
+        // In the case of the foundation 'children' is only one object, not an array
+        if (Array.isArray(children)){
+          childCard = children[children.length - 1]
+        }
+        // if the child card isnt a backing joker, assign it to childCard
+        else if(children && children.props.text !== '2J'){
+            childCard = children
+        }
         else childCard = null
 
         if (
@@ -130,7 +161,7 @@ export default function GameSection({ children, location }) {
           return false;
         }
         return true;
-        
+
       },
       onDragEnter: () => setIsDraggedOver(true),
       onDragLeave: () => setIsDraggedOver(false),
