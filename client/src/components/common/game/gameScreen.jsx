@@ -173,17 +173,17 @@ export default function SolitaireGameScreen() {
         }
         // If more than 1 card is selected (cardlist.length > 1), we need to move the group
         if (cardlist.length) {
-          const index = restOfCards.findFirstIndex((c) => c.location === card.location);
-                    const updatedCards = restOfCards.map((c, i) =>
-            i === index
-              ? {
-                  ...c,
-                  component: <GameCard {...c.component.props} visible={true} />,
-                }
-              : c
-          );
+          // const index = restOfCards.findFirstIndex((c) => c.location === card.location);
+          //           const updatedCards = restOfCards.map((c, i) =>
+          //   i === index
+          //     ? {
+          //         ...c,
+          //         component: <GameCard {...c.component.props} visible={true} />,
+          //       }
+          //     : c
+          // );
           setCards([
-            ...updatedCards.filter((card) => !cardlist.includes(card)),
+            ...restOfCards.filter((card) => !cardlist.includes(card)),
             ...cardlist.map((c) => ({
               ...c,
               location: destinationLocation,  
