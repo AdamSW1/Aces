@@ -14,9 +14,9 @@ export default function MainPage() {
           <h2> Games </h2>
           <div id="game-menu">
             <div className="column">
-              <div className="game">
+              <Link to="/solitaire" className="game">
                 <h2> Solitaire </h2>
-              </div>
+              </Link>
               <Link to="/blackjack" className="game">
                 <h2> Blackjack </h2>
               </Link>
