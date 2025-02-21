@@ -139,7 +139,14 @@ export default function GameSection({ children, location }) {
       canDrop: ({ source }) => {
         let childCard;
 
-        if (children) childCard = children[children.length - 1]
+        // In the case of the foundation 'children' is only one object, not an array
+        if (Array.isArray(children)){
+          childCard = children[children.length - 1]
+        }
+        // if the child card isnt a backing joker, assign it to childCard
+        else if(children && children.props.text !== '2J'){
+            childCard = children
+        }
         else childCard = null
 
         if (
