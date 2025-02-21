@@ -155,7 +155,7 @@ async function addUserToDatabase(req, res) {
   const newUser = req.body;
   try {
     const userToAdd = new User({
-      name:newUser.name, email:newUser.email, age:newUser.age, 
+      name:newUser.name, email:newUser.email, age:newUser.age, losses: newUser.losses,  
       balance: newUser.balance, favGames: newUser.favGames, inventory: newUser.inventory
     });
     await userToAdd.save();
