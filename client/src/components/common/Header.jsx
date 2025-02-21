@@ -9,7 +9,9 @@ export default function Header(){
       <Link to={"/"} >
         <img id="logo-image" src="./assets/logo-temp.png"/>
       </Link>
-      <img id="lootbox-image" src="./assets/lootbox.svg"/>
+      <Link to={"/lootbox"}>
+        <img id="lootbox-image" src="./assets/lootbox.svg"/>
+      </Link>
     </header>
   );
 }
