@@ -40,6 +40,10 @@
   gap: 1rem;
 }
 
+#game-menu .game img {
+  width: 50%;
+}
+
 .column {
   display: flex;
   gap: 10px;

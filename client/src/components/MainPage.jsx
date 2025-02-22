@@ -1,6 +1,5 @@
 // import { useEffect, useState } from 'react';
 import '../styles/main.css';
-import "../styles/main.css";
 import { Link } from "react-router-dom";
 import Leaderboard from "./Leaderboard";
 
@@ -15,9 +14,11 @@ export default function MainPage() {
           <div id="game-menu">
             <div className="column">
               <Link to="/solitaire" className="game">
+                <img src='/assets/solitaire-logo.png' alt='Solitaire Logo'/>
                 <h2> Solitaire </h2>
               </Link>
               <Link to="/blackjack" className="game">
+                <img src='/assets/blackjack-logo.png' alt='Blackjack Logo'/>
                 <h2> Blackjack </h2>
               </Link>
             </div>
