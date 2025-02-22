@@ -5,89 +5,113 @@
   text-decoration: none;
   border: none;
   outline: none;
+  font-family: 'Inter', sans-serif;
 }
 
 #root {
   width: 100%;
+  background-color: #111;
+  color: white;
 }
 
 #main-flex {
   display: flex;
   justify-content: space-around;
+  padding: 2rem;
 }
 
-#leaderboard {
-  width: 25%;
-  margin-left: 50px;
-  margin-right: 50px;
-  
+#game-section {
+  flex: 2;
+  margin: 0 50px;
 }
 
-table  {
-  border: 1px solid white;
-  width: 100%;
-}
-
-#table-headers td {
-  border-bottom: 1px solid white;
-}
-
-#table-headers td:first-of-type {
-  border-right: 1px solid white;
-}
-
-.gold {
-  background-color: gold;
-}
-
-.silver {
-  background-color: silver;
-}
-
-.bronze {
-  background-color: #cd7f32;
+#game-section h2 {
+  color: gold;
+  text-shadow: 0px 0px 8px rgba(255, 215, 0, 0.6);
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1rem;
 }
 
 #game-menu {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 5%;
-}
-
-.game {
-  border: 3px solid white;
-  padding: 5px;
-  border-radius: 25%;
-  width: 50%;
-}
-
-.game:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-  background-color: gray;
-  transition: background-color 0.3s ease; 
-}
-
-h2 {
-  padding: 5px;
+  gap: 1rem;
 }
 
 .column {
   display: flex;
   gap: 10px;
-  padding-bottom: 10px;
+  justify-content: center;
   width: 100%;
-  justify-content: space-around;
-}
-
-#game-section {
-  flex: 2;
-  margin-left: 50px;
-  margin-right: 50px;
 }
 
 .game {
+  border: 2px solid gold;
+  padding: 10px;
+  border-radius: 15px;
+  width: 50%;
+  text-align: center;
+  background-color: #222;
   color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0px 0px 8px rgba(255, 215, 0, 0.3);
+}
+
+.game:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 0px 15px rgba(255, 215, 0, 0.6);
+  background-color: #333;
+  cursor: pointer;
+}
+
+#leaderboard {
+  width: 25%;
+  margin: 0 50px;
+  background-color: #222;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 2px solid gold;
+  box-shadow: 0px 0px 10px rgba(255, 215, 0, 0.4);
+}
+
+#leaderboard h2 {
+  color: gold;
+  text-shadow: 0px 0px 8px rgba(255, 215, 0, 0.6);
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border: 1px solid gold;
+  border-collapse: collapse;
+  color: white;
+}
+
+#table-headers td {
+  border-bottom: 1px solid gold;
+}
+
+#table-headers td:first-of-type {
+  border-right: 1px solid gold;
+}
+
+.gold {
+  background-color: gold;
+  color: black;
+}
+
+.silver {
+  background-color: silver;
+  color: black;
+}
+
+.bronze {
+  background-color: #cd7f32;
+  color: black;
 }
