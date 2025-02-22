@@ -127,7 +127,7 @@ async function login(req, res, next) {
   try {
     const user = await User.findOneAndUpdate(
       {email: email}, 
-      {name: name, email: email}, 
+      {name: name, email: email, pfp: picture}, 
       {upsert: true, returnDocument: 'after'}
     );
     if (!user) {
@@ -149,7 +149,7 @@ async function login(req, res, next) {
           error.status = 500;
           next(error);
         }
-        return res.json({user: user, picture: picture});
+        return res.json({user: user});
       });
     });
 
