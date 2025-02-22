@@ -137,7 +137,7 @@ function renderGameLayout(cards) {
   sections.push(
     <div key="top" id="top-row">
       <div id="stock">
-        <h1>Stock</h1>
+        <h2>Stock <br/> ({stockReservesCards.length})</h2>
         {stockReservesSection}
         {stockDealtSection}
       </div>
