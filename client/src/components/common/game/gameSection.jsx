@@ -97,7 +97,7 @@ function canMove(
     }
 
     // For empty foundation piles, only allow Aces
-    if (destination.startsWith('foundation-')) {
+    if (destination.startsWith('foundation-') && !start.startsWith("foundation-")) {
       return sourceCardRank === "Ace";
     }
 
