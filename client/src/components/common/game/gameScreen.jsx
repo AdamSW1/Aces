@@ -163,6 +163,7 @@ export default function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
   const [moves, setMoves] = useState(0);
+  const [score, setScore] = useState(-52);
 
   useEffect(() => {
     return monitorForElements({
@@ -177,9 +178,19 @@ export default function SolitaireGameScreen() {
         const sourceRank = source.data.rank;
         const sourceSuit = source.data.suit;
         const sourceLocation = source.data.location;
-
-        if (sourceLocation !== destination) {
+        
+        // increment move counter when a card is dropped
+        if (sourceLocation !== destinationLocation) {
           setMoves(moves + 1)
+        }
+
+        //score goes up by 5 when a card is added to the foundation
+        if(destinationLocation.startsWith("foundation")){
+          setScore(score + 5);
+        }
+        // score goes down by 5 when a card is removed from the foundation
+        else if(sourceLocation.startsWith("foundation")){
+          setScore(score -5)
         }
 
         // For stock cards, handle normally
@@ -300,7 +311,10 @@ export default function SolitaireGameScreen() {
 
   return (
     <div id="game-page">
+      <div id="game-header">
       <h2 id="move-counter">Moves: {moves}</h2>
+      <h2 id="score-counter">Score: {score}</h2>
+      </div>
       <div className="game-board">{renderGameLayout(cards)}</div>
     </div>
   );
