@@ -162,6 +162,7 @@ function renderGameLayout(cards) {
 export default function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
+  const [moves, setMoves] = useState(0);
 
   useEffect(() => {
     return monitorForElements({
@@ -177,6 +178,10 @@ export default function SolitaireGameScreen() {
 				const sourceSuit = source.data.suit;
 				const sourceLocation = source.data.location;
 				
+        if(sourceLocation !== destination){
+          setMoves(moves + 1)
+        }
+
 				// For stock cards, handle normally
 				if (sourceLocation === "stockDealt" || sourceLocation === "stockReserves") {
 					const card = cards.find((c) => c.component.props.text === sourceText);
@@ -293,5 +298,10 @@ export default function SolitaireGameScreen() {
     });
   }, [cards]);
 
-  return <div className="game-board">{renderGameLayout(cards)}</div>;
+  return (
+    <>
+      <h2>Moves: {moves}</h2>
+        <div className="game-board">{renderGameLayout(cards)}</div> 
+    </>
+);
 }
