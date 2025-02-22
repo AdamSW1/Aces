@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }) => {
                const data = await response.json();
                setAuthed(true);
                setUsername(data.user.name);
-               setPicture(data.picture);
+               setPicture(data.user.pfp);
                setEmail(data.user.email);
                if(data.user.age){
                   setAge(data.user.age);
@@ -52,6 +52,7 @@ export const AuthProvider = ({ children }) => {
          setAge(data.user.age);
          setPicture(data.picture)
          setEmail(data.user.email);
+         setPicture(data.user.pfp);
        } catch(e) {
          console.error('Failed to login: ' + e);
        }
@@ -71,7 +72,7 @@ export const AuthProvider = ({ children }) => {
           setAuthed(true);
           setUsername(data.user.name);
           setAge(data.user.age);
-          setPicture(data.picture);
+          setPicture(data.user.pfp);
           setEmail(data.user.email);
         }
       } catch (error) {

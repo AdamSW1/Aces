@@ -126,9 +126,13 @@ async function login(req, res, next) {
   const { name, email, picture } = ticket.getPayload();
   try {
     const user = await User.findOneAndUpdate(
-      {email: email}, 
-      {name: name, email: email}, 
-      {upsert: true, returnDocument: 'after'}
+      { email: email },
+      {
+        $setOnInsert: { name: name },
+        email: email,
+        pfp: picture
+      },
+      { upsert: true, returnDocument: 'after' }
     );
     if (!user) {
       const error =  new Error('Failed to create or retrieve user');
@@ -149,7 +153,7 @@ async function login(req, res, next) {
           error.status = 500;
           next(error);
         }
-        return res.json({user: user, picture: picture});
+        return res.json({user: user});
       });
     });
 
