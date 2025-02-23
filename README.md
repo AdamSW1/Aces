@@ -45,8 +45,7 @@ for different kinds of rewards.
 
 ## Azure URL
 
-[Aces on azure](/)
-
+[Aces on azure](http://ace-hnasfuhthbckf9at.canadacentral-01.azurewebsites.net)
 ## References
 
 ### Libraries
