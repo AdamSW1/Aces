@@ -35,7 +35,7 @@ export default function BlackjackPage() {
   // Runs the dealers turn when player's is over.
   useEffect(() => {
     if (isTurnOver && dealerTotal !== undefined) {
-      if (dealerTotal <= 17 && playerTotal <= 21) {
+      if (dealerTotal < 17 && playerTotal <= 21) {
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
         determineWinner(playerTotal, dealerTotal, setResultMessage);
@@ -66,7 +66,8 @@ export default function BlackjackPage() {
               );
             })}
           </div>
-          <p className="score"> Dealer Total: {dealerTotal} </p>
+          <p className="score" style={{ visibility: isTurnOver ? "visible" : "hidden" }}
+          > Dealer Total: {dealerTotal} </p>
           <div className="cards-section">
             <h2> Player Cards </h2>
             {playerCards.map((card) => {
