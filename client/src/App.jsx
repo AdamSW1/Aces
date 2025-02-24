@@ -84,8 +84,12 @@ function App() {
             </ProtectedRoute>
           ),
         },
-      ],
-    },
+        {
+          path: "slots",
+          element: <ProtectedRoute authed={true} to={"/"}><Slots /></ProtectedRoute>
+        },
+      ]
+    }
   ]);
 
   return <RouterProvider router={router} />;
