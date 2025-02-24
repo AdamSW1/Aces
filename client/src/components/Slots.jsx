@@ -2,7 +2,7 @@ import "../styles/main.css";
 import '../styles/slots.css';
 
 import Leaderboard from "./Leaderboard";
-import { useState, useEffect } from "react";
+// import { useState, useEffect } from "react";
 
 export default function Slots(){
   return (
