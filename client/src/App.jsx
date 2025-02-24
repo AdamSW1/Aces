@@ -44,12 +44,12 @@ function App() {
         },
         {
           path: "lootbox",
-          element: <ProtectedRoute authed={true} to={"/"}>
+          element: <ProtectedRoute authed={false} to={"/"}>
             <h1>Lootbox Page WIP</h1>
           </ProtectedRoute>
         },
         {
-          path: "lootbox",
+          path: "profile",
           element: <ProtectedRoute authed={true} to={"/"}>
             <h1>Profile page WIP</h1>
           </ProtectedRoute>
