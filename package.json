@@ -13,6 +13,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "aces": "file:"
+    "aces": "file:",
+    "react-custom-roulette": "^1.4.1"
   }
 }

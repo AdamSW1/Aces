@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import GameCard from "./card";
+import { Wheel } from "react-custom-roulette";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
 import "./gameScreen.css";
@@ -105,7 +106,9 @@ function renderGameLayout(cards) {
       (card) => card.location === `foundation-${i}`
     );
     const foundationTopCard =
-      foundationCards.length > 0 ? foundationCards[foundationCards.length - 1].component : null;
+      foundationCards.length > 0
+        ? foundationCards[foundationCards.length - 1].component
+        : null;
     foundationPiles.push(
       <GameSection
         id={`foundation-${i}`}
@@ -137,7 +140,9 @@ function renderGameLayout(cards) {
   sections.push(
     <div key="top" id="top-row">
       <div id="stock">
-        <h2>Stock <br/> ({stockReservesCards.length})</h2>
+        <h2>
+          Stock <br /> ({stockReservesCards.length})
+        </h2>
         {stockReservesSection}
         {stockDealtSection}
       </div>
@@ -157,9 +162,87 @@ function renderGameLayout(cards) {
 
   return sections;
 }
+const StyleType {
+  backgroundColor?: string; // Optional
+  textColor?: string; // Optional
+  fontFamily?: string; // Optional
+  fontSize?: number; // Optional
+  fontWeight?: number | string; // Optional
+  fontStyle?: string; // Optional
+}
+export function RouletteGameScreen() {
 
+  const data = [
+    { option: "0", style: { backgroundColor: "green", textColor: "white" } },
+    { option: "28", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "9", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "26", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "30", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "11", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "7", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "20", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "32", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "17", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "5", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "22", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "34", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "15", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "3", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "24", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "36", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "13", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "1", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "00", style: { backgroundColor: "green", textColor: "white" } },
+    { option: "27", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "10", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "25", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "29", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "12", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "8", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "19", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "31", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "18", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "6", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "21", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "33", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "16", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "4", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "23", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "35", style: { backgroundColor: "black", textColor: "white" } },
+    { option: "14", style: { backgroundColor: "red", textColor: "white" } },
+    { option: "2", style: { backgroundColor: "black", textColor: "white" } },
+  ];
 
-export default function SolitaireGameScreen() {
+  const [mustSpin, setMustSpin] = useState(false);
+  const [prizeNumber, setPrizeNumber] = useState(0);
+
+  const handleSpinClick = () => {
+    if (!mustSpin) {
+      const newPrizeNumber = Math.floor(Math.random() * data.length);
+      setPrizeNumber(newPrizeNumber);
+      setMustSpin(true);
+    }
+  };
+
+  return (
+    <>
+      <div id="wheel-containers">
+        <Wheel
+          mustStartSpinning={mustSpin}
+          prizeNumber={prizeNumber}
+          data={data}
+          onStopSpinning={() => {
+            setMustSpin(false);
+          }}
+          textColors={"green"}
+        />
+        <button onClick={handleSpinClick}>SPIN</button>
+      </div>
+    </>
+  );
+}
+
+export function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
   const [moves, setMoves] = useState(0);
@@ -178,23 +261,26 @@ export default function SolitaireGameScreen() {
         const sourceRank = source.data.rank;
         const sourceSuit = source.data.suit;
         const sourceLocation = source.data.location;
-        
+
         // increment move counter when a card is dropped
         if (sourceLocation !== destinationLocation) {
-          setMoves(moves + 1)
+          setMoves(moves + 1);
         }
 
         //score goes up by 5 when a card is added to the foundation
-        if(destinationLocation.startsWith("foundation")){
+        if (destinationLocation.startsWith("foundation")) {
           setScore(score + 5);
         }
         // score goes down by 5 when a card is removed from the foundation
-        else if(sourceLocation.startsWith("foundation")){
-          setScore(score -5)
+        else if (sourceLocation.startsWith("foundation")) {
+          setScore(score - 5);
         }
 
         // For stock cards, handle normally
-        if (sourceLocation === "stockDealt" || sourceLocation === "stockReserves") {
+        if (
+          sourceLocation === "stockDealt" ||
+          sourceLocation === "stockReserves"
+        ) {
           const card = cards.find((c) => c.component.props.text === sourceText);
           const restOfCards = cards.filter((c) => c !== card);
 
@@ -220,13 +306,21 @@ export default function SolitaireGameScreen() {
             // Handle other destinations
 
             //Cards visibility = true for the card above when the selected gets dropped somewhere else
-            const index = restOfCards.findLastIndex((c) => c.location === sourceLocation);
+            const index = restOfCards.findLastIndex(
+              (c) => c.location === sourceLocation
+            );
             const updatedCards = restOfCards.map((c, i) =>
               i === index
                 ? {
-                  ...c,
-                  component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
-                }
+                    ...c,
+                    component: (
+                      <GameCard
+                        {...c.component.props}
+                        visible={true}
+                        key={`card-${c.component.props.text}`}
+                      />
+                    ),
+                  }
                 : c
             );
 
@@ -252,9 +346,10 @@ export default function SolitaireGameScreen() {
 
         // For tableau cards, handle single and multiple card moves
         // Get all visible cards at or below the dragged card in the same tableau
-        const cardIndex = cards.findIndex(c =>
-          c.component.props.text === sourceText &&
-          c.component.props.location === sourceLocation
+        const cardIndex = cards.findIndex(
+          (c) =>
+            c.component.props.text === sourceText &&
+            c.component.props.location === sourceLocation
         );
 
         // If a card isn't found
@@ -263,33 +358,45 @@ export default function SolitaireGameScreen() {
         // Find all visible cards in the same tableau column at or below the dragged card
         const sameColumnCards = cards.filter((c, index) => {
           const props = c.component.props;
-          return props.location === sourceLocation &&
+          return (
+            props.location === sourceLocation &&
             props.visible === true &&
-            index >= cardIndex;
+            index >= cardIndex
+          );
         });
 
         // Remove the moving cards from the deck
-        const remainingCards = cards.filter(c => !sameColumnCards.some(
-          sc => sc.component.props.text === c.component.props.text &&
-            sc.component.props.location === c.component.props.location
-        ));
+        const remainingCards = cards.filter(
+          (c) =>
+            !sameColumnCards.some(
+              (sc) =>
+                sc.component.props.text === c.component.props.text &&
+                sc.component.props.location === c.component.props.location
+            )
+        );
 
         // Make the new top card visible if needed
-        const lastCardInSourceIndex = remainingCards.findLastIndex(c =>
-          c.component.props.location === sourceLocation
+        const lastCardInSourceIndex = remainingCards.findLastIndex(
+          (c) => c.component.props.location === sourceLocation
         );
 
         const updatedRemainingCards = remainingCards.map((c, i) =>
           i === lastCardInSourceIndex
             ? {
-              ...c,
-              component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
-            }
+                ...c,
+                component: (
+                  <GameCard
+                    {...c.component.props}
+                    visible={true}
+                    key={`card-${c.component.props.text}`}
+                  />
+                ),
+              }
             : c
         );
 
         // Add the moved cards to their new location
-        const movedCards = sameColumnCards.map(c => ({
+        const movedCards = sameColumnCards.map((c) => ({
           ...c,
           component: (
             <GameCard
@@ -312,8 +419,8 @@ export default function SolitaireGameScreen() {
   return (
     <div id="game-page">
       <div id="game-header">
-      <h2 id="move-counter">Moves: {moves}</h2>
-      <h2 id="score-counter">Score: {score}</h2>
+        <h2 id="move-counter">Moves: {moves}</h2>
+        <h2 id="score-counter">Score: {score}</h2>
       </div>
       <div className="game-board">{renderGameLayout(cards)}</div>
     </div>

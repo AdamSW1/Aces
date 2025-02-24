@@ -23,9 +23,10 @@ export default function MainPage() {
               </Link>
             </div>
             <div className="column">
-              <div className="game">
-                <h2> TBA </h2>
-              </div>
+              <Link to="/roulette" className="game">
+                <img src='/assets/roulette-logo.png' alt='Roulette Logo'/>
+                <h2> Roulette </h2>
+              </Link>
               <div className="game">
                 <h2> TBA </h2>
               </div>

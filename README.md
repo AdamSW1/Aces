@@ -54,3 +54,4 @@ We use [React Router](https://reactrouter.com) to handle navigation between page
 We use [Shuffle](https://github.com/troygoode/node-shuffle/) to handle shuffling the card decks  
 We use [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/about) for drag and drop features like moving the cards in solitaire  
 We use [Google OAuth2](https://github.com/MomenSherif/react-oauth) to handle user sign ins and authentication
+We use [React-custom-roulette](https://www.npmjs.com/package/react-custom-roulette) to handle user sign ins and authentication
