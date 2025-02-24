@@ -9,6 +9,15 @@ import MainPage from "./components/MainPage";
 import Setup from "./components/common/Setup.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/BlackjackPage.jsx";
+import { createBrowserRouter , RouterProvider } from 'react-router-dom';
+import { RootLayout } from './components/RootLayout';
+import './App.css'
+import SolitaireGameScreen from './components/common/game/gameScreen.jsx';
+import MainPage from './components/MainPage'
+import Setup from './components/common/Setup.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import BlackjackPage from './components/BlackjackPage.jsx';
+import Slots from './components/Slots.jsx';
 
 function App() {
   const router = createBrowserRouter([
