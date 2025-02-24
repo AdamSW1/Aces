@@ -1,0 +1,94 @@
+// /src/hooks/useAuth.tsx
+import { useState, createContext, useContext, useEffect } from "react";
+
+// Create the context 
+const AuthContext = createContext(null);
+
+export const AuthProvider = ({ children }) => {
+
+	 // Using the useState hook to keep track of the value authed (if a 
+   // user is logged in)
+   const [authed, setAuthed] = useState(false);
+   const [username, setUsername] = useState("");
+   const [age, setAge] = useState(0);
+   const [picture, setPicture] = useState("");
+   const [email, setEmail] = useState("");
+
+   useEffect(() => {
+      const fetchData = async () => {
+         try {
+            const response = await fetch("/api/checkSession");
+            if (response) {
+               const data = await response.json();
+               setAuthed(true);
+               setUsername(data.user.name);
+               setPicture(data.user.pfp);
+               setEmail(data.user.email);
+               if(data.user.age){
+                  setAge(data.user.age);
+               }
+            } else {
+               console.error("Error fetching data");
+            }
+         } catch (error) {
+            console.error("Fetch error:", error);
+         }
+      };
+   
+      fetchData();
+   }, []);
+  
+   const login = async (googleData) => {
+      try {
+         const res = await fetch("/api/auth", {
+           method: "POST",
+           body: JSON.stringify({ token: googleData.credential }),
+           headers: { "Content-Type": "application/json" }
+         });
+     
+         const data = await res.json();
+         setAuthed(true);
+         setUsername(data.user.name);
+         setAge(data.user.age);
+         setPicture(data.picture)
+         setEmail(data.user.email);
+         setPicture(data.user.pfp);
+       } catch(e) {
+         console.error('Failed to login: ' + e);
+       }
+   };
+
+   const logout = async () => {
+      await fetch("/api/logout");
+      setAuthed(false);
+      setUsername("");
+   };
+
+   const refreshSession = async () => {
+      try {
+        const response = await fetch("/api/checkSession");
+        if (response.ok) {
+          const data = await response.json();
+          setAuthed(true);
+          setUsername(data.user.name);
+          setAge(data.user.age);
+          setPicture(data.user.pfp);
+          setEmail(data.user.email);
+        }
+      } catch (error) {
+        console.error("Error refreshing session:", error);
+      }
+    };
+    
+
+   return (
+			// Using the provider so that ANY component in our application can 
+			// use the values that we are sending.
+      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, refreshSession }}>
+         {children}
+      </AuthContext.Provider>
+   );
+};
+
+// Finally creating the custom hook 
+export const useAuth = () => useContext(AuthContext);

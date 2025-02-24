@@ -1,0 +1,73 @@
+main {
+  min-height: 75vh;
+}
+
+#blackjack-page {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  overflow: scroll;
+}
+
+main h1 {
+  padding-bottom: 0.5em
+}
+
+#result {
+  padding-top: 0.5em;
+}
+
+#blackjack-section {
+  flex: 2;
+  border: 2px solid white;
+  margin-left: 50px;
+  margin-bottom: 1em;
+}
+
+#blackjack-leaderboard-and-chat {
+  flex: 1;
+  padding-right: 50px;
+  padding-left: 50px;
+}
+
+#chat-section {
+  border: 2px solid lightgrey;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding: 5px;
+}
+
+#chat {
+  background-color: white;
+  min-height: 25vh;
+}
+
+.gameCard{
+  width: 4em;
+  margin-right: 5px;
+}
+
+.cards-section {
+  min-height: 9em;
+}
+
+.score {
+  margin-bottom: 2em;
+}
+
+#blackjack-buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 1em;
+}
+
+#blackjack-buttons button {
+  width: 25%;
+  margin: 1em;
+  height: 2em;
+}
+
+#blackjack-buttons button:active {
+  background-color: lightgray;
+}
