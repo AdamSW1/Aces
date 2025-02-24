@@ -23,7 +23,6 @@ export default function MainPage() {
         <div id="game-section">
           <h2> Games </h2>
           <div id="game-menu">
-            <div className="column">
               {games.map((game)=>(
                 <Link to= {`/${game.name.toLowerCase()}`} className="game" key={`${game.name}`}>
                 <img src={`/assets/${game.name.toLowerCase()}-logo.png`} alt={`${game.name} logo`}/>
