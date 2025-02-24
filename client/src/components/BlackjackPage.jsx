@@ -66,7 +66,8 @@ export default function BlackjackPage() {
               );
             })}
           </div>
-          <p className="score"> Dealer Total: {dealerTotal} </p>
+          <p className="score" style={{ visibility: isTurnOver ? "visible" : "hidden" }}
+          > Dealer Total: {dealerTotal} </p>
           <div className="cards-section">
             <h2> Player Cards </h2>
             {playerCards.map((card) => {

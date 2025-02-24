@@ -26,7 +26,7 @@ export function resetBoard(
   setDeck(deck);
 
   // Calculate value of dealers second card
-  setDealerTotal(calculateTotal([dealerHand[1]]));
+  setDealerTotal(calculateTotal(dealerHand));
   setPlayerTotal(calculateTotal(playerHand));
 }
 
