@@ -56,10 +56,8 @@ function App() {
         },
         {
           path: "slots",
-          element: <ProtectedRoute authed={true} to={"/"}>
-            <Slots></Slots>
-          </ProtectedRoute>
-        }
+          element: <ProtectedRoute authed={true} to={"/"}><Slots /></ProtectedRoute>
+        },
       ]
     }
   ]);
