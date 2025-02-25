@@ -5,7 +5,7 @@ import { Wheel } from "react-custom-roulette";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
 import "./gameScreen.css";
-import rouletteData from "./roulette-data";
+import { rouletteData, rouletteTableNumbers } from "./roulette-data";
 
 function createInitialLayout(deck) {
   const cards = [];
@@ -169,7 +169,10 @@ export function RouletteGameScreen() {
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [timer, setTimer] = useState(10);
   const spinTime = 15000;
-
+  
+  function RouletteTable() {
+    return <div className="roulette-table"></div>;
+  }
   useEffect(() => {
     const countdown = setInterval(() => {
       setTimer((prev) => {
@@ -181,18 +184,17 @@ export function RouletteGameScreen() {
       });
     }, 1000);
 
-    return () => clearInterval(countdown); 
-  }, [mustSpin]); 
+    return () => clearInterval(countdown);
+  }, [mustSpin]);
 
   const spinWheel = () => {
     const newPrizeNumber = Math.floor(Math.random() * rouletteData.length);
     setPrizeNumber(newPrizeNumber);
     setMustSpin(true);
 
-    
     setTimeout(() => {
       setMustSpin(false);
-      setTimer(5); 
+      setTimer(5);
     }, spinTime);
   };
 
@@ -207,6 +209,7 @@ export function RouletteGameScreen() {
         onStopSpinning={() => setMustSpin(false)}
         textColors="green"
       />
+      <RouletteTable />
     </div>
   );
 }
