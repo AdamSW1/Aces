@@ -7,6 +7,7 @@ import Setup from './components/common/Setup.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import BlackjackPage from './components/BlackjackPage.jsx';
 import Slots from './components/Slots.jsx';
+import Poker from './components/Poker.jsx';
 
 function App() {
 
@@ -57,6 +58,10 @@ function App() {
         {
           path: "slots",
           element: <ProtectedRoute authed={true} to={"/"}><Slots /></ProtectedRoute>
+        },
+        {
+          path: "poker",
+          element: <ProtectedRoute authed={true} to={"/"}><Poker /></ProtectedRoute>
         },
       ]
     }
