@@ -182,7 +182,6 @@ export function RouletteGameScreen() {
     }, 1000);
 
     return () => clearInterval(countdown); 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mustSpin]); 
 
   const spinWheel = () => {
@@ -193,7 +192,7 @@ export function RouletteGameScreen() {
     
     setTimeout(() => {
       setMustSpin(false);
-      setTimer(timer); 
+      setTimer(5); 
     }, spinTime);
   };
 
