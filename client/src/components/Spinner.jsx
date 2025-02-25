@@ -1,74 +1,72 @@
-import React from 'react'
+import {useEffect, useState} from 'react'
 import PropTypes from 'prop-types'
+import styled from 'styled-components';
 
 import Wheel from './Wheel'
 
 import AceDiamond from '../../public/assets/card/AceDiamond.svg';
+import AceClub from '../../public/assets/card/AceClub.svg';
+import AceHeart from '../../public/assets/card/AceHeart.svg';
+import AceSpade from '../../public/assets/card/AceSpade.svg';
 
-class Spinner extends React.Component {
 
-  static propTypes = {
-    spin: PropTypes.bool.isRequired,
-    onStop: PropTypes.func.isRequired
-  }
+const images = [AceDiamond, AceClub, AceHeart, AceSpade];
 
-  state = {
-    spinning: false,
-    wheels: [],
-  }
+const WheelsContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+`;
 
-  images = [AceDiamond, AceDiamond, AceDiamond, AceDiamond]
+const Row = styled.div`
+  display: flex;
+  gap: 10px;
+`;
 
-  componentDidMount() {
-    this.setState({
-      wheels: [
-        this.randomImage(),
-        this.randomImage(),
-        this.randomImage()
-      ]}
-    )
-  }
+const Spinner = ({ spin, onStop }) => {
+  const [wheels, setWheels] = useState([[],[]]);
 
-  static getDerivedStateFromProps(props, state) {
-    return { spinning: props.spin }
-  }
+  useEffect(() => {
+    setWheels(generateWheels());
+  }, []);
 
-  componentDidUpdate(prevProps, prevState) {
-    const { spinning } = this.state
+  useEffect(() => {
+    let interval;
 
-    if (spinning && (spinning !== prevState.spinning)) {
-      this.tick()
+    if (spin) {
+      interval = setInterval(() => setWheels(generateWheels()), 50);
+    } else {
+      clearInterval(interval);
+      onStop(wheels.flat());
     }
 
-    if (!spinning && (spinning !== prevState.spinning)) {
-      clearInterval(this.isSpinning)
-      this.props.onStop(this.state.wheels)
-    }
-  }
+    return () => clearInterval(interval);
+  }, [spin]);
 
-  randomImage = () => this.images[Math.floor((Math.random() * this.images.length))]
+  const generateWheels = () => [
+    Array(3).fill(null).map(randomImage),
+    Array(3).fill(null).map(randomImage),
+  ];
 
-  spin = () => this.setState({
-    wheels: [
-      this.randomImage(),
-      this.randomImage(),
-      this.randomImage()
-    ]
-  })
+  const randomImage = () => images[Math.floor(Math.random() * images.length)];
 
-  tick = () => this.isSpinning = setInterval(this.spin, 50)
+  return (
+    <WheelsContainer>
+      {wheels.map((row, rowIndex) => (
+        <Row key={rowIndex}>
+          {row.map((wheel, id) => (
+            <Wheel key={`${rowIndex}_${id}`} image={wheel} />
+          ))}
+        </Row>
+      ))}
+    </WheelsContainer>
+  );
+};
 
-  render() {
-    const { wheels } = this.state
+Spinner.propTypes = {
+  spin: PropTypes.bool.isRequired,
+  onStop: PropTypes.func.isRequired,
+};
 
-    return (
-      <React.Fragment>
-        {wheels.map((wheel, id) => (
-          <Wheel key={`${id}_${wheel}`} image={wheel} />)
-        )}
-      </React.Fragment>
-    )
-  }
-}
-
-export default Spinner
+export default Spinner;
