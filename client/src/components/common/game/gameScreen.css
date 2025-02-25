@@ -50,11 +50,21 @@
     background-color: lightgray;
 }
 
+
+
 #roulette-container{
   display: flex;
   flex-direction: column;
   align-items: center
   
+}
+
+.roulette-table{
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+grid-template-rows: repeat(12, 1fr);
+grid-column-gap: 0px;
+grid-row-gap: 0px;
 }
 
 /* Add overlapping effect for stacked cards */
