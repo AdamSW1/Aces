@@ -38,3 +38,21 @@
 - Mitchell made the home page
 - Mitchell made the page blackjack
 - Noah made unit tests for the routes
+
+## 2/24/2025, 2:30pm
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny  
+
+<ins>Work done</ins>
+-
+- Rida remade our ui styling and made it much prettier
+- Adam added scores and a move counter to solitaire
+- Danny and Adam got the dragging multiple cards in solitaire to work
+- Rida fixed issues with user account confirmation
+- Noah updated the user table to contain profile picture and losses
