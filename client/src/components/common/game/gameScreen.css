@@ -59,13 +59,41 @@
   
 }
 
-.roulette-table{
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-grid-template-rows: repeat(12, 1fr);
-grid-column-gap: 0px;
-grid-row-gap: 0px;
+#roulette-table-cont{
+  transform: rotate(-90deg);
+  transform-origin: center;
 }
+
+#roulette-table-1-36-cont{
+  flex-direction: row;
+  display: flex;
+}
+
+#roulette-table-1-36 {
+  display: flex;
+  flex-direction: row; 
+}
+
+#roulette-table-bottom {
+  display: flex;
+  
+  justify-content: space-around;
+  flex-direction: column;
+  align-items: center;
+  transform: rotate(90deg);
+}
+#roulette-table-bottom div {
+  flex-direction: row;
+  display: flex;
+}
+
+
+#roulette-table-1-36 section {
+  display: flex;
+  flex-direction: column; 
+}
+
+
 
 /* Add overlapping effect for stacked cards */
 .game-section .gameCard:not(:first-child) {

@@ -5,7 +5,11 @@ import { Wheel } from "react-custom-roulette";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
 import "./gameScreen.css";
-import { rouletteData, rouletteTableNumbers } from "./roulette-data";
+import {
+  rouletteData,
+  rouletteTableNumbers,
+  tableLayout,
+} from "./roulette-data";
 
 function createInitialLayout(deck) {
   const cards = [];
@@ -167,33 +171,64 @@ function renderGameLayout(cards) {
 export function RouletteGameScreen() {
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
-  const [timer, setTimer] = useState(20);
+  const [timer, setTimer] = useState(100);
   const spinTime = 20000;
 
   function RouletteTable() {
-    return <div className="roulette-table"></div>;
+    return (
+      <div id="roulette-table-cont">
+        <div>0</div>
+        <div id="roulette-table-1-36-cont">
+          <div id="roulette-table-bottom">
+            <div>
+              <div> 1rst 12 </div>
+              <div> 2nd 12 </div>
+              <div> 3rd 12 </div>
+            </div>
+            <div>
+              <div>1to18</div>
+              <div>EVEN</div>
+              <div>RED</div>
+              <div>BLACK</div>
+              <div>ODD</div>
+              <div>19to36</div>
+            </div>
+          </div>
+          <div id="roulette-table-1-36">
+            {tableLayout.map((row, rowIndex) => (
+              <section key={rowIndex}>
+                {row.map((number) => (
+                  <div key={number}>{number}</div>
+                ))}
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   }
-  useEffect(() => {
-    const countdown = setInterval(() => {
-      setTimer((prev) => {
-        if (prev === 1 && !mustSpin) {
-          spinWheel();
-          return 0; // Keep timer at 0 while spinning
-        }
-        return prev > 0 ? prev - 1 : 0;
-      });
-    }, 1000);
+  // useEffect(() => {
+  //   const countdown = setInterval(() => {
+  //     setTimer((prev) => {
+  //       if (prev === 1 && !mustSpin) {
+  //         spinWheel();
+  //         return 0; // Keep timer at 0 while spinning
+  //       }
+  //       return prev > 0 ? prev - 1 : 0;
+  //     });
+  //   }, 1000);
 
-    return () => clearInterval(countdown);
-  }, [mustSpin]);
+  //   return () => clearInterval(countdown);
+  // }, [mustSpin]);
 
   const spinWheel = () => {
-    const randomNum = Math.floor(Math.random() * rouletteData.length);
-    console.log("numeric index on wheel " + randomNum);
-    setPrizeNumber(randomNum);
+    const indexOnWheel = Math.floor(Math.random() * rouletteData.length);
+    console.log("numeric index on wheel " + indexOnWheel);
+    setPrizeNumber(indexOnWheel);
 
     setMustSpin(true);
-    console.log(rouletteData[randomNum].option);
+    const actualPrizeNumber = rouletteData[indexOnWheel].option;
+
     setTimeout(() => {
       setMustSpin(false);
 
