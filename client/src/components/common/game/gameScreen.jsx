@@ -89,7 +89,7 @@ function renderGameLayout(cards) {
     </GameSection>
   );
 
-  // Stock dealt Pile this makes it so when you move another top card into this gamesection it shows the top one.
+  // Stock dealtrouletteTableNumbers Pile this makes it so when you move another top card into this gamesection it shows the top one.
   const stockDealt = cards.filter((card) => card.location === "stockDealt");
   const stockDealtTopCard =
     stockDealt.length > 0 ? stockDealt[stockDealt.length - 1].component : null;
@@ -167,9 +167,9 @@ function renderGameLayout(cards) {
 export function RouletteGameScreen() {
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
-  const [timer, setTimer] = useState(10);
-  const spinTime = 15000;
-  
+  const [timer, setTimer] = useState(20);
+  const spinTime = 20000;
+
   function RouletteTable() {
     return <div className="roulette-table"></div>;
   }
@@ -188,13 +188,16 @@ export function RouletteGameScreen() {
   }, [mustSpin]);
 
   const spinWheel = () => {
-    const newPrizeNumber = Math.floor(Math.random() * rouletteData.length);
-    setPrizeNumber(newPrizeNumber);
-    setMustSpin(true);
+    const randomNum = Math.floor(Math.random() * rouletteData.length);
+    console.log("numeric index on wheel " + randomNum);
+    setPrizeNumber(randomNum);
 
+    setMustSpin(true);
+    console.log(rouletteData[randomNum].option);
     setTimeout(() => {
       setMustSpin(false);
-      setTimer(5);
+
+      setTimer(2);
     }, spinTime);
   };
 

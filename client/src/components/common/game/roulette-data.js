@@ -1,11 +1,5 @@
- const rouletteData = [
-  {
-    option: "0",
-    style: {
-      backgroundColor: "green",
-      textColor: "white",
-    },
-  },
+ const rouletteData = 
+ [{option: "0",style: {backgroundColor: "green",textColor: "white" },},
   { option: "28", style: { backgroundColor: "black", textColor: "white" } },
   { option: "9", style: { backgroundColor: "red", textColor: "white" } },
   { option: "26", style: { backgroundColor: "black", textColor: "white" } },
@@ -47,7 +41,6 @@
 
 const rouletteTableNumbers = [
   { number: "0", color: "green" },
-  { number: "00", color: "green" },
   { number: 1, color: "red" }, { number: 2, color: "black" },
   { number: 3, color: "red" }, { number: 4, color: "black" },
   { number: 5, color: "red" }, { number: 6, color: "black" },
