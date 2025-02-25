@@ -11,7 +11,6 @@ export default function MainPage() {
   useEffect(()=>{
     (async() => {
       const data = await fetchInfo('/api/games/');
-      console.log(data);
       setGames(data.games);
     })();
   }, []);
