@@ -56,3 +56,22 @@
 - Danny and Adam got the dragging multiple cards in solitaire to work
 - Rida fixed issues with user account confirmation
 - Noah updated the user table to contain profile picture and losses
+
+## 2/25/2025, 10:56am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny  
+
+<ins>Work done</ins>
+- 
+- We demoes our code
+- Adam and Danny changed the card images
+- We implemented using our db to load our games, integrating it into our UI
+- Mitchell fixed some bugs with blackjack
+- Rida did research for implementing poker
+- Danny started working on implementing a roulette library and got a working example for it
