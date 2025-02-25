@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 import mongoose from 'mongoose';
 import server from '../app.js';
-// import setup from '../websocket/server.js'
+import setup from '../websocket/websocket-server.js'
 const dbUrl = process.env.ATLAS_URI;
 const PORT = process.env.PORT || 3000;
 
@@ -13,7 +13,7 @@ function start(){
 async function startMongoose(){
   try {
     if (dbUrl){
-      // setup(server)
+      setup(server)
       await mongoose.connect(dbUrl, 
         //the dbname is required!
           {dbName: 'Aces'}
