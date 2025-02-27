@@ -5,6 +5,7 @@ import Leaderboard from "./Leaderboard";
 import { useEffect, useState } from 'react';
 import fetchInfo from './utils/request_utils';
 
+
 export default function MainPage() {
   const [games, setGames] = useState([]);
 

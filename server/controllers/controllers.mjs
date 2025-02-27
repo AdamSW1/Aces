@@ -110,7 +110,7 @@ async function getScores(req, res, next) {
 }
 
 async function login(req, res, next) {
-  const {token} = req.body;
+  const {token, balance, losses} = req.body;
   if (!token) {
     return res.sendStatus(400);
   }
@@ -130,7 +130,9 @@ async function login(req, res, next) {
       {
         $setOnInsert: { name: name },
         email: email,
-        pfp: picture
+        pfp: picture,
+        balance: balance,
+        losses: losses
       },
       { upsert: true, returnDocument: 'after' }
     );

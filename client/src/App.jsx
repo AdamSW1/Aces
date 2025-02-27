@@ -1,4 +1,5 @@
 import { createBrowserRouter , RouterProvider } from 'react-router-dom';
+import { AuthProvider } from './hooks/useAuth.jsx';
 import { RootLayout } from './components/RootLayout';
 import './App.css'
 import SolitaireGameScreen from './components/common/game/gameScreen.jsx';
@@ -62,7 +63,11 @@ function App() {
     }
   ]);
 
-  return <RouterProvider router={router} />;
+  return (
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 }
 
 export default App
