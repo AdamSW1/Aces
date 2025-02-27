@@ -1,7 +1,7 @@
 import '../../styles/header.css';
 import Login from './Login';
 import { Link } from "react-router-dom";
-import { useEffect, useState, useContext } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import fetchInfo from '../utils/request_utils';
 
