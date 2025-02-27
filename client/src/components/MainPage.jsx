@@ -5,13 +5,13 @@ import Leaderboard from "./Leaderboard";
 import { useEffect, useState } from 'react';
 import fetchInfo from './utils/request_utils';
 
+
 export default function MainPage() {
   const [games, setGames] = useState([]);
 
   useEffect(()=>{
     (async() => {
       const data = await fetchInfo('/api/games/');
-      console.log(data);
       setGames(data.games);
     })();
   }, []);
