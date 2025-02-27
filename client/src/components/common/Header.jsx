@@ -11,8 +11,7 @@ export default function Header(){
   useEffect(()=>{
       (async() => {
         const data = await fetchInfo(`/api/users/${username}`);
-        console.log(data.userData[0]);
-        // setBalance(data.games);
+        setBalance(data.userData[0].balance);
       })();
     }, []);
   return(
