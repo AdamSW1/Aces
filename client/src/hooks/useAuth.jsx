@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }) => {
       try {
          const res = await fetch("/api/auth", {
            method: "POST",
-           body: JSON.stringify({ token: googleData.credential }),
+           body: JSON.stringify({ token: googleData.credential, balance, losses }),
            headers: { "Content-Type": "application/json" }
          });
          
