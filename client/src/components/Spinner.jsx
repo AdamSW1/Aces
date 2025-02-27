@@ -4,13 +4,13 @@ import styled from 'styled-components';
 
 import Wheel from './Wheel'
 
-import AceDiamond from '../../public/assets/card/AceDiamond.svg';
-import AceClub from '../../public/assets/card/AceClub.svg';
-import AceHeart from '../../public/assets/card/AceHeart.svg';
-import AceSpade from '../../public/assets/card/AceSpade.svg';
+import num7 from '../../public/assets/slots/num7.jpg'
+import banana from '../../public/assets/slots/banana.jpg'
+import monkey from '../../public/assets/slots/monkey.avif'
 
 
-const images = [AceDiamond, AceClub, AceHeart, AceSpade];
+
+const images = [num7, banana, monkey];
 
 const WheelsContainer = styled.div`
   display: flex;

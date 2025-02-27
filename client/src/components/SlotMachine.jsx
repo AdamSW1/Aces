@@ -69,33 +69,36 @@ const SlotMachine = () => {
   };
 
   const handleResult = (wheels) => {
-    const images = wheels.splice(2,3).map((wheel) => wheel.split('/').pop());
-    const result = uniq(images);
+    const row1 = wheels.splice(3,3).map((wheel) => wheel.split('/').pop());
+    const row2 = wheels.splice(0,3).map((wheel) => wheel.split('/').pop());
 
-    if (result.length === 3) {
-      setWinner(false);
-      setLose(true);
-      setPrize(0);
-      return;
-    }
+    console.log(row1);
+    console.log(row2);
 
-    if (result.length === 1) {
+    const result1 = uniq(row1);
+    const result2 = uniq(row2);
+    let tempPrize = 0
+
+    if (result1.length === 1 || result2.length === 1) {
+      console.log("1")
+
       setWinner(true);
       setLose(false);
-      setPrize(MAX_PRIZE);
-      return;
+      tempPrize += MAX_PRIZE;
     }
 
-    if (images[0] === images[1] || images[1] === images[2]) {
+    if (row1[0] === row1[1] || row1[1] === row1[2] || row2[0] === row2[1] || row2[1] === row2[2] || row1[0] === row2[0] || row1[1] === row2[1] || row1[2] === row2[2]) {
+      console.log("consec")
+
       setWinner(true);
       setLose(false);
-      setPrize(CONSEC_PRIZE);
-      return;
+      tempPrize += CONSEC_PRIZE;
     }
 
     setWinner(true);
     setLose(false);
-    setPrize(NON_CONSEC_PRIZE);
+    tempPrize += NON_CONSEC_PRIZE;
+    setPrize(tempPrize);
   };
 
   return (
@@ -118,4 +121,7 @@ const SlotMachine = () => {
   );
 };
 
+
+//Source code: https://github.com/chgasparoto/react-slot-machine
+          
 export default SlotMachine;
