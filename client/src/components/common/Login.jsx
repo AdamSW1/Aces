@@ -21,7 +21,7 @@ export default function Login() {
         <>
           <img src={picture}/>
           <button onClick={logout}>Logout</button>
-          <button onClick={() => navigate("/lootbox")}>Profile</button>
+          <button onClick={() => navigate("/profile")}>Profile</button>
         </>
          }
     </div>
