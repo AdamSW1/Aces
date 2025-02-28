@@ -69,9 +69,27 @@
 
 <ins>Work done</ins>
 - 
-- We demoes our code
+- We demoed our code
 - Adam and Danny changed the card images
 - We implemented using our db to load our games, integrating it into our UI
 - Mitchell fixed some bugs with blackjack
 - Rida did research for implementing poker
 - Danny started working on implementing a roulette library and got a working example for it
+
+## 2/28/2025, 10:35am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Danny formatted the roulette table, added backend functions for selecting a number to bet on
+- Rida did the layout for poker and is working on getting it working
+- Mitchell is trying his bet to get the betting working. But he has a lot of refactoring to do to make it work
+- Adam is working on websockets and creating lobbies for chats for different games
+- Noah implemented more features in the slot machine such as adding confetti multiple columns and many images
