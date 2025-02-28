@@ -124,7 +124,7 @@ const SlotMachine = () => {
       setPrize(tempPrize);
       return
     }else if (maxWin.length > 0){
-      tempPrize += 200;
+      tempPrize += 500;
       setMaxWin(true);
       setPrize(tempPrize);
       return

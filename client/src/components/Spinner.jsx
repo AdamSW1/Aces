@@ -2,14 +2,14 @@ import {useEffect, useState} from 'react';
 import PropTypes from 'prop-types';
 import '../styles/spinner.css';
 import Wheel from './Wheel';
-import num7 from '../../public/assets/slots/num7.jpg';
-import banana from '../../public/assets/slots/banana.jpg';
-import monkey from '../../public/assets/slots/monkey.avif';
-import pineapple from '../../public/assets/slots/pineapple.png';
-import coconut from '../../public/assets/slots/coconut.jpg';
-import bird from '../../public/assets/slots/bird.jpg';
+import num7 from '../assets/slots/num7.jpg';
+import banana from '../assets/slots/banana.jpg';
+import monkey from '../assets/slots/monkey.avif';
+import pineapple from '../assets/slots/pineapple.png';
+import coconut from '../assets/slots/coconut.jpg';
+import bird from '../assets/slots/bird.jpg';
 
-const images = [num7, banana, monkey, monkey, monkey, monkey];
+const images = [num7, banana, monkey, pineapple, coconut, bird];
 
 const Spinner = ({ spin, onStop }) => {
   const [wheels, setWheels] = useState([[],[]]);
