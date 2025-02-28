@@ -1,6 +1,7 @@
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { useState, useEffect } from "react";
+import "../styles/Poker.css";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
@@ -8,22 +9,40 @@ export default function Poker() {
   const [playerCards, setPlayerCards] = useState([]);
 
   useEffect(() => {
-    const freshDeck = new Shuffle.shuffle
+    const freshDeck = Shuffle.shuffle();
     setDeck(freshDeck);
-    
-    const initialPlayerCards = deck.draw(2);
-    setPlayerCards(initialPlayerCards);
   }, []);
 
+  function startGame() {
+    if (!deck) return;
+
+    setPlayerCards(deck.draw(2));
+    // setDealerCards(deck.draw(2));
+  }
   return (
-    <>
-      {playerCards.map((card, index) => (
-        <GameCard
-          text={`${card.description}${card.suit}`}
-          key={`${card.description}-${card.suit}`}
-          visible={index !== 0}
-        />
-      ))}
-    </>
+    <div className="poker-table">
+      <div className="hands">
+        <div className="dealer-hand">
+          {dealerCards.map((card) => (
+            <GameCard
+              text={`${card.description}${card.suit}`}
+              key={`${card.description}-${card.suit}`}
+            />
+          ))}
+        </div>
+  
+        <div className="player-hand">
+          {playerCards.map((card) => (
+            <GameCard
+              text={`${card.description}${card.suit}`}
+              key={`${card.description}-${card.suit}`}
+            />
+          ))}
+        </div>
+      </div>
+  
+      <button className="poker-button" onClick={startGame}>Start Game</button>
+    </div>
   );
+  
 }
