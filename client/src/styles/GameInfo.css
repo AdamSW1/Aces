@@ -1,0 +1,39 @@
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  font-family: "Arial", sans-serif;
+}
+
+.tooltip .icon {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  background-color: var(--highlight-colour-text);
+  color: var(--bg-colour-standard);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+}
+
+#rules{
+  position: absolute;
+  top: 0%;
+  right: 0%;
+  z-index: 20;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-colour-standard);
+  opacity: 0.8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+#close-rules{
+  cursor: pointer;
+  position: absolute;
+  top: 5%;
+  right: 5%;
+}
