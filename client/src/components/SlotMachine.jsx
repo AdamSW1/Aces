@@ -32,8 +32,6 @@ const Loser = styled.div`
 
 const MAX_PRIZE = 100;
 const CONSEC_PRIZE = 20;
-const NON_CONSEC_PRIZE = 10;
-
 const SlotMachine = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [winner, setWinner] = useState(false);
@@ -41,18 +39,10 @@ const SlotMachine = () => {
   const [prize, setPrize] = useState(0);
 
   useEffect(() => {
-    const startTimeout = setTimeout(() => {
-      handleStart();
-    }, 5000);
-
-    return () => clearTimeout(startTimeout);
-  }, []);
-
-  useEffect(() => {
     if (isRunning) {
       const stopTimeout = setTimeout(() => {
         handleStop();
-      }, 10000);
+      }, 6000);
       return () => clearTimeout(stopTimeout);
     }
   }, [isRunning]);
@@ -69,35 +59,41 @@ const SlotMachine = () => {
   };
 
   const handleResult = (wheels) => {
-    const row1 = wheels.splice(3,3).map((wheel) => wheel.split('/').pop());
+    const row1 = wheels.splice(0,3).map((wheel) => wheel.split('/').pop());
     const row2 = wheels.splice(0,3).map((wheel) => wheel.split('/').pop());
-
-    console.log(row1);
-    console.log(row2);
-
+    const rows = [row1, row2];
     const result1 = uniq(row1);
     const result2 = uniq(row2);
-    let tempPrize = 0
+    const results = [result1, result2];
+    let tempPrize = 0;
 
-    if (result1.length === 1 || result2.length === 1) {
-      console.log("1")
-
-      setWinner(true);
-      setLose(false);
-      tempPrize += MAX_PRIZE;
+    for (let i = 0;i < results.length;i++){
+      if (results[i].length === 1){
+        tempPrize += MAX_PRIZE;
+      }
+      if (rows[i][0]===rows[i][1]){
+        tempPrize += CONSEC_PRIZE;
+      }
+      if (rows[i][1]===rows[i][2]){
+        tempPrize += CONSEC_PRIZE;
+      } 
+      
     }
-
-    if (row1[0] === row1[1] || row1[1] === row1[2] || row2[0] === row2[1] || row2[1] === row2[2] || row1[0] === row2[0] || row1[1] === row2[1] || row1[2] === row2[2]) {
-      console.log("consec")
-
-      setWinner(true);
-      setLose(false);
+    if (rows[0][0]===rows[1][0]){
+      tempPrize += CONSEC_PRIZE;
+    }   
+    if (rows[0][1]===rows[1][1]){
+      tempPrize += CONSEC_PRIZE;
+    }
+    if (rows[0][2]===rows[1][2]){
       tempPrize += CONSEC_PRIZE;
     }
 
-    setWinner(true);
-    setLose(false);
-    tempPrize += NON_CONSEC_PRIZE;
+    if (tempPrize > 0) {
+      setWinner(true);
+    }else{
+      setLose(true);
+    }
     setPrize(tempPrize);
   };
 
