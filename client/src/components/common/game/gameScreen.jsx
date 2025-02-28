@@ -5,11 +5,7 @@ import { Wheel } from "react-custom-roulette";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
 import "./gameScreen.css";
-import {
-  rouletteData,
-  rouletteTableNumbers,
-  tableLayout,
-} from "./roulette-data";
+import { rouletteData, tableLayout } from "./roulette-data";
 
 function createInitialLayout(deck) {
   const cards = [];
@@ -173,38 +169,33 @@ export function RouletteGameScreen() {
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [timer, setTimer] = useState(100);
   const spinTime = 20000;
-
   function RouletteTable() {
     return (
-      <div id="roulette-table-cont">
-        <div id ="">0</div>
-        <div id="roulette-table-1-36-cont">
-     
-          <div id="roulette-table-1-36">
-            {tableLayout.map((row, rowIndex) => (
-              <section key={rowIndex}>
-                {row.map((number) => (
-                  <div key={number}>{number}</div>
-                ))}
-              </section>
-            ))}
-          </div>
-        </div>
-        <div id="roulette-table-bottom">
-            <div id ="roulette-table-bottom-r1">
-              <div> 1rst 12 </div>
-              <div> 2nd 12 </div>
-              <div> 3rd 12 </div>
+      <div>
+        <div id="roulette-cont">
+          <div id="roulette-table-cont">
+            <div id="roulette-table-1-36">
+              {tableLayout.map((row) =>
+                row.map((number) => <div key={number}>{number}</div>)
+              )}
             </div>
-            <div>
-              <div>1to18</div>
+          </div>
+          <div id="roulette-table-bottom-cont">
+            <div className="roulette-table-bottom-row">
+              <div>1st 12</div>
+              <div>2nd 12</div>
+              <div>3rd 12</div>
+            </div>
+            <div className ="roulette-table-bottom-row">
+              <div>1 to 18</div>
               <div>EVEN</div>
               <div>RED</div>
               <div>BLACK</div>
               <div>ODD</div>
-              <div>19to36</div>
+              <div>19 to 36</div>
             </div>
           </div>
+        </div>
       </div>
     );
   }
@@ -238,7 +229,7 @@ export function RouletteGameScreen() {
   };
 
   return (
-    <div id="roulette-container">
+    <div id="roulette-cont">
       <h1>Ace&apos;s Casino Roulette</h1>
       <p>Next spin in: {timer} seconds</p>
       <Wheel

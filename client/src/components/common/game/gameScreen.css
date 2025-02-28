@@ -52,59 +52,120 @@
 
 
 
-#roulette-container{
+#roulette-cont{
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
 }
 
-#roulette-table-cont{
-  transform: rotate(-90deg);
-  transform-origin: center;
-
-}
-
-#roulette-table-1-36-cont{
-  flex-direction: row;
+#roulette-cont {
   display: flex;
-}
-
-#roulette-table-1-36 {
-  display: flex;
-  flex-direction: row; /* Ensure the 1-36 numbers are in rows */
-  flex-wrap: wrap; /* Allow wrapping if needed */
-   
-}
-
-#roulette-table-bottom {
-  display: flex;
-  
-  justify-content: space-around;
   flex-direction: column;
   align-items: center;
-  transform: rotate(90deg);
+  width: 100%;
+  position: relative; /* Ensure positioning is relative to the container */
 }
-#roulette-table-bottom div {
-  flex-direction: row;
+
+/* Main container for the roulette table */
+#roulette-cont {
   display: flex;
-  border: 1px solid rgb(250, 250, 250);
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  background-color: #222;
+  border-radius: 15px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
 }
-#roulette-table-bottom-r1{
+
+/* Container for the numbers 1-36 */
+#roulette-table-cont {
   display: flex;
-  justify-content: space-evenly;
+  flex-direction: column;
+  align-items: center;
 }
-#zero{
-border: 1px solid white;
+
+/* Layout for the 1-36 numbers */
+#roulette-table-1-36 {
+  display: grid;
+  grid-template-rows:repeat(3,1fr); 
+  grid-template-columns: repeat(13, 1fr);
+  width: 100%;
+  max-width: 800px;
 }
+
 
 #roulette-table-1-36 div {
   display: flex;
-  flex-direction: column;
-  border: 1px solid rgb(250, 250, 250); /* Add borders around each cell */
-  margin: 2px; /* Optional: Add space between items */
-  padding: 10px; /* Optional: Add padding to make items more visible */
+  justify-content: center;
   align-items: center;
+
+  border-radius: 10%;
+  background-color: #2a2a2a;
+  color: white;
+  font-size: 2.2vw;
+  border: 2px solid #555;
+  transition: background-color 0.3s;
+}
+
+#roulette-table-1-36 div:hover {
+  background-color: #ff7f00;
+}
+
+
+/* Styling the first row inside the bottom section (1st, 2nd, 3rd 12) */
+.roulette-table-bottom-row {
+  display: flex;
+  width: 100%;
+  max-width: 800px;
+}
+.roulette-table-bottom-row div {
+  flex:1;
+}
+
+.roulette-table-bottom-row div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #555;
+  background-color: #333;
+  color: white;
+  font-size: 1em;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+.roulette-table-bottom-row div:hover {
+  background-color: #ff7f00;
+}
+
+/* Styling the second row (1 to 18, EVEN, RED, etc.) */
+#roulette-table-bottom-cont > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+}
+
+#roulette-table-bottom-cont > div div {
+  width: 10vw;  /* Adjust width using viewport width */
+  height: 5vh;
+  border: 2px solid #555;
+  background-color: #333;
+  color: white;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
+}
+
+#roulette-table-bottom-cont > div div:hover {
+  background-color: #ff7f00;
 }
 
 
