@@ -3,6 +3,7 @@ import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/ad
 import GameCard from "./card";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
+import GameInfo from '../GameInfo'
 import "./gameScreen.css";
 
 function createInitialLayout(deck) {
@@ -312,6 +313,7 @@ export default function SolitaireGameScreen() {
   return (
     <div id="game-page">
       <div id="game-header">
+      <GameInfo rules="Hello"/>
       <h2 id="move-counter">Moves: {moves}</h2>
       <h2 id="score-counter">Score: {score}</h2>
       </div>
