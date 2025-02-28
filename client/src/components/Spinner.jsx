@@ -1,28 +1,12 @@
 import {useEffect, useState} from 'react'
 import PropTypes from 'prop-types'
-import styled from 'styled-components';
-
+import '../styles/spinner.css'
 import Wheel from './Wheel'
-
 import num7 from '../../public/assets/slots/num7.jpg'
 import banana from '../../public/assets/slots/banana.jpg'
 import monkey from '../../public/assets/slots/monkey.avif'
 
-
-
 const images = [num7, banana, monkey];
-
-const WheelsContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-`;
-
-const Row = styled.div`
-  display: flex;
-  gap: 10px;
-`;
 
 const Spinner = ({ spin, onStop }) => {
   const [wheels, setWheels] = useState([[],[]]);
@@ -30,7 +14,7 @@ const Spinner = ({ spin, onStop }) => {
   useEffect(() => {
     setWheels(generateWheels());
   }, []);
-
+ 
   useEffect(() => {
     let interval;
 
@@ -52,15 +36,15 @@ const Spinner = ({ spin, onStop }) => {
   const randomImage = () => images[Math.floor(Math.random() * images.length)];
 
   return (
-    <WheelsContainer>
+    <div className='wheels-container'>
       {wheels.map((row, rowIndex) => (
-        <Row key={rowIndex}>
+        <div className='row' key={rowIndex}>
           {row.map((wheel, id) => (
             <Wheel key={`${rowIndex}_${id}`} image={wheel} />
           ))}
-        </Row>
+        </div>
       ))}
-    </WheelsContainer>
+    </div>
   );
 };
 
