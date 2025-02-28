@@ -61,13 +61,11 @@ function isNotSameColor(sourceCardSuit, destinationCardSuit) {
   const redSuits = new Set(["Heart", "Diamond"]);
   const blackSuits = new Set(["Spade", "Club"]);
 
-  console.log(`Comparing ${sourceCardSuit} with ${destinationCardSuit}`);
 
   const result =
     (redSuits.has(sourceCardSuit) && blackSuits.has(destinationCardSuit)) ||
     (blackSuits.has(sourceCardSuit) && redSuits.has(destinationCardSuit));
 
-  console.log(`Result: ${result}`);
   return result;
 }
 
@@ -141,13 +139,13 @@ export default function GameSection({ children, location }) {
 
         // In the case of the foundation 'children' is only one object, not an array
         if (Array.isArray(children)){
-          childCard = children[children.length - 1]
+          childCard = children[children.length - 1];
         }
         // if the child card isnt a backing joker, assign it to childCard
         else if(children && children.props.text !== '2J'){
-            childCard = children
+            childCard = children;
         }
-        else childCard = null
+        else childCard = null;
 
         if (
           !canMove(

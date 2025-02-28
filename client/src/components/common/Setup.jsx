@@ -11,7 +11,7 @@ export default function Setup() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Submitting:", {email, name, age});
+    // console.log("Submitting:", {email, name, age});
     const res = await fetch("/api/user/update", {
       method: "PUT",
       body: JSON.stringify({ email, name, age }),

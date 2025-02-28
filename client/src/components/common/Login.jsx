@@ -10,7 +10,7 @@ export default function Login() {
 
   const handleError = error => {
     console.error(error);
-  }
+  };
 
   return (
     <div className='login'>
@@ -25,5 +25,5 @@ export default function Login() {
         </>
          }
     </div>
-  )
+  );
 }

@@ -63,7 +63,7 @@ export default [
       'jsx-quotes': ['error', 'prefer-double'],
       'space-infix-ops': 'error',
       'space-unary-ops': 'error',
-      'semi': 'error',
+      'semi': ['error', 'always'],
       'semi-spacing': 'error'
     }
   },
