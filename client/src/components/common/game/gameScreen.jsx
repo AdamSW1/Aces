@@ -181,7 +181,7 @@ export default function SolitaireGameScreen() {
         
         // increment move counter when a card is dropped
         if (sourceLocation !== destinationLocation) {
-          setMoves(moves + 1)
+          setMoves(moves + 1);
         }
 
         //score goes up by 5 when a card is added to the foundation
@@ -190,7 +190,7 @@ export default function SolitaireGameScreen() {
         }
         // score goes down by 5 when a card is removed from the foundation
         else if(sourceLocation.startsWith("foundation")){
-          setScore(score -5)
+          setScore(score -5);
         }
 
         // For stock cards, handle normally
