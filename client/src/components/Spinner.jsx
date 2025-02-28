@@ -9,7 +9,7 @@ import pineapple from '../../public/assets/slots/pineapple.png';
 import coconut from '../../public/assets/slots/coconut.jpg';
 import bird from '../../public/assets/slots/bird.jpg';
 
-const images = [num7, banana, monkey, pineapple, coconut, bird];
+const images = [num7, banana, monkey, monkey, monkey, monkey];
 
 const Spinner = ({ spin, onStop }) => {
   const [wheels, setWheels] = useState([[],[]]);

@@ -6,9 +6,20 @@ import '../styles/slotMachine.css'
 import Spinner from './Spinner';
 
 const shootConfetti = () => {
-  var duration = 15 * 1000;
+  var duration = 5 * 1000;
   var animationEnd = Date.now() + duration;
   var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+  var scalar = 2;
+  var monkey = confetti.shapeFromText({ text: '🐵', scalar });
+  var defaultsWithEmoji = {
+    spread: 360,
+    ticks: 60,
+    gravity: 0,
+    decay: 0.96,
+    startVelocity: 20,
+    shapes: [monkey],
+    scalar,
+  };
 
   function randomInRange(min, max) {
     return Math.random() * (max - min) + min;
@@ -22,27 +33,13 @@ const shootConfetti = () => {
     }
 
     var particleCount = 50 * (timeLeft / duration);
-    // since particles fall down, start a bit higher than random
-    confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+    confetti({ ...defaultsWithEmoji, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
     confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
   }, 250);
 
-  var scalar = 2;
-  var unicorn = confetti.shapeFromText({ text: '🦄', scalar });
-
-  var defaultsWithEmoji = {
-    spread: 360,
-    ticks: 60,
-    gravity: 0,
-    decay: 0.96,
-    startVelocity: 20,
-    shapes: [unicorn],
-    scalar,
-  };
-
   function shoot() {
     confetti({
-      ...defaultsWithEmoji,
+      ...defaults,
       particleCount: 30,
     });
 
@@ -56,7 +53,7 @@ const shootConfetti = () => {
       ...defaultsWithEmoji,
       particleCount: 15,
       scalar: scalar / 2,
-      shapes: ['circle'],
+      shapes: [monkey],
     });
   }
 
