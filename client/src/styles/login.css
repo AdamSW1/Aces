@@ -13,7 +13,7 @@
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid gold;
+  border: 2px solid var(--highlight-colour-text);
 }
 
 .login button {
