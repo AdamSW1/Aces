@@ -177,10 +177,21 @@ export function RouletteGameScreen() {
   function RouletteTable() {
     return (
       <div id="roulette-table-cont">
-        <div>0</div>
+        <div id ="">0</div>
         <div id="roulette-table-1-36-cont">
-          <div id="roulette-table-bottom">
-            <div>
+     
+          <div id="roulette-table-1-36">
+            {tableLayout.map((row, rowIndex) => (
+              <section key={rowIndex}>
+                {row.map((number) => (
+                  <div key={number}>{number}</div>
+                ))}
+              </section>
+            ))}
+          </div>
+        </div>
+        <div id="roulette-table-bottom">
+            <div id ="roulette-table-bottom-r1">
               <div> 1rst 12 </div>
               <div> 2nd 12 </div>
               <div> 3rd 12 </div>
@@ -194,16 +205,6 @@ export function RouletteGameScreen() {
               <div>19to36</div>
             </div>
           </div>
-          <div id="roulette-table-1-36">
-            {tableLayout.map((row, rowIndex) => (
-              <section key={rowIndex}>
-                {row.map((number) => (
-                  <div key={number}>{number}</div>
-                ))}
-              </section>
-            ))}
-          </div>
-        </div>
       </div>
     );
   }

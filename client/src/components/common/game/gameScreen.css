@@ -55,13 +55,14 @@
 #roulette-container{
   display: flex;
   flex-direction: column;
-  align-items: center
-  
+  align-items: center;
+  width: 100%;
 }
 
 #roulette-table-cont{
   transform: rotate(-90deg);
   transform-origin: center;
+
 }
 
 #roulette-table-1-36-cont{
@@ -71,7 +72,9 @@
 
 #roulette-table-1-36 {
   display: flex;
-  flex-direction: row; 
+  flex-direction: row; /* Ensure the 1-36 numbers are in rows */
+  flex-wrap: wrap; /* Allow wrapping if needed */
+   
 }
 
 #roulette-table-bottom {
@@ -85,12 +88,23 @@
 #roulette-table-bottom div {
   flex-direction: row;
   display: flex;
+  border: 1px solid rgb(250, 250, 250);
+}
+#roulette-table-bottom-r1{
+  display: flex;
+  justify-content: space-evenly;
+}
+#zero{
+border: 1px solid white;
 }
 
-
-#roulette-table-1-36 section {
+#roulette-table-1-36 div {
   display: flex;
-  flex-direction: column; 
+  flex-direction: column;
+  border: 1px solid rgb(250, 250, 250); /* Add borders around each cell */
+  margin: 2px; /* Optional: Add space between items */
+  padding: 10px; /* Optional: Add padding to make items more visible */
+  align-items: center;
 }
 
 
