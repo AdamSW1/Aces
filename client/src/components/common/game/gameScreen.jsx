@@ -168,63 +168,42 @@ export function RouletteGameScreen() {
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [timer, setTimer] = useState(100);
+  const [selected, setSelected] = useState([]);
   const spinTime = 20000;
-  function RouletteTable() {
-    return (
-      <div>
-        <div id="roulette-cont">
-          <div id="roulette-table-cont">
-            <div id="roulette-table-1-36">
-              {tableLayout.map((row) =>
-                row.map((number) => <div key={number}>{number}</div>)
-              )}
-            </div>
-          </div>
-          <div id="roulette-table-bottom-cont">
-            <div className="roulette-table-bottom-row">
-              <div>1st 12</div>
-              <div>2nd 12</div>
-              <div>3rd 12</div>
-            </div>
-            <div className ="roulette-table-bottom-row">
-              <div>1 to 18</div>
-              <div>EVEN</div>
-              <div>RED</div>
-              <div>BLACK</div>
-              <div>ODD</div>
-              <div>19 to 36</div>
-            </div>
-          </div>
-        </div>
-      </div>
+
+  useEffect(() => {
+    console.log(selected);
+  }, [selected]);
+
+  const handleClassNameLog = (event) => {
+    console.log("Clicked element class names:", event.target.className);
+  };
+  const handleNumberSelect = (number) => {
+    setSelected((prevSelected) =>
+      prevSelected.includes(number)
+        ? prevSelected.filter((num) => num !== number)
+        : [...prevSelected, number]
     );
-  }
-  // useEffect(() => {
-  //   const countdown = setInterval(() => {
-  //     setTimer((prev) => {
-  //       if (prev === 1 && !mustSpin) {
-  //         spinWheel();
-  //         return 0; // Keep timer at 0 while spinning
-  //       }
-  //       return prev > 0 ? prev - 1 : 0;
-  //     });
-  //   }, 1000);
+  };
 
-  //   return () => clearInterval(countdown);
-  // }, [mustSpin]);
+  // Handle category selection ( 1st 12, RED, ect.)
+  const handleCategorySelect = (category) => {
+    setSelected((prevSelected) =>
+      prevSelected.includes(category)
+        ? prevSelected.filter((cat) => cat !== category)
+        : [...prevSelected, category]
+    );
+  };
 
+  // Function to simulate the wheel spin
   const spinWheel = () => {
-    const indexOnWheel = Math.floor(Math.random() * rouletteData.length);
-    console.log("numeric index on wheel " + indexOnWheel);
+    const indexOnWheel = Math.floor(Math.random() * 36); // Choose a random index (1-36)
     setPrizeNumber(indexOnWheel);
-
     setMustSpin(true);
-    const actualPrizeNumber = rouletteData[indexOnWheel].option;
 
     setTimeout(() => {
       setMustSpin(false);
-
-      setTimer(2);
+      setTimer(2); // Reset timer after spin
     }, spinTime);
   };
 
@@ -239,9 +218,101 @@ export function RouletteGameScreen() {
         onStopSpinning={() => setMustSpin(false)}
         textColors="green"
       />
-      <RouletteTable />
+      <RouletteTable
+        selected={selected}
+        onNumberSelect={handleNumberSelect}
+        onCategorySelect={handleCategorySelect}
+      />
     </div>
   );
+
+  function RouletteTable({ selected, onNumberSelect, onCategorySelect }) {
+    return (
+      <div id="roulette-table-cont">
+        <div id="roulette-table-1-36">
+          {tableLayout.map((row) => (
+            <div key={row.join("-")} className="roulette-row">
+              {row.map((number) => (
+                <div
+                  key={number}
+                  className={`roulette-number ${
+                    selected.includes(number) ? "selected" : ""
+                  }`}
+                  onClick={(e) => {
+                    onNumberSelect(number);
+                    handleClassNameLog(e);
+                  }}
+                >
+                  {number}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div id="roulette-table-bottom-cont">
+          <div className="roulette-table-bottom-row">
+            <div
+              className={selected.includes("1st 12") ? "selected" : ""}
+              onClick={() => onCategorySelect("1st 12")}
+            >
+              1st 12
+            </div>
+            <div
+              className={selected.includes("2nd 12") ? "selected" : ""}
+              onClick={() => onCategorySelect("2nd 12")}
+            >
+              2nd 12
+            </div>
+            <div
+              className={selected.includes("3rd 12") ? "selected" : ""}
+              onClick={() => onCategorySelect("3rd 12")}
+            >
+              3rd 12
+            </div>
+          </div>
+          <div className="roulette-table-bottom-row">
+            <div
+              className={selected.includes("1 to 18") ? "selected" : ""}
+              onClick={() => onCategorySelect("1 to 18")}
+            >
+              1 to 18
+            </div>
+            <div
+              className={selected.includes("EVEN") ? "selected" : ""}
+              onClick={() => onCategorySelect("EVEN")}
+            >
+              EVEN
+            </div>
+            <div
+              className={selected.includes("RED") ? "selected" : ""}
+              onClick={() => onCategorySelect("RED")}
+            >
+              RED
+            </div>
+            <div
+              className={selected.includes("BLACK") ? "selected" : ""}
+              onClick={() => onCategorySelect("BLACK")}
+            >
+              BLACK
+            </div>
+            <div
+              className={selected.includes("ODD") ? "selected" : ""}
+              onClick={() => onCategorySelect("ODD")}
+            >
+              ODD
+            </div>
+            <div
+              className={selected.includes("19 to 36") ? "selected" : ""}
+              onClick={() => onCategorySelect("19 to 36")}
+            >
+              19 to 36
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 }
 
 export function SolitaireGameScreen() {
