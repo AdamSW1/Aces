@@ -3,9 +3,6 @@ import '../styles/slots.css';
 import SlotMachine from "./SlotMachine";
 import monkeyGif from '../assets/slots/giphy.gif';
 
-
-// import { useState, useEffect } from "react";
-
 export default function Slots(){
   return (
     <main>
