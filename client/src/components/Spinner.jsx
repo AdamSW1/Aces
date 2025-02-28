@@ -22,7 +22,7 @@ const Spinner = ({ spin, onStop }) => {
     let interval;
 
     if (spin) {
-      interval = setInterval(() => setWheels(generateWheels()), 50);
+      interval = setInterval(() => setWheels(generateWheels()), 100);
     } else {
       clearInterval(interval);
       onStop(wheels.flat());
