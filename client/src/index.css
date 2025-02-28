@@ -1,5 +1,5 @@
 :root {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -11,10 +11,17 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Colour variables */
+  --bg-colour-standard: #111;
+  --bg-colour-with-gradient: linear-gradient(90deg, #111 0%, #222 100%);
+  --highlight-colour-text: gold;
+  --text-shadow-colour: rgba(255, 215, 0, 0.6);
+  --box-shadow-colour: rgba(255, 215, 0, 0.4);
 }
 
 body {
   margin: 0;
-  background: radial-gradient(circle, #0F0F0F 40%, #121212 100%);
+  background: radial-gradient(circle, #0f0f0f 40%, #121212 100%);
   color: white;
 }
