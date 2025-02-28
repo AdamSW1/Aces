@@ -13,7 +13,7 @@ export default function Header(){
         const data = await fetchInfo(`/api/users/${username}`);
         setBalance(data.userData[0].balance);
       })();
-    }, []);
+    }, [username]);
   return(
     <header id="header">
       <Login/>
