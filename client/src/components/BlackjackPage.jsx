@@ -5,6 +5,9 @@ import { useState, useEffect } from "react";
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
+// import fetchInfo from "./utils/request_utils";
+// import { placeBet } from "./utils/betting_utils.mjs";
+// import { useAuth } from "../hooks/useAuth";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -17,6 +20,17 @@ export default function BlackjackPage() {
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
   const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
+  // const { email, balance, losses } = useAuth() ?? {};
+
+  // useEffect(()=>{
+  //   (async() => {
+  //     const data = await fetchInfo('/api/users/');
+  //     console.log(data);
+  //     console.log(balance);
+  //     placeBet(email, balance, losses, 1);
+  //   })();
+  // }, []);
+
 
   // Initializes the deck
   useEffect(() => {
