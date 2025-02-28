@@ -200,7 +200,6 @@ export function RouletteGameScreen() {
     const indexOnWheel = Math.floor(Math.random() * 36); // Choose a random index (1-36)
     setPrizeNumber(indexOnWheel);
     setMustSpin(true);
-    console.log(rouletteData[randomNum].option);
     setTimeout(() => {
       setMustSpin(false);
       setTimer(2); // Reset timer after spin
