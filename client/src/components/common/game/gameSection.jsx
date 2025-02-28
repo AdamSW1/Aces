@@ -61,13 +61,11 @@ function isNotSameColor(sourceCardSuit, destinationCardSuit) {
   const redSuits = new Set(["Heart", "Diamond"]);
   const blackSuits = new Set(["Spade", "Club"]);
 
-  console.log(`Comparing ${sourceCardSuit} with ${destinationCardSuit}`);
 
   const result =
     (redSuits.has(sourceCardSuit) && blackSuits.has(destinationCardSuit)) ||
     (blackSuits.has(sourceCardSuit) && redSuits.has(destinationCardSuit));
 
-  console.log(`Result: ${result}`);
   return result;
 }
 
