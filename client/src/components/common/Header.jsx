@@ -1,19 +1,11 @@
 import '../../styles/header.css';
 import Login from './Login';
 import { Link } from "react-router-dom";
-import { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
-import fetchInfo from '../utils/request_utils';
 
 export default function Header(){
-  const [balance, setBalance] = useState(0);
-  const { username } = useAuth();
-  useEffect(()=>{
-      (async() => {
-        const data = await fetchInfo(`/api/users/${username}`);
-        setBalance(data.userData[0].balance);
-      })();
-    }, [username]);
+  const { balance } = useAuth();
+
   return(
     <header id="header">
       <Login/>
