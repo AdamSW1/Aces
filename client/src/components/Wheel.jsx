@@ -1,17 +1,17 @@
-import styled from 'styled-components'
-import PropTypes from 'prop-types'
+import styled from 'styled-components';
+import PropTypes from 'prop-types';
 
 const Image = styled.img`
   width: 80px;
   height: 80px;
   border: 1px solid #eaeaea;
   padding: 10px;
-`
+`;
 
-const Wheel = ({ image }) => <Image src={image} alt={image} data-testid='wheel' />
+const Wheel = ({ image }) => <Image src={image} alt={image} data-testid='wheel' />;
 
 Wheel.propTypes = {
   image: PropTypes.string.isRequired
-}
+};
 
-export default Wheel
+export default Wheel;
