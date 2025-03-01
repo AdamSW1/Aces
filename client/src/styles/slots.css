@@ -48,4 +48,12 @@ span {
 
 .chooseBet {
   width: 30%;
+  background-color: rgb(255, 183, 2);
+  color: black;
+  font-weight: bold;
+  border-radius: 5px; 
+}
+
+.chooseBet:hover {
+  background-color: rgb(255, 111, 0);
 }
