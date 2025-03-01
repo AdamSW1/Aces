@@ -5,15 +5,15 @@ import {getUserByName, getUsers,
   checkSession} from '../controllers/controllers.mjs';
 const routerGet = express.Router();
 
-routerGet.get('/users/:username', getUserByName);
+routerGet.get('/users/:username', isAuthenticated, getUserByName);
 
-routerGet.get('/users', getUsers);
+routerGet.get('/users', isAuthenticated, getUsers);
 
-routerGet.get('/games', getGames);
+routerGet.get('/games', isAuthenticated, getGames);
 
-routerGet.get('/items/:name', getItems);
+routerGet.get('/items/:name', isAuthenticated, getItems);
 
-routerGet.get('/scores/:userName/:gameName', getScores);
+routerGet.get('/scores/:userName/:gameName', isAuthenticated, getScores);
 
 
 routerGet.get('/protected',
