@@ -6,7 +6,7 @@ export default function GameInfo({ rules }) {
   return (
     <section id="GameInfo">
       <div className="tooltip">
-        <div className="icon" onClick={() => { setIsDisplayed(!isDisplayed); }}>i</div>
+        <div className="icon" onClick={() => { setIsDisplayed(!isDisplayed);}}>i</div>
       </div>
       {isDisplayed &&
         <section id="rules">
