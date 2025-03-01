@@ -7,6 +7,7 @@ import { useState } from "react";
 
 export default function Slots(){
   const [bet, setBet] = useState(20);
+  const [isRunning, setIsRunning] = useState(false);
   function handleClick(amount){
     setBet(amount);
   }
@@ -49,21 +50,30 @@ export default function Slots(){
             <p>2x connected </p><p>${.25*bet}</p>
           </span>
         </div>
-        <h3>Choose Bet</h3>
-        <p className="bet">Default Bet: $20</p>
-        <p className="bet">Current Bet: ${bet}</p>
-        <button onClick={() => handleClick(20)}>
-          20$
-        </button>
-        <button onClick={() => handleClick(50)}>
-          50$
-        </button>
-        <button onClick={() => handleClick(100)}>
-          100$
-        </button>
+        <div className="prize-chart">
+        { !isRunning ? 
+          <>
+            <h3>Choose Bet</h3>
+            <p className="bet">Default Bet: $20</p>
+            <p className="bet">Current Bet: ${bet}</p>
+            <button className="chooseBet" onClick={() => handleClick(20)}>
+              20$
+            </button>
+            <button className="chooseBet" onClick={() => handleClick(50)}>
+              50$
+            </button>
+            <button className="chooseBet" onClick={() => handleClick(100)}>
+              100$
+            </button>
+          </> :
+          <>
+          <h3>Cant change bet while Slots is spinning!</h3>
+          </>
+        }
+        </div>
       </div>
       <div className="slots">
-        <SlotMachine bet={bet}/>
+        <SlotMachine bet={bet} isRunning={isRunning} setIsRunning={setIsRunning}/>
       </div>
       <div className="side">
         <GameInfo rules={slotsRules}/>
