@@ -135,39 +135,31 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       setPrize(tempPrize);
       return;
     }
-    console.log(rows[0][3]);
     for (let i = 0;i < results.length;i++){
       if (results[i].length === 1){
         tempPrize += medWin;
-        console.log(tempPrize + " 1");
       }
       if (rows[i][0]===rows[i][1]){
         tempPrize += minWin;
-        console.log(tempPrize + " 2");
       }
       if (rows[i][1]===rows[i][2]){
         tempPrize += minWin;
-        console.log(tempPrize + " 3");
       }
     }
     for (let i=0;i<rows.length-1;i++){
       if (rows[i][0]===rows[i+1][0]){
         tempPrize += minWin;
-        console.log(tempPrize + " 5");
       }
       if (rows[i][1]===rows[i+1][1]){
         tempPrize += minWin;
-        console.log(tempPrize + " 6");
       }
       if (rows[i][2]===rows[i+1][2]){
         tempPrize += minWin;
-        console.log(tempPrize + " 7");
       }
     }  
     for (let i=0;i<rows.length;i++){
       if (rows[0][i]===rows[1][i] && rows[1][i]===rows[2][i]){
         tempPrize += medWin;
-        console.log(tempPrize + " 8");
       }
     }
     if (tempPrize > 0) {
@@ -175,7 +167,6 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     }else{
       setLose(true);
     }
-    console.log(tempPrize);
     setPrize(tempPrize);
   };
 
