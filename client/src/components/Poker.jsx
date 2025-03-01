@@ -30,14 +30,16 @@ export default function Poker() {
             />
           ))}
         </div>
-  
         <div className="player-hand">
-          {playerCards.map((card) => (
-            <GameCard
-              text={`${card.description}${card.suit}`}
-              key={`${card.description}-${card.suit}`}
-            />
-          ))}
+          <h2>Your Hand</h2>
+          <div>
+            {playerCards.map((card) => (
+              <GameCard
+                text={`${card.description}${card.suit}`}
+                key={`${card.description}-${card.suit}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
   
