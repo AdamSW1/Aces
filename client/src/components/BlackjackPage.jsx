@@ -113,6 +113,10 @@ export default function BlackjackPage() {
             </button>
             <button disabled={!canDoubleDown}> Double Down </button>
           </div>
+          <div id="bet-section">
+              <label htmlFor="bet-input"> Bet Amount: </label>
+              <input type="number" min={0} value={bet} onChange={(e) => setBet(e.target.value)}></input>
+          </div>
         </section>
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>
