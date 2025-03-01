@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import uniq from 'lodash/uniq';
-import '../styles/slotMachine.css'
+import '../styles/slotMachine.css';
 
 import Spinner from './Spinner';
 
@@ -122,12 +122,12 @@ const SlotMachine = () => {
       tempPrize += 1000;
       setMonkeyWin(true);
       setPrize(tempPrize);
-      return
+      return;
     }else if (maxWin.length > 0){
       tempPrize += 500;
       setMaxWin(true);
       setPrize(tempPrize);
-      return
+      return;
     }
 
     for (let i = 0;i < results.length;i++){
