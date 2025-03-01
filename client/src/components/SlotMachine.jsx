@@ -74,7 +74,7 @@ const SlotMachine = () => {
     if (isRunning) {
       const stopTimeout = setTimeout(() => {
         handleStop();
-      }, 6000);
+      }, 3000);
       return () => clearTimeout(stopTimeout);
     }
   }, [isRunning]);
@@ -171,9 +171,6 @@ const SlotMachine = () => {
       <div className='buttons'>
         <button id='button' onClick={handleStart} disabled={isRunning}>
           Start
-        </button>
-        <button id='button' onClick={handleStop} disabled={!isRunning}>
-          Stop
         </button>
       </div>
       <div data-testid="prize">
