@@ -11,11 +11,11 @@ routerGet.get('/users', getUsers);
 
 routerGet.get('/game/:gamename', getGameByName);
 
-routerGet.get('/games', getGames);
+routerGet.get('/games', isAuthenticated, getGames);
 
-routerGet.get('/items/:name', getItems);
+routerGet.get('/items/:name', isAuthenticated, getItems);
 
-routerGet.get('/scores/:userName/:gameName', getScores);
+routerGet.get('/scores/:userName/:gameName', isAuthenticated, getScores);
 
 
 routerGet.get('/protected',
