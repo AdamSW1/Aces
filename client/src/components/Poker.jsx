@@ -23,12 +23,15 @@ export default function Poker() {
     <div className="poker-table">
       <div className="hands">
         <div className="dealer-hand">
+          <h2>Dealer&apos;s Hand</h2>
+          <div>
           {dealerCards.map((card) => (
-            <GameCard
-              text={`${card.description}${card.suit}`}
-              key={`${card.description}-${card.suit}`}
-            />
-          ))}
+              <GameCard
+                text={`${card.description}${card.suit}`}
+                key={`${card.description}-${card.suit}`}
+              />
+            ))}
+          </div>
         </div>
         <div className="player-hand">
           <h2>Your Hand</h2>
