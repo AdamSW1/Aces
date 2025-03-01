@@ -71,3 +71,14 @@ main h1 {
 #blackjack-buttons button:active {
   background-color: lightgray;
 }
+
+#bet-section {
+  display: flex;
+  margin: 1em;
+}
+
+#bet-section label {
+  margin-left: 1em;
+  margin-right: 1em;
+  font-size: small;
+}
