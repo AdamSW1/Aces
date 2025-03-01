@@ -55,7 +55,7 @@ export const AuthProvider = ({ children }) => {
          setAuthed(true);
          setUsername(data.user.name);
          setAge(data.user.age);
-         setPicture(data.picture)
+         setPicture(data.picture);
          setEmail(data.user.email);
          setPicture(data.user.pfp);
          setBalance(data.user.balance);

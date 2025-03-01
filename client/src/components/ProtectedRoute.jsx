@@ -9,7 +9,7 @@ export default function ProtectedRoute({ authed, to, children }) {
     return <Navigate to={to} />;
   } 
   if (!age) {
-    return <Navigate to='/setup' />
+    return <Navigate to='/setup' />;
   }
   
   return children;

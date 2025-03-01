@@ -17,5 +17,5 @@ export default function Slots(){
           </section>
       </div>
     </main>
-  )
+  );
 }
