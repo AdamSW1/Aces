@@ -3,11 +3,11 @@ import { start } from '../bin/www';
 try {
   start();
   await Promise.all([
-    // createGames(),
-    // createItem(),
-    // createScores(),
+    createGames(),
+    createItem(),
+    createScores(),
     createUsers(),
-    // getShoes()
+    getShoes()
 
   ]);
 } catch (e) {
