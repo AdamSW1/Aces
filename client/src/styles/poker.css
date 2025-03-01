@@ -20,6 +20,7 @@
 
 .dealer-hand {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   gap: 15px;
   position: absolute;

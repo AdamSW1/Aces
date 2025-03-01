@@ -17,7 +17,7 @@ export default function Poker() {
     if (!deck) return;
 
     setPlayerCards(deck.draw(2));
-    // setDealerCards(deck.draw(2));
+    setDealerCards(deck.draw(2));
   }
   return (
     <div className="poker-table">
