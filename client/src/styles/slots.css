@@ -4,6 +4,10 @@ main {
   padding: 0px 40px 0px 40px;
 }
 
+.bet {
+  font-size: 15px;
+}
+
 .side {
   flex: 1;
   display: flex;

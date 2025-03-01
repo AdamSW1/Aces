@@ -62,7 +62,7 @@ const shootConfetti = () => {
   setTimeout(shoot, 200);
 };
 
-const SlotMachine = () => {
+const SlotMachine = ({bet}) => {
   const [isRunning, setIsRunning] = useState(false);
   const [winner, setWinner] = useState(false);
   const [maxWin, setMaxWin] = useState(false);
@@ -100,6 +100,11 @@ const SlotMachine = () => {
     setIsRunning(false);
   };
 
+  let minWin = .25 * bet;
+  let medWin = .60 * bet;
+  let bigWin = 5 * bet;
+  let hugeWin = 10 * bet;
+
   const handleResult = (wheels) => {
     const row1 = wheels.slice(0,3).map((wheel) => wheel.split('/').pop());
     const row2 = wheels.slice(3,6).map((wheel) => wheel.split('/').pop());
@@ -121,12 +126,12 @@ const SlotMachine = () => {
     let tempPrize = 0;
 
     if (itemWin=='monkey.avif'){
-      tempPrize += 1000;
+      tempPrize += hugeWin;
       setMonkeyWin(true);
       setPrize(tempPrize);
       return;
     }else if (maxWin.length > 0){
-      tempPrize += 500;
+      tempPrize += bigWin;
       setMaxWin(true);
       setPrize(tempPrize);
       return;
@@ -134,35 +139,35 @@ const SlotMachine = () => {
     console.log(rows[0][3]);
     for (let i = 0;i < results.length;i++){
       if (results[i].length === 1){
-        tempPrize += 100;
+        tempPrize += medWin;
         console.log(tempPrize + " 1");
       }
       if (rows[i][0]===rows[i][1]){
-        tempPrize += 20;
+        tempPrize += minWin;
         console.log(tempPrize + " 2");
       }
       if (rows[i][1]===rows[i][2]){
-        tempPrize += 20;
+        tempPrize += minWin;
         console.log(tempPrize + " 3");
       }
     }
     for (let i=0;i<rows.length-1;i++){
       if (rows[i][0]===rows[i+1][0]){
-        tempPrize += 20;
+        tempPrize += minWin;
         console.log(tempPrize + " 5");
       }
       if (rows[i][1]===rows[i+1][1]){
-        tempPrize += 20;
+        tempPrize += minWin;
         console.log(tempPrize + " 6");
       }
       if (rows[i][2]===rows[i+1][2]){
-        tempPrize += 20;
+        tempPrize += minWin;
         console.log(tempPrize + " 7");
       }
     }  
     for (let i=0;i<rows.length;i++){
       if (rows[0][i]===rows[1][i] && rows[1][i]===rows[2][i]){
-        tempPrize += 100;
+        tempPrize += medWin;
         console.log(tempPrize + " 8");
       }
     }

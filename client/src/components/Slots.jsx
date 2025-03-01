@@ -3,9 +3,13 @@ import '../styles/slots.css';
 import SlotMachine from "./SlotMachine";
 import monkeyGif from '../assets/slots/giphy.gif';
 import GameInfo from "./common/GameInfo";
+import { useState } from "react";
 
 export default function Slots(){
-
+  const [bet, setBet] = useState(20);
+  function handleClick(amount){
+    setBet(amount);
+  }
   const slotsRules = (
     <div>
       <strong>Objective:</strong> Press the start button to activate the slots machine, and hope you hit the <strong>Jackpot!</strong>
@@ -13,16 +17,16 @@ export default function Slots(){
       <strong>Prizing Chart</strong>
       <ul>
         <li>
-          Small win: If any 2 of the same icon are touching sides, you win 20$!
+          Small win: If any 2 of the same icon are touching sides, you win .25x your bet!
         </li>
         <li>
-          Medium Win: If any 3 of the same icon are in a row, you win 100$!
+          Medium Win: If any 3 of the same icon are in a row, you win .6x your bet!
         </li>
         <li>
-          Big Win: If any 6 of the same icon are on the board, you win 500$!!
+          Big Win: If any 6 of the same icon are on the board, you win <strong>5x</strong> your bet!!
         </li>
         <li>
-          Crazy Monkey Win 🐵: if there are 6 monkey icons on the board, you win 1000$!!!
+          Crazy Monkey Win 🐵: if there are 6 monkey icons on the board, you win <strong>10x</strong> your bet!!!
         </li>
       </ul>
     </div>
@@ -33,21 +37,33 @@ export default function Slots(){
         <div className="prize-chart">
           <h3>Prize Chart</h3>
           <span>
-            <p>6x monkeys</p> <p>$1000</p>
+            <p>6x monkeys</p> <p>${10*bet}</p>
           </span>
           <span>
-            <p>6x any icon</p><p>$500</p>
+            <p>6x any icon</p><p>${5*bet}</p>
           </span>
           <span>
-            <p>3x in a row </p><p>$100</p>
+            <p>3x in a row </p><p>${.6*bet}</p>
           </span>
           <span>
-            <p>2x connected </p><p>$20</p>
+            <p>2x connected </p><p>${.25*bet}</p>
           </span>
         </div>
+        <h3>Choose Bet</h3>
+        <p className="bet">Default Bet: $20</p>
+        <p className="bet">Current Bet: ${bet}</p>
+        <button onClick={() => handleClick(20)}>
+          20$
+        </button>
+        <button onClick={() => handleClick(50)}>
+          50$
+        </button>
+        <button onClick={() => handleClick(100)}>
+          100$
+        </button>
       </div>
       <div className="slots">
-        <SlotMachine/>
+        <SlotMachine bet={bet}/>
       </div>
       <div className="side">
         <GameInfo rules={slotsRules}/>
