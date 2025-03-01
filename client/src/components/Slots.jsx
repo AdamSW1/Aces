@@ -2,6 +2,7 @@ import "../styles/main.css";
 import '../styles/slots.css';
 import SlotMachine from "./SlotMachine";
 import monkeyGif from '../assets/slots/giphy.gif';
+import GameInfo from "./common/GameInfo";
 
 export default function Slots(){
   return (
@@ -26,9 +27,9 @@ export default function Slots(){
       <div className="slots">
         <SlotMachine/>
       </div>
-
       <div className="side">
-        <img src={monkeyGif} alt="My GIF" />
+        <GameInfo rules={"test"}/>
+        <img src={monkeyGif} alt="My GIF" />  
       </div>
       
     </main>
