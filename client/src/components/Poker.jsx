@@ -2,7 +2,7 @@
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { useState, useEffect } from "react";
-import "../styles/Poker.css";
+import "../styles/poker.css";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
