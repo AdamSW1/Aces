@@ -3,7 +3,7 @@ import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/ad
 import GameCard from "./card";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
-import GameInfo from '../GameInfo'
+import GameInfo from '../GameInfo';
 import "./gameScreen.css";
 
 function createInitialLayout(deck) {
