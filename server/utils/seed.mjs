@@ -55,7 +55,7 @@ async function createScores() {
 }
 
 async function createUsers() {
-  const users = [{name: 'Test', email:'test@gmail.com', age: 18, losses: 0, balance: 200, 
+  const users = [{name: 'Test%', email:'test@gmail.com', age: 18, losses: 0, balance: 200, 
     favGames: ['67aa665e278280c55215319b'], 
     inventory: ['67aa665e278280c55215319f']}];
   try {

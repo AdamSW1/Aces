@@ -1,7 +1,13 @@
 import {Schema, model} from 'mongoose';
 
 const UserSchema = new Schema({
-  name: { type: String, required: true, unique: true, minlength: 2, maxlength:30 },
+  name: { 
+    type: String, 
+    required: true, 
+    unique: true, 
+    minlength: 2, 
+    maxlength:30, 
+    match: [/^[a-zA-Z0-9\s]+$/, 'Name can only contain letters, numbers, and spaces'] },
   email: {type: String, required: true, unique: true},
   age: { type: Number, required: true, min: 18 },
   losses: { type: Number, min: 0},
