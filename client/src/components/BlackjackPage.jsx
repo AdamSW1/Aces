@@ -2,11 +2,11 @@ import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
 import { useState, useEffect } from "react";
-import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
 import { placeBet } from "./utils/betting_utils.mjs";
 import { useAuth } from "../hooks/useAuth";
+import BlackjackCardSection from "./BlackjackCardSection";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -19,14 +19,8 @@ export default function BlackjackPage() {
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
   const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
+  const [bet, setBet] = useState(0);
   const { email, balance, losses, refreshSession } = useAuth() ?? {};
-  // useEffect(()=>{
-  //   (async() => {
-  //     const data = await fetchInfo('/api/users/');
-  //     console.log(data);
-  //   })();
-  // }, []);
-
 
   // Initializes the deck
   useEffect(() => {
@@ -64,32 +58,20 @@ export default function BlackjackPage() {
           >
             {resultMessage}
           </p>
-          <div className="cards-section">
-            <h2> Dealer Cards </h2>
-            {dealerCards.map((card, index) => {
-              return (
-                <GameCard
-                  text={`${card.description}${card.suit}`}
-                  key={card.description + "-" + card.suit}
-                  visible={index != 0 || isTurnOver}
-                ></GameCard>
-              );
-            })}
-          </div>
-          <p className="score" style={{ visibility: isTurnOver ? "visible" : "hidden" }}
-          > Dealer Total: {dealerTotal} </p>
-          <div className="cards-section">
-            <h2> Player Cards </h2>
-            {playerCards.map((card) => {
-              return (
-                <GameCard
-                  text={`${card.description}${card.suit}`}
-                  key={card.description + "-" + card.suit}
-                ></GameCard>
-              );
-            })}
-          </div>
-          <p className="score"> Player Total: {playerTotal} </p>
+          <BlackjackCardSection
+            cards={dealerCards}
+            isTurnOver={isTurnOver}
+            isDealer={true}
+            total={dealerTotal}
+            playerName="Dealer"
+          ></BlackjackCardSection>
+          <BlackjackCardSection
+            cards={playerCards}
+            isTurnOver={isTurnOver}
+            isDealer={false}
+            total={playerTotal}
+            playerName="Player"
+          ></BlackjackCardSection>
           <div id="blackjack-buttons">
             <button
               disabled={!isTurnOver}
@@ -103,7 +85,7 @@ export default function BlackjackPage() {
                   setPlayerTotal,
                   setDealerTotal
                 );
-                await placeBet(email, balance, losses, 100, refreshSession);
+                await placeBet(email, balance, losses, bet, refreshSession);
               }}
             >
               Start Game
