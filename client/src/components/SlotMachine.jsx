@@ -63,7 +63,6 @@ const shootConfetti = () => {
 };
 
 const SlotMachine = ({bet, isRunning, setIsRunning}) => {
-  
   const [winner, setWinner] = useState(false);
   const [maxWin, setMaxWin] = useState(false);
   const [monkeyWin, setMonkeyWin] = useState(false);
