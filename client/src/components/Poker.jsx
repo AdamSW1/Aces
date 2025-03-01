@@ -55,7 +55,7 @@ export default function Poker() {
   return (
     <div className="poker-table">
       <h2>Pot: ${pot}</h2>
-      <h3>Your Chips: ${playerChips}</h3>
+
 
       <div className="hands">
         <div className="community-cards">
@@ -87,23 +87,26 @@ export default function Poker() {
           Start Game
         </button>
       ) : (
-        <div className="poker-actions">
-          <input
-            type="number"
-            min="0"
-            max={playerChips}
-            value={betAmount}
-            onChange={(e) => setBetAmount(Number(e.target.value))}
-            placeholder="Bet Amount"
-          />
-          <button onClick={handleCheck}>Check</button>
-          <button onClick={handleBet}>Bet</button>
-          <button onClick={handleCall} disabled={!playerHasRaised}>
-            Call
-          </button>
-          <button onClick={handleRaise}>Raise</button>
-          <button onClick={handleFold}>Fold</button>
-        </div>
+        <>
+          <div className="poker-actions">
+            <input
+              type="number"
+              min="0"
+              max={playerChips}
+              value={betAmount}
+              onChange={(e) => setBetAmount(Number(e.target.value))}
+              placeholder="Bet Amount"
+            />
+            <button onClick={handleCheck}>Check</button>
+            <button onClick={handleBet}>Bet</button>
+            <button onClick={handleCall} disabled={!playerHasRaised}>
+              Call
+            </button>
+            <button onClick={handleRaise}>Raise</button>
+            <button onClick={handleFold}>Fold</button>
+          </div>
+          <h3>Your Chips: ${playerChips}</h3>
+        </>
       )}
     </div>
   );
