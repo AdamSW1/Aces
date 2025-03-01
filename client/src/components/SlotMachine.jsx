@@ -154,6 +154,9 @@ const SlotMachine = () => {
       if (rows[i][2]===rows[i+1][2]){
         tempPrize += 20;
       }
+      if (rows[0][i]===rows[1][i] && rows[1][i]===rows[2][i]){
+        tempPrize += 100;
+      }
     }  
     if (tempPrize > 0) {
       setWinner(true);
