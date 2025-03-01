@@ -11,12 +11,14 @@ import bird from '../assets/slots/bird.jpg';
 
 const images = [num7, banana, monkey, pineapple, coconut, bird];
 
-const Spinner = ({ spin, onStop }) => {
-  const [wheels, setWheels] = useState([[],[]]);
-
-  useEffect(() => {
-    setWheels(generateWheels());
-  }, []);
+const Spinner = ({ spin, onStop, started }) => {
+  const generateWheels = () => [
+    Array(3).fill(null).map(randomImage),
+    Array(3).fill(null).map(randomImage),
+    Array(3).fill(null).map(randomImage),
+  ];
+  const randomImage = () => images[Math.floor(Math.random() * images.length)];
+  const [wheels, setWheels] = useState(generateWheels());
  
   useEffect(() => {
     let interval;
@@ -24,20 +26,19 @@ const Spinner = ({ spin, onStop }) => {
     if (spin) {
       interval = setInterval(() => setWheels(generateWheels()), 100);
     } else {
-      clearInterval(interval);
-      onStop(wheels.flat());
+      if(started){
+        clearInterval(interval);
+        onStop(wheels.flat());
+      }
+      
     }
 
     return () => clearInterval(interval);
   }, [spin]);
 
-  const generateWheels = () => [
-    Array(3).fill(null).map(randomImage),
-    Array(3).fill(null).map(randomImage),
-    Array(3).fill(null).map(randomImage),
-  ];
+  
 
-  const randomImage = () => images[Math.floor(Math.random() * images.length)];
+  
 
   return (
     <div className='wheels-container'>

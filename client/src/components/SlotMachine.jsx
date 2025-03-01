@@ -69,6 +69,7 @@ const SlotMachine = () => {
   const [monkeyWin, setMonkeyWin] = useState(false);
   const [lose, setLose] = useState(false);
   const [prize, setPrize] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
     if (isRunning) {
@@ -92,6 +93,7 @@ const SlotMachine = () => {
     setMaxWin(false);
     setMonkeyWin(false);
     setPrize(0);
+    setHasStarted(true);
   };
 
   const handleStop = () => {
@@ -129,48 +131,54 @@ const SlotMachine = () => {
       setPrize(tempPrize);
       return;
     }
-
+    console.log(rows[0][3]);
     for (let i = 0;i < results.length;i++){
       if (results[i].length === 1){
         tempPrize += 100;
+        console.log(tempPrize + " 1");
       }
       if (rows[i][0]===rows[i][1]){
         tempPrize += 20;
+        console.log(tempPrize + " 2");
       }
       if (rows[i][1]===rows[i][2]){
         tempPrize += 20;
-      } 
-      if (rows[i][2]===rows[i][3]){
-        tempPrize += 20; 
-      } 
+        console.log(tempPrize + " 3");
+      }
     }
     for (let i=0;i<rows.length-1;i++){
       if (rows[i][0]===rows[i+1][0]){
         tempPrize += 20;
+        console.log(tempPrize + " 5");
       }
       if (rows[i][1]===rows[i+1][1]){
         tempPrize += 20;
+        console.log(tempPrize + " 6");
       }
       if (rows[i][2]===rows[i+1][2]){
         tempPrize += 20;
-      }
-      if (rows[0][i]===rows[1][i] && rows[1][i]===rows[2][i]){
-        tempPrize += 100;
+        console.log(tempPrize + " 7");
       }
     }  
+    for (let i=0;i<rows.length;i++){
+      if (rows[0][i]===rows[1][i] && rows[1][i]===rows[2][i]){
+        tempPrize += 100;
+        console.log(tempPrize + " 8");
+      }
+    }
     if (tempPrize > 0) {
       setWinner(true);
     }else{
       setLose(true);
     }
-    
+    console.log(tempPrize);
     setPrize(tempPrize);
   };
 
   return (
     <>
       <h1 className='title'>The Crazy Monkey!</h1>
-      <Spinner spin={isRunning} onStop={handleResult} />
+      <Spinner spin={isRunning} onStop={handleResult} started={hasStarted}/>
       <div className='buttons'>
         <button id='button' onClick={handleStart} disabled={isRunning}>
           Start
