@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
+import Chat from './Chat'
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -124,8 +125,9 @@ export default function BlackjackPage() {
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>
           <section id="chat-section">
-            <h2> Chat </h2>
-            <div id="chat"> </div>
+            <div id="chat">
+              <Chat />
+            </div>
           </section>
         </section>
       </div>
