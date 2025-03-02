@@ -4,7 +4,7 @@ import Leaderboard from "./Leaderboard";
 import { useState, useEffect } from "react";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
-import { placeBet } from "./utils/betting_utils.mjs";
+import { updateBalance } from "./utils/betting_utils.mjs";
 import { useAuth } from "../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
 
@@ -20,7 +20,24 @@ export default function BlackjackPage() {
   const [dealerTotal, setDealerTotal] = useState();
   const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
   const [bet, setBet] = useState(0);
+  const [errorMessage, setErrorMessage] = useState("");
   const { email, balance, losses, refreshSession } = useAuth() ?? {};
+
+  // Checks if the bet is allowed or not. Returns true or false if valid.
+  const validateBet = async (bet) => {
+    if (bet <= 0){
+      setErrorMessage("Please enter a bet greater than 0");
+      return false;
+    }
+
+    try {
+      await updateBalance(email, balance, losses, bet, refreshSession);
+      return true;
+    } catch (e) {
+      setErrorMessage(e.message);
+      return false;
+    }
+  };
 
   // Initializes the deck
   useEffect(() => {
@@ -76,16 +93,18 @@ export default function BlackjackPage() {
             <button
               disabled={!isTurnOver}
               onClick={async () => {
-                setIsTurnOver(!isTurnOver);
-                resetBoard(
-                  setPlayerCards,
-                  setDealerCards,
-                  deck,
-                  setDeck,
-                  setPlayerTotal,
-                  setDealerTotal
-                );
-                await placeBet(email, balance, losses, bet, refreshSession);
+                const isValid = await validateBet(bet);
+                if (isValid) {
+                  setIsTurnOver(!isTurnOver);
+                  resetBoard(
+                    setPlayerCards,
+                    setDealerCards,
+                    deck,
+                    setDeck,
+                    setPlayerTotal,
+                    setDealerTotal
+                  );
+                }
               }}
             >
               Start Game
@@ -114,8 +133,13 @@ export default function BlackjackPage() {
             <button disabled={!canDoubleDown}> Double Down </button>
           </div>
           <div id="bet-section">
-              <label htmlFor="bet-input"> Bet Amount: </label>
-              <input type="number" min={0} value={bet} onChange={(e) => setBet(e.target.value)}></input>
+            <label htmlFor="bet-input"> Bet Amount: </label>
+            <input
+              type="number"
+              value={bet}
+              onChange={(e) => setBet(e.target.value)}
+            ></input>
+            <p id="blackjack-error"> {errorMessage} </p>
           </div>
         </section>
         <section id="blackjack-leaderboard-and-chat">

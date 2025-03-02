@@ -1,5 +1,6 @@
 main {
   min-height: 75vh;
+  flex-direction: column;
 }
 
 #blackjack-page {
@@ -81,4 +82,9 @@ main h1 {
   margin-left: 1em;
   margin-right: 1em;
   font-size: small;
+} 
+
+#blackjack-error {
+  color: red;
+  padding-left: 2em;
 }
