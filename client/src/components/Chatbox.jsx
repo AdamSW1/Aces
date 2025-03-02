@@ -11,8 +11,6 @@ const ChatBox = ({room}) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [userId, setUserId] = useState(null);
-  const [room, setRoom] = useState(null);
-  const [rooms, setRooms] = useState(null);
 
   useEffect(() => {
     console.log('enter room ' + room);
@@ -38,25 +36,6 @@ const ChatBox = ({room}) => {
       socket.emit('leaveRoom', room);
     };
   }, [room]);
-
-  useEffect(() => {
-    const getRooms = async () => {
-      try {
-        const resp = await fetch('/api/chats');
-        const rooms = await resp.json();
-        console.log(rooms);
-        setRooms(rooms);
-      } catch (e) {
-        //need a proper UI
-        console.error('No rooms available' + e.message);
-      }
-    };
-    getRooms();
-  }, []);
-  
-  function chooseRoom(e) {
-    setRoom(e.target.name);
-  }
 
   const sendMessage = () => {
     if (input.trim()) {
