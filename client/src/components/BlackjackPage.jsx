@@ -1,7 +1,7 @@
 import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
 import { updateBalance } from "./utils/betting_utils.mjs";
@@ -21,11 +21,12 @@ export default function BlackjackPage() {
   const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
   const [bet, setBet] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
+  const [isPaidOut, setIsPaidOut] = useState(false);
   const { email, balance, losses, refreshSession } = useAuth() ?? {};
 
   // Checks if the bet is allowed or not. Returns true or false if valid.
   const validateBet = async (bet) => {
-    if (bet <= 0){
+    if (bet <= 0) {
       setErrorMessage("Please enter a bet greater than 0");
       return false;
     }
@@ -38,6 +39,24 @@ export default function BlackjackPage() {
       return false;
     }
   };
+
+  // Payout winning bets. If the player loses or has already been paid out, returns right away.
+  const payout = useCallback(
+    async (multiplier) => {
+      if (multiplier <= 0 || isPaidOut) {
+        return;
+      }
+
+      const payoutAmount = bet * multiplier * -1;
+
+      try {
+        await updateBalance(email, balance, losses, payoutAmount, refreshSession);
+      } catch (e) {
+        setErrorMessage(e.message);
+      }
+    },
+    [balance, bet, email, isPaidOut, losses, refreshSession]
+  );
 
   // Initializes the deck
   useEffect(() => {
@@ -59,10 +78,19 @@ export default function BlackjackPage() {
       if (dealerTotal < 17 && playerTotal <= 21) {
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
-        determineWinner(playerTotal, dealerTotal, setResultMessage);
+        const payoutMultiplier = determineWinner(
+          playerTotal,
+          dealerTotal,
+          setResultMessage
+        );
+        // If the player won, pays out once.
+        if (payoutMultiplier) {
+          payout(payoutMultiplier);
+          setIsPaidOut(true);
+        }
       }
     }
-  }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal]);
+  }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal, payout]);
 
   return (
     <main>
@@ -96,6 +124,7 @@ export default function BlackjackPage() {
                 const isValid = await validateBet(bet);
                 if (isValid) {
                   setIsTurnOver(!isTurnOver);
+                  setIsPaidOut(false);
                   resetBoard(
                     setPlayerCards,
                     setDealerCards,
