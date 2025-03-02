@@ -1,9 +1,9 @@
-export default async function updateScore(newScore, game, username) {
+async function updateScore(newScore, game, username) {
   try {
     const user = await fetch(`/api/user/${username}`);
     const game = await fetch(`/api/game/${username}`);
-    if (!result.ok){
-      console.error(result.status);
+    if (!user.ok){
+      console.error(user.status);
     }
     const user = await result.json();
 
@@ -12,4 +12,22 @@ export default async function updateScore(newScore, game, username) {
     console.error('Error Fetching Data:', error);
     return null;
   }
+}
+
+async function updateLosses(losses, username, email) {
+  const user = await fetch(`/api/user/${username}`);
+  if (!user.ok){
+    console.error(user.status);
+  }
+  const email = user.email;
+  const res = await fetch("/api/user/update", {
+    method: "PUT",
+    body: JSON.stringify({ email, losses }),
+    headers: { "Content-Type": "application/json" },
+  });
+  if (!res.ok){
+    console.error(res.status);
+  }
+  const obj = await res.json();
+  return obj
 }
