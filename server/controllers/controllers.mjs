@@ -233,12 +233,6 @@ async function updateScore(req, res, next) {
       { $set: updates},
       { new: true, upsert: true }
     );
-
-    if (!updatedScore) {
-      const error =  new Error('Score not found');
-      error.status = 404;
-      return next(error);
-    }
     res.json({ score: updatedScore });
   } catch (errorM) {
     console.error('Error updating score:', errorM.message);

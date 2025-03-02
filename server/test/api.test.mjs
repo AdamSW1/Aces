@@ -334,6 +334,69 @@ describe('API Route Tests', () => {
       sinon.restore();
     });
   });
+
+  describe('PUT /score/update', () => {
+    let scoreStub; 
+    let testScoreId;
+    let testGameId;
+    let testUserId;
+    beforeEach(() => {
+      scoreStub = sinon.stub(Score, 'findOneAndUpdate');
+      testScoreId = new mongoose.Types.ObjectId();
+      testGameId = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
+    });
+  
+    it('should update score successfully', async () => {
+      const reqBody = {
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        score: '500'
+      };
+  
+      const mockScore = {
+        _id: testScoreId.toString(),
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        score: '500'
+      };
+
+      scoreStub.resolves(mockScore);
+  
+      const res = await request(server).put('/api/score/update').send(reqBody);
+  
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ user: mockScore });
+    });
+  
+    it('should return 400 if gameId or userId is missing', async () => {
+      const res = await request(server).put('/api/score/update').send({  });
+  
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ 
+        message: 'name and email are required to identify the scorer' 
+      });
+    });
+  
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        score: '500'
+      };
+  
+      scoreStub.rejects(new Error('Database error'));
+  
+      const res = await request(server).put('/api/score/update').send(reqBody);
+  
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ message: 'Server error while updating score' });
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+  });
 });
 
 
