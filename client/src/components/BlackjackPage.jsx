@@ -173,8 +173,9 @@ export default function BlackjackPage() {
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>
           <section id="chat-section">
-            <h2> Chat </h2>
-            <div id="chat"> </div>
+            <div id="chat">
+              <Chat />
+            </div>
           </section>
         </section>
       </div>
