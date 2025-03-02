@@ -28,14 +28,6 @@ describe('API Route Tests', () => {
       }]);
     });
 
-    beforeEach(() => {
-      // Simulating an authenticated user session
-      server.use((req, res, next) => {
-        req.session = { user: { username: 'testUser' } }; 
-        next();
-      });
-    });
-
     it('should respond with a json array', async () => {
       const response = await request(server).get('/api/users');
       
@@ -105,7 +97,7 @@ describe('API Route Tests', () => {
 
     it('should respond with a json array', async () => {
       const response = await request(server).get('/api/game/Rida');
-      expect(response.body.userData).to.deep.equal([{
+      expect(response.body.gameData).to.deep.equal([{
         name: 'Blackjack'
       }]);
     });
@@ -366,7 +358,7 @@ describe('API Route Tests', () => {
       const res = await request(server).put('/api/score/update').send(reqBody);
   
       expect(res.status).to.equal(200);
-      expect(res.body).to.deep.equal({ user: mockScore });
+      expect(res.body).to.deep.equal({ score: mockScore });
     });
   
     it('should return 400 if gameId or userId is missing', async () => {
@@ -374,7 +366,7 @@ describe('API Route Tests', () => {
   
       expect(res.status).to.equal(400);
       expect(res.body).to.deep.equal({ 
-        message: 'name and email are required to identify the scorer' 
+        message: 'name and email are required to identify the score' 
       });
     });
   
