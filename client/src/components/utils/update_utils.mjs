@@ -1,11 +1,21 @@
-async function updateScore(newScore, game, username) {
+async function updateScore(score, username, gamename) {
   try {
-    const user = await fetch(`/api/user/${username}`);
-    const game = await fetch(`/api/game/${username}`);
+    const result1 = await fetch(`/api/user/${username}`);
+    const result2 = await fetch(`/api/game/${gamename}`);
     if (!user.ok){
       console.error(user.status);
     }
-    const user = await result.json();
+    const user = await result1.json();
+    const game = await result2.json();
+
+    const userId = user._id;
+    const gameId = game._id;
+
+    const res = await fetch("/api/score/update", {
+      method: "PUT",
+      body: JSON.stringify({ userId, gameId, score }),
+      headers: { "Content-Type": "application/json" },
+    });
 
     return obj;
   }catch(error){
@@ -14,7 +24,7 @@ async function updateScore(newScore, game, username) {
   }
 }
 
-async function updateLosses(losses, username, email) {
+async function updateLosses(losses, username) {
   const user = await fetch(`/api/user/${username}`);
   if (!user.ok){
     console.error(user.status);
