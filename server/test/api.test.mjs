@@ -28,6 +28,14 @@ describe('API Route Tests', () => {
       }]);
     });
 
+    beforeEach(() => {
+      // Simulating an authenticated user session
+      server.use((req, res, next) => {
+        req.session = { user: { username: 'testUser' } }; 
+        next();
+      });
+    });
+
     it('should respond with a json array', async () => {
       const response = await request(server).get('/api/users');
       
