@@ -2,12 +2,14 @@ import express from 'express';
 import {getUserByName, getUsers, 
   getGames, getItems, getScores, 
   isAuthenticated, addUserToDatabase, 
-  checkSession} from '../controllers/controllers.mjs';
+  checkSession, getGameByName} from '../controllers/controllers.mjs';
 const routerGet = express.Router();
 
-routerGet.get('/users/:username', getUserByName);
+routerGet.get('/user/:username', getUserByName);
 
 routerGet.get('/users', getUsers);
+
+routerGet.get('/game/:gamename', getGameByName);
 
 routerGet.get('/games', getGames);
 
