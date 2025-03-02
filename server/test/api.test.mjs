@@ -96,7 +96,33 @@ describe('API Route Tests', () => {
     });
   });
 
-  describe('Get /api/users/username', () => {
+  describe('Get /api/game/gamename', () => {
+    before(() => {
+      sinon.stub(Game, 'find').resolves([{
+        name: 'Blackjack'
+      }]);
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await request(server).get('/api/game/Rida');
+      expect(response.body.userData).to.deep.equal([{
+        name: 'Blackjack'
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await request(server).get('/api/game/Blackjack');
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await request(server).get('/api/game/Blackjack');
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('Get /api/user/username', () => {
     before(() => {
       sinon.stub(User, 'find').resolves([{
         name: 'Rida',
@@ -111,7 +137,7 @@ describe('API Route Tests', () => {
     });
 
     it('should respond with a json array', async () => {
-      const response = await request(server).get('/api/users/Rida');
+      const response = await request(server).get('/api/user/Rida');
       expect(response.body.userData).to.deep.equal([{
         name: 'Rida', 
         email: 'Rida@gmail.com', 
@@ -124,11 +150,11 @@ describe('API Route Tests', () => {
       }]);
     });
     it('should respond with status code 200', async () => {
-      const response = await request(server).get('/api/users/Rida');
+      const response = await request(server).get('/api/user/Rida');
       expect(response.statusCode).to.equal(200);
     });
     it('should respond with a application/type json', async () => {
-      const response = await request(server).get('/api/users/Rida');
+      const response = await request(server).get('/api/user/Rida');
       expect(response.type).to.equal('application/json');
     });
     after(()=>{
