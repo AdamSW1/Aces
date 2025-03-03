@@ -61,7 +61,14 @@ export default function Poker() {
     setPot(pot + currentBet);
     nextTurn();
   }
+  function handleRaise() {
+  }
 
+  function handleFold() {
+    if (players[currentPlayerIndex] !== username) return;
+  
+    setStart(false);
+  }
 
   function nextTurn() {
     setCurrentPlayerIndex((prevIndex) => {
