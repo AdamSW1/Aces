@@ -42,6 +42,17 @@ export default function Poker() {
     nextTurn();
   }
 
+  function handleBet() {
+    if (players[currentPlayerIndex] !== username) return;
+  
+    if (betAmount > 0 && betAmount <= playerChips) {
+      setPlayerChips(playerChips - betAmount);
+      setPot(pot + betAmount);
+      setCurrentBet(betAmount);
+      setPlayerHasRaised(true);
+      nextTurn();
+    }
+  }
 
   function nextTurn() {
     setCurrentPlayerIndex((prevIndex) => {
