@@ -2,8 +2,11 @@ import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import uniq from 'lodash/uniq';
 import '../styles/slotMachine.css';
+import { updateLosses, updateScore } from './utils/update_utils.mjs';
+import { useAuth } from "./../hooks/useAuth";
 
 import Spinner from './Spinner';
+import fetchInfo from './utils/request_utils';
 
 const shootConfetti = () => {
   var duration = 5 * 1000;
@@ -69,6 +72,8 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   const [lose, setLose] = useState(false);
   const [prize, setPrize] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
+  const [score, setScore] = useState(0);
+  const { username, refreshSession, losses } = useAuth() ?? {};
 
   useEffect(() => {
     if (isRunning) {
@@ -84,6 +89,13 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       shootConfetti();
     }
   }, [monkeyWin]);
+
+  useEffect(() => {
+     (async() => {
+        const data = await fetchInfo(`/api/score/${username}/slots`);
+        setScore(data.score);
+      })();
+  }, []);
 
   const handleStart = () => {
     setIsRunning(true);
@@ -167,7 +179,15 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     }else{
       setLose(true);
     }
+    if (tempPrize < bet){
+      updateLosses(losses - (bet-tempPrize), username, refreshSession);
+    }
     setPrize(tempPrize);
+    setScore((prevScore) => {
+      const newScore = prevScore+tempPrize;
+      return newScore;
+    });
+    updateScore(score, username, 'slots', refreshSession());
   };
 
   return (

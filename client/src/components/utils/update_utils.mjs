@@ -1,4 +1,4 @@
-async function updateScore(score, username, gamename) {
+async function updateScore(score, username, gamename, refreshSession) {
   try {
     const result1 = await fetch(`/api/user/${username}`);
     const result2 = await fetch(`/api/game/${gamename}`);
@@ -20,6 +20,7 @@ async function updateScore(score, username, gamename) {
     if (!res.ok){
       console.error(res.status);
     }
+    refreshSession();
     const obj = await res.json();
     return obj;
   }catch(error){
@@ -28,7 +29,7 @@ async function updateScore(score, username, gamename) {
   }
 }
 
-async function updateLosses(losses, username) {
+async function updateLosses(losses, username, refreshSession) {
   try{
     const user = await fetch(`/api/user/${username}`);
     if (!user.ok){
@@ -43,6 +44,7 @@ async function updateLosses(losses, username) {
     if (!res.ok){
       console.error(res.status);
     }
+    refreshSession();
     const obj = await res.json();
     return obj
   }catch(error){
@@ -50,3 +52,5 @@ async function updateLosses(losses, username) {
     return null;
   }
 }
+
+export {updateLosses, updateScore}
