@@ -173,9 +173,9 @@ export function RouletteGameScreen() {
   const [canSelect, setCanSelect] = useState([]);
   const spinTime = 20000;
   //this code makes the timer go down and spins the wheel
-  // useEffect(() => {
-  //   console.log(selected);
-  // }, [selected]);
+  useEffect(() => {
+    console.log(selected);
+  }, [selected]);
   useEffect(() => {
     const countdown = setInterval(() => {
       setTimer((prev) => {
@@ -199,6 +199,29 @@ export function RouletteGameScreen() {
 
   // Handle category selection ( 1st 12, RED, ect.)
   const handleCategorySelect = (category) => {
+    if (category === "1 to 18") {
+      for (let i = 1; i < 18; i++) {
+        handleCategorySelect(i);
+      }
+    }
+    if (category === "RED") {
+      console.log("inside");
+      const redNums = rouletteData
+        .filter((element) => element.style.backgroundColor === "red") // ✅ Keep only red elements
+        .map((element) => element.option); // ✅ Extract only `option` values
+
+      redNums.forEach((e) => {
+        handleNumberSelect(parseInt(e));
+      });
+    }
+    if (handleCategorySelect === "BLACK") {
+    }
+    if (handleCategorySelect === "19 to 36") {
+    }
+    if (handleCategorySelect === "EVEN") {
+    }
+    if (handleCategorySelect === "ODD") {
+    }
     setSelected((prevSelected) =>
       prevSelected.includes(category)
         ? prevSelected.filter((cat) => cat !== category)
@@ -215,6 +238,11 @@ export function RouletteGameScreen() {
     setCanSelect(false);
     setTimeout(() => {
       setMustSpin(false);
+      if (selected.includes[rouletteData[indexOnWheel].option]) {
+        console.log("you got it");
+      } else {
+        console.log("you lost");
+      }
       setTimer(15); // this is timer that lets the wheel chill for a bit before spinning again
       setSelected([]);
       setCanSelect(true); // make the table not selectable while spinning
@@ -249,6 +277,35 @@ export function RouletteGameScreen() {
     return (
       <div id="roulette-table-cont">
         <div id="roulette-table-1-36">
+          <div id="zero-cont">
+            <div
+              key={"0"}
+              className={`roulette-number ${
+                selected.includes("0") ? "selected" : ""
+              }`}
+              onClick={() => {
+                if (canSelect) {
+                  onNumberSelect("0");
+                }
+              }}
+            >
+              0
+            </div>
+            <div
+              key={"00"}
+              className={`roulette-number ${
+                selected.includes("00") ? "selected" : ""
+              }`}
+              onClick={() => {
+                if (canSelect) {
+                  onNumberSelect("00");
+                }
+              }}
+            >
+              00
+            </div>
+          </div>
+
           {tableLayout.map((row) => (
             <div key={row.join("-")} className="roulette-row">
               {row.map((number) => (
