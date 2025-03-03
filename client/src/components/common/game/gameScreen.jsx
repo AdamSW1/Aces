@@ -208,16 +208,16 @@ export function RouletteGameScreen() {
 
   // Function for the wheel spin
   const spinWheel = () => {
-    const indexOnWheel = Math.floor(Math.random() * 36); 
+    const indexOnWheel = Math.floor(Math.random() * 36);
     console.log(rouletteData[indexOnWheel].option + "Actual ");
     setPrizeNumber(indexOnWheel);
     setMustSpin(true);
     setCanSelect(false);
     setTimeout(() => {
-      setMustSpin(false);   
-      setTimer(15);
+      setMustSpin(false);
+      setTimer(15); // this is timer that lets the wheel chill for a bit before spinning again
       setSelected([]);
-      setCanSelect(true);
+      setCanSelect(true); // make the table not selectable while spinning
     }, spinTime);
   };
 
@@ -274,19 +274,31 @@ export function RouletteGameScreen() {
           <div className="roulette-table-bottom-row">
             <div
               className={selected.includes("1st 12") ? "selected" : ""}
-              onClick={() => onCategorySelect("1st 12")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("1st 12");
+                }
+              }}
             >
               1st 12
             </div>
             <div
               className={selected.includes("2nd 12") ? "selected" : ""}
-              onClick={() => onCategorySelect("2nd 12")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("2nd 12");
+                }
+              }}
             >
               2nd 12
             </div>
             <div
               className={selected.includes("3rd 12") ? "selected" : ""}
-              onClick={() => onCategorySelect("3rd 12")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("3rd 12");
+                }
+              }}
             >
               3rd 12
             </div>
@@ -294,37 +306,61 @@ export function RouletteGameScreen() {
           <div className="roulette-table-bottom-row">
             <div
               className={selected.includes("1 to 18") ? "selected" : ""}
-              onClick={() => onCategorySelect("1 to 18")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("1 to 18");
+                }
+              }}
             >
               1 to 18
             </div>
             <div
               className={selected.includes("EVEN") ? "selected" : ""}
-              onClick={() => onCategorySelect("EVEN")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("EVEN");
+                }
+              }}
             >
               EVEN
             </div>
             <div
               className={selected.includes("RED") ? "selected" : ""}
-              onClick={() => onCategorySelect("RED")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("RED");
+                }
+              }}
             >
               RED
             </div>
             <div
               className={selected.includes("BLACK") ? "selected" : ""}
-              onClick={() => onCategorySelect("BLACK")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("BLACK");
+                }
+              }}
             >
               BLACK
             </div>
             <div
               className={selected.includes("ODD") ? "selected" : ""}
-              onClick={() => onCategorySelect("ODD")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("ODD");
+                }
+              }}
             >
               ODD
             </div>
             <div
               className={selected.includes("19 to 36") ? "selected" : ""}
-              onClick={() => onCategorySelect("19 to 36")}
+              onClick={() => {
+                if (canSelect) {
+                  onCategorySelect("19 to 36");
+                }
+              }}
             >
               19 to 36
             </div>

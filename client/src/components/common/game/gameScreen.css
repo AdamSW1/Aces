@@ -98,7 +98,11 @@
 }
 
 
-.roulette-number.selected {
+.roulette-number.selected{
+  background-color: #ff7f00;
+  color: white;
+}
+.roulette-table-bottom-row div.selected {
   background-color: #ff7f00;
   color: white;
 }
@@ -132,8 +136,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #333;
-  color: white;
   font-size: 1em;
   transition: background-color 0.3s;
 }
