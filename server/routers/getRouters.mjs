@@ -2,7 +2,8 @@ import express from 'express';
 import {getUserByName, getUsers, 
   getGames, getItems, getScores, 
   isAuthenticated, addUserToDatabase, 
-  checkSession, getRooms} from '../controllers/controllers.mjs';
+  checkSession} from '../controllers/controllers.mjs';
+import {getLobbies, getRooms} from '../controllers/chatroomController.mjs';
 const routerGet = express.Router();
 
 routerGet.get('/users/:username', getUserByName);
@@ -37,6 +38,7 @@ routerGet.post('/addUser', addUserToDatabase);
 
 routerGet.get('/checkSession', checkSession);
 
-routerGet.get('/chats', getRooms);
+routerGet.get('/chats/', getRooms);
+routerGet.get('/chats/lobbies/:gameName', getLobbies);
 
 export default routerGet;
