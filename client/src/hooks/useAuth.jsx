@@ -69,6 +69,7 @@ export const AuthProvider = ({ children }) => {
       await fetch("/api/logout");
       setAuthed(false);
       setUsername("");
+      setBalance(0);
    };
 
    const refreshSession = async () => {
@@ -93,7 +94,7 @@ export const AuthProvider = ({ children }) => {
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, refreshSession }}>
+      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession }}>
          {children}
       </AuthContext.Provider>
    );
