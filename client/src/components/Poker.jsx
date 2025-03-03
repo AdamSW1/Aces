@@ -54,6 +54,15 @@ export default function Poker() {
     }
   }
 
+  function handleCall() {
+    if (players[currentPlayerIndex] !== username) return;
+  
+    setPlayerChips(playerChips - currentBet);
+    setPot(pot + currentBet);
+    nextTurn();
+  }
+
+
   function nextTurn() {
     setCurrentPlayerIndex((prevIndex) => {
       const nextIndex = (prevIndex + 1) % players.length;
