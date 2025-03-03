@@ -72,6 +72,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   const [lose, setLose] = useState(false);
   const [prize, setPrize] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
+  // eslint-disable-next-line no-unused-vars
   const [score, setScore] = useState(0);
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
