@@ -61,7 +61,18 @@ export default function Poker() {
     setPot(pot + currentBet);
     nextTurn();
   }
+
   function handleRaise() {
+    if (players[currentPlayerIndex] !== username) return;
+  
+    const raiseAmount = betAmount;
+    if (raiseAmount <= currentBet || raiseAmount > playerChips) return; // Ensure valid raise
+  
+    setPlayerChips(playerChips - raiseAmount);
+    setPot(pot + raiseAmount);
+    setCurrentBet(raiseAmount);
+    setPlayerHasRaised(true);
+    nextTurn();
   }
 
   function handleFold() {
