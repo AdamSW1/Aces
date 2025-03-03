@@ -136,11 +136,23 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       tempPrize += hugeWin;
       setMonkeyWin(true);
       setPrize(tempPrize);
+      setScore((prevScore) => {
+        const newScore = prevScore+tempPrize;
+        updateScore(newScore, username, 'Slots', refreshSession());
+        return newScore;
+      });
+      updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
       return;
     }else if (maxWin.length > 0){
       tempPrize += bigWin;
       setMaxWin(true);
       setPrize(tempPrize);
+      setScore((prevScore) => {
+        const newScore = prevScore+tempPrize;
+        updateScore(newScore, username, 'Slots', refreshSession());
+        return newScore;
+      });
+      updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
       return;
     }
     for (let i = 0;i < results.length;i++){
