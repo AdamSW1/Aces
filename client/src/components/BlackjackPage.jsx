@@ -13,7 +13,6 @@ export default function BlackjackPage() {
   const [deck, setDeck] = useState();
   const [dealerCards, setDealerCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
-  // eslint-disable-next-line no-unused-vars
   const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
   const [playerTotal, setPlayerTotal] = useState();
@@ -25,6 +24,7 @@ export default function BlackjackPage() {
   const { email, balance, losses, refreshSession } = useAuth() ?? {};
 
   // Checks if the bet is allowed or not. Returns true or false if valid.
+  // Move into utils maybe
   const validateBet = async (bet) => {
     if (bet <= 0) {
       setErrorMessage("Please enter a bet greater than 0");
@@ -71,6 +71,15 @@ export default function BlackjackPage() {
     }
   }, [playerTotal]);
 
+  // Sets if the user can double down.
+  useEffect(() => {
+    if (balance >= bet && !isTurnOver){
+      setCanDoubleDown(true);
+    } else {
+      setCanDoubleDown(false);
+    }
+  }, [balance, bet, isTurnOver]);
+ 
   // This useEffect's dependency array is a bit long, maybe refactor.
   // Runs the dealers turn when player's is over.
   useEffect(() => {
