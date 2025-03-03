@@ -37,6 +37,12 @@ export default function Poker() {
     setPlayerHasRaised(false);
   }
 
+  function handleCheck() {
+    if (players[currentPlayerIndex] !== username) return;
+    nextTurn();
+  }
+
+
   function nextTurn() {
     setCurrentPlayerIndex((prevIndex) => {
       const nextIndex = (prevIndex + 1) % players.length;
