@@ -7,12 +7,12 @@ import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
 import { updateBalance } from "./utils/betting_utils.mjs";
 import { useAuth } from "../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
+import BlackjackBetSection from "./BlackjackBetSection";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
   const [dealerCards, setDealerCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
-  // Going to move this into its own component eventually
   // eslint-disable-next-line no-unused-vars
   const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
@@ -109,7 +109,8 @@ export default function BlackjackPage() {
             isDealer={true}
             total={dealerTotal}
             playerName="Dealer"
-          ></BlackjackCardSection>
+          />
+
           <BlackjackCardSection
             cards={playerCards}
             isTurnOver={isTurnOver}
@@ -117,6 +118,7 @@ export default function BlackjackPage() {
             total={playerTotal}
             playerName="Player"
           ></BlackjackCardSection>
+          
           <div id="blackjack-buttons">
             <button
               disabled={!isTurnOver}
@@ -161,15 +163,12 @@ export default function BlackjackPage() {
             </button>
             <button disabled={!canDoubleDown}> Double Down </button>
           </div>
-          <div id="bet-section">
-            <label htmlFor="bet-input"> Bet Amount: </label>
-            <input
-              type="number"
-              value={bet}
-              onChange={(e) => setBet(e.target.value)}
-            ></input>
-            <p id="blackjack-error"> {errorMessage} </p>
-          </div>
+          <BlackjackBetSection 
+            bet={bet}
+            setBet={setBet}
+            errorMessage={errorMessage}
+          />
+          
         </section>
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>

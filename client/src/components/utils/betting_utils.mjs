@@ -1,5 +1,4 @@
 import fetchInfo from "./request_utils";
-import { useAuth } from "../../hooks/useAuth"; 
 
 // Can be used to add or remove balance from a user. A negative bet will add.
 export async function updateBalance(email, balance, losses, bet, refreshSession) {
