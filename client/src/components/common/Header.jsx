@@ -5,7 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { addBalance } from '../utils/betting_utils.mjs';
 
 export default function Header(){
-  const { email, balance, refreshSession } = useAuth();
+  const { email, balance, username, refreshSession } = useAuth();
 
   return(
     <header id="header">
@@ -13,7 +13,10 @@ export default function Header(){
       <Link to={"/"} >
         <img id="logo-image" src="./assets/logo-temp.png"/>
       </Link>
-      <div id="balance-section">
+      <div id="balance-section" style={{
+          visibility:
+            username ? "visible" : "hidden",
+        }}>
         <p>Balance: {balance}</p>
         <button
           onClick={() => {
