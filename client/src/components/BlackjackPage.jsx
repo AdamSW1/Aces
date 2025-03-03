@@ -174,7 +174,7 @@ export default function BlackjackPage() {
           <Leaderboard></Leaderboard>
           <section id="chat-section">
             <div id="chat">
-              <Chat />
+              <Chat lobbyName={`Blackjack-${lobby}`} />
             </div>
           </section>
         </section>
