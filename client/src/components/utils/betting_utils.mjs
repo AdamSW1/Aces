@@ -20,3 +20,18 @@ export async function updateBalance(email, balance, losses, bet, refreshSession)
     refreshSession();
   }
 }
+
+// Adds balance without affecting losses
+export async function addBalance(email, balance, amount, refreshSession){
+  const newBalance = balance + amount;
+
+  const updated = await fetchInfo(`/api/user/update`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, balance: newBalance}),
+  });
+
+  if (updated){
+    refreshSession();
+  }
+}

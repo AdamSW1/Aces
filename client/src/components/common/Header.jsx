@@ -2,9 +2,10 @@ import '../../styles/header.css';
 import Login from './Login';
 import { Link } from "react-router-dom";
 import { useAuth } from '../../hooks/useAuth';
+import { addBalance } from '../utils/betting_utils.mjs';
 
 export default function Header(){
-  const { balance } = useAuth();
+  const { email, balance, refreshSession } = useAuth();
 
   return(
     <header id="header">
@@ -12,7 +13,14 @@ export default function Header(){
       <Link to={"/"} >
         <img id="logo-image" src="./assets/logo-temp.png"/>
       </Link>
-      <p>Balance: {balance}</p>
+      <div id="balance-section">
+        <p>Balance: {balance}</p>
+        <button
+          onClick={() => {
+            addBalance(email, balance, 1000, refreshSession);
+          }}
+        > Add 1000 </button>
+      </div>
       <Link to={"/lootbox"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
       </Link>
