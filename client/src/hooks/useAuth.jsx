@@ -52,7 +52,6 @@ export const AuthProvider = ({ children }) => {
          });
      
          const data = await res.json();
-         console.log(data);
          setAuthed(true);
          setUsername(data.user.name);
          setAge(data.user.age);
