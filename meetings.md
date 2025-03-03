@@ -90,6 +90,24 @@
 -
 - Danny formatted the roulette table, added backend functions for selecting a number to bet on
 - Rida did the layout for poker and is working on getting it working
-- Mitchell is trying his bet to get the betting working. But he has a lot of refactoring to do to make it work
+- Mitchell is trying his best to get the betting working. But he has a lot of refactoring to do to make it work
 - Adam is working on websockets and creating lobbies for chats for different games
 - Noah implemented more features in the slot machine such as adding confetti multiple columns and many images
+
+## 03/03/2025, 2:30pm
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Danny add more backend functions for roulette. also added error handling for roulette.
+- Rida poker almost done.
+- Mitchell betting pretty much works, implemented for blackjack
+- Adam websockets almost working, working on adding lobbies.
+- Noah finished the slot machine styling and function. Also made util methods for updating score and loses
