@@ -88,7 +88,33 @@ describe('API Route Tests', () => {
     });
   });
 
-  describe('Get /api/users/username', () => {
+  describe('Get /api/game/gamename', () => {
+    before(() => {
+      sinon.stub(Game, 'find').resolves([{
+        name: 'Blackjack'
+      }]);
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await request(server).get('/api/game/Rida');
+      expect(response.body.gameData).to.deep.equal([{
+        name: 'Blackjack'
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await request(server).get('/api/game/Blackjack');
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await request(server).get('/api/game/Blackjack');
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('Get /api/user/username', () => {
     before(() => {
       sinon.stub(User, 'find').resolves([{
         name: 'Rida',
@@ -103,7 +129,7 @@ describe('API Route Tests', () => {
     });
 
     it('should respond with a json array', async () => {
-      const response = await request(server).get('/api/users/Rida');
+      const response = await request(server).get('/api/user/Rida');
       expect(response.body.userData).to.deep.equal([{
         name: 'Rida', 
         email: 'Rida@gmail.com', 
@@ -116,11 +142,11 @@ describe('API Route Tests', () => {
       }]);
     });
     it('should respond with status code 200', async () => {
-      const response = await request(server).get('/api/users/Rida');
+      const response = await request(server).get('/api/user/Rida');
       expect(response.statusCode).to.equal(200);
     });
     it('should respond with a application/type json', async () => {
-      const response = await request(server).get('/api/users/Rida');
+      const response = await request(server).get('/api/user/Rida');
       expect(response.type).to.equal('application/json');
     });
     after(()=>{
@@ -294,6 +320,69 @@ describe('API Route Tests', () => {
   
       expect(res.status).to.equal(500);
       expect(res.body).to.deep.equal({ message: 'Server error while updating user' });
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+  });
+
+  describe('PUT /score/update', () => {
+    let scoreStub; 
+    let testScoreId;
+    let testGameId;
+    let testUserId;
+    beforeEach(() => {
+      scoreStub = sinon.stub(Score, 'findOneAndUpdate');
+      testScoreId = new mongoose.Types.ObjectId();
+      testGameId = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
+    });
+  
+    it('should update score successfully', async () => {
+      const reqBody = {
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        score: '500'
+      };
+  
+      const mockScore = {
+        _id: testScoreId.toString(),
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        score: '500'
+      };
+
+      scoreStub.resolves(mockScore);
+  
+      const res = await request(server).put('/api/score/update').send(reqBody);
+  
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ score: mockScore });
+    });
+  
+    it('should return 400 if gameId or userId is missing', async () => {
+      const res = await request(server).put('/api/score/update').send({  });
+  
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ 
+        message: 'name and email are required to identify the score' 
+      });
+    });
+  
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        score: '500'
+      };
+  
+      scoreStub.rejects(new Error('Database error'));
+  
+      const res = await request(server).put('/api/score/update').send(reqBody);
+  
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ message: 'Server error while updating score' });
     });
 
     afterEach(() => {

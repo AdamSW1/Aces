@@ -1,0 +1,131 @@
+.poker-table {
+  background-color: #0f5132;
+  width: 80%;
+  height: 80vh;
+  margin: auto;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  color: white;
+  font-family: "Arial", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.hands {
+  position: relative;
+  height: 80%;
+}
+
+.dealer-hand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.player-hand {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.card {
+  width: 100px;
+  height: 140px;
+  background-color: white;
+  border-radius: 8px;
+  border: 2px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.poker-button{
+  background-color: darkred;
+  color: white;
+  border: 2px solid white;
+  padding: 12px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s ease-in-out;
+  text-transform: uppercase;
+}
+
+.poker-button:hover {
+  box-shadow: 0 0 15px gold;
+  border-color: gold;
+  color: gold;
+}
+
+.hand-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.poker-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.poker-actions input {
+  width: 100px;
+  padding: 8px;
+  font-size: 16px;
+  border: 2px solid white;
+  border-radius: 5px;
+  text-align: center;
+  background-color: #154734;
+  color: white;
+  outline: none;
+}
+
+.poker-actions button {
+  background-color: darkred;
+  color: white;
+  border: 2px solid white;
+  padding: 10px 15px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  text-transform: uppercase;
+  width: 120px;
+}
+
+.poker-actions button:hover {
+  box-shadow: 0 0 10px gold;
+  border-color: gold;
+  color: gold;
+}
+
+.poker-actions button:disabled {
+  background-color: gray;
+  border-color: lightgray;
+  color: darkgray;
+  cursor: not-allowed;
+}

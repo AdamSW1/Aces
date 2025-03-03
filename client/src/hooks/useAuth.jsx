@@ -13,6 +13,9 @@ export const AuthProvider = ({ children }) => {
    const [age, setAge] = useState(0);
    const [picture, setPicture] = useState("");
    const [email, setEmail] = useState("");
+   const [balance, setBalance] = useState(0);
+   const [losses, setLosses] = useState(0);
+
 
    useEffect(() => {
       const fetchData = async () => {
@@ -24,6 +27,8 @@ export const AuthProvider = ({ children }) => {
                setUsername(data.user.name);
                setPicture(data.user.pfp);
                setEmail(data.user.email);
+               setBalance(data.user.balance);
+               setLosses(data.user.losses);
                if(data.user.age){
                   setAge(data.user.age);
                }
@@ -42,7 +47,7 @@ export const AuthProvider = ({ children }) => {
       try {
          const res = await fetch("/api/auth", {
            method: "POST",
-           body: JSON.stringify({ token: googleData.credential }),
+           body: JSON.stringify({ token: googleData.credential, balance, losses }),
            headers: { "Content-Type": "application/json" }
          });
      
@@ -50,9 +55,11 @@ export const AuthProvider = ({ children }) => {
          setAuthed(true);
          setUsername(data.user.name);
          setAge(data.user.age);
-         setPicture(data.picture)
+         setPicture(data.picture);
          setEmail(data.user.email);
          setPicture(data.user.pfp);
+         setBalance(data.user.balance);
+         setLosses(data.user.losses);
        } catch(e) {
          console.error('Failed to login: ' + e);
        }
@@ -62,18 +69,21 @@ export const AuthProvider = ({ children }) => {
       await fetch("/api/logout");
       setAuthed(false);
       setUsername("");
+      setBalance(0);
    };
 
    const refreshSession = async () => {
       try {
         const response = await fetch("/api/checkSession");
         if (response.ok) {
-          const data = await response.json();
-          setAuthed(true);
-          setUsername(data.user.name);
-          setAge(data.user.age);
-          setPicture(data.user.pfp);
-          setEmail(data.user.email);
+         const data = await response.json();
+         setAuthed(true);
+         setUsername(data.user.name);
+         setAge(data.user.age);
+         setPicture(data.user.pfp);
+         setEmail(data.user.email);
+         setBalance(data.user.balance);
+         setLosses(data.user.losses);
         }
       } catch (error) {
         console.error("Error refreshing session:", error);
@@ -84,7 +94,7 @@ export const AuthProvider = ({ children }) => {
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, refreshSession }}>
+      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession }}>
          {children}
       </AuthContext.Provider>
    );
