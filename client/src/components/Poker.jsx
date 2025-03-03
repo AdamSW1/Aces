@@ -21,6 +21,10 @@ export default function Poker() {
   const {username} = useAuth();
   const players = [`${username}`, 'dealer'];
 
+  const SMALL_BLIND = 10;
+  const BIG_BLIND = 20;
+ 
+
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();
     setDeck(freshDeck);
@@ -31,7 +35,8 @@ export default function Poker() {
 
     setPlayerCards(deck.draw(2));
     setStart(true);
-    setPot(0);
+    setPot(SMALL_BLIND + BIG_BLIND); 
+    setPlayerChips((chips) => chips - SMALL_BLIND);
     setBetAmount(0);
     setCurrentBet(0);
     setPlayerHasRaised(false);
@@ -40,18 +45,6 @@ export default function Poker() {
   function handleCheck() {
     if (players[currentPlayerIndex] !== username) return;
     nextTurn();
-  }
-
-  function handleBet() {
-    if (players[currentPlayerIndex] !== username) return;
-  
-    if (betAmount > 0 && betAmount <= playerChips) {
-      setPlayerChips(playerChips - betAmount);
-      setPot(pot + betAmount);
-      setCurrentBet(betAmount);
-      setPlayerHasRaised(true);
-      nextTurn();
-    }
   }
 
   function handleCall() {
@@ -66,7 +59,7 @@ export default function Poker() {
     if (players[currentPlayerIndex] !== username) return;
   
     const raiseAmount = betAmount;
-    if (raiseAmount <= currentBet || raiseAmount > playerChips) return; // Ensure valid raise
+    if (raiseAmount <= currentBet || raiseAmount > playerChips) return;
   
     setPlayerChips(playerChips - raiseAmount);
     setPot(pot + raiseAmount);
@@ -159,7 +152,6 @@ export default function Poker() {
             />
 
             <button onClick={handleCheck} disabled={isDealerTurn}>Check</button>
-            <button onClick={handleBet} disabled={isDealerTurn}>Bet</button>
             <button onClick={handleCall} disabled={isDealerTurn || !playerHasRaised}>Call</button>
             <button onClick={handleRaise} disabled={isDealerTurn}>Raise</button>
             <button onClick={handleFold} disabled={isDealerTurn}>Fold</button>
