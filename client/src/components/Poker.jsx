@@ -108,6 +108,7 @@ export default function Poker() {
   }
   
   
+  const isDealerTurn = players[currentPlayerIndex] !== username;
   
 
   return (
@@ -156,13 +157,12 @@ export default function Poker() {
               onChange={(e) => setBetAmount(Number(e.target.value))}
               placeholder="Bet Amount"
             />
-            <button onClick={handleCheck}>Check</button>
-            <button onClick={handleBet}>Bet</button>
-            <button onClick={handleCall} disabled={!playerHasRaised}>
-              Call
-            </button>
-            <button onClick={handleRaise}>Raise</button>
-            <button onClick={handleFold}>Fold</button>
+
+            <button onClick={handleCheck} disabled={isDealerTurn}>Check</button>
+            <button onClick={handleBet} disabled={isDealerTurn}>Bet</button>
+            <button onClick={handleCall} disabled={isDealerTurn || !playerHasRaised}>Call</button>
+            <button onClick={handleRaise} disabled={isDealerTurn}>Raise</button>
+            <button onClick={handleFold} disabled={isDealerTurn}>Fold</button>
           </div>
           <h3>{username} Chips: ${playerChips}</h3>
         </>
