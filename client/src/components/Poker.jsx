@@ -3,6 +3,8 @@ import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { useState, useEffect } from "react";
 import "../styles/poker.css";
+import "../hooks/useAuth";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
@@ -14,6 +16,10 @@ export default function Poker() {
   const [start, setStart] = useState(false);
   const [currentBet, setCurrentBet] = useState(0);
   const [playerHasRaised, setPlayerHasRaised] = useState(false);
+  const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
+
+  const {username} = useAuth();
+  const players = [`${username}`, 'dealer'];
 
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();
@@ -24,7 +30,6 @@ export default function Poker() {
     if (!deck) return;
 
     setPlayerCards(deck.draw(2));
-    setCommunityCards(deck.draw(3));
     setStart(true);
     setPot(0);
     setBetAmount(0);
@@ -32,25 +37,34 @@ export default function Poker() {
     setPlayerHasRaised(false);
   }
 
-  function handleCheck() {
-    // Not implmented yet
+  function nextTurn() {
+    setCurrentPlayerIndex((prevIndex) => {
+      const nextIndex = (prevIndex + 1) % players.length;
+      if (players[nextIndex] === 'dealer') {
+        setTimeout(() => {
+          revealCommunityCard();
+          setCurrentPlayerIndex(0); 
+        }, 1000);
+      }
+      return nextIndex;
+    });
   }
+  
 
-  function handleBet() {
-    // Not implemented yet
+  function revealCommunityCard() {
+    if (communityCards.length < 3) {
+      setCommunityCards(deck.draw(3));
+    } else if (communityCards.length === 3) {
+      setCommunityCards([...communityCards, deck.draw(1)]);
+    } else if (communityCards.length === 4) {
+      setCommunityCards([...communityCards, deck.draw(1)]);
+    } else {
+      console.log("All community cards are revealed.");
+    }
   }
-
-  function handleCall() {
-    // Not implemented yet
-  }
-
-  function handleRaise() {
-    // Not implemented yet
-  }
-
-  function handleFold() {
-    setStart(false);
-  }
+  
+  
+  
 
   return (
     <div className="poker-table">
@@ -69,6 +83,7 @@ export default function Poker() {
             ))}
           </div>
         </div>
+        <h3>Current Turn: {players[currentPlayerIndex]}</h3>
         <div className="player-hand">
           <h2>Your Hand</h2>
           <div>
@@ -105,7 +120,7 @@ export default function Poker() {
             <button onClick={handleRaise}>Raise</button>
             <button onClick={handleFold}>Fold</button>
           </div>
-          <h3>Your Chips: ${playerChips}</h3>
+          <h3>{username} Chips: ${playerChips}</h3>
         </>
       )}
     </div>
