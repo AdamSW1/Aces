@@ -1,17 +1,14 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { AuthProvider } from "./hooks/useAuth.jsx";
 import { RootLayout } from "./components/RootLayout";
 import "./App.css";
-import {
-  SolitaireGameScreen,
-  RouletteGameScreen,
-} from "./components/common/game/gameScreen.jsx";
+import SolitaireGameScreen from "./components/common/game/gameScreen.jsx";
 import MainPage from "./components/MainPage";
 import Setup from "./components/common/Setup.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/BlackjackPage.jsx";
-import { AuthProvider } from './hooks/useAuth.jsx';
-import './App.css'
-import Slots from './components/Slots.jsx';
+import Slots from "./components/Slots.jsx";
+import Poker from "./components/Poker.jsx";
 
 function App() {
   const router = createBrowserRouter([
@@ -71,7 +68,7 @@ function App() {
           ),
         },
         {
-          path: "lootbox",
+          path: "profile",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
               <h1>Profile page WIP</h1>
@@ -80,10 +77,22 @@ function App() {
         },
         {
           path: "slots",
-          element: <ProtectedRoute authed={true} to={"/"}><Slots /></ProtectedRoute>
+          element: (
+            <ProtectedRoute authed={true} to={"/"}>
+              <Slots />
+            </ProtectedRoute>
+          ),
         },
-      ]
-    }
+        {
+          path: "poker",
+          element: (
+            <ProtectedRoute authed={true} to={"/"}>
+              <Poker />
+            </ProtectedRoute>
+          ),
+        },
+      ],
+    },
   ]);
 
   return (

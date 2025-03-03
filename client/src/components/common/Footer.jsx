@@ -5,5 +5,5 @@ export default function Footer(){
     <footer>
        © est 2025 Aces By Adam Winter, Danny Hoang, Rida Chaarani, Noah Gelinas, Mitchell Perusse
     </footer>
-  )
+  );
 }

@@ -1,17 +1,32 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
+import "../../styles/setup.css";
 
 export default function Setup() {
   const navigate = useNavigate();
   const { email, refreshSession } = useAuth();
   
   const [name, setName] = useState("");
-  const [age, setInputAge] = useState();
+  const [age, setInputAge] = useState("");
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Submitting:", {email, name, age});
+
+    if (age < 0) {
+      setError("Age cannot be negative.");
+      return;
+    }
+
+    if (age < 18) {
+      setError("You must be 18 or older.");
+      return;
+    }
+
+
+    setError("");
+
     const res = await fetch("/api/user/update", {
       method: "PUT",
       body: JSON.stringify({ email, name, age }),
@@ -30,6 +45,28 @@ export default function Setup() {
     }
   };
 
+  function handleAge(e) {
+    const inputValue = e.target.value;
+
+    if (inputValue === "") {
+      setInputAge("");
+      setError("");
+      return;
+    }
+
+    const newAge = Number(inputValue);
+
+    if (newAge < 0) {
+      setError("Age cannot be negative.");
+    } else if (newAge < 18) {
+      setError("You must be 18 or older.");
+    } else {
+      setError("");
+    }
+
+    setInputAge(inputValue);
+  }
+
   return (
     <div>
       <h2>Complete Your Profile</h2>
@@ -45,10 +82,13 @@ export default function Setup() {
           type="number"
           placeholder="Enter Age"
           value={age}
-          onChange={(e) => setInputAge(e.target.value)}
+          onChange={handleAge}
           required
         />
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={error || !name || !age}>
+          Submit
+        </button>
+        {error && <p className="error">{error}</p>}
       </form>
     </div>
   );
