@@ -17,6 +17,10 @@ async function updateScore(score, username, gamename) {
       headers: { "Content-Type": "application/json" },
     });
 
+    if (!res.ok){
+      console.error(res.status);
+    }
+    const obj = await res.json();
     return obj;
   }catch(error){
     console.error('Error Fetching Data:', error);
@@ -25,19 +29,24 @@ async function updateScore(score, username, gamename) {
 }
 
 async function updateLosses(losses, username) {
-  const user = await fetch(`/api/user/${username}`);
-  if (!user.ok){
-    console.error(user.status);
+  try{
+    const user = await fetch(`/api/user/${username}`);
+    if (!user.ok){
+      console.error(user.status);
+    }
+    const email = user.email;
+    const res = await fetch("/api/user/update", {
+      method: "PUT",
+      body: JSON.stringify({ email, losses }),
+      headers: { "Content-Type": "application/json" },
+    });
+    if (!res.ok){
+      console.error(res.status);
+    }
+    const obj = await res.json();
+    return obj
+  }catch(error){
+    console.error('Error Fetching Data:', error);
+    return null;
   }
-  const email = user.email;
-  const res = await fetch("/api/user/update", {
-    method: "PUT",
-    body: JSON.stringify({ email, losses }),
-    headers: { "Content-Type": "application/json" },
-  });
-  if (!res.ok){
-    console.error(res.status);
-  }
-  const obj = await res.json();
-  return obj
 }
