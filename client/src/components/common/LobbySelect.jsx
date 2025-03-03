@@ -1,9 +1,10 @@
 import {useState, useEffect} from 'react'
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 
 export default function LobbySelect({game}){
   const [lobbies, setLobbies] = useState([]);
+  const navigate = useNavigate()
 
   useEffect(() =>{
     const getRooms = async () => {
@@ -20,14 +21,17 @@ export default function LobbySelect({game}){
     getRooms();
   }, [game])
 
+  function handleLobbyClick(path, lobby){
+    
+    navigate(path, {state: {"lobby":lobby}});
+  }
+
   return(
     <section>
       {lobbies.map((l)=>(
-        <div key={`${game}-lobby-${l.lobby}`}>
-          <Link to={`/${game}`} state={{"lobby":l.lobby}}>
+        <div key={`${game}-lobby-${l.lobby}`} onClick={()=>{handleLobbyClick(`/${game}`, l.lobby)}}>
             Lobby: {l.lobby}  
             players: {l.playerCount}
-          </Link>
         </div>
       ))}
     </section>
