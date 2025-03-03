@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti';
 import uniq from 'lodash/uniq';
 import '../styles/slotMachine.css';
 import { updateLosses, updateScore } from './utils/update_utils.mjs';
+import {updateBalance} from './utils/betting_utils.mjs';
 import { useAuth } from "./../hooks/useAuth";
 
 import Spinner from './Spinner';
@@ -73,7 +74,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   const [hasStarted, setHasStarted] = useState(false);
   const [score, setScore] = useState(0);
 
-  const { username, refreshSession, losses } = useAuth() ?? {};
+  const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
   useEffect(() => {
     if (isRunning) {
@@ -91,6 +92,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   }, [monkeyWin]);
 
   const handleStart = () => {
+    updateBalance(email, balance, losses, bet, refreshSession);
     setIsRunning(true);
     setWinner(false);
     setLose(false);
@@ -174,7 +176,6 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     }
     if (tempPrize < bet){
       const newLoss = (losses + (bet-tempPrize));
-      console.log(newLoss);
       updateLosses(newLoss, username, refreshSession);
     }
     setPrize(tempPrize);
@@ -183,6 +184,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       updateScore(newScore, username, 'Slots', refreshSession());
       return newScore;
     });
+    updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
   };
 
   return (
