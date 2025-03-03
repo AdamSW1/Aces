@@ -4,7 +4,7 @@ import GameCard from "./card";
 import { Wheel } from "react-custom-roulette";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
-import GameInfo from '../GameInfo';
+import GameInfo from "../GameInfo";
 import "./gameScreen.css";
 import { rouletteData, tableLayout } from "./roulette-data";
 
@@ -168,17 +168,27 @@ function renderGameLayout(cards) {
 export function RouletteGameScreen() {
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
-  const [timer, setTimer] = useState(100);
+  const [timer, setTimer] = useState(10);
   const [selected, setSelected] = useState([]);
+  const [canSelect, setCanSelect] = useState([]);
   const spinTime = 20000;
-
+  //this code makes the timer go down and spins the wheel
+  // useEffect(() => {
+  //   console.log(selected);
+  // }, [selected]);
   useEffect(() => {
-    console.log(selected);
-  }, [selected]);
+    const countdown = setInterval(() => {
+      setTimer((prev) => {
+        if (prev === 1 && !mustSpin) {
+          spinWheel();
+          return 0;
+        }
+        return prev > 0 ? prev - 1 : 0;
+      });
+    }, 1000);
+    return () => clearInterval(countdown);
+  }, [mustSpin]);
 
-  const handleClassNameLog = (event) => {
-    console.log("Clicked element class names:", event.target.className);
-  };
   const handleNumberSelect = (number) => {
     setSelected((prevSelected) =>
       prevSelected.includes(number)
@@ -196,14 +206,18 @@ export function RouletteGameScreen() {
     );
   };
 
-  // Function to simulate the wheel spin
+  // Function for the wheel spin
   const spinWheel = () => {
-    const indexOnWheel = Math.floor(Math.random() * 36); // Choose a random index (1-36)
+    const indexOnWheel = Math.floor(Math.random() * 36); 
+    console.log(rouletteData[indexOnWheel].option + "Actual ");
     setPrizeNumber(indexOnWheel);
     setMustSpin(true);
+    setCanSelect(false);
     setTimeout(() => {
-      setMustSpin(false);
-      setTimer(2); // Reset timer after spin
+      setMustSpin(false);   
+      setTimer(15);
+      setSelected([]);
+      setCanSelect(true);
     }, spinTime);
   };
 
@@ -216,17 +230,22 @@ export function RouletteGameScreen() {
         prizeNumber={prizeNumber}
         data={rouletteData}
         onStopSpinning={() => setMustSpin(false)}
-        textColors="green"
       />
       <RouletteTable
         selected={selected}
         onNumberSelect={handleNumberSelect}
         onCategorySelect={handleCategorySelect}
+        canSelect={canSelect}
       />
     </div>
   );
 
-  function RouletteTable({ selected, onNumberSelect, onCategorySelect }) {
+  function RouletteTable({
+    selected,
+    onNumberSelect,
+    onCategorySelect,
+    canSelect,
+  }) {
     return (
       <div id="roulette-table-cont">
         <div id="roulette-table-1-36">
@@ -238,9 +257,10 @@ export function RouletteGameScreen() {
                   className={`roulette-number ${
                     selected.includes(number) ? "selected" : ""
                   }`}
-                  onClick={(e) => {
-                    onNumberSelect(number);
-                    handleClassNameLog(e);
+                  onClick={() => {
+                    if (canSelect) {
+                      onNumberSelect(number);
+                    }
                   }}
                 >
                   {number}
@@ -345,8 +365,8 @@ export function SolitaireGameScreen() {
           setScore(score + 5);
         }
         // score goes down by 5 when a card is removed from the foundation
-        else if(sourceLocation.startsWith("foundation")){
-          setScore(score -5);
+        else if (sourceLocation.startsWith("foundation")) {
+          setScore(score - 5);
         }
 
         // For stock cards, handle normally
@@ -491,11 +511,17 @@ export function SolitaireGameScreen() {
 
   const solitaireRules = (
     <div>
-      <strong>Objective:</strong> Move all cards to the <em>four foundation piles</em>, stacking them in <strong>ascending order (A → K)</strong>.
-      <br /><br />
+      <strong>Objective:</strong> Move all cards to the{" "}
+      <em>four foundation piles</em>, stacking them in{" "}
+      <strong>ascending order (A → K)</strong>.
+      <br />
+      <br />
       <strong>Setup:</strong>
       <ul>
-        <li>7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.</li>
+        <li>
+          7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only
+          the top card of each pile is face-up.
+        </li>
         <li>Stockpile: Remaining cards for drawing.</li>
         <li>Waste pile: Discarded drawn cards.</li>
         <li>Foundation piles: Start empty.</li>
@@ -503,25 +529,29 @@ export function SolitaireGameScreen() {
       <br />
       <strong>Gameplay:</strong>
       <ul>
-        <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, alternating colors (red/black).</li>
+        <li>
+          Move cards within the tableau in{" "}
+          <strong>descending order (K → A)</strong>, alternating colors
+          (red/black).
+        </li>
         <li>Move Aces to the foundation to start building suits.</li>
         <li>Draw cards from the stockpile (usually 1 or 3 at a time).</li>
         <li>Fill empty tableau spaces with Kings.</li>
       </ul>
       <br />
-      <strong>Winning:</strong> Your score starts at -52, every card added to a foundation pile adds 5 points.
+      <strong>Winning:</strong> Your score starts at -52, every card added to a
+      foundation pile adds 5 points.
       <br />
       Move as many cards to the foundation as possible
     </div>
-
   );
 
   return (
     <div id="game-page">
       <div id="game-header">
-      <GameInfo rules={solitaireRules}/>
-      <h2 id="move-counter">Moves: {moves}</h2>
-      <h2 id="score-counter">Score: {score}</h2>
+        <GameInfo rules={solitaireRules} />
+        <h2 id="move-counter">Moves: {moves}</h2>
+        <h2 id="score-counter">Score: {score}</h2>
       </div>
       <div className="game-board">{renderGameLayout(cards)}</div>
     </div>
