@@ -37,6 +37,7 @@ routerGet.get('/logout', isAuthenticated, function (req, res) {
 
 routerGet.get('/checkSession', checkSession);
 
-routerGet.get('/chats', getRooms);
+routerGet.get('/chats/', getRooms);
+routerGet.get('/chats/lobbies/:gameName', getLobbies);
 
 export default routerGet;

@@ -286,11 +286,6 @@ async function updateUser(req, res,  next) {
   }
 }
 
-async function getRooms(req, res){
-  const rooms  = ['Red', 'Blue'];
-  res.json(rooms);
-}
-
 
 export {getUserByName, getUsers, getGames, getItems, getScores, addUserToDatabase, 
   login, isAuthenticated, checkSession, updateUser, updateScore, getGameByName};
