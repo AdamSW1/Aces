@@ -21,7 +21,7 @@ export default function BlackjackButtons(props) {
     >
       Stand
     </button>
-    <button disabled={!props.canDoubleDown} onClick={() => {}}>
+    <button disabled={!props.canDoubleDown} onClick={() => props.doubleDown()}>
       Double Down
     </button>
   </div>
