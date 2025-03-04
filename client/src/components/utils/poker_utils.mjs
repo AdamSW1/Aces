@@ -32,8 +32,23 @@ function getCombinations(arr, size) {
   return result;
 }
 
+export default function evaluateHand(holeCards, communityCards) {
+  const allCards = [...holeCards, ...communityCards];
+  const allCombinations = Array.from(getCombinations(allCards, 5));
 
-export default function getHandRank(hand) {
+  let bestHand = { rank: 0, name: "High Card" };
+
+  for (const hand of allCombinations) {
+    const handRank = getHandRank(hand);
+    if (handRank.rank > bestHand.rank) {
+      bestHand = handRank;
+    }
+  }
+
+  return bestHand;
+}
+
+function getHandRank(hand) {
   const values = hand.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
   const suits = hand.map((card) => card.suit);
   const uniqueValues = [...new Set(values)];
