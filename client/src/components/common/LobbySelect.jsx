@@ -1,6 +1,8 @@
 import {useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
 
+import { io } from 'socket.io-client';
+const socket = io();
 
 export default function LobbySelect({game}){
   const [lobbies, setLobbies] = useState([]);
@@ -11,7 +13,6 @@ export default function LobbySelect({game}){
       try {
         const resp = await fetch(`/api/chats/tables/${game}`);
         const rooms = await resp.json();
-        console.log(rooms);
         setLobbies(rooms);
       } catch (e) {
         //need a proper UI
@@ -19,10 +20,22 @@ export default function LobbySelect({game}){
       }
     };
     getRooms();
-  }, [game]);
+
+    socket.emit('getLobbyPlayers', game);
+
+    socket.on('receivePlayerCount', (lobbiesWithPlayers) => {
+
+      const updatedLobbies = lobbies.map(lobby => {
+        const matchingLobby = lobbiesWithPlayers.find(l => l.lobby === lobby.lobby);
+        return matchingLobby ? { ...lobby, playerCount: matchingLobby.playerCount } : lobby;
+      });
+      setLobbies(updatedLobbies);
+    });
+
+  }, [game, lobbies]);
+
 
   function handleLobbyClick(path, lobby){
-
     navigate(path, {state: {"lobby":lobby}});
   }
 
