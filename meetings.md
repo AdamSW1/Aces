@@ -111,3 +111,39 @@
 - Mitchell betting pretty much works, implemented for blackjack
 - Adam websockets almost working, working on adding lobbies.
 - Noah finished the slot machine styling and function. Also made util methods for updating score and loses
+
+## 03/04/2025, 10:20am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Danny added 0 and 00 to choice of roulette. added filters.
+- Rida turn based done, hand evaluation is done, dealer raises bet.
+- Mitchell start working on double down blackjack.
+- Adam almost finished websocket lobbies, got them working, fixing small bugs.
+- Noah fully implemented slot machine with betting method and update methods implemented.
+
+## 03/07/2025, 10:15am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Danny 
+- Rida 
+- Mitchell 
+- Adam 
+- Noah 
