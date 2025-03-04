@@ -33,7 +33,7 @@ function getCombinations(arr, size) {
 }
 
 
-function getHandRank(hand) {
+export default function getHandRank(hand) {
   const values = hand.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
   const suits = hand.map((card) => card.suit);
   const uniqueValues = [...new Set(values)];
