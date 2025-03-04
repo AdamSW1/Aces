@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import "../styles/poker.css";
 import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
+import evaluateHand from "./utils/poker_utils.mjs";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
@@ -16,6 +17,7 @@ export default function Poker() {
   const [currentBet, setCurrentBet] = useState(0);
   const [playerHasRaised, setPlayerHasRaised] = useState(false);
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
+  const [text, setText] = useState("");
 
   const {username} = useAuth();
   const players = [`${username}`, 'dealer'];
@@ -48,6 +50,7 @@ export default function Poker() {
     if (players[currentPlayerIndex] !== username) {
       return;
     };
+    setText(`${username} checked`);
     nextTurn();
   }
 
@@ -55,6 +58,7 @@ export default function Poker() {
     if (players[currentPlayerIndex] !== username) {
       return;
     };
+    setText(`${username} called`);
   
     setPlayerHasRaised(false);
     setPlayerChips(playerChips - currentBet);
@@ -67,6 +71,7 @@ export default function Poker() {
     if (raiseAmount <= currentBet || raiseAmount > playerChips) {
       return;
     };
+    setText(`${username} raised ${raiseAmount}`);
   
     setPlayerChips(playerChips - raiseAmount);
     setPot(pot + raiseAmount);
@@ -79,7 +84,7 @@ export default function Poker() {
     if (players[currentPlayerIndex] !== username) {
       return;
     };
-  
+    setText(`${username} folded`);
     setStart(false);
   }
 
@@ -103,18 +108,22 @@ export default function Poker() {
       setPot(pot + BIG_BLIND * 2);
       setCurrentBet(BIG_BLIND * 2);
       setPlayerHasRaised(true);
+      setText(`Dealer raised`);
     } else if (communityCards.length === 3) {
       setCommunityCards([...communityCards, deck.draw(1)]);
       setPot(pot + BIG_BLIND * 3);
       setCurrentBet(BIG_BLIND * 3);
       setPlayerHasRaised(true);
+      setText(`Dealer raised`);
     } else if (communityCards.length === 4) {
       setCommunityCards([...communityCards, deck.draw(1)]);
       setPot(pot + BIG_BLIND * 2);
       setCurrentBet(BIG_BLIND * 2);
       setPlayerHasRaised(true);
+      setText(`Dealer raised`);
     } else {
-      console.log("All community cards are revealed.");
+      const allHands = evaluateHand(playerCards, communityCards);
+      setText(`Your best hand is: ${allHands}`);
     }
   }
   
@@ -140,6 +149,7 @@ export default function Poker() {
           </div>
         </div>
         <h3>Current Turn: {players[currentPlayerIndex]}</h3>
+        <h3>{text}</h3>
         <div className="player-hand">
           <h2>Your Hand</h2>
           <div>
