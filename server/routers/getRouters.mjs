@@ -1,7 +1,7 @@
 import express from 'express';
 import {getUserByName, getUsers, 
   getGames, getItems, getScores, 
-  isAuthenticated, addUserToDatabase, 
+  isAuthenticated, 
   checkSession, getGameByName} from '../controllers/controllers.mjs';
 import {getLobbies, getRooms} from '../controllers/chatroomController.mjs';
 const routerGet = express.Router();
@@ -35,8 +35,6 @@ routerGet.get('/logout', isAuthenticated, function (req, res) {
     res.sendStatus(200);
   });  
 });
-
-routerGet.post('/addUser', addUserToDatabase);
 
 routerGet.get('/checkSession', checkSession);
 
