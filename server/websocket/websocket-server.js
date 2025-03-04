@@ -1,4 +1,5 @@
 import { Server } from 'socket.io';
+import { getLobbiesPlayerCount, updateLobby } from '../controllers/chatroomController.mjs';
 
 function setup(server) {
   const io = new Server(server);
@@ -6,8 +7,8 @@ function setup(server) {
   io.on('connection', (socket) => {
     console.log('A user connected:', socket.id);
 
-    socket.on('joinRoom', (roomId) => {
-      //console.log('joined ' + roomId);
+    socket.on('joinRoom', (roomId, gameName, lobbyNumber) => {
+      updateLobby(gameName, lobbyNumber, 'addPlayer');
       socket.join(roomId);
     });
 
@@ -16,8 +17,8 @@ function setup(server) {
       io.to(roomId).emit('receiveMessage', message);
     });
 
-    socket.on('leaveRoom', (roomId) => {
-      //console.log('leaveRoom ' + roomId);
+    socket.on('leaveRoom', (roomId, gameName, lobbyNumber) => {
+      updateLobby(gameName, lobbyNumber, 'removePlayer');
       socket.leave(roomId);
     });
 
