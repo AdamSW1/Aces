@@ -2,7 +2,7 @@ import ChatBox from "./Chatbox";
 import { ChakraProvider, Box, Heading } from '@chakra-ui/react';
 import '../styles/chat.css';
 
-export default function Chat({lobbyName}){
+export default function Chat({lobbyName, user}){
   
     const chakraDark = {
       config:{
@@ -17,7 +17,7 @@ export default function Chat({lobbyName}){
                     Real-Time Chat - {lobbyName}
                   </Heading>
 
-                  {lobbyName && <ChatBox room={lobbyName} />}
+                  {lobbyName && <ChatBox room={lobbyName} user={user} />}
                 </Box>
               </ChakraProvider>
   );

@@ -42,6 +42,13 @@ function getLobbiesPlayerCount(game){
   return lobbyPlayerCount;
 }
 
+// function getLobbyPlayerNames(game, lobbyNumber){
+//   const playerNames = [];
+//   const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
+
+//   lobby.players.forEach(p => playerNames.push(p));
+// }
+
 async function getRooms(req, res){
   const rooms = ['Red', 'Blue'];
   res.json(rooms);
@@ -60,7 +67,7 @@ async function getLobbies(req, res){
   res.json(gameLobbies);
 }
 
-function updateLobby(game, lobbyNumber, action){
+function updateLobby(game, lobbyNumber, username, action){
 
   lobbyNumber = Number(lobbyNumber);
 
@@ -68,6 +75,7 @@ function updateLobby(game, lobbyNumber, action){
     lobbies[game].map(l => {
       if(l.lobby === lobbyNumber){
         l.playerCount = l.playerCount + 1;
+        l.players.push(username);
       }
     });
   }
@@ -76,11 +84,13 @@ function updateLobby(game, lobbyNumber, action){
     lobbies[game].map(l => {
       if(l.lobby === lobbyNumber){
         l.playerCount = l.playerCount - 1;
+        const index = l.players.indexOf(username);
+        l.players.splice(index, 1);
       }
     });
   }
-  // const playerCount = lobbies[game].find(l=> l.lobby === lobbyNumber);
-  // console.log(playerCount);
+  // const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
+  // console.log(lobby);
 }
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount};

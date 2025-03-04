@@ -25,7 +25,7 @@ export default function BlackjackPage() {
   const [bet, setBet] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const [isPaidOut, setIsPaidOut] = useState(false);
-  const { email, balance, losses, refreshSession } = useAuth() ?? {};
+  const { email, balance, losses, refreshSession, username } = useAuth() ?? {};
 
   // Checks if the bet is allowed or not. Returns true or false if valid.
   const validateBet = async (bet) => {
@@ -180,7 +180,7 @@ export default function BlackjackPage() {
           <Leaderboard></Leaderboard>
           <section id="chat-section">
             <div id="chat">
-              <Chat lobbyName={`Blackjack-${lobby}`} />
+              <Chat lobbyName={`Blackjack-${lobby}`} user={username} />
             </div>
           </section>
         </section>

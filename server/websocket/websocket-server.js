@@ -7,8 +7,8 @@ function setup(server) {
   io.on('connection', (socket) => {
     console.log('A user connected:', socket.id);
 
-    socket.on('joinRoom', (roomId, gameName, lobbyNumber) => {
-      updateLobby(gameName, lobbyNumber, 'addPlayer');
+    socket.on('joinRoom', (roomId, gameName, lobbyNumber, username) => {
+      updateLobby(gameName, lobbyNumber, username, 'addPlayer');
       socket.join(roomId);
     });
 
@@ -17,8 +17,8 @@ function setup(server) {
       io.to(roomId).emit('receiveMessage', message);
     });
 
-    socket.on('leaveRoom', (roomId, gameName, lobbyNumber) => {
-      updateLobby(gameName, lobbyNumber, 'removePlayer');
+    socket.on('leaveRoom', (roomId, gameName, lobbyNumber, username) => {
+      updateLobby(gameName, lobbyNumber, username, 'removePlayer');
       socket.leave(roomId);
     });
 
