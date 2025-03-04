@@ -18,6 +18,7 @@ export default function BlackjackPage() {
   const [playerCards, setPlayerCards] = useState([]);
   const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
+  const [isGameOver, setIsGameOver] = useState(false);
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
   const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
@@ -30,28 +31,26 @@ export default function BlackjackPage() {
 
   // Payout winning bets. If the player loses or has already been paid out, returns right away.
   const payout = useCallback(
-    async (multiplier) => {
-      if (multiplier <= 0 || isPaidOut) {
-        return;
-      }
+    (multiplier) => {
+      if (multiplier > 0 && !isPaidOut) {
+        const payoutAmount = bet * multiplier * -1;
 
-      const payoutAmount = bet * multiplier * -1;
-
-      try {
-        updateBalance(email, balance, losses, payoutAmount, refreshSession);
-      } catch (e) {
-        setErrorMessage(e.message);
+        try {
+          updateBalance(email, balance, losses, payoutAmount, refreshSession);
+        } catch (e) {
+          setErrorMessage(e.message);
+        }
       }
     },
     [balance, bet, email, isPaidOut, losses, refreshSession]
   );
 
-  async function startGame() {
+  function startGame() {
     if (bet <= 0) {
       setErrorMessage("Please enter a bet greater than 0");
     } else {
       try {
-        await updateBalance(email, balance, losses, bet, refreshSession);
+        updateBalance(email, balance, losses, bet, refreshSession);
         setIsTurnOver(!isTurnOver);
         setIsPaidOut(false);
         resetBoard(
@@ -102,25 +101,32 @@ export default function BlackjackPage() {
   }, [balance, bet, isTurnOver]);
 
   // This useEffect's dependency array is a bit long, maybe refactor.
-  // Runs the dealers turn when player's is over.
+  // Runs the dealers turn when player's is over. If the dealer can't hit, the game is over.
   useEffect(() => {
     if (isTurnOver && dealerTotal !== undefined) {
       if (dealerTotal < 17 && playerTotal <= 21) {
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
-        const payoutMultiplier = determineWinner(
-          playerTotal,
-          dealerTotal,
-          setResultMessage
-        );
-        // If the player won, pays out once.
-        if (payoutMultiplier) {
-          payout(payoutMultiplier);
-          setIsPaidOut(true);
-        }
+        setIsGameOver(true);
       }
     }
-  }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal, payout]);
+  }, [isTurnOver, playerTotal, dealerTotal, dealerCards, deck]);
+
+  // Pays out if the game is over and the player won.
+  useEffect(() => {
+    if (isGameOver) {
+      const payoutMultiplier = determineWinner(
+        playerTotal,
+        dealerTotal,
+        setResultMessage
+      );
+      // If the player won, pays out once.
+      if (payoutMultiplier) {
+        payout(payoutMultiplier);
+        setIsPaidOut(true);
+      }
+    }
+  }, [dealerTotal, isGameOver, payout, playerTotal]);
 
   return (
     <main id="blackjack-main">
