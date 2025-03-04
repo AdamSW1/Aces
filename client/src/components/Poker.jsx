@@ -28,13 +28,14 @@ export default function Poker() {
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();
     setDeck(freshDeck);
-  }, []);
+  }, [start]);
 
   function startGame() {
     if (!deck) {
       return;
     }
-
+    
+    setCommunityCards([]);
     setPlayerCards(deck.draw(2));
     setStart(true);
     setPot(SMALL_BLIND + BIG_BLIND); 
