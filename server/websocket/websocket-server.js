@@ -25,6 +25,11 @@ function setup(server) {
       console.log('A user disconnected');
     });
 
+    socket.on('getLobbyPlayers', (game)=>{
+      const playerCounts = getLobbiesPlayerCount(game);
+      io.to(game).emit('receivePlayerCount', playerCounts);
+    });
+
     // Handle errors
     socket.on('error', (error) => {
       console.error('Error:', error);

@@ -29,6 +29,19 @@ const lobbies = {
   ]
 };
 
+function getLobbiesPlayerCount(game){
+  const lobbyPlayerCount = [];
+  lobbies[game].map( (l)=>{
+    lobbyPlayerCount.push(
+      {
+        'lobby':l.lobby,
+        'playerCount':l.playerCount
+      }
+    );
+  });
+  return lobbyPlayerCount;
+}
+
 async function getRooms(req, res){
   const rooms  = ['Red', 'Blue'];
   res.json(rooms);
