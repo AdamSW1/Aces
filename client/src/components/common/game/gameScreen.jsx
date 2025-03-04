@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import GameCard from "./card";
 import { Wheel } from "react-custom-roulette";
@@ -173,8 +173,13 @@ export function RouletteGameScreen() {
   const [canSelect, setCanSelect] = useState([]);
   const spinTime = 15000;
   //this code makes the timer go down and spins the wheel
+
+
+  const selectedRef = useRef([]);
+
   useEffect(() => {
-    console.log(selected);
+    selectedRef.current = selected; // Always keep selectedRef in sync with selected
+    console.log("Updated selectedRef:", selectedRef.current);
   }, [selected]);
   useEffect(() => {
     const countdown = setInterval(() => {
@@ -188,6 +193,27 @@ export function RouletteGameScreen() {
     }, 1000);
     return () => clearInterval(countdown);
   }, [mustSpin]);
+
+    // Function for the wheel spin
+    const spinWheel = () => {
+      const indexOnWheel = Math.floor(Math.random() * 36);
+      console.log(rouletteData[indexOnWheel].option + " Actual ");
+      setPrizeNumber(indexOnWheel);
+      setMustSpin(true);
+      setCanSelect(false);
+      setTimeout(() => {
+        setMustSpin(false);
+        let winningNum = parseInt(rouletteData[indexOnWheel].option);
+        if (selectedRef.current.includes(winningNum)) {
+          console.log("you got it");
+        } else {
+          console.log("you lost");
+        }
+        setTimer(5); //count down beforespinning
+        setSelected([]);
+        setCanSelect(true); // make the table not selectable while spinning
+      }, spinTime);
+    };
 
   const handleNumberSelect = (number) => {
     setSelected((prevSelected) =>
@@ -269,26 +295,7 @@ export function RouletteGameScreen() {
     );
   };
 
-  // Function for the wheel spin
-  const spinWheel = () => {
-    const indexOnWheel = Math.floor(Math.random() * 36);
-    console.log(rouletteData[indexOnWheel].option + " Actual ");
-    setPrizeNumber(indexOnWheel);
-    setMustSpin(true);
-    setCanSelect(false);
-    setTimeout(() => {
-      setMustSpin(false);
-      let winningNum = parseInt(rouletteData[indexOnWheel].option);
-      if (selected.includes(winningNum)) {
-        console.log("you got it " + winningNum);
-      } else {
-        console.log("you lost");
-      }
-      setTimer(5); //count down before spinning again
-      setSelected([]);
-      setCanSelect(true); // make the table not selectable while spinning
-    }, spinTime); // this is timer that lets the wheel chill for a bit before spinning again
-  };
+
 
   return (
     <div id="roulette-cont">
