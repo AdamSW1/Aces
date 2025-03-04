@@ -31,12 +31,12 @@ export default function BlackjackPage() {
 
   // Payout winning bets. If the player loses or has already been paid out, returns right away.
   const payout = useCallback(
-    (multiplier) => {
+    async (multiplier) => {
       if (multiplier > 0 && !isPaidOut) {
         const payoutAmount = bet * multiplier * -1;
 
         try {
-          updateBalance(email, balance, losses, payoutAmount, refreshSession);
+          await updateBalance(email, balance, losses, payoutAmount, refreshSession);
         } catch (e) {
           setErrorMessage(e.message);
         }
@@ -45,13 +45,14 @@ export default function BlackjackPage() {
     [balance, bet, email, isPaidOut, losses, refreshSession]
   );
 
-  function startGame() {
+  async function startGame() {
     if (bet <= 0) {
       setErrorMessage("Please enter a bet greater than 0");
     } else {
       try {
-        updateBalance(email, balance, losses, bet, refreshSession);
+        await updateBalance(email, balance, losses, bet, refreshSession);
         setIsTurnOver(!isTurnOver);
+        setIsGameOver(false);
         setIsPaidOut(false);
         resetBoard(
           setPlayerCards,
@@ -77,6 +78,15 @@ export default function BlackjackPage() {
       setDealerTotal
     );
   }
+
+  async function doubleDown(){
+    await updateBalance(email, balance, losses, bet, refreshSession);
+    const newBet = bet * 2;
+    setBet(newBet);
+    playerHit();
+    setIsTurnOver(true);
+  }
+
 
   // Initializes the deck
   useEffect(() => {
@@ -161,6 +171,7 @@ export default function BlackjackPage() {
             isTurnOver={isTurnOver}
             setIsTurnOver={setIsTurnOver}
             canDoubleDown={canDoubleDown}
+            doubleDown={doubleDown}
           />
 
           <BlackjackBetSection
