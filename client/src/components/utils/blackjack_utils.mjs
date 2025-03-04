@@ -59,17 +59,24 @@ export function calculateTotal(cards, setTotal) {
 
 // Checks who won the game and sets a message
 export function determineWinner(playerTotal, dealerTotal, setResultMessage) {
+  let multiplier = 0;
   if (playerTotal > 21) {
     setResultMessage("Player busts!");
   } else if (playerTotal === dealerTotal && dealerTotal <= 21) {
     setResultMessage("Player and Dealer tied!");
+    multiplier = 1;
   } else if (playerTotal === 21) {
     setResultMessage("Player blackjack!");
+    multiplier = 2.5;
   } else if (dealerTotal > 21) {
     setResultMessage("Dealer busts!");
+    multiplier = 2;
   } else if (playerTotal > dealerTotal) {
     setResultMessage("Player wins!");
+    multiplier = 2;
   } else {
     setResultMessage("Dealer wins!");
   }
+
+  return multiplier;
 }

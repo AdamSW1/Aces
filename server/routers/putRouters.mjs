@@ -1,10 +1,12 @@
 import express from 'express';
 
-import {updateUser, isAuthenticated} from '../controllers/controllers.mjs';
+import {updateUser, updateScore, isAuthenticated} from '../controllers/controllers.mjs';
 
 const routerPut = express.Router();
 
 routerPut.put('/user/update', isAuthenticated, updateUser);
+
+routerPut.put('/score/update', updateScore);
 
 export default routerPut;
 

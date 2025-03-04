@@ -1,22 +1,62 @@
 import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
-import { useState, useEffect } from "react";
-import GameCard from "./common/game/card";
+import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
+import { updateBalance } from "./utils/betting_utils.mjs";
+import { useAuth } from "../hooks/useAuth";
+import BlackjackCardSection from "./BlackjackCardSection";
+import BlackjackBetSection from "./BlackjackBetSection";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
   const [dealerCards, setDealerCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
-  // Going to move this into its own component eventually
   // eslint-disable-next-line no-unused-vars
   const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
   const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
+  const [bet, setBet] = useState(0);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isPaidOut, setIsPaidOut] = useState(false);
+  const { email, balance, losses, refreshSession } = useAuth() ?? {};
+
+  // Checks if the bet is allowed or not. Returns true or false if valid.
+  const validateBet = async (bet) => {
+    if (bet <= 0) {
+      setErrorMessage("Please enter a bet greater than 0");
+      return false;
+    }
+
+    try {
+      await updateBalance(email, balance, losses, bet, refreshSession);
+      return true;
+    } catch (e) {
+      setErrorMessage(e.message);
+      return false;
+    }
+  };
+
+  // Payout winning bets. If the player loses or has already been paid out, returns right away.
+  const payout = useCallback(
+    async (multiplier) => {
+      if (multiplier <= 0 || isPaidOut) {
+        return;
+      }
+
+      const payoutAmount = bet * multiplier * -1;
+
+      try {
+        await updateBalance(email, balance, losses, payoutAmount, refreshSession);
+      } catch (e) {
+        setErrorMessage(e.message);
+      }
+    },
+    [balance, bet, email, isPaidOut, losses, refreshSession]
+  );
 
   // Initializes the deck
   useEffect(() => {
@@ -38,10 +78,19 @@ export default function BlackjackPage() {
       if (dealerTotal < 17 && playerTotal <= 21) {
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
-        determineWinner(playerTotal, dealerTotal, setResultMessage);
+        const payoutMultiplier = determineWinner(
+          playerTotal,
+          dealerTotal,
+          setResultMessage
+        );
+        // If the player won, pays out once.
+        if (payoutMultiplier) {
+          payout(payoutMultiplier);
+          setIsPaidOut(true);
+        }
       }
     }
-  }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal]);
+  }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal, payout]);
 
   return (
     <main>
@@ -54,45 +103,39 @@ export default function BlackjackPage() {
           >
             {resultMessage}
           </p>
-          <div className="cards-section">
-            <h2> Dealer Cards </h2>
-            {dealerCards.map((card, index) => {
-              return (
-                <GameCard
-                  text={`${card.description}${card.suit}`}
-                  key={card.description + "-" + card.suit}
-                  visible={index != 0 || isTurnOver}
-                ></GameCard>
-              );
-            })}
-          </div>
-          <p className="score" style={{ visibility: isTurnOver ? "visible" : "hidden" }}
-          > Dealer Total: {dealerTotal} </p>
-          <div className="cards-section">
-            <h2> Player Cards </h2>
-            {playerCards.map((card) => {
-              return (
-                <GameCard
-                  text={`${card.description}${card.suit}`}
-                  key={card.description + "-" + card.suit}
-                ></GameCard>
-              );
-            })}
-          </div>
-          <p className="score"> Player Total: {playerTotal} </p>
+          <BlackjackCardSection
+            cards={dealerCards}
+            isTurnOver={isTurnOver}
+            isDealer={true}
+            total={dealerTotal}
+            playerName="Dealer"
+          />
+
+          <BlackjackCardSection
+            cards={playerCards}
+            isTurnOver={isTurnOver}
+            isDealer={false}
+            total={playerTotal}
+            playerName="Player"
+          ></BlackjackCardSection>
+          
           <div id="blackjack-buttons">
             <button
               disabled={!isTurnOver}
-              onClick={() => {
-                setIsTurnOver(!isTurnOver);
-                resetBoard(
-                  setPlayerCards,
-                  setDealerCards,
-                  deck,
-                  setDeck,
-                  setPlayerTotal,
-                  setDealerTotal
-                );
+              onClick={async () => {
+                const isValid = await validateBet(bet);
+                if (isValid) {
+                  setIsTurnOver(!isTurnOver);
+                  setIsPaidOut(false);
+                  resetBoard(
+                    setPlayerCards,
+                    setDealerCards,
+                    deck,
+                    setDeck,
+                    setPlayerTotal,
+                    setDealerTotal
+                  );
+                }
               }}
             >
               Start Game
@@ -120,6 +163,12 @@ export default function BlackjackPage() {
             </button>
             <button disabled={!canDoubleDown}> Double Down </button>
           </div>
+          <BlackjackBetSection 
+            bet={bet}
+            setBet={setBet}
+            errorMessage={errorMessage}
+          />
+          
         </section>
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>

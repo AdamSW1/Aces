@@ -26,6 +26,25 @@ async function getUserByName(req, res, next){
   }
 }
 
+async function getGameByName(req, res, next){
+  const gamename = req.params.gamename;
+  try {
+    const gameData = await Game.find({name: gamename});
+    if (gameData.length === 0) {
+      const error =  new Error('Game not found');
+      error.status = 404;
+      next(error);
+    }
+
+    res.json({gameData}); 
+  }catch (e) {
+    console.error(`Error while fetching game for name ${gamename}: `, e.message);
+    const error =  new Error('Server error while fetching game');
+    error.status = 500;
+    next(error);
+  }
+}
+
 async function getUsers(req, res, next){
   try {
     const userData = await User.find();
@@ -110,7 +129,7 @@ async function getScores(req, res, next) {
 }
 
 async function login(req, res, next) {
-  const {token, balance, losses} = req.body;
+  const {token} = req.body;
   if (!token) {
     return res.sendStatus(400);
   }
@@ -130,9 +149,7 @@ async function login(req, res, next) {
       {
         $setOnInsert: { name: name },
         email: email,
-        pfp: picture,
-        balance: balance,
-        losses: losses
+        pfp: picture
       },
       { upsert: true, returnDocument: 'after' }
     );
@@ -197,6 +214,32 @@ function checkSession(req, res) {
   res.json({user: req.session.user});
 }
 
+async function updateScore(req, res, next) {
+  const { userId, gameId, score } = req.body;
+  if (!userId || !gameId || score === undefined) {
+    const error =  new Error('name and email are required to identify the score');
+    error.status = 400;
+    return next(error);
+  }
+
+  const updates = {};
+  if (score !== undefined) updates.score = score;
+
+  try {
+    const updatedScore = await Score.findOneAndUpdate(
+      { userId: userId, gameId: gameId },
+      { $set: updates},
+      { new: true, upsert: true }
+    );
+    res.json({ score: updatedScore });
+  } catch (errorM) {
+    console.error('Error updating score:', errorM.message);
+    const error =  new Error('Server error while updating score');
+    error.status = 500;
+    return next(error);
+  }
+}
+
 async function updateUser(req, res,  next) {
   const { email, name, age, favGames, inventory, losses, balance } = req.body;
 
@@ -246,4 +289,4 @@ async function updateUser(req, res,  next) {
 
 
 export {getUserByName, getUsers, getGames, getItems, getScores, addUserToDatabase, 
-  login, isAuthenticated, checkSession, updateUser};
+  login, isAuthenticated, checkSession, updateUser, updateScore, getGameByName};

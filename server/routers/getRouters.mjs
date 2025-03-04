@@ -1,15 +1,17 @@
 import express from 'express';
 import {getUserByName, getUsers, 
   getGames, getItems, getScores, 
-  isAuthenticated, addUserToDatabase, 
-  checkSession} from '../controllers/controllers.mjs';
+  isAuthenticated, 
+  checkSession, getGameByName} from '../controllers/controllers.mjs';
 const routerGet = express.Router();
 
-routerGet.get('/users/:username', isAuthenticated, getUserByName);
+routerGet.get('/user/:username', getUserByName);
 
 routerGet.get('/users', isAuthenticated, getUsers);
 
 routerGet.get('/games', isAuthenticated, getGames);
+
+routerGet.get('/game/:gamename', isAuthenticated, getGameByName);
 
 routerGet.get('/items/:name', isAuthenticated, getItems);
 
@@ -32,8 +34,6 @@ routerGet.get('/logout', isAuthenticated, function (req, res) {
     res.sendStatus(200);
   });  
 });
-
-routerGet.post('/addUser', addUserToDatabase);
 
 routerGet.get('/checkSession', checkSession);
 
