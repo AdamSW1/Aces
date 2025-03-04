@@ -168,10 +168,10 @@ function renderGameLayout(cards) {
 export function RouletteGameScreen() {
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
-  const [timer, setTimer] = useState(10);
+  const [timer, setTimer] = useState(5);
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
-  const spinTime = 20000;
+  const spinTime = 15000;
   //this code makes the timer go down and spins the wheel
   useEffect(() => {
     console.log(selected);
@@ -200,28 +200,68 @@ export function RouletteGameScreen() {
   // Handle category selection ( 1st 12, RED, ect.)
   const handleCategorySelect = (category) => {
     if (category === "1 to 18") {
-      for (let i = 1; i < 18; i++) {
-        handleCategorySelect(i);
+      for (let i = 1; i < 19; i++) {
+        handleNumberSelect(i);
+      }
+    }
+    if (category === "19 to 36") {
+      for (let i = 19; i < 37; i++) {
+        handleNumberSelect(i);
       }
     }
     if (category === "RED") {
-      console.log("inside");
       const redNums = rouletteData
-        .filter((element) => element.style.backgroundColor === "red") // ✅ Keep only red elements
-        .map((element) => element.option); // ✅ Extract only `option` values
+        .filter((element) => element.style.backgroundColor === "red")
+        .map((element) => element.option);
 
       redNums.forEach((e) => {
         handleNumberSelect(parseInt(e));
       });
     }
-    if (handleCategorySelect === "BLACK") {
+    if (category === "BLACK") {
+      const blackNums = rouletteData
+        .filter((element) => element.style.backgroundColor === "black")
+        .map((element) => element.option);
+
+      blackNums.forEach((e) => {
+        handleNumberSelect(parseInt(e));
+      });
     }
     if (handleCategorySelect === "19 to 36") {
+      for (let i = 19; i < 37; i++) {
+        handleNumberSelect(i);
+      }
     }
-    if (handleCategorySelect === "EVEN") {
+    if (category === "EVEN") {
+      for (let i = 1; i < 37; i++) {
+        if (i % 2 === 0) {
+          handleNumberSelect(i);
+        }
+      }
     }
-    if (handleCategorySelect === "ODD") {
+    if (category === "ODD") {
+      for (let i = 1; i < 37; i++) {
+        if (!(i % 2 === 0)) {
+          handleNumberSelect(i);
+        }
+      }
     }
+    if (category === "1st 12") {
+      for (let i = 1; i < 37; i = i + 3) {
+        handleNumberSelect(i);
+      }
+    }
+    if (category === "2nd 12") {
+      for (let i = 2; i < 37; i = i + 3) {
+        handleNumberSelect(i);
+      }
+    }
+    if (category === "3rd 12") {
+      for (let i = 3; i < 37; i = i + 3) {
+        handleNumberSelect(i);
+      }
+    }
+
     setSelected((prevSelected) =>
       prevSelected.includes(category)
         ? prevSelected.filter((cat) => cat !== category)
@@ -232,21 +272,22 @@ export function RouletteGameScreen() {
   // Function for the wheel spin
   const spinWheel = () => {
     const indexOnWheel = Math.floor(Math.random() * 36);
-    console.log(rouletteData[indexOnWheel].option + "Actual ");
+    console.log(rouletteData[indexOnWheel].option + " Actual ");
     setPrizeNumber(indexOnWheel);
     setMustSpin(true);
     setCanSelect(false);
     setTimeout(() => {
       setMustSpin(false);
-      if (selected.includes[rouletteData[indexOnWheel].option]) {
-        console.log("you got it");
+      let winningNum = parseInt(rouletteData[indexOnWheel].option);
+      if (selected.includes(winningNum)) {
+        console.log("you got it " + winningNum);
       } else {
         console.log("you lost");
       }
-      setTimer(15); // this is timer that lets the wheel chill for a bit before spinning again
+      setTimer(5); //count down before spinning again
       setSelected([]);
       setCanSelect(true); // make the table not selectable while spinning
-    }, spinTime);
+    }, spinTime); // this is timer that lets the wheel chill for a bit before spinning again
   };
 
   return (
