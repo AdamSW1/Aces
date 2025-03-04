@@ -21,8 +21,11 @@ const ChatBox = ({room}) => {
       sessionStorage.setItem('userId', storedUserId);
     }
     setUserId(storedUserId.toString());
+    const roomInfo = room.split('-');
+    const gameName = roomInfo[0];
+    const lobbyNumber = roomInfo[1];
     //join the room
-    socket.emit('joinRoom', room);
+    socket.emit('joinRoom', room, gameName, lobbyNumber);
     // Listen for messages
     socket.on('receiveMessage', (message) => {
       console.log(message);
@@ -33,7 +36,7 @@ const ChatBox = ({room}) => {
     return () => {
       socket.off('receiveMessage');
       //leave the room
-      socket.emit('leaveRoom', room);
+      socket.emit('leaveRoom', room, gameName, lobbyNumber);
     };
   }, [room]);
 
