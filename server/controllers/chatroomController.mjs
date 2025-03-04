@@ -26,6 +26,33 @@ const lobbies = {
       'playerCount':0,
       'players': []
     },
+  ],
+  Solitaire: [
+    {
+      'lobby':1,
+      'playerCount':0,
+      'players': []
+    },
+    {
+      'lobby':2,
+      'playerCount':0,
+      'players': []
+    },
+    {
+      'lobby':3,
+      'playerCount':0,
+      'players': []
+    },
+    {
+      'lobby':4,
+      'playerCount':0,
+      'players': []
+    },
+    {
+      'lobby':5,
+      'playerCount':0,
+      'players': []
+    },
   ]
 };
 
