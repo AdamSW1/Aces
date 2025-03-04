@@ -1,10 +1,11 @@
 import {useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
+import '../../styles/lobbySelect.css';
 
 import { io } from 'socket.io-client';
 const socket = io();
 
-export default function LobbySelect({game}){
+export default function LobbySelect({game, setShowLobbyList}){
   const [lobbies, setLobbies] = useState([]);
   const navigate = useNavigate();
 
@@ -40,13 +41,18 @@ export default function LobbySelect({game}){
   }
 
   return(
-    <section>
-      {lobbies.map((l)=>(
-        <div key={`${game}-lobby-${l.lobby}`} onClick={()=>{handleLobbyClick(`/${game}`, l.lobby);}}>
-            Lobby: {l.lobby}  
-            players: {l.playerCount}
+    <section className="lobby-select">
+        <div id="close-lobby-select" onClick={()=>{setShowLobbyList(false);}}>
+          X
         </div>
-      ))}
+        <ul id="lobby-list">
+          {lobbies.map((l)=>(
+            <li className="lobby" key={`${game}-lobby-${l.lobby}`} onClick={()=>{handleLobbyClick(`/${game}`, l.lobby);}}>
+                <div className="lobby-number">Lobby {l.lobby}:</div> 
+                <div className="lobby-players">{l.playerCount} players</div> 
+            </li>
+          ))}
+        </ul>
     </section>
   );
 }

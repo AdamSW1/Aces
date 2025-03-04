@@ -22,7 +22,7 @@ export default function MainPage({ authed }) {
     <>
       <div id="main-flex">
         {
-          showLobbyList && <LobbySelect game={selectedGame}/>
+          showLobbyList && <LobbySelect game={selectedGame} setShowLobbyList={setShowLobbyList}/>
         }
         <div id="game-section">
           {!authed && !username && <h3>Must be logged in to play a game!</h3>}
