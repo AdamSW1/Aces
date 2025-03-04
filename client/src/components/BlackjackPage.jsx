@@ -119,7 +119,7 @@ export default function BlackjackPage() {
   }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal, payout]);
 
   return (
-    <main>
+    <main id="blackjack-main">
       <h1> Blackjack </h1>
       <div id="main-flex">
         <section id="blackjack-section">
