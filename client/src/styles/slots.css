@@ -1,4 +1,4 @@
-main {
+#slots-main {
   display: flex;
   flex-direction: row;
   gap: 20px;
@@ -30,7 +30,14 @@ main {
   height: 40%
 }
 
-img {
+.prize-chart span {  
+  display: flex;
+  gap: 10px;
+  width:100%;
+  justify-content: space-evenly;
+}
+
+#monkey-gif {
   height:70%;
 }
 
@@ -40,12 +47,6 @@ img {
   flex-direction: column;
 }
 
-span {  
-  display: flex;
-  gap: 10px;
-  width:100%;
-  justify-content: space-evenly;
-}
 
 .chooseBet {
   width: 30%;

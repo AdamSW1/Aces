@@ -33,7 +33,7 @@ export default function Slots(){
     </div>
   );
   return (
-    <main>
+    <main id="slots-main">
       <div className="side">
         <div className="prize-chart">
           <h3>Prize Chart</h3>
@@ -77,7 +77,7 @@ export default function Slots(){
       </div>
       <div className="side">
         <GameInfo rules={slotsRules}/>
-        <img src={monkeyGif} alt="My GIF" />  
+        <img id="monkey-gif" src={monkeyGif} alt="My GIF" />  
       </div>
       
     </main>
