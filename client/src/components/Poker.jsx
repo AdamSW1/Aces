@@ -31,7 +31,9 @@ export default function Poker() {
   }, []);
 
   function startGame() {
-    if (!deck) return;
+    if (!deck) {
+      return;
+    }
 
     setPlayerCards(deck.draw(2));
     setStart(true);
@@ -43,12 +45,16 @@ export default function Poker() {
   }
 
   function handleCheck() {
-    if (players[currentPlayerIndex] !== username) return;
+    if (players[currentPlayerIndex] !== username) {
+      return;
+    };
     nextTurn();
   }
 
   function handleCall() {
-    if (players[currentPlayerIndex] !== username) return;
+    if (players[currentPlayerIndex] !== username) {
+      return;
+    };
   
     setPlayerChips(playerChips - currentBet);
     setPot(pot + currentBet);
@@ -56,10 +62,14 @@ export default function Poker() {
   }
 
   function handleRaise() {
-    if (players[currentPlayerIndex] !== username) return;
+    if (players[currentPlayerIndex] !== username) {
+      return;
+    };
   
     const raiseAmount = betAmount;
-    if (raiseAmount <= currentBet || raiseAmount > playerChips) return;
+    if (raiseAmount <= currentBet || raiseAmount > playerChips) {
+      return;
+    };
   
     setPlayerChips(playerChips - raiseAmount);
     setPot(pot + raiseAmount);
@@ -69,7 +79,9 @@ export default function Poker() {
   }
 
   function handleFold() {
-    if (players[currentPlayerIndex] !== username) return;
+    if (players[currentPlayerIndex] !== username) {
+      return;
+    };
   
     setStart(false);
   }
