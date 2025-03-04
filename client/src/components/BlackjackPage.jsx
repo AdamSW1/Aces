@@ -8,6 +8,7 @@ import { updateBalance } from "./utils/betting_utils.mjs";
 import { useAuth } from "../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
 import BlackjackBetSection from "./BlackjackBetSection";
+import BlackjackButtons from "./BlackjackButtons";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -41,7 +42,7 @@ export default function BlackjackPage() {
     [balance, bet, email, isPaidOut, losses, refreshSession]
   );
 
-  async function startGame(){
+  async function startGame() {
     if (bet <= 0) {
       setErrorMessage("Please enter a bet greater than 0");
     } else {
@@ -61,6 +62,17 @@ export default function BlackjackPage() {
         setErrorMessage(e.message);
       }
     }
+  }
+
+  function playerHit() {
+    hit(
+      playerCards,
+      setPlayerCards,
+      deck,
+      setDeck,
+      setPlayerTotal,
+      setDealerTotal
+    );
   }
 
   // Initializes the deck
@@ -133,38 +145,13 @@ export default function BlackjackPage() {
             playerName="Player"
           ></BlackjackCardSection>
 
-          <div id="blackjack-buttons">
-            <button
-              disabled={!isTurnOver}
-              onClick={async () => startGame()}
-            >
-              Start Game
-            </button>
-            <button
-              disabled={isTurnOver}
-              onClick={() =>
-                hit(
-                  playerCards,
-                  setPlayerCards,
-                  deck,
-                  setDeck,
-                  setPlayerTotal,
-                  setDealerTotal
-                )
-              }
-            >
-              Hit
-            </button>
-            <button
-              disabled={isTurnOver}
-              onClick={() => setIsTurnOver(!isTurnOver)}
-            >
-              Stand
-            </button>
-            <button disabled={!canDoubleDown} onClick={() => {}}>
-              Double Down
-            </button>
-          </div>
+          <BlackjackButtons
+            startGame={startGame}
+            playerHit={playerHit}
+            isTurnOver={isTurnOver}
+            setIsTurnOver={setIsTurnOver}
+            canDoubleDown={canDoubleDown}
+          />
 
           <BlackjackBetSection
             bet={bet}
@@ -172,7 +159,6 @@ export default function BlackjackPage() {
             disabled={!isTurnOver}
             errorMessage={errorMessage}
           />
-
         </section>
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>
