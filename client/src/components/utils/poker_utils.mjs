@@ -31,3 +31,7 @@ function getCombinations(arr, size) {
   combine(0, []);
   return result;
 }
+
+function calculateFlush(suits) {
+  return new Set(suits) === 1;
+}
