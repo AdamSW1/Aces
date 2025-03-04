@@ -45,7 +45,7 @@ export default function evaluateHand(holeCards, communityCards) {
     }
   }
 
-  return bestHand;
+  return bestHand.name;
 }
 
 function getHandRank(hand) {
