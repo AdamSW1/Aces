@@ -35,3 +35,7 @@ function getCombinations(arr, size) {
 function calculateFlush(suits) {
   return new Set(suits) === 1;
 }
+
+function calculateStraight(uniqueValues) {
+  return uniqueValues.length === 5 && uniqueValues[0] - uniqueValues[4] === 4;
+}
