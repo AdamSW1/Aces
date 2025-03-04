@@ -7,7 +7,7 @@ import { io } from 'socket.io-client';
 
 const socket = io();
 
-const ChatBox = ({room}) => {
+const ChatBox = ({room, user}) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [userId, setUserId] = useState(null);
@@ -25,7 +25,7 @@ const ChatBox = ({room}) => {
     const gameName = roomInfo[0];
     const lobbyNumber = roomInfo[1];
     //join the room
-    socket.emit('joinRoom', room, gameName, lobbyNumber);
+    socket.emit('joinRoom', room, gameName, lobbyNumber, user);
     // Listen for messages
     socket.on('receiveMessage', (message) => {
       console.log(message);
@@ -36,9 +36,9 @@ const ChatBox = ({room}) => {
     return () => {
       socket.off('receiveMessage');
       //leave the room
-      socket.emit('leaveRoom', room, gameName, lobbyNumber);
+      socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
-  }, [room]);
+  }, [room, user]);
 
   const sendMessage = () => {
     if (input.trim()) {
