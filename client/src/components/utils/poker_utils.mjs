@@ -32,6 +32,49 @@ function getCombinations(arr, size) {
   return result;
 }
 
+
+function getHandRank(hand) {
+  const values = hand.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
+  const suits = hand.map((card) => card.suit);
+  const uniqueValues = [...new Set(values)];
+  const counts = values.reduce((acc, v) => ((acc[v] = (acc[v] || 0) + 1), acc), {});
+
+  const isFlush = calculateFlush(suits);
+  const isStraight = calculateStraight(uniqueValues);
+  const isRoyal = calculateRoyal(isFlush, isStraight, uniqueValues);
+
+  if (isRoyal) {
+    return { rank: 9, name: "Royal Flush" };
+  }
+  if (isStraight && isFlush) {
+    return { rank: 8, name: "Straight Flush" };
+  }
+  if (Object.values(counts).includes(4)) 
+    {
+      return { rank: 7, name: "Four of a Kind" };
+  }
+  if (Object.values(counts).includes(3) && Object.values(counts).includes(2)) {
+    return { rank: 6, name: "Full House" };
+  }
+  if (isFlush) {
+    return { rank: 5, name: "Flush" };
+  }
+  if (isStraight) {
+    return { rank: 4, name: "Straight" };
+  }
+  if (Object.values(counts).includes(3)) {
+    return { rank: 3, name: "Three of a Kind" };
+  }
+  if (Object.values(counts).filter((v) => v === 2).length === 2) {
+    return { rank: 2, name: "Two Pair" };
+  }
+  if (Object.values(counts).includes(2)) {
+    return { rank: 1, name: "One Pair" };
+  }
+
+  return { rank: 0, name: `High Card (${values[0]})` };
+}
+
 function calculateFlush(suits) {
   return new Set(suits) === 1;
 }
