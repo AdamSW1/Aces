@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { useState, useEffect } from "react";
