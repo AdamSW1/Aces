@@ -30,6 +30,7 @@
     "mocha": "^11.1.0",
     "nodemon": "^3.1.9",
     "sinon": "^19.0.2",
-    "supertest": "^7.0.0"
+    "supertest": "^7.0.0",
+    "supertest-session": "^5.0.1"
   }
 }

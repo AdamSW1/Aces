@@ -6,7 +6,7 @@ const routerPut = express.Router();
 
 routerPut.put('/user/update', updateUser);
 
-routerPut.put('/score/update', updateScore);
+routerPut.put('/score/update', isAuthenticated, updateScore);
 
 export default routerPut;
 

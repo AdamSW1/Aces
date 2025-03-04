@@ -5,7 +5,7 @@ import {getUserByName, getUsers,
   checkSession, getGameByName} from '../controllers/controllers.mjs';
 const routerGet = express.Router();
 
-routerGet.get('/user/:username', getUserByName);
+routerGet.get('/user/:username', isAuthenticated, getUserByName);
 
 routerGet.get('/users', getUsers);
 
