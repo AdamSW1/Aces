@@ -20,24 +20,36 @@ const ChatBox = ({room, user}) => {
       storedUserId = Math.random().toString(36).substring(7);
       sessionStorage.setItem('userId', storedUserId);
     }
+
     setUserId(storedUserId.toString());
     const roomInfo = room.split('-');
     const gameName = roomInfo[0];
     const lobbyNumber = roomInfo[1];
+
     //join the room
     socket.emit('joinRoom', room, gameName, lobbyNumber, user);
+
     // Listen for messages
     socket.on('receiveMessage', (message) => {
       console.log(message);
       setMessages((prevMessages) => [...prevMessages, message]);
     });
+
+    const onUnload = (room, gameName, lobbyNumber, user) => {
+      socket.off('receiveMessage');
+          //leave the room
+          socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
+    };
     
+    window.onbeforeunload = function() {
+      return onUnload(room, gameName, lobbyNumber, user);
+    };
+
     //clean up code
     return () => {
-      socket.off('receiveMessage');
-      //leave the room
-      socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
+      onUnload(room, gameName, lobbyNumber, user);
     };
+
   }, [room, user]);
 
   const sendMessage = () => {
