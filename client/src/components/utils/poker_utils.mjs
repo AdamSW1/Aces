@@ -39,3 +39,7 @@ function calculateFlush(suits) {
 function calculateStraight(uniqueValues) {
   return uniqueValues.length === 5 && uniqueValues[0] - uniqueValues[4] === 4;
 }
+
+function calculateRoyal(isFlush, isStraight, uniqueValues) {
+  return isStraight && isFlush && uniqueValues.includes(14);
+}
