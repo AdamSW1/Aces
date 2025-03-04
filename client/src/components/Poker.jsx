@@ -56,16 +56,13 @@ export default function Poker() {
       return;
     };
   
+    setPlayerHasRaised(false);
     setPlayerChips(playerChips - currentBet);
     setPot(pot + currentBet);
     nextTurn();
   }
 
   function handleRaise() {
-    if (players[currentPlayerIndex] !== username) {
-      return;
-    };
-  
     const raiseAmount = betAmount;
     if (raiseAmount <= currentBet || raiseAmount > playerChips) {
       return;
@@ -103,10 +100,19 @@ export default function Poker() {
   function revealCommunityCard() {
     if (communityCards.length < 3) {
       setCommunityCards(deck.draw(3));
+      setPot(pot + BIG_BLIND * 2);
+      setCurrentBet(BIG_BLIND * 2);
+      setPlayerHasRaised(true);
     } else if (communityCards.length === 3) {
       setCommunityCards([...communityCards, deck.draw(1)]);
+      setPot(pot + BIG_BLIND * 3);
+      setCurrentBet(BIG_BLIND * 3);
+      setPlayerHasRaised(true);
     } else if (communityCards.length === 4) {
       setCommunityCards([...communityCards, deck.draw(1)]);
+      setPot(pot + BIG_BLIND * 2);
+      setCurrentBet(BIG_BLIND * 2);
+      setPlayerHasRaised(true);
     } else {
       console.log("All community cards are revealed.");
     }
@@ -163,10 +169,21 @@ export default function Poker() {
               placeholder="Bet Amount"
             />
 
-            <button onClick={handleCheck} disabled={isDealerTurn}>Check</button>
-            <button onClick={handleCall} disabled={isDealerTurn || !playerHasRaised}>Call</button>
-            <button onClick={handleRaise} disabled={isDealerTurn}>Raise</button>
-            <button onClick={handleFold} disabled={isDealerTurn}>Fold</button>
+            {playerHasRaised ? (
+              <button onClick={handleCall} disabled={isDealerTurn}>
+                Call
+              </button>
+            ) : (
+              <button onClick={handleCheck} disabled={isDealerTurn}>
+                Check
+              </button>
+            )}
+            <button onClick={handleRaise} disabled={isDealerTurn}>
+              Raise
+            </button>
+            <button onClick={handleFold} disabled={isDealerTurn}>
+              Fold
+            </button>
           </div>
           <h3>{username} Chips: ${playerChips}</h3>
         </>
