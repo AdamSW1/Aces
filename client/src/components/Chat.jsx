@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
 import ChatBox from "./Chatbox";
-import { ChakraProvider, Box, Heading, Button } from '@chakra-ui/react';
+import { ChakraProvider, Box, Heading } from '@chakra-ui/react';
 import '../styles/chat.css';
 
 export default function Chat({lobbyName}){
@@ -21,5 +20,5 @@ export default function Chat({lobbyName}){
                   {lobbyName && <ChatBox room={lobbyName} />}
                 </Box>
               </ChakraProvider>
-  )
+  );
 }
