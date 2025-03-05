@@ -334,20 +334,23 @@ export default function SolitaireGameScreen() {
       <strong>Setup:</strong>
       <ul>
         <li>7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.</li>
-        <li>Stockpile: Remaining cards for drawing.</li>
-        <li>Waste pile: Discarded drawn cards.</li>
+        <li>Stock: Remaining cards for drawing.</li>
         <li>Foundation piles: Start empty.</li>
       </ul>
       <br />
       <strong>Gameplay:</strong>
       <ul>
-        <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, alternating colors (red/black).</li>
+        <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black) </strong>.</li>
         <li>Move Aces to the foundation to start building suits.</li>
-        <li>Draw cards from the stockpile (usually 1 or 3 at a time).</li>
-        <li>Fill empty tableau spaces with Kings.</li>
+        <li>Draw cards from the stockpile 1 at a time.</li>
+        <li>Empty tableau spaces can start with a king</li>
       </ul>
       <br />
-      <strong>Winning:</strong> Your score starts at -52, every card added to a foundation pile adds 5 points.
+      <strong>Winning:</strong>
+      <br />
+      Your score starts at -52, every card added to a foundation pile adds 5 points.
+      <br />
+      When your score is above 0 you make profit
       <br />
       Move as many cards to the foundation as possible
     </div>
