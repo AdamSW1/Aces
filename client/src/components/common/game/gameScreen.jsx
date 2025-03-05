@@ -142,7 +142,7 @@ function renderGameLayout(cards) {
   sections.push(
     <div key="top" id="top-row">
       <div id="stock">
-        <h2>Stock <br/> ({stockReservesCards.length})</h2>
+        <h2>Stock <br /> ({stockReservesCards.length})</h2>
         {stockReservesSection}
         {stockDealtSection}
       </div>
@@ -177,7 +177,6 @@ function calculate_payout(bet, finalScore) {
 
   const multiplier = (finalScore + Math.abs(minScore)) / (maxScore + Math.abs(minScore));
   return bet * multiplier;
-
 }
 
 
@@ -240,19 +239,19 @@ export default function SolitaireGameScreen() {
         const sourceRank = source.data.rank;
         const sourceSuit = source.data.suit;
         const sourceLocation = source.data.location;
-        
+
         // increment move counter when a card is dropped
         if (sourceLocation !== destinationLocation) {
           setMoves(moves + 1);
         }
 
         //score goes up by 5 when a card is added to the foundation
-        if(destinationLocation.startsWith("foundation")){
+        if (destinationLocation.startsWith("foundation")) {
           setScore(score + 5);
         }
         // score goes down by 5 when a card is removed from the foundation
-        else if(sourceLocation.startsWith("foundation")){
-          setScore(score -5);
+        else if (sourceLocation.startsWith("foundation")) {
+          setScore(score - 5);
         }
 
         // For stock cards, handle normally
