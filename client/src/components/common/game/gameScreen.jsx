@@ -159,6 +159,23 @@ function renderGameLayout(cards) {
   return sections;
 }
 
+// Calculate a payout proportionate to what score the player gets
+function calculate_payout(bet, finalScore) {
+
+  // maximum score if all 52 cards are added to the foundation
+  const maxScore = 260;
+  const minScore = -52;
+
+  // if the score is negative, win nothing
+  if (finalScore <= 0) {
+    return 0;
+  }
+
+  const multiplier = (finalScore + Math.abs(minScore)) / (maxScore + Math.abs(minScore));
+  return bet * multiplier;
+
+}
+
 
 export default function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();
