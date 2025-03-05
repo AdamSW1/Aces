@@ -124,6 +124,7 @@ export default function Poker() {
     } else {
       const allHands = evaluateHand(playerCards, communityCards);
       setText(`Your best hand is: ${allHands}`);
+      setStart(false);
     }
   }
   
