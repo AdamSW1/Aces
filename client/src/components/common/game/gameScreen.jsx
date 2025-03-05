@@ -304,6 +304,43 @@ export function SolitaireGameScreen() {
 
   const [bet, setBet] = useState(20);
   const [betConfirmed, setBetConfirmed] = useState(false);
+  const [payout, setPayout] = useState(0);
+
+  const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
+
+  // if the tab is closed or reloaded update balances
+  window.onbeforeunload = function () {
+    return endGame();
+  };
+
+  function endGame() {
+
+    updateScore(score, username, 'Solitaire', refreshSession);
+
+    //update losses if nothing is won
+    if (payout < 0) {
+      const newLoss = (losses + (bet - payout));
+      updateLosses(newLoss, username, refreshSession);
+      return;
+    }
+
+    //update balance to match payout
+    updateBalance(email, balance, losses, payout * -1, refreshSession);
+  }
+
+  function startGame() {
+    setBetConfirmed(!betConfirmed);
+    updateBalance(email, balance, losses, bet, refreshSession);
+  }
+
+  useEffect(() => {
+    setPayout(calculate_payout(bet, score));
+
+    // when the component unmounts (user leaves the page) still update balance and losses
+    return () => {
+      endGame();
+    };
+  }, [score, bet]);
 
   useEffect(() => {
     return monitorForElements({
@@ -534,6 +571,12 @@ export function SolitaireGameScreen() {
           </div>
         </section>
       }
+      <h2 id="current-payout">
+        Current Payout: {payout}$
+      </h2>
+      <button id="end-game-btn" onClick={() => { endGame(); }}>
+        End Game
+      </button>
       <div id="game-header">
         <GameInfo rules={solitaireRules} />
         <h2 id="move-counter">Moves: {moves}</h2>
