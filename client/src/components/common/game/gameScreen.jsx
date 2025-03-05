@@ -196,7 +196,24 @@ export function RouletteGameScreen() {
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
   const spinTime = 15000;
+  const selectedRef = useRef([]);
 
+  useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  useEffect(() => {
+    const countdown = setInterval(() => {
+      setTimer((prev) => {
+        if (prev === 1 && !mustSpin) {
+          spinWheel();
+          return 0;
+        }
+        return prev > 0 ? prev - 1 : 0;
+      });
+    }, 1000);
+    return () => clearInterval(countdown);
+  }, [mustSpin]);
   // Function to place a bet
   const placeBet = (number, amount) => {
     if (totalMoney >= amount) {
