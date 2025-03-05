@@ -320,7 +320,6 @@ export function SolitaireGameScreen() {
 
   function endGame() {
 
-    updateScore(score, username, 'Solitaire', refreshSession);
 
     //update losses if nothing is won
     if (payout < 0) {
@@ -331,6 +330,7 @@ export function SolitaireGameScreen() {
 
     //update balance to match payout
     updateBalance(email, balance, losses, payout * -1, refreshSession);
+    updateScore(payout, username, 'Solitaire', refreshSession);
   }
 
   function startGame() {
