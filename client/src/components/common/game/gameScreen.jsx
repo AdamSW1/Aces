@@ -496,8 +496,8 @@ export function SolitaireGameScreen() {
           (red/black).
         </li>
         <li>Move Aces to the foundation to start building suits.</li>
-        <li>Draw cards from the stockpile (usually 1 or 3 at a time).</li>
-        <li>Fill empty tableau spaces with Kings.</li>
+        <li>Draw cards from the stockpile 1 at a time.</li>
+        <li>Empty tableau spaces can start with a king</li>
       </ul>
       <br />
       <strong>Winning:</strong> Your score starts at -52, every card added to a
