@@ -161,6 +161,7 @@ export default function Poker() {
               />
             ))}
           </div>
+          <h3>{username} Chips: ${playerChips}</h3>
         </div>
       </div>
 
@@ -196,7 +197,6 @@ export default function Poker() {
               Fold
             </button>
           </div>
-          <h3>{username} Chips: ${playerChips}</h3>
         </>
       )}
     </div>
