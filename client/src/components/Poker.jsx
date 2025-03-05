@@ -1,8 +1,10 @@
-/* eslint-disable no-unused-vars */
 import GameCard from "./common/game/card";
 import Shuffle from "shuffle";
 import { useState, useEffect } from "react";
 import "../styles/poker.css";
+import "../hooks/useAuth";
+import { useAuth } from "../hooks/useAuth";
+import evaluateHand from "./utils/poker_utils.mjs";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
@@ -14,43 +16,121 @@ export default function Poker() {
   const [start, setStart] = useState(false);
   const [currentBet, setCurrentBet] = useState(0);
   const [playerHasRaised, setPlayerHasRaised] = useState(false);
+  const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
+  const [text, setText] = useState("");
+
+  const {username} = useAuth();
+  const players = [`${username}`, 'dealer'];
+
+  const SMALL_BLIND = 10;
+  const BIG_BLIND = 20;
+ 
 
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();
     setDeck(freshDeck);
-  }, []);
+  }, [start]);
 
   function startGame() {
-    if (!deck) return;
-
+    if (!deck) {
+      return;
+    }
+    
+    setCommunityCards([]);
     setPlayerCards(deck.draw(2));
-    setCommunityCards(deck.draw(3));
     setStart(true);
-    setPot(0);
+    setPot(SMALL_BLIND + BIG_BLIND); 
+    setPlayerChips((chips) => chips - SMALL_BLIND);
     setBetAmount(0);
     setCurrentBet(0);
     setPlayerHasRaised(false);
   }
 
   function handleCheck() {
-    // Not implmented yet
-  }
-
-  function handleBet() {
-    // Not implemented yet
+    if (players[currentPlayerIndex] !== username) {
+      return;
+    };
+    setText(`${username} checked`);
+    nextTurn();
   }
 
   function handleCall() {
-    // Not implemented yet
+    if (players[currentPlayerIndex] !== username) {
+      return;
+    };
+    setText(`${username} called`);
+  
+    setPlayerHasRaised(false);
+    setPlayerChips(playerChips - currentBet);
+    setPot(pot + currentBet);
+    nextTurn();
   }
 
   function handleRaise() {
-    // Not implemented yet
+    const raiseAmount = betAmount;
+    if (raiseAmount <= currentBet || raiseAmount > playerChips) {
+      return;
+    };
+    setText(`${username} raised ${raiseAmount}`);
+  
+    setPlayerChips(playerChips - raiseAmount);
+    setPot(pot + raiseAmount);
+    setCurrentBet(raiseAmount);
+    setPlayerHasRaised(true);
+    nextTurn();
   }
 
   function handleFold() {
+    if (players[currentPlayerIndex] !== username) {
+      return;
+    };
+    setText(`${username} folded`);
     setStart(false);
   }
+
+  function nextTurn() {
+    setCurrentPlayerIndex((prevIndex) => {
+      const nextIndex = (prevIndex + 1) % players.length;
+      if (players[nextIndex] === 'dealer') {
+        setTimeout(() => {
+          revealCommunityCard();
+          setCurrentPlayerIndex(0); 
+        }, 1000);
+      }
+      return nextIndex;
+    });
+  }
+  
+
+  function revealCommunityCard() {
+    if (communityCards.length < 3) {
+      setCommunityCards(deck.draw(3));
+      setPot(pot + BIG_BLIND * 2);
+      setCurrentBet(BIG_BLIND * 2);
+      setPlayerHasRaised(true);
+      setText(`Dealer raised`);
+    } else if (communityCards.length === 3) {
+      setCommunityCards([...communityCards, deck.draw(1)]);
+      setPot(pot + BIG_BLIND * 3);
+      setCurrentBet(BIG_BLIND * 3);
+      setPlayerHasRaised(true);
+      setText(`Dealer raised`);
+    } else if (communityCards.length === 4) {
+      setCommunityCards([...communityCards, deck.draw(1)]);
+      setPot(pot + BIG_BLIND * 2);
+      setCurrentBet(BIG_BLIND * 2);
+      setPlayerHasRaised(true);
+      setText(`Dealer raised`);
+    } else {
+      const allHands = evaluateHand(playerCards, communityCards);
+      setText(`Your best hand is: ${allHands}`);
+      setStart(false);
+    }
+  }
+  
+  
+  const isDealerTurn = players[currentPlayerIndex] !== username;
+  
 
   return (
     <div className="poker-table">
@@ -69,6 +149,8 @@ export default function Poker() {
             ))}
           </div>
         </div>
+        <h3>Current Turn: {players[currentPlayerIndex]}</h3>
+        <h3>{text}</h3>
         <div className="player-hand">
           <h2>Your Hand</h2>
           <div>
@@ -79,6 +161,7 @@ export default function Poker() {
               />
             ))}
           </div>
+          <h3>{username} Chips: ${playerChips}</h3>
         </div>
       </div>
 
@@ -97,15 +180,23 @@ export default function Poker() {
               onChange={(e) => setBetAmount(Number(e.target.value))}
               placeholder="Bet Amount"
             />
-            <button onClick={handleCheck}>Check</button>
-            <button onClick={handleBet}>Bet</button>
-            <button onClick={handleCall} disabled={!playerHasRaised}>
-              Call
+
+            {playerHasRaised ? (
+              <button onClick={handleCall} disabled={isDealerTurn}>
+                Call
+              </button>
+            ) : (
+              <button onClick={handleCheck} disabled={isDealerTurn}>
+                Check
+              </button>
+            )}
+            <button onClick={handleRaise} disabled={isDealerTurn}>
+              Raise
             </button>
-            <button onClick={handleRaise}>Raise</button>
-            <button onClick={handleFold}>Fold</button>
+            <button onClick={handleFold} disabled={isDealerTurn}>
+              Fold
+            </button>
           </div>
-          <h3>Your Chips: ${playerChips}</h3>
         </>
       )}
     </div>
