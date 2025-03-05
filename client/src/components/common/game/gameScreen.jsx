@@ -171,9 +171,9 @@ export function RouletteGameScreen() {
   const [timer, setTimer] = useState(5);
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
+  const [selectedBet, setSelectedBet] = useState([]);
   const spinTime = 15000;
   //this code makes the timer go down and spins the wheel
-
 
   const selectedRef = useRef([]);
 
@@ -194,26 +194,26 @@ export function RouletteGameScreen() {
     return () => clearInterval(countdown);
   }, [mustSpin]);
 
-    // Function for the wheel spin
-    const spinWheel = () => {
-      const indexOnWheel = Math.floor(Math.random() * 36);
-      console.log(rouletteData[indexOnWheel].option + " Actual ");
-      setPrizeNumber(indexOnWheel);
-      setMustSpin(true);
-      setCanSelect(false);
-      setTimeout(() => {
-        setMustSpin(false);
-        let winningNum = parseInt(rouletteData[indexOnWheel].option);
-        if (selectedRef.current.includes(winningNum)) {
-          console.log("you got it");
-        } else {
-          console.log("you lost");
-        }
-        setTimer(5); //count down beforespinning
-        setSelected([]);
-        setCanSelect(true); // make the table not selectable while spinning
-      }, spinTime);
-    };
+  // Function for the wheel spin
+  const spinWheel = () => {
+    const indexOnWheel = Math.floor(Math.random() * 36);
+    console.log(rouletteData[indexOnWheel].option + " Actual ");
+    setPrizeNumber(indexOnWheel);
+    setMustSpin(true);
+    setCanSelect(false);
+    setTimeout(() => {
+      setMustSpin(false);
+      let winningNum = parseInt(rouletteData[indexOnWheel].option);
+      if (selectedRef.current.includes(winningNum)) {
+        console.log("you got it");
+      } else {
+        console.log("you lost");
+      }
+      setTimer(5); //count down beforespinning
+      setSelected([]);
+      setCanSelect(true); // make the table not selectable while spinning
+    }, spinTime);
+  };
 
   const handleNumberSelect = (number) => {
     setSelected((prevSelected) =>
@@ -295,24 +295,32 @@ export function RouletteGameScreen() {
     );
   };
 
-
-
   return (
     <div id="roulette-cont">
-      <h1>Ace&apos;s Casino Roulette</h1>
-      <p>Next spin in: {timer} seconds</p>
-      <Wheel
-        mustStartSpinning={mustSpin}
-        prizeNumber={prizeNumber}
-        data={rouletteData}
-        onStopSpinning={() => setMustSpin(false)}
-      />
-      <RouletteTable
-        selected={selected}
-        onNumberSelect={handleNumberSelect}
-        onCategorySelect={handleCategorySelect}
-        canSelect={canSelect}
-      />
+      <section id="money">
+        <button>5$</button>
+        <button>10$</button>
+        <button>50$</button>
+        <button>100$</button>
+        <div>money: </div>
+      </section>
+
+      <section id="wheel-cont">
+        <h1>Ace&apos;s Casino Roulette</h1>
+        <p>Next spin in: {timer} seconds</p>
+        <Wheel
+          mustStartSpinning={mustSpin}
+          prizeNumber={prizeNumber}
+          data={rouletteData}
+          onStopSpinning={() => setMustSpin(false)}
+        />
+        <RouletteTable
+          selected={selected}
+          onNumberSelect={handleNumberSelect}
+          onCategorySelect={handleCategorySelect}
+          canSelect={canSelect}
+        />
+      </section>
     </div>
   );
 
