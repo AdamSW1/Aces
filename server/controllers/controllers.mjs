@@ -137,7 +137,6 @@ async function login(req, res, next) {
     idToken: token,
     audience: process.env.GOOGLE_CLIENT_ID
   });
-
   if (!ticket) {
     return res.sendStatus(401);
   }
