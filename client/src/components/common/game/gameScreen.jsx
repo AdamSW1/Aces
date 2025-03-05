@@ -8,6 +8,11 @@ import GameInfo from "../GameInfo";
 import "./gameScreen.css";
 import { rouletteData } from "./roulette-data";
 import RouletteTable from "./rouletteTable";
+
+import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
+import { updateBalance } from '../../utils/betting_utils.mjs';
+import { useAuth } from '../../../hooks/useAuth';
+
 function createInitialLayout(deck) {
   const cards = [];
 
