@@ -1,13 +1,15 @@
 // import { useEffect, useState } from 'react';
 import '../styles/main.css';
-import { Link } from "react-router-dom";
 import Leaderboard from "./Leaderboard";
 import { useEffect, useState } from 'react';
 import fetchInfo from './utils/request_utils';
+import LobbySelect from '../components/common/LobbySelect';
 import { useAuth } from "./../hooks/useAuth";
 
 export default function MainPage({authed}) {
   const [games, setGames] = useState([]);
+  const [showLobbyList, setShowLobbyList] = useState(false);
+  const [selectedGame, setSelectedGame] = useState(null);
 
   const { username } = useAuth() ?? {};
 
@@ -18,10 +20,17 @@ export default function MainPage({authed}) {
     })();
   }, []);
 
+  function handleClick(gameName){
+    setSelectedGame(gameName);
+    setShowLobbyList(!showLobbyList);
+  }
 
   return (
     <>
       <div id="main-flex">
+        {
+          showLobbyList && <LobbySelect game={selectedGame} setShowLobbyList={setShowLobbyList}/>
+        }
         <div id="game-section">
           {!authed && !username &&
             <h3>
@@ -31,11 +40,13 @@ export default function MainPage({authed}) {
           <h2> Games </h2>
           <div id="game-menu">
               {games.map((game)=>(
-                <div className="column" key={`${game.name}`}>
-                  <Link to= {`/${game.name.toLowerCase()}`} className="game">
+                <div className="column" key={`${game.name}`} onClick={()=>{handleClick(game.name);}}>
+                  {/* <Link to= {`/${game.name.toLowerCase()}`} className="game"> */}
+                  <div className="game">
                   <img src={`/assets/${game.name.toLowerCase()}-logo.png`} alt={`${game.name} logo`}/>
                   <h2> {game.name} </h2>
-                  </Link>
+                  </div>
+                  {/* </Link> */}
                 </div>
               ))}
           </div>
