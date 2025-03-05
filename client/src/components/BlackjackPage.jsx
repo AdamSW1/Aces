@@ -1,6 +1,7 @@
 import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
+import {useLocation} from 'react-router-dom';
 import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
@@ -8,6 +9,8 @@ import { updateBalance } from "./utils/betting_utils.mjs";
 import { useAuth } from "../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
 import BlackjackBetSection from "./BlackjackBetSection";
+import Chat from './Chat';
+
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -22,7 +25,7 @@ export default function BlackjackPage() {
   const [bet, setBet] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const [isPaidOut, setIsPaidOut] = useState(false);
-  const { email, balance, losses, refreshSession } = useAuth() ?? {};
+  const { email, balance, losses, refreshSession, username } = useAuth() ?? {};
 
   // Checks if the bet is allowed or not. Returns true or false if valid.
   const validateBet = async (bet) => {
@@ -57,6 +60,9 @@ export default function BlackjackPage() {
     },
     [balance, bet, email, isPaidOut, losses, refreshSession]
   );
+
+  const location = useLocation();
+  const lobby = location.state.lobby;
 
   // Initializes the deck
   useEffect(() => {
@@ -173,8 +179,9 @@ export default function BlackjackPage() {
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>
           <section id="chat-section">
-            <h2> Chat </h2>
-            <div id="chat"> </div>
+            <div id="chat">
+              <Chat lobbyName={`Blackjack-${lobby}`} user={username} />
+            </div>
           </section>
         </section>
       </div>
