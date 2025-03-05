@@ -196,54 +196,30 @@ export function RouletteGameScreen() {
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
   const spinTime = 15000;
-  //this code makes the timer go down and spins the wheel
 
-  const selectedRef = useRef([]);
-
-  useEffect(() => {
-    selectedRef.current = selected; // Always keep selectedRef in sync with selected
-    console.log("Updated selectedRef:", selectedRef.current);
-  }, [selected]);
-  useEffect(() => {
-    const countdown = setInterval(() => {
-      setTimer((prev) => {
-        if (prev === 1 && !mustSpin) {
-          spinWheel();
-          return 0;
-        }
-        return prev > 0 ? prev - 1 : 0;
-      });
-    }, 1000);
-    return () => clearInterval(countdown);
-  }, [mustSpin]);
-
-  // Function for the wheel spin
-  const spinWheel = () => {
-    const indexOnWheel = Math.floor(Math.random() * 36);
-    console.log(rouletteData[indexOnWheel].option + " Actual ");
-    setPrizeNumber(indexOnWheel);
-    setMustSpin(true);
-    setCanSelect(false);
-    setTimeout(() => {
-      setMustSpin(false);
-      let winningNum = parseInt(rouletteData[indexOnWheel].option);
-      if (selectedRef.current.includes(winningNum)) {
-        console.log("you got it");
-      } else {
-        console.log("you lost");
-      }
-      setTimer(5); //count down beforespinning
-      setSelected([]);
-      setCanSelect(true); // make the table not selectable while spinning
-    }, spinTime);
+  // Function to place a bet
+  const placeBet = (number, amount) => {
+    if (totalMoney >= amount) {
+      setBets((prevBets) => ({
+        ...prevBets,
+        [number]: (prevBets[number] || 0) + amount,
+      }));
+      setTotalMoney((prev) => prev - amount);
+    } else {
+      console.log("Not enough money!");
+    }
   };
 
   const handleNumberSelect = (number) => {
-    setSelected((prevSelected) =>
-      prevSelected.includes(number)
-        ? prevSelected.filter((num) => num !== number)
-        : [...prevSelected, number]
-    );
+    if (canSelect) {
+      setSelected((prevSelected) =>
+        prevSelected.includes(number)
+          ? prevSelected.filter((num) => num !== number)
+          : [...prevSelected, number]
+      );
+
+      placeBet(number, 10); // Example: Assign a default bet of 10$ per selection
+    }
   };
 
   const handleCategorySelect = (category) => {
@@ -276,6 +252,30 @@ export function RouletteGameScreen() {
         ? prevSelected.filter((cat) => cat !== category)
         : [...prevSelected, category]
     );
+  };
+
+  const spinWheel = () => {
+    const indexOnWheel = Math.floor(Math.random() * 36);
+    setPrizeNumber(indexOnWheel);
+    setMustSpin(true);
+    setCanSelect(false);
+
+    setTimeout(() => {
+      setMustSpin(false);
+      const winningNum = parseInt(rouletteData[indexOnWheel].option);
+
+      if (bets[winningNum]) {
+        console.log(`You won! Bet: ${bets[winningNum]}$ on ${winningNum}`);
+        setTotalMoney((prev) => prev + bets[winningNum] * 2); // Example: Double winnings
+      } else {
+        console.log("You lost!");
+      }
+
+      setBets({});
+      setSelected([]);
+      setTimer(5);
+      setCanSelect(true);
+    }, spinTime);
   };
 
   return (
