@@ -4,10 +4,11 @@
     align-items: center;
 }
 
-#game-header{
+#game-header {
     gap: 5em;
     display: flex;
 }
+
 .game-board {
     display: grid;
     grid-template-columns: repeat(2, 0fr);
