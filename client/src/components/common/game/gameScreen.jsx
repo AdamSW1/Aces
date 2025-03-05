@@ -165,7 +165,7 @@ function renderGameLayout(cards) {
   return sections;
 }
 
-export function RouletteMoneyMenu({ setTotalMoney, totalMoney }) {  
+export function RouletteMoneyMenu({ setTotalMoney, totalMoney }) {
   const handleBetClick = (amount) => {
     setTotalMoney((prev) => prev + amount);
   };
@@ -181,9 +181,6 @@ export function RouletteMoneyMenu({ setTotalMoney, totalMoney }) {
   );
 }
 
-
-
-
 export function RouletteGameScreen() {
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
@@ -193,7 +190,24 @@ export function RouletteGameScreen() {
   const [totalMoney, setTotalMoney] = useState(100);
   const [bets, setBets] = useState({}); // Store bet amounts per selection
   const spinTime = 15000;
+  const selectedRef = useRef([]);
 
+  useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  useEffect(() => {
+    const countdown = setInterval(() => {
+      setTimer((prev) => {
+        if (prev === 1 && !mustSpin) {
+          spinWheel();
+          return 0;
+        }
+        return prev > 0 ? prev - 1 : 0;
+      });
+    }, 1000);
+    return () => clearInterval(countdown);
+  }, [mustSpin]);
   // Function to place a bet
   const placeBet = (number, amount) => {
     if (totalMoney >= amount) {
@@ -269,7 +283,10 @@ export function RouletteGameScreen() {
 
   return (
     <div id="game-screen-cont">
-      <RouletteMoneyMenu totalMoney={totalMoney} setTotalMoney={setTotalMoney} />
+      <RouletteMoneyMenu
+        totalMoney={totalMoney}
+        setTotalMoney={setTotalMoney}
+      />
       <section id="wheel-cont">
         <h1>Ace&apos;s Casino Roulette</h1>
         <p>Next spin in: {timer} seconds</p>
