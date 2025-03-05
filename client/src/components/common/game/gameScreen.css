@@ -47,6 +47,7 @@
 }
 
 .game-section {
+  flex:1;
   min-height: 150px;
   width: 100px;
   border: 2px solid rgba(255, 255, 255, 0.2);
@@ -55,6 +56,24 @@
   background-color: lightgray;
 }
 
+#game-screen-cont{
+display: flex;
+align-items: center;
+}
+#money-menu-cont{
+  flex:.7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#money-menu-cont button{
+font-size: 1em;
+width :100%;
+border: 1px solid black;
+}
+#user-bet{
+  width: 100%;
+}
 #money{
   display: flex;
   flex-direction: column;
