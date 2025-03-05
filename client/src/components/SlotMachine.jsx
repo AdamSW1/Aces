@@ -72,8 +72,6 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   const [lose, setLose] = useState(false);
   const [prize, setPrize] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
-  // eslint-disable-next-line no-unused-vars
-  const [score, setScore] = useState(0);
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
@@ -136,22 +134,14 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       tempPrize += hugeWin;
       setMonkeyWin(true);
       setPrize(tempPrize);
-      setScore((prevScore) => {
-        const newScore = prevScore+tempPrize;
-        updateScore(newScore, username, 'Slots', refreshSession());
-        return newScore;
-      });
+      updateScore(tempPrize, username, 'Slots', refreshSession());
       updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
       return;
     }else if (maxWin.length > 0){
       tempPrize += bigWin;
       setMaxWin(true);
       setPrize(tempPrize);
-      setScore((prevScore) => {
-        const newScore = prevScore+tempPrize;
-        updateScore(newScore, username, 'Slots', refreshSession());
-        return newScore;
-      });
+      updateScore(tempPrize, username, 'Slots', refreshSession());
       updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
       return;
     }
@@ -192,11 +182,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       updateLosses(newLoss, username, refreshSession);
     }
     setPrize(tempPrize);
-    setScore((prevScore) => {
-      const newScore = prevScore+tempPrize;
-      updateScore(newScore, username, 'Slots', refreshSession());
-      return newScore;
-    });
+    updateScore(tempPrize, username, 'Slots', refreshSession());
     updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
   };
 
