@@ -183,6 +183,9 @@ export default function SolitaireGameScreen() {
   const [moves, setMoves] = useState(0);
   const [score, setScore] = useState(-52);
 
+  const [bet, setBet] = useState(20);
+  const [betConfirmed, setBetConfirmed] = useState(false);
+
   useEffect(() => {
     return monitorForElements({
       onDrop({ source, location }) {
@@ -359,6 +362,28 @@ export default function SolitaireGameScreen() {
 
   return (
     <div id="game-page">
+      {
+        !betConfirmed &&
+        <section id="solitaire-betting">
+          <div className="prize-chart" id="solitaire-bet">
+            <h3>Choose Bet</h3>
+            <p className="bet">Default Bet: $20</p>
+            <p className="bet">Current Bet: ${bet}</p>
+            <button className="chooseBet" onClick={() => setBet(20)}>
+              20$
+            </button>
+            <button className="chooseBet" onClick={() => setBet(50)}>
+              50$
+            </button>
+            <button className="chooseBet" onClick={() => setBet(100)}>
+              100$
+            </button>
+            <button className="chooseBet confirmation" onClick={startGame}>
+              Confirm
+            </button>
+          </div>
+        </section>
+      }
       <div id="game-header">
       <GameInfo rules={solitaireRules}/>
       <h2 id="move-counter">Moves: {moves}</h2>
