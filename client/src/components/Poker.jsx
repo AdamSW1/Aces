@@ -20,6 +20,7 @@ export default function Poker() {
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
+  const [roundEnded, setRoundHasEnded] = useState(false);
 
   const {username, email, balance, refreshSession, losses} = useAuth();
   const players = [`${username}`, 'dealer'];
@@ -49,7 +50,7 @@ export default function Poker() {
   }
 
   async function handleReward() {
-    await updateBalance(email, balance, losses, pot * -1, refreshSession);
+    await updateBalance(email, balance, losses, playerChips * -1, refreshSession);
   }
 
   function startGame() {
@@ -66,6 +67,7 @@ export default function Poker() {
     setBetAmount(0);
     setCurrentBet(0);
     setPlayerHasRaised(false);
+    setRoundHasEnded(false);
   }
 
   function handleCheck() {
@@ -143,9 +145,9 @@ export default function Poker() {
     } else {
       const allHands = evaluateHand(playerCards, communityCards);
       setText(`Your best hand is: ${allHands}`);
-      handleReward();
       setPlayerChips(playerChips + pot);
       setStart(false);
+      setRoundHasEnded(true);
     }
   }
   
@@ -222,6 +224,11 @@ export default function Poker() {
             </button>
           </div>
         </>
+      )}
+      {roundEnded && (
+        <button className="poker-button" onClick={handleReward}>
+          Cash out
+        </button>
       )}
     </div>
   );
