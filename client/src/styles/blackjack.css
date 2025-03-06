@@ -45,10 +45,15 @@ main h1 {
 .gameCard{
   width: 4em;
   margin-right: 5px;
+  align-self: center;
+  height: min-content
 }
 
 .cards-section {
   min-height: 9em;
+  display: flex;
+  align-content: center;
+  justify-content: center;
 }
 
 .score {

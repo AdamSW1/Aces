@@ -4,8 +4,8 @@ import GameCard from "./common/game/card";
 export default function BlackjackCardSection(props) {
   return (
     <>
+      <h2> {props.playerName} Cards </h2>
       <div className="cards-section">
-        <h2> {props.playerName} Cards </h2>
         {props.cards.map((card, index) => {
           return (
             <GameCard
