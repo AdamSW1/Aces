@@ -3,15 +3,16 @@ import {getUserByName, getUsers,
   getGames, getItems, getScores, 
   isAuthenticated, 
   checkSession, getGameByName} from '../controllers/controllers.mjs';
+import {getLobbies, getRooms} from '../controllers/chatroomController.mjs';
 const routerGet = express.Router();
 
 routerGet.get('/user/:username', isAuthenticated, getUserByName);
 
-routerGet.get('/users', getUsers);
-
-routerGet.get('/game/:gamename', getGameByName);
+routerGet.get('/users', isAuthenticated, getUsers);
 
 routerGet.get('/games', isAuthenticated, getGames);
+
+routerGet.get('/game/:gamename', isAuthenticated, getGameByName);
 
 routerGet.get('/items/:name', isAuthenticated, getItems);
 

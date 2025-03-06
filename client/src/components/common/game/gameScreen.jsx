@@ -13,6 +13,10 @@ import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
 import { updateBalance } from '../../utils/betting_utils.mjs';
 import { useAuth } from '../../../hooks/useAuth';
 
+import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
+import { updateBalance } from '../../utils/betting_utils.mjs';
+import { useAuth } from '../../../hooks/useAuth';
+
 function createInitialLayout(deck) {
   const cards = [];
 
@@ -147,9 +151,8 @@ function renderGameLayout(cards) {
   sections.push(
     <div key="top" id="top-row">
       <div id="stock">
-        <h2>
-          Stock <br /> ({stockReservesCards.length})
-        </h2>
+
+        <h2>Stock <br /> ({stockReservesCards.length})</h2>
         {stockReservesSection}
         {stockDealtSection}
       </div>
@@ -174,6 +177,25 @@ export function RouletteMoneyMenu() {
   const [selectedBet, setSelectedBet] = useState([]);
   const [totalMoney, setTotalMoney] = useState(0);
 
+// Calculate a payout proportionate to what score the player gets
+function calculate_payout(bet, finalScore) {
+
+  // maximum score if all 52 cards are added to the foundation
+  const maxScore = 260;
+  const minScore = -52;
+
+  // if the score is negative, win nothing
+  if (finalScore <= 0) {
+    return 0;
+  }
+
+  const multiplier = (finalScore + Math.abs(minScore)) / (maxScore + Math.abs(minScore));
+  return bet * multiplier;
+}
+
+export function RouletteMoneyMenu() {
+  const [selectedBet, setSelectedBet] = useState([]);
+  const [totalMoney, setTotalMoney] = useState(0);
   const handleBetClick = (amount) => {
     setTotalMoney((prev) => prev + amount);
   };
@@ -524,29 +546,27 @@ export function SolitaireGameScreen() {
       <br />
       <strong>Setup:</strong>
       <ul>
-        <li>
-          7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only
-          the top card of each pile is face-up.
-        </li>
-        <li>Stockpile: Remaining cards for drawing.</li>
-        <li>Waste pile: Discarded drawn cards.</li>
+
+        <li>7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.</li>
+        <li>Stock: Remaining cards for drawing.</li>
         <li>Foundation piles: Start empty.</li>
       </ul>
       <br />
       <strong>Gameplay:</strong>
       <ul>
-        <li>
-          Move cards within the tableau in{" "}
-          <strong>descending order (K → A)</strong>, alternating colors
-          (red/black).
-        </li>
+
+        <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black) </strong>.</li>
         <li>Move Aces to the foundation to start building suits.</li>
         <li>Draw cards from the stockpile 1 at a time.</li>
         <li>Empty tableau spaces can start with a king</li>
       </ul>
       <br />
-      <strong>Winning:</strong> Your score starts at -52, every card added to a
-      foundation pile adds 5 points.
+
+      <strong>Winning:</strong>
+      <br />
+      Your score starts at -52, every card added to a foundation pile adds 5 points.
+      <br />
+      When your score is above 0 you make profit
       <br />
       Move as many cards to the foundation as possible
     </div>
@@ -590,4 +610,5 @@ export function SolitaireGameScreen() {
       <div className="game-board">{renderGameLayout(cards)}</div>
     </div>
   );
+}
 }

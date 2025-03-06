@@ -1,6 +1,7 @@
 import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
+import {useLocation} from 'react-router-dom';
 import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
@@ -8,6 +9,8 @@ import { updateBalance } from "./utils/betting_utils.mjs";
 import { useAuth } from "../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
 import BlackjackBetSection from "./BlackjackBetSection";
+import Chat from './Chat';
+
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState();
@@ -57,6 +60,9 @@ export default function BlackjackPage() {
     },
     [balance, bet, email, isPaidOut, losses, refreshSession]
   );
+
+  const location = useLocation();
+  const lobby = location.state.lobby;
 
   // Initializes the deck
   useEffect(() => {
