@@ -3,11 +3,11 @@ import RouletteTable from "./rouletteTable";
 import { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
 
-export function RouletteMoneyMenu() {
-  //const [selectedBet, setSelectedBet] = useState([]);
-  const [totalMoney, setTotalMoney] = useState(0);
+export function RouletteMoneyMenu({ betAmount, setBetAmount, canSelect }) {
   const handleBetClick = (amount) => {
-    setTotalMoney((prev) => prev + amount);
+    if (canSelect) {
+      setBetAmount((prev) => prev + amount);
+    }
   };
 
   return (
@@ -16,12 +16,16 @@ export function RouletteMoneyMenu() {
       <button onClick={() => handleBetClick(10)}>10$</button>
       <button onClick={() => handleBetClick(50)}>50$</button>
       <button onClick={() => handleBetClick(100)}>100$</button>
-      <div id="user-bet">money: {totalMoney + "$"}</div>
+      <button onClick={() => handleBetClick(-betAmount)}>clear</button>
+
+      <div id="user-bet">Selected Bet: {betAmount + "$"}</div>
     </section>
   );
 }
 
 export function RouletteGameScreen() {
+  const [betAmount, setBetAmount] = useState(0);
+  const [bets, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [timer, setTimer] = useState(5);
@@ -57,6 +61,7 @@ export function RouletteGameScreen() {
     setMustSpin(true);
     setCanSelect(false);
     setTimeout(() => {
+      console.log(bets);
       setMustSpin(false);
       let winningNum = parseInt(rouletteData[indexOnWheel].option);
       if (selectedRef.current.includes(winningNum)) {
@@ -66,11 +71,16 @@ export function RouletteGameScreen() {
       }
       setTimer(5); //count down beforespinning
       setSelected([]);
+      setBets({});
       setCanSelect(true); // make the table not selectable while spinning
     }, spinTime);
   };
 
-  const handleNumberSelect = (number) => {
+  const handleNumberSelect = (number, betAmount) => {
+    if (betAmount === 0) {
+      return;
+    }
+    setBets();
     setSelected((prevSelected) =>
       prevSelected.includes(number)
         ? prevSelected.filter((num) => num !== number)
@@ -89,8 +99,11 @@ export function RouletteGameScreen() {
       "3rd 12": Array.from({ length: 12 }, (_, i) => i + 25),
     };
 
+    if (betAmount == 0) {
+      return;
+    }
     if (numberRanges[category]) {
-      numberRanges[category].forEach(handleNumberSelect);
+      numberRanges[category].forEach((num) => handleNumberSelect(num));
     } else if (category === "RED" || category === "BLACK") {
       const colorNums = rouletteData
         .filter(
@@ -102,17 +115,18 @@ export function RouletteGameScreen() {
 
       colorNums.forEach(handleNumberSelect);
     }
-
-    setSelected((prevSelected) =>
-      prevSelected.includes(category)
-        ? prevSelected.filter((cat) => cat !== category)
-        : [...prevSelected, category]
+    setSelected(
+      (prevSelected) => prevSelected.filter((cat) => cat !== category) // Removes the category text
     );
   };
 
   return (
     <div id="game-screen-cont">
-      <RouletteMoneyMenu />
+      <RouletteMoneyMenu
+        betAmount={betAmount}
+        setBetAmount={setBetAmount}
+        canSelect={canSelect}
+      />
       <section id="wheel-cont">
         <h1>Ace&apos;s Casino Roulette</h1>
         <p>Next spin in: {timer} seconds</p>
@@ -124,7 +138,7 @@ export function RouletteGameScreen() {
         />
         <RouletteTable
           selected={selected}
-          onNumberSelect={handleNumberSelect}
+          onNumberSelect={(num) => handleNumberSelect(num, betAmount)}
           onCategorySelect={handleCategorySelect}
           canSelect={canSelect}
         />
