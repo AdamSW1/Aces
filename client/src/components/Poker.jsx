@@ -46,7 +46,10 @@ export default function Poker() {
     } catch (e) {
       setText("Payment failed");
     }
+  }
 
+  async function handleReward() {
+    await updateBalance(email, balance, losses, pot * -1, refreshSession);
   }
 
   function startGame() {
@@ -138,11 +141,12 @@ export default function Poker() {
       setCommunityCards([...communityCards, deck.draw(1)]);
       setPot(pot + BIG_BLIND * 2);
       setCurrentBet(BIG_BLIND * 2);
-      setPlayerHasRaised(true);
       setText(`Dealer raised`);
     } else {
       const allHands = evaluateHand(playerCards, communityCards);
       setText(`Your best hand is: ${allHands}`);
+      handleReward();
+      setPlayerChips(playerChips + pot);
       setStart(false);
     }
   }
