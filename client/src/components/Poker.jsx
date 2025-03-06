@@ -5,13 +5,14 @@ import "../styles/poker.css";
 import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
 import evaluateHand from "./utils/poker_utils.mjs";
+import {updateBalance} from "./utils/betting_utils.mjs";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
   const [communityCards, setCommunityCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
   const [pot, setPot] = useState(0);
-  const [playerChips, setPlayerChips] = useState(1000);
+  const [playerChips, setPlayerChips] = useState(0);
   const [betAmount, setBetAmount] = useState(0);
   const [start, setStart] = useState(false);
   const [currentBet, setCurrentBet] = useState(0);
@@ -20,7 +21,7 @@ export default function Poker() {
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
 
-  const {username} = useAuth();
+  const {username, email, balance, refreshSession, losses} = useAuth();
   const players = [`${username}`, 'dealer'];
 
   const SMALL_BLIND = 10;
@@ -32,12 +33,25 @@ export default function Poker() {
     setDeck(freshDeck);
   }, [start]);
 
-  function handlePay() {
-    setHasPayed(true);
+  async function handlePay() {
+    if( balance < 1000) {
+      setText("Not enought money to play");
+      return;
+    }
+    try {
+      await updateBalance(email, balance, losses, 1000, refreshSession);
+      setHasPayed(true);
+      setPlayerChips(1000);
+    // eslint-disable-next-line no-unused-vars
+    } catch (e) {
+      setText("Payment failed");
+    }
+
   }
 
   function startGame() {
-    if (!deck) {
+    if (!deck || !hasPayed) {
+      setText("You must pay 1000 before playing");
       return;
     }
     
