@@ -6,6 +6,7 @@ import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
 import evaluateHand from "./utils/poker_utils.mjs";
 import {updateBalance} from "./utils/betting_utils.mjs";
+import { useNavigate } from "react-router-dom";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
@@ -21,7 +22,7 @@ export default function Poker() {
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
   const [roundEnded, setRoundHasEnded] = useState(false);
-
+  const navigate = useNavigate();
   const {username, email, balance, refreshSession, losses} = useAuth();
   const players = [`${username}`, 'dealer'];
 
@@ -51,6 +52,7 @@ export default function Poker() {
 
   async function handleReward() {
     await updateBalance(email, balance, losses, playerChips * -1, refreshSession);
+    navigate("/");
   }
 
   function startGame() {
