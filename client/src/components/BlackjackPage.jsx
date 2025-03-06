@@ -13,10 +13,9 @@ import Chat from './Chat';
 import BlackjackButtons from "./BlackjackButtons";
 
 export default function BlackjackPage() {
-  const [deck, setDeck] = useState();
+  const [deck, setDeck] = useState(Shuffle.shuffle());
   const [dealerCards, setDealerCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
-  const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
   const [isGameOver, setIsGameOver] = useState(false);
   const [playerTotal, setPlayerTotal] = useState();
@@ -87,28 +86,12 @@ export default function BlackjackPage() {
     setIsTurnOver(true);
   }
 
-
-  // Initializes the deck
-  useEffect(() => {
-    const newDeck = Shuffle.shuffle();
-    setDeck(newDeck);
-  }, []);
-
   // Checks player total and ends turn when 21 or higher.
   useEffect(() => {
     if (playerTotal >= 21) {
       setIsTurnOver(true);
     }
   }, [playerTotal]);
-
-  // Sets if the user can double down.
-  useEffect(() => {
-    if (balance >= bet && !isTurnOver) {
-      setCanDoubleDown(true);
-    } else {
-      setCanDoubleDown(false);
-    }
-  }, [balance, bet, isTurnOver]);
 
   // This useEffect's dependency array is a bit long, maybe refactor.
   // Runs the dealers turn when player's is over. If the dealer can't hit, the game is over.
@@ -170,7 +153,7 @@ export default function BlackjackPage() {
             playerHit={playerHit}
             isTurnOver={isTurnOver}
             setIsTurnOver={setIsTurnOver}
-            canDoubleDown={canDoubleDown}
+            canDoubleDown={balance >= bet && !isTurnOver}
             doubleDown={doubleDown}
           />
 
