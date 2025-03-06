@@ -11,9 +11,5 @@
     "lintser": "cd server && npm run lint ."
   },
   "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "aces": "file:",
-    "react-custom-roulette": "^1.4.1"
-  }
+  "license": "ISC"
 }
