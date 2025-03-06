@@ -97,7 +97,7 @@ function renderGameLayout(cards) {
     </GameSection>
   );
 
-  // Stock dealtrouletteTableNumbers Pile this makes it so when you move another top card into this gamesection it shows the top one.
+  // Stock dealt Pile this makes it so when you move another top card into this gamesection it shows the top one.
   const stockDealt = cards.filter((card) => card.location === "stockDealt");
   const stockDealtTopCard =
     stockDealt.length > 0 ? stockDealt[stockDealt.length - 1].component : null;
