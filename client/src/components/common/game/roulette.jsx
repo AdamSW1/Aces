@@ -61,7 +61,7 @@ export function RouletteGameScreen() {
     setMustSpin(true);
     setCanSelect(false);
     setTimeout(() => {
-      console.log(bets);
+      console.log("my bets", bets);
       setMustSpin(false);
       let winningNum = parseInt(rouletteData[indexOnWheel].option);
       if (selectedRef.current.includes(winningNum)) {
@@ -71,6 +71,7 @@ export function RouletteGameScreen() {
       }
       setTimer(5); //count down beforespinning
       setSelected([]);
+      setBetAmount(0);
       setBets({});
       setCanSelect(true); // make the table not selectable while spinning
     }, spinTime);
@@ -80,7 +81,10 @@ export function RouletteGameScreen() {
     if (betAmount === 0) {
       return;
     }
-    setBets();
+    setBets((prevBets) => ({
+      ...prevBets,
+      [number]: 50, // Always set a fixed bet of 50
+    }));
     setSelected((prevSelected) =>
       prevSelected.includes(number)
         ? prevSelected.filter((num) => num !== number)
