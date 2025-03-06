@@ -13,9 +13,7 @@ import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
 import { updateBalance } from '../../utils/betting_utils.mjs';
 import { useAuth } from '../../../hooks/useAuth';
 
-import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
-import { updateBalance } from '../../utils/betting_utils.mjs';
-import { useAuth } from '../../../hooks/useAuth';
+
 
 function createInitialLayout(deck) {
   const cards = [];
@@ -173,9 +171,6 @@ function renderGameLayout(cards) {
   return sections;
 }
 
-export function RouletteMoneyMenu() {
-  const [selectedBet, setSelectedBet] = useState([]);
-  const [totalMoney, setTotalMoney] = useState(0);
 
 // Calculate a payout proportionate to what score the player gets
 function calculate_payout(bet, finalScore) {
@@ -194,7 +189,7 @@ function calculate_payout(bet, finalScore) {
 }
 
 export function RouletteMoneyMenu() {
-  const [selectedBet, setSelectedBet] = useState([]);
+  //const [selectedBet, setSelectedBet] = useState([]);
   const [totalMoney, setTotalMoney] = useState(0);
   const handleBetClick = (amount) => {
     setTotalMoney((prev) => prev + amount);
@@ -610,5 +605,4 @@ export function SolitaireGameScreen() {
       <div className="game-board">{renderGameLayout(cards)}</div>
     </div>
   );
-}
 }
