@@ -54,6 +54,7 @@
   color: black;
   font-weight: bold;
   border-radius: 5px; 
+  cursor: pointer;
 }
 
 .chooseBet:hover {

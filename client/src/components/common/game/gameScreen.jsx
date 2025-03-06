@@ -6,6 +6,10 @@ import Shuffle from "shuffle";
 import GameInfo from '../GameInfo';
 import "./gameScreen.css";
 
+import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
+import { updateBalance } from '../../utils/betting_utils.mjs';
+import { useAuth } from '../../../hooks/useAuth';
+
 function createInitialLayout(deck) {
   const cards = [];
 
@@ -138,7 +142,7 @@ function renderGameLayout(cards) {
   sections.push(
     <div key="top" id="top-row">
       <div id="stock">
-        <h2>Stock <br/> ({stockReservesCards.length})</h2>
+        <h2>Stock <br /> ({stockReservesCards.length})</h2>
         {stockReservesSection}
         {stockDealtSection}
       </div>
@@ -159,12 +163,68 @@ function renderGameLayout(cards) {
   return sections;
 }
 
+// Calculate a payout proportionate to what score the player gets
+function calculate_payout(bet, finalScore) {
+
+  // maximum score if all 52 cards are added to the foundation
+  const maxScore = 260;
+  const minScore = -52;
+
+  // if the score is negative, win nothing
+  if (finalScore <= 0) {
+    return 0;
+  }
+
+  const multiplier = (finalScore + Math.abs(minScore)) / (maxScore + Math.abs(minScore));
+  return bet * multiplier;
+}
+
 
 export default function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
   const [moves, setMoves] = useState(0);
   const [score, setScore] = useState(-52);
+
+  const [bet, setBet] = useState(20);
+  const [betConfirmed, setBetConfirmed] = useState(false);
+  const [payout, setPayout] = useState(0);
+
+  const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
+
+  // if the tab is closed or reloaded update balances
+  window.onbeforeunload = function () {
+    return endGame();
+  };
+
+  function endGame() {
+
+
+    //update losses if nothing is won
+    if (payout < 0) {
+      const newLoss = (losses + (bet - payout));
+      updateLosses(newLoss, username, refreshSession);
+      return;
+    }
+
+    //update balance to match payout
+    updateBalance(email, balance, losses, payout * -1, refreshSession);
+    updateScore(payout, username, 'Solitaire', refreshSession);
+  }
+
+  function startGame() {
+    setBetConfirmed(!betConfirmed);
+    updateBalance(email, balance, losses, bet, refreshSession);
+  }
+
+  useEffect(() => {
+    setPayout(calculate_payout(bet, score));
+
+    // when the component unmounts (user leaves the page) still update balance and losses
+    return () => {
+      endGame();
+    };
+  }, [score, bet]);
 
   useEffect(() => {
     return monitorForElements({
@@ -179,19 +239,19 @@ export default function SolitaireGameScreen() {
         const sourceRank = source.data.rank;
         const sourceSuit = source.data.suit;
         const sourceLocation = source.data.location;
-        
+
         // increment move counter when a card is dropped
         if (sourceLocation !== destinationLocation) {
           setMoves(moves + 1);
         }
 
         //score goes up by 5 when a card is added to the foundation
-        if(destinationLocation.startsWith("foundation")){
+        if (destinationLocation.startsWith("foundation")) {
           setScore(score + 5);
         }
         // score goes down by 5 when a card is removed from the foundation
-        else if(sourceLocation.startsWith("foundation")){
-          setScore(score -5);
+        else if (sourceLocation.startsWith("foundation")) {
+          setScore(score - 5);
         }
 
         // For stock cards, handle normally
@@ -317,20 +377,23 @@ export default function SolitaireGameScreen() {
       <strong>Setup:</strong>
       <ul>
         <li>7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.</li>
-        <li>Stockpile: Remaining cards for drawing.</li>
-        <li>Waste pile: Discarded drawn cards.</li>
+        <li>Stock: Remaining cards for drawing.</li>
         <li>Foundation piles: Start empty.</li>
       </ul>
       <br />
       <strong>Gameplay:</strong>
       <ul>
-        <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, alternating colors (red/black).</li>
+        <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black) </strong>.</li>
         <li>Move Aces to the foundation to start building suits.</li>
-        <li>Draw cards from the stockpile (usually 1 or 3 at a time).</li>
-        <li>Fill empty tableau spaces with Kings.</li>
+        <li>Draw cards from the stockpile 1 at a time.</li>
+        <li>Empty tableau spaces can start with a king</li>
       </ul>
       <br />
-      <strong>Winning:</strong> Your score starts at -52, every card added to a foundation pile adds 5 points.
+      <strong>Winning:</strong>
+      <br />
+      Your score starts at -52, every card added to a foundation pile adds 5 points.
+      <br />
+      When your score is above 0 you make profit
       <br />
       Move as many cards to the foundation as possible
     </div>
@@ -339,10 +402,38 @@ export default function SolitaireGameScreen() {
 
   return (
     <div id="game-page">
+      {
+        !betConfirmed &&
+        <section id="solitaire-betting">
+          <div className="prize-chart" id="solitaire-bet">
+            <h3>Choose Bet</h3>
+            <p className="bet">Default Bet: $20</p>
+            <p className="bet">Current Bet: ${bet}</p>
+            <button className="chooseBet" onClick={() => setBet(20)}>
+              20$
+            </button>
+            <button className="chooseBet" onClick={() => setBet(50)}>
+              50$
+            </button>
+            <button className="chooseBet" onClick={() => setBet(100)}>
+              100$
+            </button>
+            <button className="chooseBet confirmation" onClick={startGame}>
+              Confirm
+            </button>
+          </div>
+        </section>
+      }
+      <h2 id="current-payout">
+        Current Payout: {payout}$
+      </h2>
+      <button id="end-game-btn" onClick={() => { endGame(); }}>
+        End Game
+      </button>
       <div id="game-header">
-      <GameInfo rules={solitaireRules}/>
-      <h2 id="move-counter">Moves: {moves}</h2>
-      <h2 id="score-counter">Score: {score}</h2>
+        <GameInfo rules={solitaireRules} />
+        <h2 id="move-counter">Moves: {moves}</h2>
+        <h2 id="score-counter">Score: {score}</h2>
       </div>
       <div className="game-board">{renderGameLayout(cards)}</div>
     </div>
