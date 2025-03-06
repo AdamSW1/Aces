@@ -139,9 +139,7 @@ export default function Poker() {
       setText(`Dealer raised`);
     } else if (communityCards.length === 4) {
       setCommunityCards([...communityCards, deck.draw(1)]);
-      setPot(pot + BIG_BLIND * 2);
-      setCurrentBet(BIG_BLIND * 2);
-      setText(`Dealer raised`);
+      setText(`Dealer checked`);
     } else {
       const allHands = evaluateHand(playerCards, communityCards);
       setText(`Your best hand is: ${allHands}`);
