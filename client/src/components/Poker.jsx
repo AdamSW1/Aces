@@ -18,6 +18,7 @@ export default function Poker() {
   const [playerHasRaised, setPlayerHasRaised] = useState(false);
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [text, setText] = useState("");
+  const [hasPayed, setHasPayed] = useState(false);
 
   const {username} = useAuth();
   const players = [`${username}`, 'dealer'];
@@ -30,6 +31,10 @@ export default function Poker() {
     const freshDeck = Shuffle.shuffle();
     setDeck(freshDeck);
   }, [start]);
+
+  function handlePay() {
+    setHasPayed(true);
+  }
 
   function startGame() {
     if (!deck) {
@@ -165,7 +170,11 @@ export default function Poker() {
         </div>
       </div>
 
-      {!start ? (
+      {!hasPayed ? (
+        <button className="poker-button" onClick={handlePay}>
+          Pay $1000 to Play
+        </button>
+      ) : !start ? (
         <button className="poker-button" onClick={startGame}>
           Start Game
         </button>
@@ -180,7 +189,6 @@ export default function Poker() {
               onChange={(e) => setBetAmount(Number(e.target.value))}
               placeholder="Bet Amount"
             />
-
             {playerHasRaised ? (
               <button onClick={handleCall} disabled={isDealerTurn}>
                 Call
