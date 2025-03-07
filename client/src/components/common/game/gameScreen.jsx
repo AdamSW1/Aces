@@ -183,7 +183,8 @@ function calculate_payout(bet, finalScore) {
   }
 
   const multiplier = (finalScore + Math.abs(minScore)) / (maxScore + Math.abs(minScore));
-  return bet * multiplier;
+  const payout = bet * multiplier;
+  return payout.toFixed(2);
 }
 
 
