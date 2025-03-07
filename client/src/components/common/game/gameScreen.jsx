@@ -228,12 +228,14 @@ export function SolitaireGameScreen() {
   }
 
   useEffect(() => {
-    setPayout(calculate_payout(bet, score));
+    const currentPayout = calculate_payout(bet, score);
+    if(currentPayout > 0){
+      setPayout(Number(bet) + currentPayout);
+    }
+    else{
+      setPayout(calculate_payout(bet, score));
+    }
 
-    // when the component unmounts (user leaves the page) still update balance and losses
-    return () => {
-      endGame();
-    };
   }, [score, bet]);
 
   useEffect(() => {
