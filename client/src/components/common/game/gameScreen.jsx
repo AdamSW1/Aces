@@ -3,12 +3,15 @@ import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/ad
 import GameCard from "./card";
 import GameSection from "./gameSection";
 import Shuffle from "shuffle";
-import GameInfo from '../GameInfo';
+import GameInfo from "../GameInfo";
 import "./gameScreen.css";
+
 
 import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
 import { updateBalance } from '../../utils/betting_utils.mjs';
 import { useAuth } from '../../../hooks/useAuth';
+
+
 
 function createInitialLayout(deck) {
   const cards = [];
@@ -110,7 +113,9 @@ function renderGameLayout(cards) {
       (card) => card.location === `foundation-${i}`
     );
     const foundationTopCard =
-      foundationCards.length > 0 ? foundationCards[foundationCards.length - 1].component : null;
+      foundationCards.length > 0
+        ? foundationCards[foundationCards.length - 1].component
+        : null;
     foundationPiles.push(
       <GameSection
         id={`foundation-${i}`}
@@ -142,6 +147,7 @@ function renderGameLayout(cards) {
   sections.push(
     <div key="top" id="top-row">
       <div id="stock">
+
         <h2>Stock <br /> ({stockReservesCards.length})</h2>
         {stockReservesSection}
         {stockDealtSection}
@@ -163,6 +169,7 @@ function renderGameLayout(cards) {
   return sections;
 }
 
+
 // Calculate a payout proportionate to what score the player gets
 function calculate_payout(bet, finalScore) {
 
@@ -180,7 +187,9 @@ function calculate_payout(bet, finalScore) {
 }
 
 
-export default function SolitaireGameScreen() {
+
+
+export function SolitaireGameScreen() {
   const deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
   const [moves, setMoves] = useState(0);
@@ -255,7 +264,10 @@ export default function SolitaireGameScreen() {
         }
 
         // For stock cards, handle normally
-        if (sourceLocation === "stockDealt" || sourceLocation === "stockReserves") {
+        if (
+          sourceLocation === "stockDealt" ||
+          sourceLocation === "stockReserves"
+        ) {
           const card = cards.find((c) => c.component.props.text === sourceText);
           const restOfCards = cards.filter((c) => c !== card);
 
@@ -281,13 +293,21 @@ export default function SolitaireGameScreen() {
             // Handle other destinations
 
             //Cards visibility = true for the card above when the selected gets dropped somewhere else
-            const index = restOfCards.findLastIndex((c) => c.location === sourceLocation);
+            const index = restOfCards.findLastIndex(
+              (c) => c.location === sourceLocation
+            );
             const updatedCards = restOfCards.map((c, i) =>
               i === index
                 ? {
-                  ...c,
-                  component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
-                }
+                    ...c,
+                    component: (
+                      <GameCard
+                        {...c.component.props}
+                        visible={true}
+                        key={`card-${c.component.props.text}`}
+                      />
+                    ),
+                  }
                 : c
             );
 
@@ -313,9 +333,10 @@ export default function SolitaireGameScreen() {
 
         // For tableau cards, handle single and multiple card moves
         // Get all visible cards at or below the dragged card in the same tableau
-        const cardIndex = cards.findIndex(c =>
-          c.component.props.text === sourceText &&
-          c.component.props.location === sourceLocation
+        const cardIndex = cards.findIndex(
+          (c) =>
+            c.component.props.text === sourceText &&
+            c.component.props.location === sourceLocation
         );
 
         // If a card isn't found
@@ -324,33 +345,45 @@ export default function SolitaireGameScreen() {
         // Find all visible cards in the same tableau column at or below the dragged card
         const sameColumnCards = cards.filter((c, index) => {
           const props = c.component.props;
-          return props.location === sourceLocation &&
+          return (
+            props.location === sourceLocation &&
             props.visible === true &&
-            index >= cardIndex;
+            index >= cardIndex
+          );
         });
 
         // Remove the moving cards from the deck
-        const remainingCards = cards.filter(c => !sameColumnCards.some(
-          sc => sc.component.props.text === c.component.props.text &&
-            sc.component.props.location === c.component.props.location
-        ));
+        const remainingCards = cards.filter(
+          (c) =>
+            !sameColumnCards.some(
+              (sc) =>
+                sc.component.props.text === c.component.props.text &&
+                sc.component.props.location === c.component.props.location
+            )
+        );
 
         // Make the new top card visible if needed
-        const lastCardInSourceIndex = remainingCards.findLastIndex(c =>
-          c.component.props.location === sourceLocation
+        const lastCardInSourceIndex = remainingCards.findLastIndex(
+          (c) => c.component.props.location === sourceLocation
         );
 
         const updatedRemainingCards = remainingCards.map((c, i) =>
           i === lastCardInSourceIndex
             ? {
-              ...c,
-              component: <GameCard {...c.component.props} visible={true} key={`card-${c.component.props.text}`} />,
-            }
+                ...c,
+                component: (
+                  <GameCard
+                    {...c.component.props}
+                    visible={true}
+                    key={`card-${c.component.props.text}`}
+                  />
+                ),
+              }
             : c
         );
 
         // Add the moved cards to their new location
-        const movedCards = sameColumnCards.map(c => ({
+        const movedCards = sameColumnCards.map((c) => ({
           ...c,
           component: (
             <GameCard
@@ -372,10 +405,14 @@ export default function SolitaireGameScreen() {
 
   const solitaireRules = (
     <div>
-      <strong>Objective:</strong> Move all cards to the <em>four foundation piles</em>, stacking them in <strong>ascending order (A → K)</strong>.
-      <br /><br />
+      <strong>Objective:</strong> Move all cards to the{" "}
+      <em>four foundation piles</em>, stacking them in{" "}
+      <strong>ascending order (A → K)</strong>.
+      <br />
+      <br />
       <strong>Setup:</strong>
       <ul>
+
         <li>7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.</li>
         <li>Stock: Remaining cards for drawing.</li>
         <li>Foundation piles: Start empty.</li>
@@ -383,12 +420,14 @@ export default function SolitaireGameScreen() {
       <br />
       <strong>Gameplay:</strong>
       <ul>
+
         <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black) </strong>.</li>
         <li>Move Aces to the foundation to start building suits.</li>
         <li>Draw cards from the stockpile 1 at a time.</li>
         <li>Empty tableau spaces can start with a king</li>
       </ul>
       <br />
+
       <strong>Winning:</strong>
       <br />
       Your score starts at -52, every card added to a foundation pile adds 5 points.
@@ -397,7 +436,6 @@ export default function SolitaireGameScreen() {
       <br />
       Move as many cards to the foundation as possible
     </div>
-
   );
 
   return (
