@@ -24,22 +24,37 @@ export function RouletteMoneyMenu({ betAmount, setBetAmount, canSelect }) {
 }
 
 export function RouletteGameScreen() {
-  const [betAmount, setBetAmount] = useState(0);
+  const [betAmount, setBetAmount] = useState(5);
   const [bets, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
-  const [timer, setTimer] = useState(5);
+  const [timer, setTimer] = useState(10);
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
   const spinTime = 15000;
   //this code makes the timer go down and spins the wheel
 
+  const betsRef = useRef({});
   const selectedRef = useRef([]);
-
+  const betAmountRef = useRef();
   useEffect(() => {
-    selectedRef.current = selected; // Always keep selectedRef in sync with selected
-    console.log("Updated selectedRef:", selectedRef.current);
+    betAmountRef.current = betAmount;
+    selectedRef.current = selected;
+    if (selected.length === 0) return;
+
+    setBets((prevBets) => {
+      const newBets = {
+        ...prevBets,
+        [selected[selected.length - 1]]: betAmountRef.current, // Update only the last selected number
+      };
+      betsRef.current = newBets;
+      return newBets;
+    });
   }, [selected]);
+  useEffect(() => {
+    console.log(bets);
+  }, [bets]);
+
   useEffect(() => {
     const countdown = setInterval(() => {
       setTimer((prev) => {
@@ -61,7 +76,7 @@ export function RouletteGameScreen() {
     setMustSpin(true);
     setCanSelect(false);
     setTimeout(() => {
-      console.log("my bets", bets);
+      console.log(betsRef.current);
       setMustSpin(false);
       let winningNum = parseInt(rouletteData[indexOnWheel].option);
       if (selectedRef.current.includes(winningNum)) {
@@ -83,7 +98,6 @@ export function RouletteGameScreen() {
     }
     setBets((prevBets) => ({
       ...prevBets,
-      [number]: 50, // Always set a fixed bet of 50
     }));
     setSelected((prevSelected) =>
       prevSelected.includes(number)
