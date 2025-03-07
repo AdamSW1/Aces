@@ -13,13 +13,12 @@ async function updateWinning(winning, username, gamename, refreshSession) {
     const userId = user.userData[0]._id;
     const gameId = game.gameData[0]._id;
     let newWinning;
-    console.log(prevWinning.winnings[0].winning);
-    if (prevWinning.winnings[0].winning === null){
+    if (prevWinning.winnings[0] === undefined){
       newWinning = winning;
     }else{
+      console.log("test1")
       newWinning = prevWinning.winnings[0].winning + winning
     }
-
     const res = await fetch("/api/winning/update", {
       method: "PUT",
       body: JSON.stringify({ userId: userId, gameId: gameId, winning: newWinning }),
