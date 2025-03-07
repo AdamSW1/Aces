@@ -1,11 +1,11 @@
-import { getShoes, createGames, createItem, createScores, createUsers } from './seed.mjs';
+import { getShoes, createGames, createItem, createWinnings, createUsers } from './seed.mjs';
 import { start } from '../bin/www';
 try {
   start();
   await Promise.all([
     createGames(),
     createItem(),
-    createScores(),
+    createWinnings(),
     createUsers(),
     getShoes()
 

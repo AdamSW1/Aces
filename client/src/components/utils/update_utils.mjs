@@ -1,28 +1,27 @@
-async function updateScore(score, username, gamename, refreshSession) {
+async function updateWinning(winning, username, gamename, refreshSession) {
   try {
     const result1 = await fetch(`/api/user/${username}`);
     const result2 = await fetch(`/api/game/${gamename}`);
-    const result3 = await fetch(`/api/scores/${username}/${gamename}`)
+    const result3 = await fetch(`/api/winnings/${username}/${gamename}`)
     const user = await result1.json();
     if (!user){
       console.error(user.status);
     }
     const game = await result2.json();
-    const prevScore = await result3.json();
+    const prevWinning = await result3.json();
 
     const userId = user.userData[0]._id;
     const gameId = game.gameData[0]._id;
-    let newScore;
-    console.log(prevScore.scores[0].score);
-    if (prevScore.scores[0].score === null){
-      newScore = score;
+    let newWinning;
+    if (prevWinning.winnings[0] === undefined){
+      newWinning = winning;
     }else{
-      newScore = prevScore.scores[0].score + score
+      console.log("test1")
+      newWinning = prevWinning.winnings[0].winning + winning
     }
-
-    const res = await fetch("/api/score/update", {
+    const res = await fetch("/api/winning/update", {
       method: "PUT",
-      body: JSON.stringify({ userId: userId, gameId: gameId, score: newScore }),
+      body: JSON.stringify({ userId: userId, gameId: gameId, winning: newWinning }),
       headers: { "Content-Type": "application/json" },
     });
 
@@ -64,4 +63,4 @@ async function updateLosses(losses, username, refreshSession) {
   }
 }
 
-export {updateLosses, updateScore}
+export {updateLosses, updateWinning}

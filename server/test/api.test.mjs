@@ -3,7 +3,7 @@
 // import * as chai from 'chai';
 // import User from '../models/User.mjs';
 // import Item from '../models/Item.mjs';
-// import Score from '../models/Score.mjs';
+// import Winning from '../models/Winning.mjs';
 // import Game from '../models/Game.mjs';
 // import mongoose from 'mongoose';
 // import server from '../app.js';
@@ -294,7 +294,7 @@
 //   });
 // });
 
-// describe('Get /api/scores/:userName/:gameName', () => {
+// describe('Get /api/winnings/:userName/:gameName', () => {
 //   let testGameId; 
 //   let testUserId;
 //   before(() => {
@@ -305,10 +305,10 @@
 
 //     sinon.stub(User, 'find').resolves([{ _id: testUserId, name: 'Danny' }]);
 
-//     sinon.stub(Score, 'find').resolves([{
+//     sinon.stub(Winning, 'find').resolves([{
 //       gameId: testGameId,
 //       userId: testUserId,
-//       score: 100
+//       winning: 100
 //     }]);
 
 //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
@@ -335,20 +335,20 @@
 //   });
 
 //   it('should respond with a json array', async () => {
-//     const response = await testSession.get('/api/scores/Rida/Blackjack');
+//     const response = await testSession.get('/api/winnings/Rida/Blackjack');
     
-//     expect(response.body.scores).to.deep.equal([{
+//     expect(response.body.winnings).to.deep.equal([{
 //       gameId: testGameId.toString(),
 //       userId: testUserId.toString(),
-//       score: 100
+//       winning: 100
 //     }]);
 //   });
 //   it('should respond with status code 200', async () => {
-//     const response = await testSession.get('/api/scores/Rida/Blackjack');
+//     const response = await testSession.get('/api/winnings/Rida/Blackjack');
 //     expect(response.statusCode).to.equal(200);
 //   });
 //   it('should respond with a application/type json', async () => {
-//     const response = await testSession.get('/api/scores/Rida/Blackjack');
+//     const response = await testSession.get('/api/winnings/Rida/Blackjack');
 //     expect(response.type).to.equal('application/json');
 //   });
 //   after(()=>{
@@ -501,14 +501,14 @@
 //   });
 // });
 
-// describe('PUT /score/update', () => {
-//   let scoreStub; 
-//   let testScoreId;
+// describe('PUT /winning/update', () => {
+//   let winningStub; 
+//   let testWinningId;
 //   let testGameId;
 //   let testUserId;
 //   beforeEach(() => {
-//     scoreStub = sinon.stub(Score, 'findOneAndUpdate');
-//     testScoreId = new mongoose.Types.ObjectId();
+//     winningStub = sinon.stub(Winning, 'findOneAndUpdate');
+//     testWinningId = new mongoose.Types.ObjectId();
 //     testGameId = new mongoose.Types.ObjectId();
 //     testUserId = new mongoose.Types.ObjectId();
 
@@ -535,34 +535,34 @@
 //       expect(200);
 //   });
 
-//   it('should update score successfully', async () => {
+//   it('should update winning successfully', async () => {
 //     const reqBody = {
 //       gameId: testGameId.toString(),
 //       userId: testUserId.toString(),
-//       score: '500'
+//       winning: '500'
 //     };
 
-//     const mockScore = {
-//       _id: testScoreId.toString(),
+//     const mockWinning = {
+//       _id: testWinningId.toString(),
 //       gameId: testGameId.toString(),
 //       userId: testUserId.toString(),
-//       score: '500'
+//       winning: '500'
 //     };
 
-//     scoreStub.resolves(mockScore);
+//     winningStub.resolves(mockWinning);
 
-//     const res = await testSession.put('/api/score/update').send(reqBody);
+//     const res = await testSession.put('/api/Winning/update').send(reqBody);
 
 //     expect(res.status).to.equal(200);
-//     expect(res.body).to.deep.equal({ score: mockScore });
+//     expect(res.body).to.deep.equal({ Winning: mockWinning });
 //   });
 
 //   it('should return 400 if gameId or userId is missing', async () => {
-//     const res = await testSession.put('/api/score/update').send({  });
+//     const res = await testSession.put('/api/Winning/update').send({  });
 
 //     expect(res.status).to.equal(400);
 //     expect(res.body).to.deep.equal({ 
-//       message: 'name and email are required to identify the score' 
+//       message: 'name and email are required to identify the Winning' 
 //     });
 //   });
 
@@ -570,15 +570,15 @@
 //     const reqBody = {
 //       gameId: testGameId.toString(),
 //       userId: testUserId.toString(),
-//       score: '500'
+//       Winning: '500'
 //     };
 
-//     scoreStub.rejects(new Error('Database error'));
+//     WinningStub.rejects(new Error('Database error'));
 
-//     const res = await testSession.put('/api/score/update').send(reqBody);
+//     const res = await testSession.put('/api/Winning/update').send(reqBody);
 
 //     expect(res.status).to.equal(500);
-//     expect(res.body).to.deep.equal({ message: 'Server error while updating score' });
+//     expect(res.body).to.deep.equal({ message: 'Server error while updating Winning' });
 //   });
 
 //   afterEach(() => {

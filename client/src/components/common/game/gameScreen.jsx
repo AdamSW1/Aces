@@ -7,7 +7,7 @@ import GameInfo from "../GameInfo";
 import "./gameScreen.css";
 
 
-import { updateLosses, updateScore } from '../../utils/update_utils.mjs';
+import { updateLosses, updateWinning } from '../../utils/update_utils.mjs';
 import { updateBalance } from '../../utils/betting_utils.mjs';
 import { useAuth } from '../../../hooks/useAuth';
 
@@ -218,7 +218,7 @@ export function SolitaireGameScreen() {
 
     //update balance to match payout
     updateBalance(email, balance, losses, payout * -1, refreshSession);
-    updateScore(payout, username, 'Solitaire', refreshSession);
+    updateWinning(payout, username, 'Solitaire', refreshSession);
   }
 
   function startGame() {
