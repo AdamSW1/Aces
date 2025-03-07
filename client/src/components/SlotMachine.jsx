@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import uniq from 'lodash/uniq';
 import '../styles/slotMachine.css';
-import { updateLosses, updateScore } from './utils/update_utils.mjs';
+import { updateLosses, updateWinning } from './utils/update_utils.mjs';
 import {updateBalance} from './utils/betting_utils.mjs';
 import { useAuth } from "./../hooks/useAuth";
 
@@ -134,14 +134,14 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       tempPrize += hugeWin;
       setMonkeyWin(true);
       setPrize(tempPrize);
-      updateScore(tempPrize, username, 'Slots', refreshSession());
+      updateWinning(tempPrize, username, 'Slots', refreshSession());
       updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
       return;
     }else if (maxWin.length > 0){
       tempPrize += bigWin;
       setMaxWin(true);
       setPrize(tempPrize);
-      updateScore(tempPrize, username, 'Slots', refreshSession());
+      updateWinning(tempPrize, username, 'Slots', refreshSession());
       updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
       return;
     }
@@ -182,7 +182,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       updateLosses(newLoss, username, refreshSession);
     }
     setPrize(tempPrize);
-    updateScore(tempPrize, username, 'Slots', refreshSession());
+    updateWinning(tempPrize, username, 'Slots', refreshSession());
     updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
   };
 
