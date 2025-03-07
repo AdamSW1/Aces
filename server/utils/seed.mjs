@@ -1,7 +1,7 @@
 import { getShoesData } from './readFile.mjs';
 import Item from '../models/Item.mjs';
 import Game from '../models/Game.mjs';
-import Score from '../models/Score.mjs';
+import Winning from '../models/Winning.mjs';
 import User from '../models/User.mjs';
 
 
@@ -41,16 +41,16 @@ async function createGames() {
   }
 }
 
-async function createScores() {
-  const scores = [{gameId: '67aa665e278280c55215319b', 
-    userId: '67aa7b35f3785b2f21441955', score: 200}, 
-  {gameId: '67aa665e278280c55215319a', userId: '67aa7b35f3785b2f21441955', score: 400}];
+async function createWinnings() {
+  const winnings = [{gameId: '67aa665e278280c55215319b', 
+    userId: '67aa7b35f3785b2f21441955', winning: 200}, 
+  {gameId: '67aa665e278280c55215319a', userId: '67aa7b35f3785b2f21441955', winning: 400}];
   try {
-    console.log(scores);
-    await Score.insertMany(scores);
-    console.log('scores have been inserted to the database!');
+    console.log(winnings);
+    await Winning.insertMany(winnings);
+    console.log('winnings have been inserted to the database!');
   } catch (error) {
-    console.error('Error inserting scores: ', error);
+    console.error('Error inserting winnings: ', error);
   }
 }
 
@@ -67,5 +67,5 @@ async function createUsers() {
   }
 }
 
-export {getShoes, createGames, createScores, createUsers, createItem}; 
+export {getShoes, createGames, createWinnings, createUsers, createItem}; 
 

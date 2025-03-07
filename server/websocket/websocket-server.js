@@ -13,7 +13,6 @@ function setup(server) {
     });
 
     socket.on('sendMessage', (roomId, message) => {
-      //console.log('sendMessage ' + roomId + message);
       io.to(roomId).emit('receiveMessage', message);
     });
 
