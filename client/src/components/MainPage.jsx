@@ -6,16 +6,16 @@ import fetchInfo from './utils/request_utils';
 import LobbySelect from '../components/common/LobbySelect';
 import { useAuth } from "./../hooks/useAuth";
 
-export default function MainPage({authed}) {
+export default function MainPage({ authed }) {
   const [games, setGames] = useState([]);
   const [showLobbyList, setShowLobbyList] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
 
   const { username } = useAuth() ?? {};
 
-  useEffect(()=>{
-    (async() => {
-      const data = await fetchInfo('/api/games/');
+  useEffect(() => {
+    (async () => {
+      const data = await fetchInfo("/api/games/");
       setGames(data.games);
     })();
   }, []);
@@ -32,11 +32,7 @@ export default function MainPage({authed}) {
           showLobbyList && <LobbySelect game={selectedGame} setShowLobbyList={setShowLobbyList}/>
         }
         <div id="game-section">
-          {!authed && !username &&
-            <h3>
-              Must be logged in to play a game!
-            </h3>
-          }
+          {!authed && !username && <h3>Must be logged in to play a game!</h3>}
           <h2> Games </h2>
           <div id="game-menu">
               {games.map((game)=>(

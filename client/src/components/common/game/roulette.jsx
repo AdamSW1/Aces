@@ -1,0 +1,134 @@
+import { rouletteData } from "../../utils/roulette-data";
+import RouletteTable from "./rouletteTable";
+import { useEffect, useState, useRef } from "react";
+import { Wheel } from "react-custom-roulette";
+
+export function RouletteMoneyMenu() {
+  //const [selectedBet, setSelectedBet] = useState([]);
+  const [totalMoney, setTotalMoney] = useState(0);
+  const handleBetClick = (amount) => {
+    setTotalMoney((prev) => prev + amount);
+  };
+
+  return (
+    <section id="money-menu-cont">
+      <button onClick={() => handleBetClick(5)}>5$</button>
+      <button onClick={() => handleBetClick(10)}>10$</button>
+      <button onClick={() => handleBetClick(50)}>50$</button>
+      <button onClick={() => handleBetClick(100)}>100$</button>
+      <div id="user-bet">money: {totalMoney + "$"}</div>
+    </section>
+  );
+}
+
+export function RouletteGameScreen() {
+  const [mustSpin, setMustSpin] = useState(false);
+  const [prizeNumber, setPrizeNumber] = useState(0);
+  const [timer, setTimer] = useState(5);
+  const [selected, setSelected] = useState([]);
+  const [canSelect, setCanSelect] = useState([]);
+  const spinTime = 15000;
+  //this code makes the timer go down and spins the wheel
+
+  const selectedRef = useRef([]);
+
+  useEffect(() => {
+    selectedRef.current = selected; // Always keep selectedRef in sync with selected
+    console.log("Updated selectedRef:", selectedRef.current);
+  }, [selected]);
+  useEffect(() => {
+    const countdown = setInterval(() => {
+      setTimer((prev) => {
+        if (prev === 1 && !mustSpin) {
+          spinWheel();
+          return 0;
+        }
+        return prev > 0 ? prev - 1 : 0;
+      });
+    }, 1000);
+    return () => clearInterval(countdown);
+  }, [mustSpin]);
+
+  // Function for the wheel spin
+  const spinWheel = () => {
+    const indexOnWheel = Math.floor(Math.random() * 36);
+    console.log(rouletteData[indexOnWheel].option + " Actual ");
+    setPrizeNumber(indexOnWheel);
+    setMustSpin(true);
+    setCanSelect(false);
+    setTimeout(() => {
+      setMustSpin(false);
+      let winningNum = parseInt(rouletteData[indexOnWheel].option);
+      if (selectedRef.current.includes(winningNum)) {
+        console.log("you got it");
+      } else {
+        console.log("you lost");
+      }
+      setTimer(5); //count down beforespinning
+      setSelected([]);
+      setCanSelect(true); // make the table not selectable while spinning
+    }, spinTime);
+  };
+
+  const handleNumberSelect = (number) => {
+    setSelected((prevSelected) =>
+      prevSelected.includes(number)
+        ? prevSelected.filter((num) => num !== number)
+        : [...prevSelected, number]
+    );
+  };
+
+  const handleCategorySelect = (category) => {
+    const numberRanges = {
+      "1 to 18": Array.from({ length: 18 }, (_, i) => i + 1),
+      "19 to 36": Array.from({ length: 18 }, (_, i) => i + 19),
+      EVEN: Array.from({ length: 18 }, (_, i) => (i + 1) * 2),
+      ODD: Array.from({ length: 18 }, (_, i) => i * 2 + 1),
+      "1st 12": Array.from({ length: 12 }, (_, i) => i + 1),
+      "2nd 12": Array.from({ length: 12 }, (_, i) => i + 13),
+      "3rd 12": Array.from({ length: 12 }, (_, i) => i + 25),
+    };
+
+    if (numberRanges[category]) {
+      numberRanges[category].forEach(handleNumberSelect);
+    } else if (category === "RED" || category === "BLACK") {
+      const colorNums = rouletteData
+        .filter(
+          (element) =>
+            element.style.backgroundColor.toLowerCase() ===
+            category.toLowerCase()
+        )
+        .map((element) => parseInt(element.option));
+
+      colorNums.forEach(handleNumberSelect);
+    }
+
+    setSelected((prevSelected) =>
+      prevSelected.includes(category)
+        ? prevSelected.filter((cat) => cat !== category)
+        : [...prevSelected, category]
+    );
+  };
+
+  return (
+    <div id="game-screen-cont">
+      <RouletteMoneyMenu />
+      <section id="wheel-cont">
+        <h1>Ace&apos;s Casino Roulette</h1>
+        <p>Next spin in: {timer} seconds</p>
+        <Wheel
+          mustStartSpinning={mustSpin}
+          prizeNumber={prizeNumber}
+          data={rouletteData}
+          onStopSpinning={() => setMustSpin(false)}
+        />
+        <RouletteTable
+          selected={selected}
+          onNumberSelect={handleNumberSelect}
+          onCategorySelect={handleCategorySelect}
+          canSelect={canSelect}
+        />
+      </section>
+    </div>
+  );
+}
