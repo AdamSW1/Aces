@@ -6,7 +6,8 @@ import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
 import evaluateHand from "./utils/poker_utils.mjs";
 import {updateBalance} from "./utils/betting_utils.mjs";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import { io } from 'socket.io-client';
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
@@ -22,13 +23,50 @@ export default function Poker() {
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
   const [roundEnded, setRoundHasEnded] = useState(false);
+  const location = useLocation();
   const navigate = useNavigate();
   const {username, email, balance, refreshSession, losses} = useAuth();
   const players = [`${username}`, 'dealer'];
-
+  const socket = io();
+  const lobby = location.state.lobby;
   const SMALL_BLIND = 10;
   const BIG_BLIND = 20;
  
+  useEffect(() => {
+    const room = `Poker-${lobby}`;
+    const roomInfo = room.split('-');
+    const gameName = roomInfo[0];
+    const lobbyNumber = roomInfo[1];
+
+    let user = {
+      'username': username,
+      'hand': [],
+      'chips': 1000,
+      'hasCalled': true
+
+    };
+
+    socket.emit('joinPoker', room, gameName, lobbyNumber, user);
+
+    const onUnload = (room, gameName, lobbyNumber, user) => {
+          //leave the room
+          socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
+    };
+
+    socket.on('pokerOtherPlayers', (lobby) =>{
+      console.log(lobby);
+    });
+    
+    window.onbeforeunload = function() {
+      return onUnload(room, gameName, lobbyNumber, user);
+    };
+
+    //clean up code
+    return () => {
+      onUnload(room, gameName, lobbyNumber, user);
+    };
+
+  }, [lobby, username]);
 
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();
