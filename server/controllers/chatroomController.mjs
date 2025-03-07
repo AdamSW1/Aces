@@ -167,8 +167,8 @@ function getLobbiesPlayerCount(game){
 
 function getLobbyPlayerNames(game, lobbyNumber){
   const playerNames = [];
-  console.log(lobbies[game]);
-  const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
+  const lobby = lobbies[game].find(l => Number(l.lobby) === Number(lobbyNumber));
+  console.log(lobby);
   lobby.players.forEach(p => playerNames.push(p.username));
 
   return lobby;
