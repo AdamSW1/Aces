@@ -2,12 +2,14 @@ import { rouletteData } from "../../utils/roulette-data";
 import RouletteTable from "./rouletteTable";
 import { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
-
-export function RouletteMoneyMenu() {
-  //const [selectedBet, setSelectedBet] = useState([]);
-  const [totalMoney, setTotalMoney] = useState(0);
+import { useAuth } from "../../../hooks/useAuth";
+import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
+import { updateWinning, updateLosses } from "../../utils/update_utils.mjs";
+export function RouletteMoneyMenu({ betAmount, setBetAmount, canSelect }) {
   const handleBetClick = (amount) => {
-    setTotalMoney((prev) => prev + amount);
+    if (canSelect) {
+      setBetAmount((prev) => prev + amount);
+    }
   };
 
   return (
@@ -16,26 +18,47 @@ export function RouletteMoneyMenu() {
       <button onClick={() => handleBetClick(10)}>10$</button>
       <button onClick={() => handleBetClick(50)}>50$</button>
       <button onClick={() => handleBetClick(100)}>100$</button>
-      <div id="user-bet">money: {totalMoney + "$"}</div>
+      <button onClick={() => handleBetClick(-betAmount)}>clear</button>
+
+      <div id="user-bet">Selected Bet: {betAmount + "$"}</div>
     </section>
   );
 }
 
 export function RouletteGameScreen() {
+  const [betAmount, setBetAmount] = useState(5);
+  const [, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
-  const [timer, setTimer] = useState(5);
+  const [timer, setTimer] = useState(10);
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
   const spinTime = 15000;
   //this code makes the timer go down and spins the wheel
 
+  const betsRef = useRef({});
   const selectedRef = useRef([]);
+  const betAmountRef = useRef();
+
+  const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
   useEffect(() => {
-    selectedRef.current = selected; // Always keep selectedRef in sync with selected
-    console.log("Updated selectedRef:", selectedRef.current);
-  }, [selected]);
+    betAmountRef.current = betAmount;
+    selectedRef.current = selected;
+    if (selected.length === 0) return;
+
+    setBets((prevBets) => {
+      const newBets = { ...prevBets };
+      selected.forEach((num) => {
+        if (!newBets[num]) {
+          newBets[num] = betAmountRef.current; // Ensure all selected numbers get a bet
+        }
+      });
+      betsRef.current = newBets;
+      return newBets;
+    });
+  }, [selected, betAmount]);
+
   useEffect(() => {
     const countdown = setInterval(() => {
       setTimer((prev) => {
@@ -52,25 +75,59 @@ export function RouletteGameScreen() {
   // Function for the wheel spin
   const spinWheel = () => {
     const indexOnWheel = Math.floor(Math.random() * 36);
-    console.log(rouletteData[indexOnWheel].option + " Actual ");
+    //console.log(rouletteData[indexOnWheel].option + " winning number");
     setPrizeNumber(indexOnWheel);
     setMustSpin(true);
     setCanSelect(false);
     setTimeout(() => {
+      //console.log(betsRef.current + "bets after spinning");
       setMustSpin(false);
       let winningNum = parseInt(rouletteData[indexOnWheel].option);
-      if (selectedRef.current.includes(winningNum)) {
-        console.log("you got it");
+      if (winningNum in betsRef.current) {
+        const payoutMultiplier = betsRef.current[winningNum].payout;
+        const amountBetted = betsRef.current[winningNum].amount;
+        const totalPayout = payoutMultiplier * amountBetted;
+        console.log("you won " + amountBetted * payoutMultiplier);
+
+        addBalance(email, balance, totalPayout, refreshSession);
+
+        updateWinning(totalPayout, username, "roulette", refreshSession);
+        //TODO betting needs to account for THE WINNING NUMBER MINUS how much money was spent on each number
       } else {
-        console.log("you lost");
+        console.log("You lose money: " + betAmountRef.current);
+        if (betAmountRef.current > 0 && selectedRef.current) {
+          updateBalance(
+            email,
+            balance,
+            losses,
+            betAmountRef.current,
+            refreshSession
+          );
+          updateLosses(losses + betAmountRef.current, username, refreshSession);
+        }
+        console.log("This my total losses now: " + losses);
       }
       setTimer(5); //count down beforespinning
       setSelected([]);
+      setBetAmount(0);
+      setBets({});
       setCanSelect(true); // make the table not selectable while spinning
     }, spinTime);
   };
 
-  const handleNumberSelect = (number) => {
+  const handleNumberSelect = (number, betAmount) => {
+    if (betAmount === 0) {
+      return;
+    }
+
+    setBets((prevBets) => ({
+      ...prevBets,
+      [number]: {
+        amount: (prevBets[number]?.amount || 0) + betAmount,
+        payout: 35, // 35:1 payout for direct number bets
+      },
+    }));
+
     setSelected((prevSelected) =>
       prevSelected.includes(number)
         ? prevSelected.filter((num) => num !== number)
@@ -89,30 +146,52 @@ export function RouletteGameScreen() {
       "3rd 12": Array.from({ length: 12 }, (_, i) => i + 25),
     };
 
+    if (betAmount == 0) {
+      return;
+    }
+    let newSelectedNumbers = [];
+    let payoutMultiplier = 2;
     if (numberRanges[category]) {
-      numberRanges[category].forEach(handleNumberSelect);
+      newSelectedNumbers = numberRanges[category];
     } else if (category === "RED" || category === "BLACK") {
-      const colorNums = rouletteData
+      newSelectedNumbers = rouletteData
         .filter(
           (element) =>
             element.style.backgroundColor.toLowerCase() ===
             category.toLowerCase()
         )
         .map((element) => parseInt(element.option));
-
-      colorNums.forEach(handleNumberSelect);
     }
+    if (["1st 12", "2nd 12", "3rd 12"].includes(category)) {
+      payoutMultiplier = 3; // 3:1 payout
+    } else if (
+      ["RED", "BLACK", "EVEN", "ODD", "1 to 18", "19 to 36"].includes(category)
+    ) {
+      payoutMultiplier = 2; // 2:1 payout
+    }
+    setBets((prevBets) => {
+      const newBets = { ...prevBets };
+      newSelectedNumbers.forEach((num) => {
+        newBets[num] = {
+          amount: (newBets[num]?.amount || 0) + betAmount,
+          payout: payoutMultiplier,
+        };
+      });
+      return newBets;
+    });
 
-    setSelected((prevSelected) =>
-      prevSelected.includes(category)
-        ? prevSelected.filter((cat) => cat !== category)
-        : [...prevSelected, category]
-    );
+    setSelected((prevSelected) => [
+      ...new Set([...prevSelected, ...newSelectedNumbers]),
+    ]);
   };
 
   return (
     <div id="game-screen-cont">
-      <RouletteMoneyMenu />
+      <RouletteMoneyMenu
+        betAmount={betAmount}
+        setBetAmount={setBetAmount}
+        canSelect={canSelect}
+      />
       <section id="wheel-cont">
         <h1>Ace&apos;s Casino Roulette</h1>
         <p>Next spin in: {timer} seconds</p>
@@ -124,7 +203,7 @@ export function RouletteGameScreen() {
         />
         <RouletteTable
           selected={selected}
-          onNumberSelect={handleNumberSelect}
+          onNumberSelect={(num) => handleNumberSelect(num, betAmount)}
           onCategorySelect={handleCategorySelect}
           canSelect={canSelect}
         />

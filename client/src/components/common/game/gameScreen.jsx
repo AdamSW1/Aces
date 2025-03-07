@@ -183,14 +183,15 @@ function calculate_payout(bet, finalScore) {
   }
 
   const multiplier = (finalScore + Math.abs(minScore)) / (maxScore + Math.abs(minScore));
-  return bet * multiplier;
+  const payout = bet * multiplier;
+  return payout.toFixed(2);
 }
 
 
 
 
 export function SolitaireGameScreen() {
-  const deck = Shuffle.shuffle();
+  let deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
   const [moves, setMoves] = useState(0);
   const [score, setScore] = useState(-52);
@@ -208,17 +209,22 @@ export function SolitaireGameScreen() {
 
   function endGame() {
 
-
     //update losses if nothing is won
     if (payout < 0) {
       const newLoss = (losses + (bet - payout));
       updateLosses(newLoss, username, refreshSession);
-      return;
+    }
+    else{
+      //update balance to match payout
+      updateBalance(email, balance, losses, payout * -1, refreshSession);
+      updateWinning(payout, username, 'Solitaire', refreshSession);
     }
 
-    //update balance to match payout
-    updateBalance(email, balance, losses, payout * -1, refreshSession);
-    updateWinning(payout, username, 'Solitaire', refreshSession);
+    // reset values
+    setBetConfirmed(false);
+    setBet(20);
+    deck = Shuffle.shuffle();
+    setCards(createInitialLayout(deck));
   }
 
   function startGame() {
@@ -227,12 +233,14 @@ export function SolitaireGameScreen() {
   }
 
   useEffect(() => {
-    setPayout(calculate_payout(bet, score));
+    const currentPayout = calculate_payout(bet, score);
+    if(currentPayout > 0){
+      setPayout(Number(bet) + currentPayout);
+    }
+    else{
+      setPayout(calculate_payout(bet, score));
+    }
 
-    // when the component unmounts (user leaves the page) still update balance and losses
-    return () => {
-      endGame();
-    };
   }, [score, bet]);
 
   useEffect(() => {
