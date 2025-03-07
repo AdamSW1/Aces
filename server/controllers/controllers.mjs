@@ -213,7 +213,7 @@ function checkSession(req, res) {
   res.json({user: req.session.user});
 }
 
-async function updateScore(req, res, next) {
+async function updateWinning(req, res, next) {
   const { userId, gameId, score } = req.body;
   if (!userId || !gameId || score === undefined) {
     const error =  new Error('name and email are required to identify the score');
@@ -288,4 +288,4 @@ async function updateUser(req, res,  next) {
 
 
 export {getUserByName, getUsers, getGames, getItems, getScores, addUserToDatabase, 
-  login, isAuthenticated, checkSession, updateUser, updateScore, getGameByName};
+  login, isAuthenticated, checkSession, updateUser, updateWinning, getGameByName};
