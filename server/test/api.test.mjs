@@ -71,528 +71,568 @@ describe('API Route Tests', () => {
         inventory: null
       }]);
     });
-    // it('should respond with status code 200', async () => {
-    //   const response = await serv.get('/api/users');
-    //   expect(response.statusCode).to.equal(200);
-    // });
-    // it('should respond with a application/type json', async () => {
-    //   const response = await serv.get('/api/users');
-    //   expect(response.type).to.equal('application/json');
-    // });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/users').
+        set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/users').
+        set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
 
     after(()=>{
       sinon.restore();
     });
   });
 
-  // describe('Get /api/games', () => {
-  //   before(() => {
-  //     sinon.stub(Game, 'find').resolves([{
-  //       name: 'Blackjack'
-  //     },
-  //     {
-  //       name: 'Solitaire'
-  //     }]);
+  describe('Get /api/games', () => {
+    before(() => {
+      sinon.stub(Game, 'find').resolves([{
+        name: 'Blackjack'
+      },
+      {
+        name: 'Solitaire'
+      }]);
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         sub: '1234567890',
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         pfp: 'image'
-  //       }),
-  //     });
-  //   });
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  //   let testSession;
+    let cookies;
 
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
-
-  //   it('should respond with a json array', async () => {
-  //     const response = await testSession.get('/api/games');
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/games').
+        set('Cookie', cookies); 
       
-  //     expect(response.body.games).to.deep.equal([{
-  //       name:'Blackjack'
-  //     }, {
-  //       name: 'Solitaire'
-  //     }]);
-  //   });
-  //   it('should respond with status code 200', async () => {
-  //     const response = await testSession.get('/api/games');
-  //     expect(response.statusCode).to.equal(200);
-  //   });
-  //   it('should respond with a application/type json', async () => {
-  //     const response = await testSession.get('/api/games');
-  //     expect(response.type).to.equal('application/json');
-  //   });
-  //   after(()=>{
-  //     sinon.restore();
-  //   });
-  // });
+      expect(response.body.games).to.deep.equal([{
+        name:'Blackjack'
+      }, {
+        name: 'Solitaire'
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/games').
+        set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/games').
+        set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
 
-  // describe('Get /api/game/gamename', () => {
-  //   before(() => {
-  //     sinon.stub(Game, 'find').resolves([{
-  //       name: 'Blackjack'
-  //     }]);
+  describe('Get /api/game/gamename', () => {
+    before(() => {
+      sinon.stub(Game, 'find').resolves([{
+        name: 'Blackjack'
+      }]);
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         sub: '1234567890',
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         pfp: 'image'
-  //       }),
-  //     });
-  //   });
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  //   let testSession;
+    let cookies;
 
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/game/Rida').
+        set('Cookie', cookies);
+      expect(response.body.gameData).to.deep.equal([{
+        name: 'Blackjack'
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/game/Blackjack').
+        set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/game/Blackjack').
+        set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
 
-  //   it('should respond with a json array', async () => {
-  //     const response = await testSession.get('/api/game/Rida');
-  //     expect(response.body.gameData).to.deep.equal([{
-  //       name: 'Blackjack'
-  //     }]);
-  //   });
-  //   it('should respond with status code 200', async () => {
-  //     const response = await testSession.get('/api/game/Blackjack');
-  //     expect(response.statusCode).to.equal(200);
-  //   });
-  //   it('should respond with a application/type json', async () => {
-  //     const response = await testSession.get('/api/game/Blackjack');
-  //     expect(response.type).to.equal('application/json');
-  //   });
-  //   after(()=>{
-  //     sinon.restore();
-  //   });
-  // });
+  describe('Get /api/user/username', () => {
+    before(() => {
+      sinon.stub(User, 'find').resolves([{
+        name: 'Rida',
+        email: 'Rida@gmail.com',
+        age: 18,
+        losses: 0,
+        pfp: 'picture Link',
+        balance: 100,
+        favGames: null,
+        inventory: null
+      }]);
 
-  // describe('Get /api/user/username', () => {
-  //   before(() => {
-  //     sinon.stub(User, 'find').resolves([{
-  //       name: 'Rida',
-  //       email: 'Rida@gmail.com',
-  //       age: 18,
-  //       losses: 0,
-  //       pfp: 'picture Link',
-  //       balance: 100,
-  //       favGames: null,
-  //       inventory: null
-  //     }]);
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         sub: '1234567890',
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         pfp: 'image'
-  //       }),
-  //     });
-  //   });
+    let cookies;
 
-  //   let testSession;
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/user/Rida').
+        set('Cookie', cookies);
+      expect(response.body.userData).to.deep.equal([{
+        name: 'Rida', 
+        email: 'Rida@gmail.com', 
+        age: 18, 
+        losses: 0,
+        pfp: 'picture Link',
+        balance: 100,
+        favGames: null,
+        inventory: null
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/user/Rida').set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/user/Rida').set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
 
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
+  describe('Get /api/items/:name', () => {
+    before(() => {
+      sinon.stub(Item, 'find').resolves([{
+        name: 'shoe',
+        price: 100,
+        images: null
+      }]);
 
-  //   it('should respond with a json array', async () => {
-  //     const response = await testSession.get('/api/user/Rida');
-  //     expect(response.body.userData).to.deep.equal([{
-  //       name: 'Rida', 
-  //       email: 'Rida@gmail.com', 
-  //       age: 18, 
-  //       losses: 0,
-  //       pfp: 'picture Link',
-  //       balance: 100,
-  //       favGames: null,
-  //       inventory: null
-  //     }]);
-  //   });
-  //   it('should respond with status code 200', async () => {
-  //     const response = await testSession.get('/api/user/Rida');
-  //     expect(response.statusCode).to.equal(200);
-  //   });
-  //   it('should respond with a application/type json', async () => {
-  //     const response = await testSession.get('/api/user/Rida');
-  //     expect(response.type).to.equal('application/json');
-  //   });
-  //   after(()=>{
-  //     sinon.restore();
-  //   });
-  // });
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  // describe('Get /api/items/:name', () => {
-  //   before(() => {
-  //     sinon.stub(Item, 'find').resolves([{
-  //       name: 'shoe',
-  //       price: 100,
-  //       images: null
-  //     }]);
+    let cookies;
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         sub: '1234567890',
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         pfp: 'image'
-  //       }),
-  //     });
-  //   });
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  //   let testSession;
-
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
-
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
-
-  //   it('should respond with a json array', async () => {
-  //     const response = await testSession.get('/api/items/shoe');
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/items/shoe').set('Cookie', cookies);
       
-  //     expect(response.body.itemData).to.deep.equal([{
-  //       name: 'shoe',
-  //       price: 100,
-  //       images: null
-  //     }]);
-  //   });
-  //   it('should respond with status code 200', async () => {
-  //     const response = await testSession.get('/api/items/shoe');
-  //     expect(response.statusCode).to.equal(200);
-  //   });
-  //   it('should respond with a application/type json', async () => {
-  //     const response = await testSession.get('/api/items/shoe');
-  //     expect(response.type).to.equal('application/json');
-  //   });
-  //   after(()=>{
-  //     sinon.restore();
-  //   });
-  // });
+      expect(response.body.itemData).to.deep.equal([{
+        name: 'shoe',
+        price: 100,
+        images: null
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/items/shoe').set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/items/shoe').set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
 
-  // describe('Get /api/winnings/:userName/:gameName', () => {
-  //   let testGameId; 
-  //   let testUserId;
-  //   before(() => {
-  //     testGameId = new mongoose.Types.ObjectId();
-  //     testUserId = new mongoose.Types.ObjectId();
+  describe('Get /api/winnings/:userName/:gameName', () => {
+    let testGameId; 
+    let testUserId;
+    before(() => {
+      testGameId = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
 
-  //     sinon.stub(Game, 'find').resolves([{ _id: testGameId, name: 'Blackjack' }]);
+      sinon.stub(Game, 'find').resolves([{ _id: testGameId, name: 'Blackjack' }]);
 
-  //     sinon.stub(User, 'find').resolves([{ _id: testUserId, name: 'Danny' }]);
+      sinon.stub(User, 'find').resolves([{ _id: testUserId, name: 'Danny' }]);
 
-  //     sinon.stub(Winning, 'find').resolves([{
-  //       gameId: testGameId,
-  //       userId: testUserId,
-  //       winning: 100
-  //     }]);
+      sinon.stub(Winning, 'find').resolves([{
+        gameId: testGameId,
+        userId: testUserId,
+        winning: 100
+      }]);
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         sub: '1234567890',
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         pfp: 'image'
-  //       }),
-  //     });
-  //   });
+    let cookies;
 
-  //   let testSession;
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
-
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
-
-  //   it('should respond with a json array', async () => {
-  //     const response = await testSession.get('/api/winnings/Rida/Blackjack');
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/winnings/Rida/Blackjack').set('Cookie', cookies);
       
-  //     expect(response.body.winnings).to.deep.equal([{
-  //       gameId: testGameId.toString(),
-  //       userId: testUserId.toString(),
-  //       winning: 100
-  //     }]);
-  //   });
-  //   it('should respond with status code 200', async () => {
-  //     const response = await testSession.get('/api/winnings/Rida/Blackjack');
-  //     expect(response.statusCode).to.equal(200);
-  //   });
-  //   it('should respond with a application/type json', async () => {
-  //     const response = await testSession.get('/api/winnings/Rida/Blackjack');
-  //     expect(response.type).to.equal('application/json');
-  //   });
-  //   after(()=>{
-  //     sinon.restore();
-  //   });
-  // });
+      expect(response.body.winnings).to.deep.equal([{
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        winning: 100
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/winnings/Rida/Blackjack').set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/winnings/Rida/Blackjack').set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
 
-  // describe('post /api/addUser', () => {
-  //   let newUser;
-  //   before(() => {
-  //     newUser = {
-  //       name: 'Danny',
-  //       email: 'Dan@gmail.com',
-  //       age: 18,
-  //       losses: 0,
-  //       pfp: 'picture Link',
-  //       balance: 100,
-  //       favGames: null,
-  //       inventory:null
-  //     };
-  //     sinon.stub(User.prototype, 'save').resolves(new User(newUser));
+  describe('post /api/addUser', () => {
+    let newUser;
+    before(() => {
+      newUser = {
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        age: 18,
+        losses: 0,
+        pfp: 'picture Link',
+        balance: 100,
+        favGames: null,
+        inventory:null
+      };
+      sinon.stub(User.prototype, 'save').resolves(new User(newUser));
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         sub: '1234567890',
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         pfp: 'image'
-  //       }),
-  //     });
-  //   });
+    let cookies;
 
-  //   let testSession;
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
-
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
-
-  //   it('should add a new user and return the created user', async () => {
+    it('should add a new user and return the created user', async () => {
       
-  //     const response = await testSession.post('/api/addUser').
-  //       send(newUser).set('Content-Type', 'application/json');
-  //     expect(response.status).to.equal(200);
-  //     expect(response.body.userToAdd).to.deep.include(newUser);
-  //   });
-  //   after(()=>{
-  //     sinon.restore();
-  //   });
-  // });
+      const response = await serv.post('/api/addUser').
+        send(newUser).set('Content-Type', 'application/json').
+        set('Cookie', cookies);
+      expect(response.status).to.equal(200);
+      expect(response.body.userToAdd).to.deep.include(newUser);
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
 
-  // describe('PUT /user/update', () => {
-  //   let userStub; 
-  //   let testUserId;
-  //   beforeEach(() => {
-  //     userStub = sinon.stub(User, 'findOneAndUpdate');
-  //     testUserId = new mongoose.Types.ObjectId();
+  describe('PUT /user/update', () => {
+    let userStub; 
+    let testUserId;
+    beforeEach(() => {
+      testUserId = new mongoose.Types.ObjectId();
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         picture: 'image'
-  //       }),
-  //     });
-  //   });
-    
-  //   let testSession;
+      userStub = sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
+    let cookies;
 
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  // it('should update user successfully', async () => {
-  //   const reqBody = {
-  //     email: 'Noah@gmail.com',
-  //     name: 'Noah',
-  //     age: 30,
-  //     losses: 200,
-  //   };
+    it('should update user successfully', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age: 30,
+        losses: 200,
+      };
 
-  //   const mockUser = {
-  //     _id: testUserId.toString(),
-  //     email: 'Noah@gmail.com',
-  //     name: 'Noah',
-  //     age:'30',
-  //     losses: 200,
-  //   };
+      const mockUser = {
+        _id: testUserId.toString(),
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age:'30',
+        losses: 200,
+      };
 
-  //   userStub.resolves(mockUser);
+      userStub.resolves(mockUser);
 
-  //   const res = await serv.put('/api/user/update').send(reqBody);
+      const res = await serv.put('/api/user/update').send(reqBody).set('Cookie', cookies);
 
-  //   expect(res.status).to.equal(200);
-  //   expect(res.body).to.deep.equal({ user: mockUser });
-  // });
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ user: mockUser });
+    });
 
-  //   it('should return 400 if email is missing', async () => {
-  //     const res = await testSession.put('/api/user/update').send({  });
+    it('should return 400 if email is missing', async () => {
+      const res = await serv.put('/api/user/update').send({  }).set('Cookie', cookies);
 
-  //     expect(res.status).to.equal(400);
-  //     expect(res.body).to.deep.equal({ message: 'Email is required to identify the user' });
-  //   });
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ message: 'Email is required to identify the user' });
+    });
 
-  //   it('should return 404 if user is not found', async () => {
-  //     const reqBody = {
-  //       email: 'Noah@gmail.com',
-  //       name: 'Noah',
-  //       age: 30
-  //     };
+    it('should return 404 if user is not found', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age: 30
+      };
 
-  //     userStub.resolves(null);
+      userStub.resolves(null);
 
-  //     const res = await testSession.put('/api/user/update').send(reqBody);
+      const res = await serv.put('/api/user/update').send(reqBody).set('Cookie', cookies);
 
-  //     expect(res.status).to.equal(404);
-  //     expect(res.body).to.deep.equal({ message: 'User not found' });
-  //   });
+      expect(res.status).to.equal(404);
+      expect(res.body).to.deep.equal({ message: 'User not found' });
+    });
 
-  //   it('should return 500 if there is a database error', async () => {
-  //     const reqBody = {
-  //       email: 'Noah@gmail.com',
-  //       name: 'Noah',
-  //       age: 30
-  //     };
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        email: 'Noah@gmail.com',
+        name: 'Noah',
+        age: 30
+      };
 
-  //     userStub.rejects(new Error('Database error'));
+      userStub.rejects(new Error('Database error'));
 
-  //     const res = await testSession.put('/api/user/update').send(reqBody);
+      const res = await serv.put('/api/user/update').send(reqBody).set('Cookie', cookies);
 
-  //     expect(res.status).to.equal(500);
-  //     expect(res.body).to.deep.equal({ message: 'Server error while updating user' });
-  //   });
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ message: 'Server error while updating user' });
+    });
 
-  //   afterEach(() => {
-  //     sinon.restore();
-  //   });
-  // });
+    afterEach(() => {
+      sinon.restore();
+    });
+  });
 
-  // describe('PUT /winning/update', () => {
-  //   let winningStub; 
-  //   let testWinningId;
-  //   let testGameId;
-  //   let testUserId;
-  //   beforeEach(() => {
-  //     winningStub = sinon.stub(Winning, 'findOneAndUpdate');
-  //     testWinningId = new mongoose.Types.ObjectId();
-  //     testGameId = new mongoose.Types.ObjectId();
-  //     testUserId = new mongoose.Types.ObjectId();
+  describe('PUT /winning/update', () => {
+    let winningStub; 
+    let testWinningId;
+    let testGameId;
+    let testUserId;
+    beforeEach(() => {
+      winningStub = sinon.stub(Winning, 'findOneAndUpdate');
+      testWinningId = new mongoose.Types.ObjectId();
+      testGameId = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
 
-  //     sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-  //       getPayload: () => ({
-  //         sub: '1234567890',
-  //         email: 'Dan@gmail.com',
-  //         name: 'Danny',
-  //         pfp: 'image'
-  //       }),
-  //     });
-  //   });
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
 
-  //   let testSession;
+    let cookies;
 
-  //   beforeEach(function () {
-  //     testSession = session(server);
-  //   });
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
 
-  //   it('should sign in', async function () {
-  //     await testSession.post('/api/auth').
-  //       set('Content-Type', 'application/json').
-  //       send({token : 'mock-token'}).
-  //       expect(200);
-  //   });
+    it('should update winning successfully', async () => {
+      const reqBody = {
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        winning: '500'
+      };
 
-  //   it('should update winning successfully', async () => {
-  //     const reqBody = {
-  //       gameId: testGameId.toString(),
-  //       userId: testUserId.toString(),
-  //       winning: '500'
-  //     };
+      const mockWinning = {
+        _id: testWinningId.toString(),
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        winning: '500'
+      };
 
-  //     const mockWinning = {
-  //       _id: testWinningId.toString(),
-  //       gameId: testGameId.toString(),
-  //       userId: testUserId.toString(),
-  //       winning: '500'
-  //     };
+      winningStub.resolves(mockWinning);
 
-  //     winningStub.resolves(mockWinning);
+      const res = await serv.put('/api/Winning/update').send(reqBody).set('Cookie', cookies);
 
-  //     const res = await testSession.put('/api/Winning/update').send(reqBody);
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ winning: mockWinning });
+    });
 
-  //     expect(res.status).to.equal(200);
-  //     expect(res.body).to.deep.equal({ Winning: mockWinning });
-  //   });
+    it('should return 400 if gameId or userId is missing', async () => {
+      const res = await serv.put('/api/Winning/update').send({  }).set('Cookie', cookies);
 
-  //   it('should return 400 if gameId or userId is missing', async () => {
-  //     const res = await testSession.put('/api/Winning/update').send({  });
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ 
+        message: 'name and email are required to identify the winning' 
+      });
+    });
 
-  //     expect(res.status).to.equal(400);
-  //     expect(res.body).to.deep.equal({ 
-  //       message: 'name and email are required to identify the Winning' 
-  //     });
-  //   });
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        winning: '500'
+      };
 
-  //   it('should return 500 if there is a database error', async () => {
-  //     const reqBody = {
-  //       gameId: testGameId.toString(),
-  //       userId: testUserId.toString(),
-  //       Winning: '500'
-  //     };
+      winningStub.rejects(new Error('Database error'));
 
-  //     WinningStub.rejects(new Error('Database error'));
+      const res = await serv.put('/api/Winning/update').send(reqBody).set('Cookie', cookies);
 
-  //     const res = await testSession.put('/api/Winning/update').send(reqBody);
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ message: 'Server error while updating winning' });
+    });
 
-  //     expect(res.status).to.equal(500);
-  //     expect(res.body).to.deep.equal({ message: 'Server error while updating Winning' });
-  //   });
-
-  //   afterEach(() => {
-  //     sinon.restore();
-  //   });
-  // });
+    afterEach(() => {
+      sinon.restore();
+    });
+  });
 });
 
 
