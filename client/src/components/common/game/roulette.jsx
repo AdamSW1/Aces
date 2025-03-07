@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
 import { useAuth } from "../../../hooks/useAuth";
 import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
+import { updateWinning, updateLosses } from "../../utils/update_utils.mjs";
 export function RouletteMoneyMenu({ betAmount, setBetAmount, canSelect }) {
   const handleBetClick = (amount) => {
     if (canSelect) {
@@ -26,7 +27,7 @@ export function RouletteMoneyMenu({ betAmount, setBetAmount, canSelect }) {
 
 export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
-  const [bets, setBets] = useState({});
+  const [, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [timer, setTimer] = useState(10);
@@ -90,17 +91,21 @@ export function RouletteGameScreen() {
 
         addBalance(email, balance, totalPayout, refreshSession);
 
+        updateWinning(totalPayout, username, "roulette", refreshSession);
         //TODO betting needs to account for THE WINNING NUMBER MINUS how much money was spent on each number
       } else {
         console.log("You lose money: " + betAmountRef.current);
-
-        updateBalance(
-          email,
-          balance,
-          losses,
-          betAmountRef.current,
-          refreshSession
-        );
+        if (betAmountRef.current > 0 && selectedRef.current) {
+          updateBalance(
+            email,
+            balance,
+            losses,
+            betAmountRef.current,
+            refreshSession
+          );
+          updateLosses(losses + betAmountRef.current, username, refreshSession);
+        }
+        console.log("This my total losses now: " + losses);
       }
       setTimer(5); //count down beforespinning
       setSelected([]);
