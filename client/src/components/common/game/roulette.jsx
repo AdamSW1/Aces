@@ -2,7 +2,8 @@ import { rouletteData } from "../../utils/roulette-data";
 import RouletteTable from "./rouletteTable";
 import { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
-
+import { useAuth } from "../../../hooks/useAuth";
+import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
 export function RouletteMoneyMenu({ betAmount, setBetAmount, canSelect }) {
   const handleBetClick = (amount) => {
     if (canSelect) {
@@ -37,23 +38,25 @@ export function RouletteGameScreen() {
   const betsRef = useRef({});
   const selectedRef = useRef([]);
   const betAmountRef = useRef();
+
+  const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
+
   useEffect(() => {
     betAmountRef.current = betAmount;
     selectedRef.current = selected;
     if (selected.length === 0) return;
 
     setBets((prevBets) => {
-      const newBets = {
-        ...prevBets,
-        [selected[selected.length - 1]]: betAmountRef.current, // Update only the last selected number
-      };
+      const newBets = { ...prevBets };
+      selected.forEach((num) => {
+        if (!newBets[num]) {
+          newBets[num] = betAmountRef.current; // Ensure all selected numbers get a bet
+        }
+      });
       betsRef.current = newBets;
       return newBets;
     });
-  }, [selected]);
-  useEffect(() => {
-    console.log(bets);
-  }, [bets]);
+  }, [selected, betAmount]);
 
   useEffect(() => {
     const countdown = setInterval(() => {
@@ -71,19 +74,33 @@ export function RouletteGameScreen() {
   // Function for the wheel spin
   const spinWheel = () => {
     const indexOnWheel = Math.floor(Math.random() * 36);
-    console.log(rouletteData[indexOnWheel].option + " Actual ");
+    //console.log(rouletteData[indexOnWheel].option + " winning number");
     setPrizeNumber(indexOnWheel);
     setMustSpin(true);
     setCanSelect(false);
     setTimeout(() => {
-      console.log(betsRef.current);
+      //console.log(betsRef.current + "bets after spinning");
       setMustSpin(false);
       let winningNum = parseInt(rouletteData[indexOnWheel].option);
-      if (selectedRef.current.includes(winningNum)) {
-        console.log("you got it");
-        console.log("amount of bets made " + bets.length);
+      if (winningNum in betsRef.current) {
+        const payoutMultiplier = betsRef.current[winningNum].payout;
+        const amountBetted = betsRef.current[winningNum].amount;
+        const totalPayout = payoutMultiplier * amountBetted;
+        console.log("you won " + amountBetted * payoutMultiplier);
+
+        addBalance(email, balance, totalPayout, refreshSession);
+
+        //TODO betting needs to account for THE WINNING NUMBER MINUS how much money was spent on each number
       } else {
-        console.log("you lost");
+        console.log("You lose money: " + betAmountRef.current);
+
+        updateBalance(
+          email,
+          balance,
+          losses,
+          betAmountRef.current,
+          refreshSession
+        );
       }
       setTimer(5); //count down beforespinning
       setSelected([]);
@@ -97,9 +114,15 @@ export function RouletteGameScreen() {
     if (betAmount === 0) {
       return;
     }
+
     setBets((prevBets) => ({
       ...prevBets,
+      [number]: {
+        amount: (prevBets[number]?.amount || 0) + betAmount,
+        payout: 35, // 35:1 payout for direct number bets
+      },
     }));
+
     setSelected((prevSelected) =>
       prevSelected.includes(number)
         ? prevSelected.filter((num) => num !== number)
