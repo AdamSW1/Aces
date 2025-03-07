@@ -10,8 +10,6 @@ import server from '../app.js';
 import { OAuth2Client } from 'google-auth-library';
 
 const expect = chai.expect;
-// const assert = chai.assert;
-
 const serv = request(server);
 
 
