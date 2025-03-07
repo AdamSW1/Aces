@@ -165,7 +165,6 @@ async function login(req, res, next) {
       }
     
       req.session.user = user;
-      console.log(req.session.user);
       req.session.save(err => {
         if (err) {
           const error =  new Error('Failed to save session');

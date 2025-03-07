@@ -37,6 +37,8 @@ describe('API Route Tests', () => {
       });
     });
 
+    let cookies;
+
     it('should sign in', async function () {
       sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
         getPayload: function () {
@@ -52,11 +54,12 @@ describe('API Route Tests', () => {
       expect(response.statusCode).to.equal(200);
       expect(response.body.user.name).to.equal('Danny');
       expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
     });
 
     it('should respond with a json array', async () => {
-      const response = await serv.get('/api/users');
-      console.log(response.body);
+      const response = await serv.get('/api/users').
+        set('Cookie', cookies);
       expect(response.body.userData).to.deep.equal([{
         name: 'Danny', 
         email: 'Dan@gmail.com', 
