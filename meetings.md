@@ -130,7 +130,7 @@
 - Adam almost finished websocket lobbies, got them working, fixing small bugs.
 - Noah fully implemented slot machine with betting method and update methods implemented.
 
-## 03/07/2025, 10:15am
+## 03/07/2025, 11:06am
 
 <ins>Members</ins>  
 -
@@ -142,8 +142,8 @@
 
 <ins>Work done</ins>
 -
-- Danny 
-- Rida 
-- Mitchell 
-- Adam 
-- Noah 
+- Danny - add winnning conditions to roulette
+- Rida - adding betting and working on multiplayer sockets
+- Mitchell - refactor and double down
+- Adam - finished web sockets lobbies
+- Noah - working on fixing unit tests
