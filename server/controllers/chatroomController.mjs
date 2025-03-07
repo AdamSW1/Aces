@@ -58,27 +58,42 @@ const lobbies = {
     {
       'lobby':1,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'commmunityCards': [],
+      'pot': 0
     },
     {
       'lobby':2,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'commmunityCards': [],
+      'pot': 0
     },
     {
       'lobby':3,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'commmunityCards': [],
+      'pot': 0
     },
     {
       'lobby':4,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'commmunityCards': [],
+      'pot': 0
     },
     {
       'lobby':5,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'commmunityCards': [],
+      'pot': 0
     },
   ],
   Roulette: [
