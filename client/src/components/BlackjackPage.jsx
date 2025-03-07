@@ -158,7 +158,7 @@ export default function BlackjackPage() {
             playerHit={playerHit}
             isTurnOver={isTurnOver}
             setIsTurnOver={setIsTurnOver}
-            canDoubleDown={balance >= bet && !isTurnOver}
+            canDoubleDown={balance >= bet && !isTurnOver && playerCards.length === 2}
             doubleDown={doubleDown}
           />
 
