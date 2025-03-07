@@ -1,7 +1,7 @@
 import User from '../models/User.mjs';
 import Game from '../models/Game.mjs';
 import Item from '../models/Item.mjs';
-import Score from '../models/Score.mjs';
+import Winning from '../models/Winning.mjs';
 import {OAuth2Client} from 'google-auth-library';
 import dotenv from 'dotenv';
 dotenv.config();
@@ -100,7 +100,7 @@ async function getItems(req, res, next) {
   }
 }
 
-async function getScores(req, res, next) {
+async function getWinnings(req, res, next) {
   const game = req.params.gameName;
   const user = req.params.userName;
   try {
@@ -111,16 +111,16 @@ async function getScores(req, res, next) {
       error.status = 404;
       next(error);
     }
-    const scores = await Score.find({gameId: gameData[0]._id, 
+    const winnings = await Winning.find({gameId: gameData[0]._id, 
       userId: userData[0]._id});
-    if (!scores) {
-      const error =  new Error('Scores not found');
+    if (!winnings) {
+      const error =  new Error('winnings not found');
       error.status = 404;
       next(error);
     }
-    res.json({scores});
+    res.json({winnings});
   } catch (e) {
-    console.error(`Error while fetching scores: `, e.message);
+    console.error(`Error while fetching winnings: `, e.message);
     const error =  new Error('Server error while fetching users');
     error.status = 500;
     next(error);
@@ -214,26 +214,26 @@ function checkSession(req, res) {
 }
 
 async function updateWinning(req, res, next) {
-  const { userId, gameId, score } = req.body;
-  if (!userId || !gameId || score === undefined) {
-    const error =  new Error('name and email are required to identify the score');
+  const { userId, gameId, winning } = req.body;
+  if (!userId || !gameId || winning === undefined) {
+    const error =  new Error('name and email are required to identify the winning');
     error.status = 400;
     return next(error);
   }
 
   const updates = {};
-  if (score !== undefined) updates.score = score;
+  if (winning !== undefined) updates.winning = winning;
 
   try {
-    const updatedScore = await Score.findOneAndUpdate(
+    const updatedWinning = await Winning.findOneAndUpdate(
       { userId: userId, gameId: gameId },
       { $set: updates},
       { new: true, upsert: true }
     );
-    res.json({ score: updatedScore });
+    res.json({ winning: updatedWinning });
   } catch (errorM) {
-    console.error('Error updating score:', errorM.message);
-    const error =  new Error('Server error while updating score');
+    console.error('Error updating winning:', errorM.message);
+    const error =  new Error('Server error while updating winning');
     error.status = 500;
     return next(error);
   }
@@ -287,5 +287,5 @@ async function updateUser(req, res,  next) {
 }
 
 
-export {getUserByName, getUsers, getGames, getItems, getScores, addUserToDatabase, 
+export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
   login, isAuthenticated, checkSession, updateUser, updateWinning, getGameByName};
