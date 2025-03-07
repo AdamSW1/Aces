@@ -191,7 +191,7 @@ function calculate_payout(bet, finalScore) {
 
 
 export function SolitaireGameScreen() {
-  const deck = Shuffle.shuffle();
+  let deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
   const [moves, setMoves] = useState(0);
   const [score, setScore] = useState(-52);
@@ -209,17 +209,22 @@ export function SolitaireGameScreen() {
 
   function endGame() {
 
-
     //update losses if nothing is won
     if (payout < 0) {
       const newLoss = (losses + (bet - payout));
       updateLosses(newLoss, username, refreshSession);
-      return;
+    }
+    else{
+      //update balance to match payout
+      updateBalance(email, balance, losses, payout * -1, refreshSession);
+      updateScore(payout, username, 'Solitaire', refreshSession);
     }
 
-    //update balance to match payout
-    updateBalance(email, balance, losses, payout * -1, refreshSession);
-    updateScore(payout, username, 'Solitaire', refreshSession);
+    // reset values
+    setBetConfirmed(false);
+    setBet(20);
+    deck = Shuffle.shuffle();
+    setCards(createInitialLayout(deck));
   }
 
   function startGame() {
