@@ -81,6 +81,7 @@ export function RouletteGameScreen() {
       let winningNum = parseInt(rouletteData[indexOnWheel].option);
       if (selectedRef.current.includes(winningNum)) {
         console.log("you got it");
+        console.log("amount of bets made " + bets.length);
       } else {
         console.log("you lost");
       }
@@ -120,22 +121,40 @@ export function RouletteGameScreen() {
     if (betAmount == 0) {
       return;
     }
+    let newSelectedNumbers = [];
+    let payoutMultiplier = 2;
     if (numberRanges[category]) {
-      numberRanges[category].forEach((num) => handleNumberSelect(num));
+      newSelectedNumbers = numberRanges[category];
     } else if (category === "RED" || category === "BLACK") {
-      const colorNums = rouletteData
+      newSelectedNumbers = rouletteData
         .filter(
           (element) =>
             element.style.backgroundColor.toLowerCase() ===
             category.toLowerCase()
         )
         .map((element) => parseInt(element.option));
-
-      colorNums.forEach(handleNumberSelect);
     }
-    setSelected(
-      (prevSelected) => prevSelected.filter((cat) => cat !== category) // Removes the category text
-    );
+    if (["1st 12", "2nd 12", "3rd 12"].includes(category)) {
+      payoutMultiplier = 3; // 3:1 payout
+    } else if (
+      ["RED", "BLACK", "EVEN", "ODD", "1 to 18", "19 to 36"].includes(category)
+    ) {
+      payoutMultiplier = 2; // 2:1 payout
+    }
+    setBets((prevBets) => {
+      const newBets = { ...prevBets };
+      newSelectedNumbers.forEach((num) => {
+        newBets[num] = {
+          amount: (newBets[num]?.amount || 0) + betAmount,
+          payout: payoutMultiplier,
+        };
+      });
+      return newBets;
+    });
+
+    setSelected((prevSelected) => [
+      ...new Set([...prevSelected, ...newSelectedNumbers]),
+    ]);
   };
 
   return (
