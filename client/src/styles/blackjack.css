@@ -14,13 +14,16 @@ main h1 {
   padding-bottom: 0.5em
 }
 
-#result {
-  padding-top: 0.5em;
+#blackjack-result {
+  padding-top: 1em;
+  padding-bottom: 1em;
+  font-weight: bold;
 }
 
 #blackjack-section {
+  background-color: #0f5132;
   flex: 2;
-  border: 2px solid white;
+  border-radius: 15px;
   margin-left: 50px;
   margin-bottom: 1em;
 }
@@ -85,12 +88,13 @@ main h1 {
 #bet-section {
   display: flex;
   margin: 1em;
+  justify-content: center;
 }
 
 #bet-section label {
   margin-left: 1em;
   margin-right: 1em;
-  font-size: small;
+  font-size: 100%;
 } 
 
 #blackjack-error {

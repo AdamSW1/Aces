@@ -132,7 +132,7 @@ export default function BlackjackPage() {
       <div id="main-flex">
         <section id="blackjack-section">
           <p
-            id="result"
+            id="blackjack-result"
             style={{ visibility: isTurnOver ? "visible" : "hidden" }}
           >
             {resultMessage}
