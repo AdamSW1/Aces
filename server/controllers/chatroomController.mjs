@@ -167,9 +167,11 @@ function getLobbiesPlayerCount(game){
 
 function getLobbyPlayerNames(game, lobbyNumber){
   const playerNames = [];
+  console.log(lobbies[game]);
   const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
+  lobby.players.forEach(p => playerNames.push(p.username));
 
-  lobby.players.forEach(p => playerNames.push(p));
+  return lobby;
 }
 
 async function getRooms(req, res){
@@ -214,6 +216,10 @@ function updateLobby(game, lobbyNumber, username, action){
   }
   // const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
   // console.log(lobby);
+}
+
+function updatePokerLobby(user, lobbyNumber, action) {
+
 }
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames};

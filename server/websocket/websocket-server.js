@@ -1,5 +1,5 @@
 import { Server } from 'socket.io';
-import { getLobbiesPlayerCount, updateLobby } from '../controllers/chatroomController.mjs';
+import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames } from '../controllers/chatroomController.mjs';
 
 function setup(server) {
   const io = new Server(server);
@@ -33,6 +33,13 @@ function setup(server) {
     // Handle errors
     socket.on('error', (error) => {
       console.error('Error:', error);
+    });
+
+    socket.on('joinPoker', (gameId, gameName, lobbyNumber, user) => {
+      updateLobby(gameName, lobbyNumber, user, 'addPlayer');
+      console.log(lobbyNumber);
+      const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
+      io.to(gameId).emit('pokerOtherPlayers', lobby);
     });
   });
 }
