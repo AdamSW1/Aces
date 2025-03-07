@@ -48,7 +48,6 @@ async function getGameByName(req, res, next){
 async function getUsers(req, res, next){
   try {
     const userData = await User.find();
-
     if (userData.length === 0) {
       const error =  new Error('User not found');
       error.status = 404;
@@ -142,6 +141,7 @@ async function login(req, res, next) {
   }
 
   const { name, email, picture } = ticket.getPayload();
+
   try {
     const user = await User.findOneAndUpdate(
       { email: email },
