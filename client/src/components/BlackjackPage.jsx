@@ -11,6 +11,7 @@ import BlackjackCardSection from "./BlackjackCardSection";
 import BlackjackBetSection from "./BlackjackBetSection";
 import Chat from './Chat';
 import BlackjackButtons from "./BlackjackButtons";
+import { updateLosses, updateWinning } from "./utils/update_utils.mjs";
 
 export default function BlackjackPage() {
   const [deck, setDeck] = useState(Shuffle.shuffle());
@@ -31,17 +32,23 @@ export default function BlackjackPage() {
   // Payout winning bets. If the player loses or has already been paid out, returns right away.
   const payout = useCallback(
     async (multiplier) => {
-      if (multiplier > 0 && !isPaidOut) {
-        const payoutAmount = bet * multiplier * -1;
+      if (!multiplier && !isPaidOut){
+        const newLoss = (losses + parseInt(bet));
+        await updateLosses(newLoss, username, refreshSession);
+      }
 
+      if (multiplier > 0 && !isPaidOut) {
+        const payoutAmount = bet * multiplier;
+        const winnings = payoutAmount - bet;
         try {
-          await updateBalance(email, balance, losses, payoutAmount, refreshSession);
+          await updateWinning(winnings, username, "Blackjack", refreshSession);
+          await updateBalance(email, balance, losses, payoutAmount * -1, refreshSession);
         } catch (e) {
           setErrorMessage(e.message);
         }
       }
     },
-    [balance, bet, email, isPaidOut, losses, refreshSession]
+    [balance, bet, email, isPaidOut, losses, refreshSession, username]
   );
 
   async function startGame() {
@@ -113,11 +120,9 @@ export default function BlackjackPage() {
         dealerTotal,
         setResultMessage
       );
-      // If the player won, pays out once.
-      if (payoutMultiplier) {
-        payout(payoutMultiplier);
-        setIsPaidOut(true);
-      }
+
+      payout(payoutMultiplier);
+      setIsPaidOut(true);
     }
   }, [dealerTotal, isGameOver, payout, playerTotal]);
 
