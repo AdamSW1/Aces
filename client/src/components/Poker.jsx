@@ -5,21 +5,25 @@ import "../styles/poker.css";
 import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
 import evaluateHand from "./utils/poker_utils.mjs";
+import {updateBalance} from "./utils/betting_utils.mjs";
+import { useNavigate } from "react-router-dom";
 
 export default function Poker() {
   const [deck, setDeck] = useState(null);
   const [communityCards, setCommunityCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
   const [pot, setPot] = useState(0);
-  const [playerChips, setPlayerChips] = useState(1000);
+  const [playerChips, setPlayerChips] = useState(0);
   const [betAmount, setBetAmount] = useState(0);
   const [start, setStart] = useState(false);
   const [currentBet, setCurrentBet] = useState(0);
   const [playerHasRaised, setPlayerHasRaised] = useState(false);
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [text, setText] = useState("");
-
-  const {username} = useAuth();
+  const [hasPayed, setHasPayed] = useState(false);
+  const [roundEnded, setRoundHasEnded] = useState(false);
+  const navigate = useNavigate();
+  const {username, email, balance, refreshSession, losses} = useAuth();
   const players = [`${username}`, 'dealer'];
 
   const SMALL_BLIND = 10;
@@ -31,8 +35,29 @@ export default function Poker() {
     setDeck(freshDeck);
   }, [start]);
 
+  async function handlePay() {
+    if( balance < 1000) {
+      setText("Not enought money to play");
+      return;
+    }
+    try {
+      await updateBalance(email, balance, losses, 1000, refreshSession);
+      setHasPayed(true);
+      setPlayerChips(1000);
+    // eslint-disable-next-line no-unused-vars
+    } catch (e) {
+      setText("Payment failed");
+    }
+  }
+
+  async function handleReward() {
+    await updateBalance(email, balance, losses, playerChips * -1, refreshSession);
+    navigate("/");
+  }
+
   function startGame() {
-    if (!deck) {
+    if (!deck || !hasPayed) {
+      setText("You must pay 1000 before playing");
       return;
     }
     
@@ -44,6 +69,7 @@ export default function Poker() {
     setBetAmount(0);
     setCurrentBet(0);
     setPlayerHasRaised(false);
+    setRoundHasEnded(false);
   }
 
   function handleCheck() {
@@ -117,14 +143,13 @@ export default function Poker() {
       setText(`Dealer raised`);
     } else if (communityCards.length === 4) {
       setCommunityCards([...communityCards, deck.draw(1)]);
-      setPot(pot + BIG_BLIND * 2);
-      setCurrentBet(BIG_BLIND * 2);
-      setPlayerHasRaised(true);
-      setText(`Dealer raised`);
+      setText(`Dealer checked`);
     } else {
       const allHands = evaluateHand(playerCards, communityCards);
       setText(`Your best hand is: ${allHands}`);
+      setPlayerChips(playerChips + pot);
       setStart(false);
+      setRoundHasEnded(true);
     }
   }
   
@@ -165,7 +190,11 @@ export default function Poker() {
         </div>
       </div>
 
-      {!start ? (
+      {!hasPayed ? (
+        <button className="poker-button" onClick={handlePay}>
+          Pay $1000 to Play
+        </button>
+      ) : !start ? (
         <button className="poker-button" onClick={startGame}>
           Start Game
         </button>
@@ -180,7 +209,6 @@ export default function Poker() {
               onChange={(e) => setBetAmount(Number(e.target.value))}
               placeholder="Bet Amount"
             />
-
             {playerHasRaised ? (
               <button onClick={handleCall} disabled={isDealerTurn}>
                 Call
@@ -198,6 +226,11 @@ export default function Poker() {
             </button>
           </div>
         </>
+      )}
+      {roundEnded && (
+        <button className="poker-button" onClick={handleReward}>
+          Cash out
+        </button>
       )}
     </div>
   );
