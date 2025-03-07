@@ -74,7 +74,8 @@ function canMove(
   destination,
   sourceCardRank,
   sourceCardSuit,
-  destinationCard
+  destinationCard,
+  hasChildCards
 ) {
 
   if (start === 'stockReserves') {
@@ -84,6 +85,10 @@ function canMove(
     }
 
     // Block all other moves from stockReserves
+    return false;
+  }
+
+  if (destination.startsWith('foundation-') && hasChildCards) {
     return false;
   }
 
@@ -153,7 +158,8 @@ export default function GameSection({ children, location }) {
             location,
             source.data.rank,
             source.data.suit,
-            childCard
+            childCard,
+            source.data.hasChildCards
           )
         ) {
           return false;
