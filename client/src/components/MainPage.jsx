@@ -18,7 +18,7 @@ export default function MainPage({ authed }) {
       const data = await fetchInfo("/api/games/");
       setGames(data.games);
     })();
-  }, []);
+  }, [username]);
 
   function handleClick(gameName){
     setSelectedGame(gameName);
