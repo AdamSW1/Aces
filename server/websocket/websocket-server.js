@@ -36,11 +36,13 @@ function setup(server) {
     });
 
     socket.on('joinPoker', (gameId, gameName, lobbyNumber, user) => {
+      socket.join(gameId);
       updateLobby(gameName, lobbyNumber, user, 'addPlayer');
-      console.log(lobbyNumber);
       const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
       io.to(gameId).emit('pokerOtherPlayers', lobby);
     });
+
+
   });
 }
 

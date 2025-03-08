@@ -26,7 +26,7 @@ export default function Poker() {
   const location = useLocation();
   const navigate = useNavigate();
   const {username, email, balance, refreshSession, losses} = useAuth();
-  const players = [`${username}`, 'dealer'];
+  const [players, setPlayers] = useState([]);
   const socket = io();
   const lobby = location.state.lobby;
   const SMALL_BLIND = 10;
@@ -54,7 +54,9 @@ export default function Poker() {
     };
 
     socket.on('pokerOtherPlayers', (lobby) =>{
-      console.log(lobby);
+      const players = lobby.players;
+      const usernames = players.map(player => player.username);
+      setPlayers(usernames);
     });
     
     window.onbeforeunload = function() {
@@ -66,7 +68,7 @@ export default function Poker() {
       onUnload(room, gameName, lobbyNumber, user);
     };
 
-  }, [lobby, username]);
+  }, [lobby, socket, username]);
 
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();
@@ -199,6 +201,14 @@ export default function Poker() {
     <div className="poker-table">
       <h2>Pot: ${pot}</h2>
 
+      <div className="players-list">
+        <h3>Players in the game:</h3>
+        <ul>
+          {players.map((player, index) => (
+            <li key={index}>{player}</li>
+          ))}
+        </ul>
+      </div>
 
       <div className="hands">
         <div className="community-cards">
