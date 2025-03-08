@@ -1,5 +1,6 @@
 import { Server } from 'socket.io';
-import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames } from '../controllers/chatroomController.mjs';
+import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames } 
+  from '../controllers/chatroomController.mjs';
 
 function setup(server) {
   const io = new Server(server);
@@ -18,6 +19,8 @@ function setup(server) {
 
     socket.on('leaveRoom', (roomId, gameName, lobbyNumber, username) => {
       updateLobby(gameName, lobbyNumber, username, 'removePlayer');
+      const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
+      io.to(roomId).emit('pokerOtherPlayers', lobby);
       socket.leave(roomId);
     });
 

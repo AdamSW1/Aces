@@ -213,12 +213,10 @@ function updateLobby(game, lobbyNumber, username, action){
       }
     });
   }
-  // const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
-  // console.log(lobby);
 }
 
-function updatePokerLobby(user, lobbyNumber, action) {
+// function updatePokerLobby(user, lobbyNumber, action) {
 
-}
+// }
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames};
