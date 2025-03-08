@@ -45,9 +45,7 @@ export default function Poker() {
       'hasCalled': true
     };
   
-    if (players.length === 0) {
-      socket.emit('joinPoker', room, gameName, lobbyNumber, user);
-    }
+    socket.emit('joinPoker', room, gameName, lobbyNumber, user);
   
     socket.on('pokerOtherPlayers', (lobby) => {
       const players = lobby.players;
@@ -62,10 +60,9 @@ export default function Poker() {
     window.onbeforeunload = onUnload;
     return () => {
       onUnload();
-      socket.disconnect(); 
     };
   
-  }, [lobby, socket, username, players]);  
+  }, []);  
 
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();
