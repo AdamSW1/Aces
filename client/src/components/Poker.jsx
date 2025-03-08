@@ -37,38 +37,35 @@ export default function Poker() {
     const roomInfo = room.split('-');
     const gameName = roomInfo[0];
     const lobbyNumber = roomInfo[1];
-
+  
     let user = {
       'username': username,
       'hand': [],
       'chips': 1000,
       'hasCalled': true
-
     };
-
-    socket.emit('joinPoker', room, gameName, lobbyNumber, user);
-
-    const onUnload = (room, gameName, lobbyNumber, user) => {
-          //leave the room
-          socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
-    };
-
-    socket.on('pokerOtherPlayers', (lobby) =>{
+  
+    if (players.length === 0) {
+      socket.emit('joinPoker', room, gameName, lobbyNumber, user);
+    }
+  
+    socket.on('pokerOtherPlayers', (lobby) => {
       const players = lobby.players;
       const usernames = players.map(player => player.username);
       setPlayers(usernames);
     });
-    
-    window.onbeforeunload = function() {
-      return onUnload(room, gameName, lobbyNumber, user);
+  
+    const onUnload = () => {
+      socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
-
-    //clean up code
+  
+    window.onbeforeunload = onUnload;
     return () => {
-      onUnload(room, gameName, lobbyNumber, user);
+      onUnload();
+      socket.disconnect(); 
     };
-
-  }, [lobby, socket, username]);
+  
+  }, [lobby, socket, username, players]);  
 
   useEffect(() => {
     const freshDeck = Shuffle.shuffle();

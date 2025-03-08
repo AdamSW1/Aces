@@ -39,6 +39,7 @@ function setup(server) {
       socket.join(gameId);
       updateLobby(gameName, lobbyNumber, user, 'addPlayer');
       const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
+      console.log(lobby);
       io.to(gameId).emit('pokerOtherPlayers', lobby);
     });
 
