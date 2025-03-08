@@ -184,11 +184,8 @@ function calculate_payout(bet, finalScore) {
 
   const multiplier = (finalScore + Math.abs(minScore)) / (maxScore + Math.abs(minScore));
   const payout = bet * multiplier;
-  return payout.toFixed(2);
+  return Math.round(payout * 100) / 100;
 }
-
-
-
 
 export function SolitaireGameScreen() {
   let deck = Shuffle.shuffle();
@@ -234,12 +231,8 @@ export function SolitaireGameScreen() {
 
   useEffect(() => {
     const currentPayout = calculate_payout(bet, score);
-    if(currentPayout > 0){
-      setPayout(Number(bet) + currentPayout);
-    }
-    else{
-      setPayout(calculate_payout(bet, score));
-    }
+    setPayout(Number(currentPayout.toFixed(2)));
+    
 
   }, [score, bet]);
 
@@ -471,7 +464,9 @@ export function SolitaireGameScreen() {
         </section>
       }
       <h2 id="current-payout">
-        Current Payout: {payout}$
+        You bet: {bet}$
+        <br/>
+        Current Payout: {(bet + payout).toFixed(2)}$
       </h2>
       <button id="end-game-btn" onClick={() => { endGame(); }}>
         End Game

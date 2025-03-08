@@ -16,7 +16,6 @@ async function updateWinning(winning, username, gamename, refreshSession) {
     if (prevWinning.winnings[0] === undefined){
       newWinning = winning;
     }else{
-      console.log("test1")
       newWinning = prevWinning.winnings[0].winning + winning
     }
     const res = await fetch("/api/winning/update", {
