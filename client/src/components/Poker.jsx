@@ -106,6 +106,7 @@ export default function Poker() {
 
     socket.on('endGame', (end) => {
       setStart(end);
+      setRoundHasEnded(true);
     });
 
     socket.on('chipsUpdate', async() => {
