@@ -64,6 +64,11 @@ function setup(server) {
 
     socket.on('pokerNextTurn', (room, lobbyNumber, currentPlayerIndex, text) => {
       const currentIndex = nextTurn(lobbyNumber, currentPlayerIndex);
+      if(currentIndex === 0) {
+        updatePokerLobby(lobbyNumber, 'updateDeck');
+        const communityCards = getCommunityCards(lobbyNumber, 'Poker');
+        io.to(room).emit('updatePokerDeck', communityCards);
+      }
       io.to(room).emit('nextTurn', currentIndex);
       io.to(room).emit('newText', text);
     });
