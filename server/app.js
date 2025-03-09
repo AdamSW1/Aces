@@ -20,11 +20,11 @@ app.use(compression());
 const server = http.createServer(app);
 
 
-// Add browser caching
-app.use(function (req, res, next) {
-  res.set('Cache-control', 'public, max-age=1209600');
-  next();
-});
+// // Add browser caching
+// app.use(function (req, res, next) {
+//   res.set('Cache-control', 'public, max-age=1209600');
+//   next();
+// });
   
   
 let secure = true;
@@ -58,12 +58,12 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '../client/public', '404.html'));
 });
 
-// // General error-handling middleware 
-// // eslint-disable-next-line no-unused-vars
-// app.use((err, req, res, next) => {
-//   console.error(err.stack);
-//   res.status(err.status || 500).sendFile(path.join(__dirname, '../client/public', '500.html'));
-// });
+// General error-handling middleware 
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(err.status || 500).sendFile(path.join(__dirname, '../client/public', '500.html'));
+});
 
 
 export default server;
