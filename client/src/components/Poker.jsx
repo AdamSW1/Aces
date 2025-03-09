@@ -45,7 +45,8 @@ export default function Poker() {
       'chips': 1000,
       'hasPaid': false,
       'hasCalled': true,
-      'balance': balance
+      'balance': balance,
+      'hasPlayed': false
     };
   
     socket.emit('joinPoker', room, gameName, lobbyNumber, user);
