@@ -52,7 +52,6 @@ export default function Poker() {
   
     socket.on('pokerOtherPlayers', (lobby) => {
       const players = lobby.players;
-      // const usernames = players.map(player => player.username);
       setPlayers(players);
     });
 
@@ -73,6 +72,7 @@ export default function Poker() {
         } else {
           setPlayerCards(data.hand);
           setStart(true);
+          setCurrentPlayerIndex(0);
         }
       } catch (error) {
         console.error("Error fetching hand:", error);
@@ -218,7 +218,7 @@ export default function Poker() {
   }
   
   
-  // const isDealerTurn = players[currentPlayerIndex].username !== username;
+  const isYourTurn = players.length > 0 && players[currentPlayerIndex]?.username === username;
   
 
   return (
@@ -273,18 +273,18 @@ export default function Poker() {
               placeholder="Bet Amount"
             />
             {playerHasRaised ? (
-              <button onClick={handleCall}>
+              <button onClick={handleCall} disabled={!isYourTurn}>
                 Call
               </button>
             ) : (
-              <button onClick={handleCheck}>
+              <button onClick={handleCheck} disabled={!isYourTurn}>
                 Check
               </button>
             )}
-            <button onClick={handleRaise}>
+            <button onClick={handleRaise} disabled={!isYourTurn}>
               Raise
             </button>
-            <button onClick={handleFold}>
+            <button onClick={handleFold} disabled={!isYourTurn}>
               Fold
             </button>
           </div>
