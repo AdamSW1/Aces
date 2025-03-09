@@ -4,7 +4,8 @@ import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLob
   getPot,
   pokerRaise,
   pokerCall,
-  pokerFold} 
+  pokerFold,
+  everyonePlayed} 
   from '../controllers/chatroomController.mjs';
 
 function setup(server) {
@@ -70,6 +71,7 @@ function setup(server) {
 
     socket.on('pokerNextTurn', (room, lobbyNumber, currentPlayerIndex, text) => {
       const currentIndex = nextTurn(lobbyNumber, currentPlayerIndex);
+      const allPlayed = everyonePlayed(lobbyNumber);
       const winner = getWinner(lobbyNumber);
       if(winner) {
         io.to(room).emit('pokerWinner', winner);
@@ -78,7 +80,7 @@ function setup(server) {
           emit('newText', `The winner is ${winner.playerName} with a ${bestHand}`);
         return;
       }
-      if(currentIndex === 0) {
+      if(allPlayed) {
         updatePokerLobby(lobbyNumber, 'updateDeck');
         const communityCards = getCommunityCards(lobbyNumber, 'Poker');
         io.to(room).emit('updatePokerDeck', communityCards);
