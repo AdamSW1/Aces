@@ -290,13 +290,24 @@ function pokerPay(lobbyNumber, username) {
 function nextTurn(lobbyNumber, currentPlayerIndex) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
-  if(lobby) {
-    lobby.currentPlayerIndex = (currentPlayerIndex + 1) % lobby.players.length;
-    return lobby.currentPlayerIndex;
-  } else {
+
+  if (!lobby) {
     return `Lobby ${lobbyNumber} not found for game Poker.`;
   }
+
+  lobby.players[currentPlayerIndex].hasPlayed = true;
+
+  const allPlayed = lobby.players.every(player => player.hasPlayed);
+
+  if (allPlayed) {
+    lobby.players.forEach(player => player.hasPlayed = false);
+    console.log(`All players have played. Starting a new round.`);
+  }
+
+  lobby.currentPlayerIndex = (currentPlayerIndex + 1) % lobby.players.length;
+  return lobby.currentPlayerIndex;
 }
+
 
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
