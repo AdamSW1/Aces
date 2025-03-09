@@ -92,6 +92,20 @@ export default function Poker() {
       setPot(pot);
     });
 
+    socket.on('chipsUpdate', async() => {
+      try {
+        const response = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
+        const chips = await response.json();
+        if (chips.error) {
+          console.error(chips.error);
+        } else {
+          setPlayerChips(chips.chips);
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
+    });
+
     const onUnload = () => {
       socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
@@ -161,13 +175,11 @@ export default function Poker() {
     if (raiseAmount <= currentBet || raiseAmount > playerChips) {
       return;
     };
-    setText(`${username} raised ${raiseAmount}`);
-  
-    setPlayerChips(playerChips - raiseAmount);
-    setPot(pot + raiseAmount);
+
+    socket.emit('pokerRaise', room, lobbyNumber, username, raiseAmount);
     setCurrentBet(raiseAmount);
     setPlayerHasRaised(true);
-    nextTurn();
+    nextTurn(`${username} raised ${raiseAmount}`);
   }
 
   function handleFold() {
