@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import "../styles/poker.css";
 import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
-import evaluateHand from "./utils/poker_utils.mjs";
 import {updateBalance} from "./utils/betting_utils.mjs";
 import { useNavigate, useLocation } from "react-router-dom";
 import { io } from 'socket.io-client';
@@ -87,7 +86,7 @@ export default function Poker() {
     socket.on('newText', (text) => {
       setText(text);
     });
-  
+      
     const onUnload = () => {
       socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
@@ -191,30 +190,30 @@ export default function Poker() {
   }
   
 
-  function revealCommunityCard() {
-    if (communityCards.length < 3) {
-      setCommunityCards(deck.draw(3));
-      setPot(pot + BIG_BLIND * 2);
-      setCurrentBet(BIG_BLIND * 2);
-      setPlayerHasRaised(true);
-      setText(`Dealer raised`);
-    } else if (communityCards.length === 3) {
-      setCommunityCards([...communityCards, deck.draw(1)]);
-      setPot(pot + BIG_BLIND * 3);
-      setCurrentBet(BIG_BLIND * 3);
-      setPlayerHasRaised(true);
-      setText(`Dealer raised`);
-    } else if (communityCards.length === 4) {
-      setCommunityCards([...communityCards, deck.draw(1)]);
-      setText(`Dealer checked`);
-    } else {
-      const allHands = evaluateHand(playerCards, communityCards);
-      setText(`Your best hand is: ${allHands}`);
-      setPlayerChips(playerChips + pot);
-      setStart(false);
-      setRoundHasEnded(true);
-    }
-  }
+  // function revealCommunityCard() {
+  //   if (communityCards.length < 3) {
+  //     setCommunityCards(deck.draw(3));
+  //     setPot(pot + BIG_BLIND * 2);
+  //     setCurrentBet(BIG_BLIND * 2);
+  //     setPlayerHasRaised(true);
+  //     setText(`Dealer raised`);
+  //   } else if (communityCards.length === 3) {
+  //     setCommunityCards([...communityCards, deck.draw(1)]);
+  //     setPot(pot + BIG_BLIND * 3);
+  //     setCurrentBet(BIG_BLIND * 3);
+  //     setPlayerHasRaised(true);
+  //     setText(`Dealer raised`);
+  //   } else if (communityCards.length === 4) {
+  //     setCommunityCards([...communityCards, deck.draw(1)]);
+  //     setText(`Dealer checked`);
+  //   } else {
+  //     const allHands = evaluateHand(playerCards, communityCards);
+  //     setText(`Your best hand is: ${allHands}`);
+  //     setPlayerChips(playerChips + pot);
+  //     setStart(false);
+  //     setRoundHasEnded(true);
+  //   }
+  // }
   
   
   const isYourTurn = players.length > 0 && players[currentPlayerIndex]?.username === username;
