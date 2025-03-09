@@ -58,7 +58,7 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '../client/public', '404.html'));
 });
 
-
+// eslint-disable-next-line no-unused-vars
 app.use((error, req, res, next) => {
   return res.status(error.status).json({ message: error.message });
 });
