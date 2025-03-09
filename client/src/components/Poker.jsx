@@ -66,11 +66,14 @@ export default function Poker() {
     socket.on('startPokerGame', async() => {
       try {
         const response = await fetch(`/api/getHand/${gameName}/${lobbyNumber}/${username}`);
+        const response2 = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
         const data = await response.json();
+        const chips = await response2.json();
         if (data.error) {
           console.error(data.error);
         } else {
           setPlayerCards(data.hand);
+          setPlayerChips(chips.chips);
           setStart(true);
           setCurrentPlayerIndex(0);
         }
@@ -137,7 +140,6 @@ export default function Poker() {
     socket.emit('startPokerGame', room, gameName, lobbyNumber);
     setStart(true);
     setPot(SMALL_BLIND + BIG_BLIND); 
-    setPlayerChips((chips) => chips - SMALL_BLIND);
     setBetAmount(0);
     setCurrentBet(0);
     setPlayerHasRaised(false);
