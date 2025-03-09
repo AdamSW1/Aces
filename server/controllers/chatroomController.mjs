@@ -63,7 +63,8 @@ const lobbies = {
       'deck': [],
       'communityCards': [],
       'pot': 0,
-      'currentPlayerIndex': 0
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':2,
@@ -72,7 +73,8 @@ const lobbies = {
       'deck': [],
       'communityCards': [],
       'pot': 0,
-      'currentPlayerIndex': 0
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':3,
@@ -81,7 +83,8 @@ const lobbies = {
       'deck': [],
       'communityCards': [],
       'pot': 0,
-      'currentPlayerIndex': 0
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':4,
@@ -90,7 +93,8 @@ const lobbies = {
       'deck': [],
       'communityCards': [],
       'pot': 0,
-      'currentPlayerIndex': 0
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':5,
@@ -99,7 +103,8 @@ const lobbies = {
       'deck': [],
       'communityCards': [],
       'pot': 0,
-      'currentPlayerIndex': 0
+      'currentPlayerIndex': 0,
+      'winner': null
     },
   ],
   Roulette: [
