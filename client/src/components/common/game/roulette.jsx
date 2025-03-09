@@ -5,25 +5,7 @@ import { Wheel } from "react-custom-roulette";
 import { useAuth } from "../../../hooks/useAuth";
 import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
 import { updateWinning, updateLosses } from "../../utils/update_utils.mjs";
-export function RouletteMoneyMenu({ betAmount, setBetAmount, canSelect }) {
-  const handleBetClick = (amount) => {
-    if (canSelect) {
-      setBetAmount((prev) => prev + amount);
-    }
-  };
-
-  return (
-    <section id="money-menu-cont">
-      <button onClick={() => handleBetClick(5)}>5$</button>
-      <button onClick={() => handleBetClick(10)}>10$</button>
-      <button onClick={() => handleBetClick(50)}>50$</button>
-      <button onClick={() => handleBetClick(100)}>100$</button>
-      <button onClick={() => handleBetClick(-betAmount)}>clear</button>
-
-      <div id="user-bet">Selected Bet: {betAmount + "$"}</div>
-    </section>
-  );
-}
+import RouletteBettingMenu from "./rouletteBettingMenu";
 
 export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
@@ -33,6 +15,7 @@ export function RouletteGameScreen() {
   const [timer, setTimer] = useState(10);
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
+  const [winnings, setWinnings] = useState(0);
   const spinTime = 15000;
   //this code makes the timer go down and spins the wheel
 
@@ -87,6 +70,7 @@ export function RouletteGameScreen() {
         const payoutMultiplier = betsRef.current[winningNum].payout;
         const amountBetted = betsRef.current[winningNum].amount;
         const totalPayout = payoutMultiplier * amountBetted;
+        setWinnings(totalPayout);
         console.log("you won " + amountBetted * payoutMultiplier);
 
         addBalance(email, balance, totalPayout, refreshSession);
@@ -103,6 +87,7 @@ export function RouletteGameScreen() {
             betAmountRef.current,
             refreshSession
           );
+          setWinnings(-betsRef.current);
           updateLosses(losses + betAmountRef.current, username, refreshSession);
         }
         console.log("This my total losses now: " + losses);
@@ -111,6 +96,7 @@ export function RouletteGameScreen() {
       setSelected([]);
       setBetAmount(0);
       setBets({});
+      setWinnings(0);
       setCanSelect(true); // make the table not selectable while spinning
     }, spinTime);
   };
@@ -187,7 +173,8 @@ export function RouletteGameScreen() {
 
   return (
     <div id="game-screen-cont">
-      <RouletteMoneyMenu
+      <RouletteBettingMenu
+        winnings={winnings}
         betAmount={betAmount}
         setBetAmount={setBetAmount}
         canSelect={canSelect}
