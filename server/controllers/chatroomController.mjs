@@ -225,7 +225,8 @@ function updateLobby(game, lobbyNumber, username, action){
     });
   }
 }
-
+const SMALL_BLIND = 10;
+const BIG_BLIND = 20;
 function updatePokerLobby(lobbyNumber, action) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
@@ -237,6 +238,8 @@ function updatePokerLobby(lobbyNumber, action) {
         player.hand = lobby.deck.draw(2);
       }
     });
+    lobby.players[0].chips -= SMALL_BLIND;
+    lobby.players[1].chips -= BIG_BLIND;
   }
   if(action === 'updateDeck') {
     if(lobby.communityCards.length < 3) {
