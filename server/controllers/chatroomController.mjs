@@ -379,14 +379,19 @@ function nextTurn(lobbyNumber, currentPlayerIndex) {
 
   lobby.players[currentPlayerIndex].hasPlayed = true;
 
-  const allPlayed = lobby.players.every(player => player.hasPlayed);
+  const activePlayers = lobby.players.filter(player => !player.hasFolded);
+  const allPlayed = activePlayers.every(player => player.hasPlayed);
 
   if (allPlayed) {
     lobby.players.forEach(player => player.hasPlayed = false);
     console.log(`All players have played. Starting a new round.`);
   }
+  let nextIndex = (currentPlayerIndex + 1) % lobby.players.length;
+  while (lobby.players[nextIndex].hasFolded) {
+    nextIndex = (nextIndex + 1) % lobby.players.length;
+  }
 
-  lobby.currentPlayerIndex = (currentPlayerIndex + 1) % lobby.players.length;
+  lobby.currentPlayerIndex = nextIndex;
   return lobby.currentPlayerIndex;
 }
 
@@ -426,6 +431,7 @@ function pokerCall(lobbyNumber, username, betAmount) {
 
   return lobby.pot;
 }
+
 function pokerFold(lobbyNumber, username) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
@@ -458,4 +464,4 @@ function getPlayerFold(lobbyNumber, username) {
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
   updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips,
-  getPot, pokerRaise, getCalled, pokerCall};
+  getPot, pokerRaise, getCalled, pokerCall, pokerFold, getPlayerFold};
