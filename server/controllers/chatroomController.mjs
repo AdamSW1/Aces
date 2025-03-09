@@ -1,3 +1,4 @@
+import Shuffle from 'shuffle';
 
 const lobbies = {
   Blackjack: [
@@ -215,8 +216,47 @@ function updateLobby(game, lobbyNumber, username, action){
   }
 }
 
-// function updatePokerLobby(user, lobbyNumber, action) {
+function updatePokerLobby(lobbyNumber, action) {
+  lobbyNumber = Number(lobbyNumber);
+  if(action === 'updateDeck') {
+    const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+    lobby.deck = Shuffle.shuffle();
+    lobby.commmunityCards = lobby.deck.draw(3);
+    console.log(lobby);
+    // lobby.players.forEach(player => {
+    //   player.hand = [];
+    //   for (let i = 0; i < 2; i++) {
+    //     player.hand = lobby.deck.draw(2);
+    //   }
+    // });
+  }
+}
 
-// }
+function getDeck(lobbyNumber, game) {
+  const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
 
-export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames};
+  if (lobby) {
+    return lobby.commmunityCards;
+  } else {
+    return `Lobby ${lobbyNumber} not found for game ${game}.`;
+  }
+}
+
+function getHand(lobbyNumber, game) {
+  const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
+
+  if (lobby) {
+    const playerHands = lobby.players.map(player => ({
+      username: player.username,
+      hand: player.hand
+    }));
+
+    return playerHands;
+  } else {
+    return { error: `Lobby ${lobbyNumber} not found in game ${game}` };
+  }
+}
+
+
+export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
+  updatePokerLobby, getDeck, getHand};

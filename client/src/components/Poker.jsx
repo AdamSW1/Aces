@@ -31,12 +31,13 @@ export default function Poker() {
   const lobby = location.state.lobby;
   const SMALL_BLIND = 10;
   const BIG_BLIND = 20;
- 
+  const room = `Poker-${lobby}`;
+  const roomInfo = room.split('-');
+  const gameName = roomInfo[0];
+  const lobbyNumber = roomInfo[1];
+
   useEffect(() => {
-    const room = `Poker-${lobby}`;
-    const roomInfo = room.split('-');
-    const gameName = roomInfo[0];
-    const lobbyNumber = roomInfo[1];
+  
   
     let user = {
       'username': username,
@@ -51,6 +52,11 @@ export default function Poker() {
       const players = lobby.players;
       const usernames = players.map(player => player.username);
       setPlayers(usernames);
+    });
+
+    socket.on('updateDeck', (cards) => {
+      console.log(cards);
+      setCommunityCards(cards);
     });
   
     const onUnload = () => {
@@ -94,8 +100,8 @@ export default function Poker() {
       setText("You must pay 1000 before playing");
       return;
     }
+    socket.emit('updateDeck', room, gameName, lobbyNumber);
     
-    setCommunityCards([]);
     setPlayerCards(deck.draw(2));
     setStart(true);
     setPot(SMALL_BLIND + BIG_BLIND); 
@@ -194,15 +200,6 @@ export default function Poker() {
   return (
     <div className="poker-table">
       <h2>Pot: ${pot}</h2>
-
-      <div className="players-list">
-        <h3>Players in the game:</h3>
-        <ul>
-          {players.map((player, index) => (
-            <li key={index}>{player}</li>
-          ))}
-        </ul>
-      </div>
 
       <div className="hands">
         <div className="community-cards">
