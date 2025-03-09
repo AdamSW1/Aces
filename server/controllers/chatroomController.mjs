@@ -244,20 +244,23 @@ function getCommunityCards(lobbyNumber, game) {
   }
 }
 
-function getHand(lobbyNumber, game) {
+function getHand(lobbyNumber, game, username) {
+  lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
 
-  if (lobby) {
-    const playerHands = lobby.players.map(player => ({
-      username: player.username,
-      hand: player.hand
-    }));
-
-    return playerHands;
-  } else {
+  if (!lobby) {
     return { error: `Lobby ${lobbyNumber} not found in game ${game}` };
   }
+
+  const player = lobby.players.find(p => p.username === username);
+
+  if (!player) {
+    return { error: `Player ${username} not found in lobby ${lobbyNumber}` };
+  }
+
+  return { username: player.username, hand: player.hand };
 }
+
 
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
