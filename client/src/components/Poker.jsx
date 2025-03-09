@@ -15,7 +15,7 @@ export default function Poker() {
   const [betAmount, setBetAmount] = useState(0);
   const [start, setStart] = useState(false);
   const [currentBet, setCurrentBet] = useState(0);
-  const [playerHasRaised, setPlayerHasRaised] = useState(false);
+  const [playerHasCalled, setPlayerHasCalled] = useState(false);
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
@@ -73,6 +73,7 @@ export default function Poker() {
           setPlayerCards(data.hand);
           setPlayerChips(chips.chips);
           setStart(true);
+          setPlayerHasCalled(true);
           setCurrentPlayerIndex(0);
         }
       } catch (error) {
@@ -117,7 +118,7 @@ export default function Poker() {
         if (data.error) {
           console.error(data.error);
         } else {
-          setPlayerHasRaised(data.hasCalled);
+          setPlayerHasCalled(data.hasCalled);
         }
       } catch (error) {
         console.error("Error fetching hand:", error);
@@ -165,7 +166,7 @@ export default function Poker() {
     socket.emit('startPokerGame', room, gameName, lobbyNumber);
     setBetAmount(0);
     setCurrentBet(0);
-    setPlayerHasRaised(false);
+    setPlayerHasCalled(false);
     setRoundHasEnded(false);
   }
 
@@ -177,15 +178,11 @@ export default function Poker() {
   }
 
   function handleCall() {
-    if (players[currentPlayerIndex] !== username) {
+    if (players[currentPlayerIndex].username !== username) {
       return;
     };
-    setText(`${username} called`);
-  
-    setPlayerHasRaised(false);
-    setPlayerChips(playerChips - currentBet);
-    setPot(pot + currentBet);
-    nextTurn();
+    socket.emit('pokerCall', room, lobbyNumber, username, currentBet);
+    nextTurn(`${username} called`);
   }
 
   function handleRaise() {
@@ -200,8 +197,6 @@ export default function Poker() {
     }
 
     socket.emit('pokerRaise', room, lobbyNumber, username, raiseAmount);
-    setCurrentBet(raiseAmount);
-    setPlayerHasRaised(true);
     nextTurn(`${username} raised ${raiseAmount}`);
   }
 
@@ -271,7 +266,7 @@ export default function Poker() {
               onChange={(e) => setBetAmount(Number(e.target.value))}
               placeholder="Bet Amount"
             />
-            {playerHasRaised ? (
+            {!playerHasCalled ? (
               <button onClick={handleCall} disabled={!isYourTurn}>
                 Call
               </button>

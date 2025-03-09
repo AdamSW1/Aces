@@ -402,7 +402,7 @@ function pokerRaise(lobbyNumber, username, betAmount) {
       player.chips -= betAmount;
       lobby.pot += betAmount;
     } else {
-      player.hasCalled = true;
+      player.hasCalled = false;
     }
   });
 
@@ -410,7 +410,24 @@ function pokerRaise(lobbyNumber, username, betAmount) {
 
 }
 
+function pokerCall(lobbyNumber, username, betAmount) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (!lobby) {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+  if (player) {
+    player.hasCalled = true;
+    player.chips -= betAmount;
+    lobby.pot += betAmount;
+  }
+
+  return lobby.pot;
+}
+
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
   updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips,
-  getPot, pokerRaise, getCalled};
+  getPot, pokerRaise, getCalled, pokerCall};

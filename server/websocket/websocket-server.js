@@ -2,7 +2,8 @@ import { Server } from 'socket.io';
 import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLobby, 
   getCommunityCards, pokerPay, nextTurn, getWinner, 
   getPot,
-  pokerRaise} 
+  pokerRaise,
+  pokerCall} 
   from '../controllers/chatroomController.mjs';
 
 function setup(server) {
@@ -87,6 +88,13 @@ function setup(server) {
     socket.on('pokerRaise', (room, lobbyNumber, username, betAmount) => {
       const pot = pokerRaise(lobbyNumber, username, betAmount);
       io.to(room).emit('betUpdate', betAmount);
+      io.to(room).emit('potUpdate', pot);
+      io.to(room).emit('chipsUpdate');
+      io.to(room).emit('hasCalled');
+    });
+
+    socket.on('pokerCall', (room, lobbyNumber, username, betAmount) => {
+      const pot = pokerCall(lobbyNumber, username, betAmount);
       io.to(room).emit('potUpdate', pot);
       io.to(room).emit('chipsUpdate');
       io.to(room).emit('hasCalled');
