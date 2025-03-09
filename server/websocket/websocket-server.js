@@ -78,6 +78,7 @@ function setup(server) {
         const bestHand = winner.bestHand.name || 'BY DEFAULT';
         io.to(room).
           emit('newText', `The winner is ${winner.playerName} with a ${bestHand}`);
+        io.to(room).emit('endGame', false);
         return;
       }
       if(allPlayed) {

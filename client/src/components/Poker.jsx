@@ -80,6 +80,8 @@ export default function Poker() {
           setBetAmount(0);
           setCurrentBet(0);
           setRoundHasEnded(false);
+          setCommunityCards([]);
+          setText('Game Started');
         }
       } catch (error) {
         console.error("Error fetching hand:", error);
@@ -100,6 +102,10 @@ export default function Poker() {
 
     socket.on('betUpdate', (bet) => {
       setCurrentBet(bet);
+    });
+
+    socket.on('endGame', (end) => {
+      setStart(end);
     });
 
     socket.on('chipsUpdate', async() => {

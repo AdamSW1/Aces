@@ -238,6 +238,7 @@ function updatePokerLobby(lobbyNumber, action) {
         player.hand = lobby.deck.draw(2);
       }
     });
+    lobby.communityCards = [];
     lobby.players[0].chips -= SMALL_BLIND;
     lobby.players[1].chips -= BIG_BLIND;
     lobby.pot = BIG_BLIND + SMALL_BLIND;
