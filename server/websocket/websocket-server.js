@@ -3,7 +3,8 @@ import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLob
   getCommunityCards, pokerPay, nextTurn, getWinner, 
   getPot,
   pokerRaise,
-  pokerCall} 
+  pokerCall,
+  pokerFold} 
   from '../controllers/chatroomController.mjs';
 
 function setup(server) {
@@ -98,6 +99,11 @@ function setup(server) {
       io.to(room).emit('potUpdate', pot);
       io.to(room).emit('chipsUpdate');
       io.to(room).emit('hasCalled');
+    });
+
+    socket.on('pokerFold', (room, lobbyNumber, username,) => {
+      pokerFold(lobbyNumber, username);  
+      io.to(room).emit('playerFolded');
     });
   });
 }
