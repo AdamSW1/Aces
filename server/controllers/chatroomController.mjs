@@ -426,6 +426,34 @@ function pokerCall(lobbyNumber, username, betAmount) {
 
   return lobby.pot;
 }
+function pokerFold(lobbyNumber, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (!lobby) {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+  if (player) {
+    player.hasFolded = true;
+  }
+}
+function getPlayerFold(lobbyNumber, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+
+  if (!lobby) {
+    return { error: `Lobby ${lobbyNumber} not found in game Poker` };
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+
+  if (!player) {
+    return { error: `Player ${username} not found in lobby ${lobbyNumber}` };
+  }
+
+  return { username: player.username, hasFolded: player.hasFolded };
+}
 
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
