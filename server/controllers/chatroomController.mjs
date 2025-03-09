@@ -234,7 +234,13 @@ function updatePokerLobby(lobbyNumber, action) {
     });
   }
   if(action === 'updateDeck') {
-    lobby.communityCards = lobby.deck.draw(3);
+    if(lobby.communityCards.length < 3) {
+      lobby.communityCards = lobby.deck.draw(3);
+    } else if(lobby.communityCards.length === 3) {
+      lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
+    } else if(lobby.communityCards.length === 4) {
+      lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
+    }
   }
 
   if (action === 'payBuyIn') {
