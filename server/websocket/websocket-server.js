@@ -43,14 +43,13 @@ function setup(server) {
       socket.join(gameId);
       updateLobby(gameName, lobbyNumber, user, 'addPlayer');
       const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
-      console.log(lobby);
       io.to(gameId).emit('pokerOtherPlayers', lobby);
     });
 
     socket.on('updateDeck', (gameId, gameName, lobbyNumber) => {
       updatePokerLobby(lobbyNumber, 'updateDeck');
       const deck = getDeck(lobbyNumber, gameName);
-      // const hands = getHand
+      console.log(`Community cards: ${deck}`);
       io.to(gameId).emit('updateDeck', deck);
       // io.to(gameId).emit('updateHands', )
     }); 

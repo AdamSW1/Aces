@@ -56,6 +56,7 @@ export default function Poker() {
 
     socket.on('updateDeck', (cards) => {
       console.log(cards);
+      console.log("hello");
       setCommunityCards(cards);
     });
   
