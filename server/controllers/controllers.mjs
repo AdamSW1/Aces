@@ -267,14 +267,14 @@ async function updateUser(req, res,  next) {
     if (!user) {
       const error =  new Error('User not found');
       error.status = 404;
-      next(error);
+      return next(error);
     }
     req.session.user = user;
     req.session.save(err => {
       if (err) {
         const error =  new Error('Failed to update session');
         error.status = 500;
-        next(error);
+        return next(error);
       }
       res.json({ user: user });
     });
@@ -282,7 +282,7 @@ async function updateUser(req, res,  next) {
     console.error('Error updating user:', errorM.message);
     const error =  new Error('Server error while updating user');
     error.status = 500;
-    next(error);
+    return next(error);
   }
 }
 

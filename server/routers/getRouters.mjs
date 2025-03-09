@@ -41,10 +41,4 @@ routerGet.get('/checkSession', checkSession);
 routerGet.get('/chats/', getRooms);
 routerGet.get('/chats/tables/:gameName', getLobbies);
 
-
-// for unknown /api routes
-routerGet.use((req, res) => {
-  res.status(404).json({ error: 'API route not found' });
-});
-
 export default routerGet;
