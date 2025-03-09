@@ -90,6 +90,10 @@ export default function Poker() {
       setText(text);
     });
 
+    socket.on('potUpdate', (pot) => {
+      setPot(pot);
+    });
+
     const onUnload = () => {
       socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
@@ -138,8 +142,6 @@ export default function Poker() {
       return;
     }
     socket.emit('startPokerGame', room, gameName, lobbyNumber);
-    setStart(true);
-    setPot(SMALL_BLIND + BIG_BLIND); 
     setBetAmount(0);
     setCurrentBet(0);
     setPlayerHasRaised(false);

@@ -240,6 +240,7 @@ function updatePokerLobby(lobbyNumber, action) {
     });
     lobby.players[0].chips -= SMALL_BLIND;
     lobby.players[1].chips -= BIG_BLIND;
+    lobby.pot = BIG_BLIND + SMALL_BLIND;
   }
   if(action === 'updateDeck') {
     if(lobby.communityCards.length < 3) {
@@ -279,6 +280,16 @@ function getWinner(lobbyNumber) {
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
   if (lobby) {
     return lobby.winner;
+  } else {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+}
+
+function getPot(lobbyNumber) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (lobby) {
+    return lobby.pot;
   } else {
     return `Lobby ${lobbyNumber} not found for game Poker.`;
   }
@@ -364,4 +375,5 @@ function nextTurn(lobbyNumber, currentPlayerIndex) {
 
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
-  updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips};
+  updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips,
+  getPot};
