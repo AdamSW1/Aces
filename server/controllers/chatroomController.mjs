@@ -259,6 +259,16 @@ function updatePokerLobby(lobbyNumber, action) {
 
 }
 
+function getWinner(lobbyNumber) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (lobby) {
+    return lobby.winner;
+  } else {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+}
+
 function getCommunityCards(lobbyNumber, game) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
