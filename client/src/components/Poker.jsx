@@ -20,6 +20,7 @@ export default function Poker() {
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
   const [roundEnded, setRoundHasEnded] = useState(false);
+  const [fold, setFold] = useState(false);
   const [players, setPlayers] = useState([]);
   
   const {username, email, balance, refreshSession, losses} = useAuth();
@@ -129,6 +130,20 @@ export default function Poker() {
       }
     });
 
+    socket.on('playerFolded', async() => {
+      try {
+        const response = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
+        const data = await response.json();
+        if (data.error) {
+          console.error(data.error);
+        } else {
+          setFold(data.hasFolded);
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
+    });
+
     const onUnload = () => {
       socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
@@ -178,14 +193,17 @@ export default function Poker() {
   }
 
   function handleCall() {
-    if (players[currentPlayerIndex].username !== username) {
+    if (!isYourTurn) {
       return;
-    };
+    }
     socket.emit('pokerCall', room, lobbyNumber, username, currentBet);
     nextTurn(`${username} called`);
   }
 
   function handleRaise() {
+    if (!isYourTurn) {
+      return;
+    }
     const raiseAmount = betAmount;
     if (raiseAmount <= currentBet ) {
       setText("You have to bet more than the current bet.");
@@ -201,11 +219,11 @@ export default function Poker() {
   }
 
   function handleFold() {
-    if (players[currentPlayerIndex].username !== username) {
+    if (!isYourTurn) {
       return;
-    };
-    setText(`${username} folded`);
-    setStart(false);
+    }
+    socket.emit('pokerFold', room, lobbyNumber, username);
+    nextTurn(`${username} folded`);
   }
 
   function nextTurn(text) {
@@ -267,18 +285,18 @@ export default function Poker() {
               placeholder="Bet Amount"
             />
             {!playerHasCalled ? (
-              <button onClick={handleCall} disabled={!isYourTurn}>
+              <button onClick={handleCall} disabled={!isYourTurn || fold}>
                 Call
               </button>
             ) : (
-              <button onClick={handleCheck} disabled={!isYourTurn}>
+              <button onClick={handleCheck} disabled={!isYourTurn || fold}>
                 Check
               </button>
             )}
-            <button onClick={handleRaise} disabled={!isYourTurn}>
+            <button onClick={handleRaise} disabled={!isYourTurn || fold}>
               Raise
             </button>
-            <button onClick={handleFold} disabled={!isYourTurn}>
+            <button onClick={handleFold} disabled={!isYourTurn || fold}>
               Fold
             </button>
           </div>
