@@ -10,7 +10,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/BlackjackPage.jsx";
 import Slots from "./components/Slots.jsx";
 import Poker from "./components/Poker.jsx";
-
+import NotFound from "./components/NotFound"; 
 function App() {
   const router = createBrowserRouter([
     {
@@ -92,6 +92,7 @@ function App() {
             </ProtectedRoute>
           ),
         },
+        { path: "*", element: <NotFound /> },
       ],
     },
   ]);
