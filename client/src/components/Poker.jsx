@@ -1,5 +1,4 @@
 import GameCard from "./common/game/card";
-import Shuffle from "shuffle";
 import { useState, useEffect } from "react";
 import "../styles/poker.css";
 import "../hooks/useAuth";
@@ -9,7 +8,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { io } from 'socket.io-client';
 
 export default function Poker() {
-  const [deck, setDeck] = useState(null);
   const [communityCards, setCommunityCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
   const [pot, setPot] = useState(0);
@@ -22,14 +20,14 @@ export default function Poker() {
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
   const [roundEnded, setRoundHasEnded] = useState(false);
+  const [players, setPlayers] = useState([]);
+  
+  const {username, email, balance, refreshSession, losses} = useAuth();
+  
   const location = useLocation();
   const navigate = useNavigate();
-  const {username, email, balance, refreshSession, losses} = useAuth();
-  const [players, setPlayers] = useState([]);
   const socket = io();
   const lobby = location.state.lobby;
-  const SMALL_BLIND = 10;
-  const BIG_BLIND = 20;
   const room = `Poker-${lobby}`;
   const roomInfo = room.split('-');
   const gameName = roomInfo[0];
@@ -105,11 +103,6 @@ export default function Poker() {
   
   }, []);  
 
-  useEffect(() => {
-    const freshDeck = Shuffle.shuffle();
-    setDeck(freshDeck);
-  }, [start]);
-
   async function handlePay() {
     if( balance < 1000) {
       setText("Not enought money to play");
@@ -132,10 +125,6 @@ export default function Poker() {
   }
 
   function startGame() {
-    if (!deck) {
-      setText("Deck is not ready");
-      return;
-    }
     const allPaid = players.every(player => player.hasPaid);
     if (!allPaid) {
       setText("All players must pay 1000 before starting");
