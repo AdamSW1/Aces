@@ -74,7 +74,7 @@ function setup(server) {
       const allPlayed = everyonePlayed(lobbyNumber);
       const winner = getWinner(lobbyNumber);
       if(winner) {
-        io.to(room).emit('pokerWinner', winner);
+        io.to(room).emit('chipsUpdate');
         const bestHand = winner.bestHand.name || 'BY DEFAULT';
         io.to(room).
           emit('newText', `The winner is ${winner.playerName} with a ${bestHand}`);

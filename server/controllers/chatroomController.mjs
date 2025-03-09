@@ -262,6 +262,8 @@ function updatePokerLobby(lobbyNumber, action) {
         const handRankB = b.bestHand.rank;
         return handRankB - handRankA;
       });
+      const winner = lobby.players.find((p) => p.username === sortedPlayers[0].playerName);
+      winner.chips += lobby.pot;
       lobby.winner = sortedPlayers[0];
     }
   }
