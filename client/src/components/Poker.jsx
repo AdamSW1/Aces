@@ -72,6 +72,7 @@ export default function Poker() {
           console.error(data.error);
         } else {
           setPlayerCards(data.hand);
+          setStart(true);
         }
       } catch (error) {
         console.error("Error fetching hand:", error);
