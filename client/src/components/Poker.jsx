@@ -43,7 +43,8 @@ export default function Poker() {
       'hasPaid': false,
       'hasCalled': true,
       'balance': balance,
-      'hasPlayed': false
+      'hasPlayed': false,
+      'hasFolded': false
     };
   
     socket.emit('joinPoker', room, gameName, lobbyNumber, user);
@@ -75,6 +76,9 @@ export default function Poker() {
           setStart(true);
           setPlayerHasCalled(true);
           setCurrentPlayerIndex(0);
+          setBetAmount(0);
+          setCurrentBet(0);
+          setRoundHasEnded(false);
         }
       } catch (error) {
         console.error("Error fetching hand:", error);
@@ -164,10 +168,6 @@ export default function Poker() {
       return;
     }
     socket.emit('startPokerGame', room, gameName, lobbyNumber);
-    setBetAmount(0);
-    setCurrentBet(0);
-    setPlayerHasCalled(false);
-    setRoundHasEnded(false);
   }
 
   function handleCheck() {
@@ -201,7 +201,7 @@ export default function Poker() {
   }
 
   function handleFold() {
-    if (players[currentPlayerIndex] !== username) {
+    if (players[currentPlayerIndex].username !== username) {
       return;
     };
     setText(`${username} folded`);
