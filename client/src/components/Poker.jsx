@@ -86,7 +86,7 @@ export default function Poker() {
     socket.on('newText', (text) => {
       setText(text);
     });
-      
+
     const onUnload = () => {
       socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
@@ -188,33 +188,6 @@ export default function Poker() {
   function nextTurn(text) {
     socket.emit('pokerNextTurn', room, lobbyNumber, currentPlayerIndex, text);
   }
-  
-
-  // function revealCommunityCard() {
-  //   if (communityCards.length < 3) {
-  //     setCommunityCards(deck.draw(3));
-  //     setPot(pot + BIG_BLIND * 2);
-  //     setCurrentBet(BIG_BLIND * 2);
-  //     setPlayerHasRaised(true);
-  //     setText(`Dealer raised`);
-  //   } else if (communityCards.length === 3) {
-  //     setCommunityCards([...communityCards, deck.draw(1)]);
-  //     setPot(pot + BIG_BLIND * 3);
-  //     setCurrentBet(BIG_BLIND * 3);
-  //     setPlayerHasRaised(true);
-  //     setText(`Dealer raised`);
-  //   } else if (communityCards.length === 4) {
-  //     setCommunityCards([...communityCards, deck.draw(1)]);
-  //     setText(`Dealer checked`);
-  //   } else {
-  //     const allHands = evaluateHand(playerCards, communityCards);
-  //     setText(`Your best hand is: ${allHands}`);
-  //     setPlayerChips(playerChips + pot);
-  //     setStart(false);
-  //     setRoundHasEnded(true);
-  //   }
-  // }
-  
   
   const isYourTurn = players.length > 0 && players[currentPlayerIndex]?.username === username;
   
