@@ -1,5 +1,5 @@
 import Shuffle from 'shuffle';
-
+import {evaluateHand} from '../utils/poker_utils.mjs';
 const lobbies = {
   Blackjack: [
     {
@@ -245,6 +245,18 @@ function updatePokerLobby(lobbyNumber, action) {
       lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
     } else if(lobby.communityCards.length === 4) {
       lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
+    } else {
+      const playerHands = lobby.players.map((player) => {
+        const bestHand = evaluateHand(player.hand, lobby.communityCards);
+        return { playerName: player.username, bestHand };
+      });
+
+      const sortedPlayers = playerHands.sort((a, b) => {
+        const handRankA = a.bestHand.rank;
+        const handRankB = b.bestHand.rank;
+        return handRankB - handRankA;
+      });
+      lobby.winner = sortedPlayers[0];
     }
   }
 
@@ -332,4 +344,4 @@ function nextTurn(lobbyNumber, currentPlayerIndex) {
 
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
-  updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn};
+  updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner};
