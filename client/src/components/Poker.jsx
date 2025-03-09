@@ -43,19 +43,25 @@ export default function Poker() {
       'username': username,
       'hand': [],
       'chips': 1000,
-      'hasCalled': true
+      'hasPaid': false,
+      'hasCalled': true,
+      'balance': balance
     };
   
     socket.emit('joinPoker', room, gameName, lobbyNumber, user);
   
     socket.on('pokerOtherPlayers', (lobby) => {
       const players = lobby.players;
-      const usernames = players.map(player => player.username);
-      setPlayers(usernames);
+      // const usernames = players.map(player => player.username);
+      setPlayers(players);
     });
 
     socket.on('updatePokerDeck', (cards) => {
       setCommunityCards(cards);
+    });
+
+    socket.on('playerPaidUpdate', (updatedPlayers) => {
+      setPlayers(updatedPlayers);
     });
 
     socket.on('startPokerGame', async() => {
@@ -97,6 +103,7 @@ export default function Poker() {
       await updateBalance(email, balance, losses, 1000, refreshSession);
       setHasPayed(true);
       setPlayerChips(1000);
+      socket.emit('playerPaid', room, gameName, lobbyNumber, username);
     // eslint-disable-next-line no-unused-vars
     } catch (e) {
       setText("Payment failed");
@@ -109,12 +116,16 @@ export default function Poker() {
   }
 
   function startGame() {
-    if (!deck || !hasPayed) {
-      setText("You must pay 1000 before playing");
+    if (!deck) {
+      setText("Deck is not ready");
+      return;
+    }
+    const allPaid = players.every(player => player.hasPaid);
+    if (!allPaid) {
+      setText("All players must pay 1000 before starting");
       return;
     }
     socket.emit('startPokerGame', room, gameName, lobbyNumber);
-    
     setStart(true);
     setPot(SMALL_BLIND + BIG_BLIND); 
     setPlayerChips((chips) => chips - SMALL_BLIND);
@@ -206,7 +217,7 @@ export default function Poker() {
   }
   
   
-  const isDealerTurn = players[currentPlayerIndex] !== username;
+  // const isDealerTurn = players[currentPlayerIndex].username !== username;
   
 
   return (
@@ -225,7 +236,7 @@ export default function Poker() {
             ))}
           </div>
         </div>
-        <h3>Current Turn: {players[currentPlayerIndex]}</h3>
+        {/* <h3>Current Turn: {players[currentPlayerIndex].username}</h3> */}
         <h3>{text}</h3>
         <div className="player-hand">
           <h2>Your Hand</h2>
@@ -261,18 +272,18 @@ export default function Poker() {
               placeholder="Bet Amount"
             />
             {playerHasRaised ? (
-              <button onClick={handleCall} disabled={isDealerTurn}>
+              <button onClick={handleCall}>
                 Call
               </button>
             ) : (
-              <button onClick={handleCheck} disabled={isDealerTurn}>
+              <button onClick={handleCheck}>
                 Check
               </button>
             )}
-            <button onClick={handleRaise} disabled={isDealerTurn}>
+            <button onClick={handleRaise}>
               Raise
             </button>
-            <button onClick={handleFold} disabled={isDealerTurn}>
+            <button onClick={handleFold}>
               Fold
             </button>
           </div>

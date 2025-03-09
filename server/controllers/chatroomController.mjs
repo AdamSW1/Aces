@@ -232,6 +232,15 @@ function updatePokerLobby(lobbyNumber, action) {
     lobby.communityCards = lobby.deck.draw(3);
   }
 
+  if (action === 'payBuyIn') {
+    lobby.players.forEach(player => {
+      if (player.balance >= 1000 && !player.hasPaid) {
+        player.balance -= 1000;
+        player.hasPaid = true;
+      }
+    });
+  }
+
 }
 
 function getCommunityCards(lobbyNumber, game) {
@@ -261,7 +270,18 @@ function getHand(lobbyNumber, game, username) {
   return { username: player.username, hand: player.hand };
 }
 
+function pokerPay(lobbyNumber, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (lobby) {
+    const player = lobby.players.find(p => p.username === username);
+    if (player) {
+      player.hasPaid = true;
+    }
+  }
+  return lobby.players;
+}
 
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
-  updatePokerLobby, getCommunityCards, getHand};
+  updatePokerLobby, getCommunityCards, getHand, pokerPay};
