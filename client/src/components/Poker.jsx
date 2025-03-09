@@ -6,6 +6,7 @@ import { useAuth } from "../hooks/useAuth";
 import {updateBalance} from "./utils/betting_utils.mjs";
 import { useNavigate, useLocation } from "react-router-dom";
 import { io } from 'socket.io-client';
+import { updateLosses, updateWinning } from "./utils/update_utils.mjs";
 
 export default function Poker() {
   const [communityCards, setCommunityCards] = useState([]);
@@ -169,6 +170,8 @@ export default function Poker() {
     }
     try {
       await updateBalance(email, balance, losses, 1000, refreshSession);
+      const newLoss = losses - 1000;
+      await updateLosses(newLoss, username, refreshSession);
       setHasPayed(true);
       setPlayerChips(1000);
       socket.emit('playerPaid', room, gameName, lobbyNumber, username);
@@ -179,6 +182,7 @@ export default function Poker() {
   }
 
   async function handleReward() {
+    await updateWinning(playerChips, username, 'Poker', refreshSession);
     await updateBalance(email, balance, losses, playerChips * -1, refreshSession);
     navigate("/");
   }
