@@ -53,5 +53,9 @@ for different kinds of rewards.
 We use [React Router](https://reactrouter.com) to handle navigation between pages  
 We use [Shuffle](https://github.com/troygoode/node-shuffle/) to handle shuffling the card decks  
 We use [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/about) for drag and drop features like moving the cards in solitaire  
-We use [Google OAuth2](https://github.com/MomenSherif/react-oauth) to handle user sign ins and authentication
-We use [React-custom-roulette](https://www.npmjs.com/package/react-custom-roulette) to handle user sign ins and authentication
+We use [Google OAuth2](https://github.com/MomenSherif/react-oauth) to handle user sign ins and authentication  
+We use [React-custom-roulette](https://www.npmjs.com/package/react-custom-roulette) for our roulette wheel game  
+We use [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) for the confetti effect in the slots game  
+We use [Lodash](https://www.npmjs.com/package/lodash) for some utilities  
+we use [socket io](https://www.npmjs.com/package/socket.io) & [socket io client](https://www.npmjs.com/package/socket.io-client) for our websockets  
+We use [Chakra ui](https://www.npmjs.com/package/@chakra-ui/react) for our chat components  
