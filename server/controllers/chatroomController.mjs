@@ -339,6 +339,24 @@ function getChips(lobbyNumber, game, username) {
   return { username: player.username, chips: player.chips };
 }
 
+function getCalled(lobbyNumber, game, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
+
+  if (!lobby) {
+    return { error: `Lobby ${lobbyNumber} not found in game ${game}` };
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+
+  if (!player) {
+    return { error: `Player ${username} not found in lobby ${lobbyNumber}` };
+  }
+
+  return { username: player.username, hasCalled: player.hasCalled };
+}
+
+
 function pokerPay(lobbyNumber, username) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
@@ -379,13 +397,14 @@ function pokerRaise(lobbyNumber, username, betAmount) {
     return `Lobby ${lobbyNumber} not found for game Poker.`;
   }
 
-  const player = lobby.players.find(p => p.username === username);
-
-
-  if (player) {
-    player.chips -= betAmount;
-    lobby.pot += betAmount;
-  }
+  lobby.players.forEach((player) => {
+    if(player.username === username) {
+      player.chips -= betAmount;
+      lobby.pot += betAmount;
+    } else {
+      player.hasCalled = true;
+    }
+  });
 
   return lobby.pot;
 
@@ -394,4 +413,4 @@ function pokerRaise(lobbyNumber, username, betAmount) {
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
   updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips,
-  getPot, pokerRaise};
+  getPot, pokerRaise, getCalled};
