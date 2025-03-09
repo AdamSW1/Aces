@@ -70,15 +70,16 @@ function setup(server) {
 
     socket.on('pokerNextTurn', (room, lobbyNumber, currentPlayerIndex, text) => {
       const currentIndex = nextTurn(lobbyNumber, currentPlayerIndex);
+      const winner = getWinner(lobbyNumber);
+      if(winner) {
+        io.to(room).emit('pokerWinner', winner);
+        const bestHand = winner.bestHand.name || 'BY DEFAULT';
+        io.to(room).
+          emit('newText', `The winner is ${winner.playerName} with a ${bestHand}`);
+        return;
+      }
       if(currentIndex === 0) {
         updatePokerLobby(lobbyNumber, 'updateDeck');
-        const winner = getWinner(lobbyNumber);
-        if(winner) {
-          io.to(room).emit('pokerWinner', winner);
-          io.to(room).
-            emit('newText', `The winner is ${winner.playerName} with a ${winner.bestHand.name}`);
-          return;
-        }
         const communityCards = getCommunityCards(lobbyNumber, 'Poker');
         io.to(room).emit('updatePokerDeck', communityCards);
       }

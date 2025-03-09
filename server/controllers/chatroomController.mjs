@@ -391,6 +391,10 @@ function nextTurn(lobbyNumber, currentPlayerIndex) {
     nextIndex = (nextIndex + 1) % lobby.players.length;
   }
 
+  if(activePlayers.length === 1) {
+    lobby.winner = { playerName: lobby.players[nextIndex].username, bestHand: 'default' };
+  }
+
   lobby.currentPlayerIndex = nextIndex;
   return lobby.currentPlayerIndex;
 }
