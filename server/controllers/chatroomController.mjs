@@ -218,20 +218,23 @@ function updateLobby(game, lobbyNumber, username, action){
 
 function updatePokerLobby(lobbyNumber, action) {
   lobbyNumber = Number(lobbyNumber);
-  if(action === 'updateDeck') {
-    const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if(action === 'startGame') {
     lobby.deck = Shuffle.shuffle();
-    lobby.communityCards = lobby.deck.draw(3);
-    // lobby.players.forEach(player => {
-    //   player.hand = [];
-    //   for (let i = 0; i < 2; i++) {
-    //     player.hand = lobby.deck.draw(2);
-    //   }
-    // });
+    lobby.players.forEach(player => {
+      player.hand = [];
+      for (let i = 0; i < 2; i++) {
+        player.hand = lobby.deck.draw(2);
+      }
+    });
   }
+  if(action === 'updateDeck') {
+    lobby.communityCards = lobby.deck.draw(3);
+  }
+
 }
 
-function getDeck(lobbyNumber, game) {
+function getCommunityCards(lobbyNumber, game) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
   if (lobby) {
@@ -258,4 +261,4 @@ function getHand(lobbyNumber, game) {
 
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
-  updatePokerLobby, getDeck, getHand};
+  updatePokerLobby, getCommunityCards, getHand};

@@ -54,7 +54,7 @@ export default function Poker() {
       setPlayers(usernames);
     });
 
-    socket.on('updateDeck', (cards) => {
+    socket.on('updatePokerDeck', (cards) => {
       console.log(cards);
       console.log("hello");
       setCommunityCards(cards);
@@ -101,7 +101,7 @@ export default function Poker() {
       setText("You must pay 1000 before playing");
       return;
     }
-    socket.emit('updateDeck', room, gameName, lobbyNumber);
+    socket.emit('updatePokerDeck', room, gameName, lobbyNumber);
     
     setPlayerCards(deck.draw(2));
     setStart(true);
