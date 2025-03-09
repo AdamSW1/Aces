@@ -55,9 +55,21 @@ export default function Poker() {
     });
 
     socket.on('updatePokerDeck', (cards) => {
-      console.log(cards);
-      console.log("hello");
       setCommunityCards(cards);
+    });
+
+    socket.on('startPokerGame', async() => {
+      try {
+        const response = await fetch(`/api/getHand/${gameName}/${lobbyNumber}/${username}`);
+        const data = await response.json();
+        if (data.error) {
+          console.error(data.error);
+        } else {
+          setPlayerCards(data.hand);
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
     });
   
     const onUnload = () => {
@@ -101,9 +113,8 @@ export default function Poker() {
       setText("You must pay 1000 before playing");
       return;
     }
-    socket.emit('updatePokerDeck', room, gameName, lobbyNumber);
+    socket.emit('startPokerGame', room, gameName, lobbyNumber);
     
-    setPlayerCards(deck.draw(2));
     setStart(true);
     setPot(SMALL_BLIND + BIG_BLIND); 
     setPlayerChips((chips) => chips - SMALL_BLIND);
