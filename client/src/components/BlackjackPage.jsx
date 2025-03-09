@@ -130,7 +130,6 @@ export default function BlackjackPage() {
 
   return (
     <main id="blackjack-main">
-      <h1> Blackjack </h1>
       <div id="main-flex">
         <section id="blackjack-section">
           <p
