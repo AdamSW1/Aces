@@ -78,6 +78,14 @@ export default function Poker() {
         console.error("Error fetching hand:", error);
       }
     });
+
+    socket.on('nextTurn', (index) => {
+      setCurrentPlayerIndex(index);
+    });
+
+    socket.on('newText', (text) => {
+      setText(text);
+    });
   
     const onUnload = () => {
       socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
@@ -137,11 +145,10 @@ export default function Poker() {
   }
 
   function handleCheck() {
-    if (players[currentPlayerIndex] !== username) {
+    if (!isYourTurn) {
       return;
-    };
-    setText(`${username} checked`);
-    nextTurn();
+    }
+    nextTurn(`${username} checked`);
   }
 
   function handleCall() {
@@ -178,17 +185,8 @@ export default function Poker() {
     setStart(false);
   }
 
-  function nextTurn() {
-    setCurrentPlayerIndex((prevIndex) => {
-      const nextIndex = (prevIndex + 1) % players.length;
-      if (players[nextIndex] === 'dealer') {
-        setTimeout(() => {
-          revealCommunityCard();
-          setCurrentPlayerIndex(0); 
-        }, 1000);
-      }
-      return nextIndex;
-    });
+  function nextTurn(text) {
+    socket.emit('pokerNextTurn', room, lobbyNumber, currentPlayerIndex, text);
   }
   
 

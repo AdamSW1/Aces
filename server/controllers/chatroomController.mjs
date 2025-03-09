@@ -287,6 +287,17 @@ function pokerPay(lobbyNumber, username) {
   return lobby.players;
 }
 
+function nextTurn(lobbyNumber, currentPlayerIndex) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if(lobby) {
+    lobby.currentPlayerIndex = (currentPlayerIndex + 1) % lobby.players.length;
+    return lobby.currentPlayerIndex;
+  } else {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+}
+
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
-  updatePokerLobby, getCommunityCards, getHand, pokerPay};
+  updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn};

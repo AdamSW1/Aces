@@ -1,6 +1,6 @@
 import { Server } from 'socket.io';
 import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLobby, 
-  getCommunityCards, pokerPay } 
+  getCommunityCards, pokerPay, nextTurn } 
   from '../controllers/chatroomController.mjs';
 
 function setup(server) {
@@ -60,6 +60,12 @@ function setup(server) {
     socket.on('playerPaid', (room, gameName, lobbyNumber, username) => {
       const players = pokerPay(lobbyNumber, username);
       io.to(room).emit('playerPaidUpdate', players);
+    });
+
+    socket.on('pokerNextTurn', (room, lobbyNumber, currentPlayerIndex, text) => {
+      const currentIndex = nextTurn(lobbyNumber, currentPlayerIndex);
+      io.to(room).emit('nextTurn', currentIndex);
+      io.to(room).emit('newText', text);
     });
   });
 }
