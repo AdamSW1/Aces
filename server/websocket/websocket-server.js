@@ -88,6 +88,7 @@ function setup(server) {
       const pot = pokerRaise(lobbyNumber, username, betAmount);
       io.to(room).emit('potUpdate', pot);
       io.to(room).emit('chipsUpdate');
+      io.to(room).emit('hasCalled');
     });
   });
 }
