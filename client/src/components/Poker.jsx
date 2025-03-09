@@ -92,6 +92,10 @@ export default function Poker() {
       setPot(pot);
     });
 
+    socket.on('betUpdate', (bet) => {
+      setCurrentBet(bet);
+    });
+
     socket.on('chipsUpdate', async() => {
       try {
         const response = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
@@ -186,9 +190,14 @@ export default function Poker() {
 
   function handleRaise() {
     const raiseAmount = betAmount;
-    if (raiseAmount <= currentBet || raiseAmount > playerChips) {
+    if (raiseAmount <= currentBet ) {
+      setText("You have to bet more than the current bet.");
       return;
     };
+    if(raiseAmount > playerChips) {
+      setText("You dont have enough chips to bet this amount.");
+      return;
+    }
 
     socket.emit('pokerRaise', room, lobbyNumber, username, raiseAmount);
     setCurrentBet(raiseAmount);
