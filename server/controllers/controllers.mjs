@@ -14,7 +14,7 @@ async function getUserByName(req, res, next){
     if (userData.length === 0) {
       const error =  new Error('User not found');
       error.status = 404;
-      return next(error);
+      next(error);
     }
 
     res.json({userData}); 
@@ -22,7 +22,7 @@ async function getUserByName(req, res, next){
     console.error(`Error while fetching user for name ${username}: `, e.message);
     const error =  new Error('Server error while fetching users');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -33,7 +33,7 @@ async function getGameByName(req, res, next){
     if (gameData.length === 0) {
       const error =  new Error('Game not found');
       error.status = 404;
-      return next(error);
+      next(error);
     }
 
     res.json({gameData}); 
@@ -41,7 +41,7 @@ async function getGameByName(req, res, next){
     console.error(`Error while fetching game for name ${gamename}: `, e.message);
     const error =  new Error('Server error while fetching game');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -58,7 +58,7 @@ async function getUsers(req, res, next){
     console.error(`Error while fetching users: `, e.message);
     const error =  new Error('Server error while fetching users');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -69,7 +69,7 @@ async function getGames(req, res, next) {
     if (games.length === 0) {
       const error =  new Error('Games not found');
       error.status = 404;
-      return next(error);
+      next(error);
     }
 
     res.json({games}); 
@@ -77,7 +77,7 @@ async function getGames(req, res, next) {
     console.error(`Error while fetching games: `, e.message);
     const error =  new Error('Server error while fetching users');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -88,14 +88,14 @@ async function getItems(req, res, next) {
     if (itemData.length === 0) {
       const error =  new Error('Items not found');
       error.status = 404;
-      return next(error);
+      next(error);
     }
     res.json({itemData});
   } catch (e){
     console.error(`Error while fetching items: `, e.message);
     const error =  new Error('Server error while fetching users');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -108,21 +108,21 @@ async function getWinnings(req, res, next) {
     if (gameData === 0 || userData === 0){
       const error =  new Error('Games or Users not found');
       error.status = 404;
-      return next(error);
+      next(error);
     }
     const winnings = await Winning.find({gameId: gameData[0]._id, 
       userId: userData[0]._id});
     if (!winnings) {
       const error =  new Error('winnings not found');
       error.status = 404;
-      return next(error);
+      next(error);
     }
     res.json({winnings});
   } catch (e) {
     console.error(`Error while fetching winnings: `, e.message);
     const error =  new Error('Server error while fetching users');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -155,13 +155,13 @@ async function login(req, res, next) {
     if (!user) {
       const error =  new Error('Failed to create or retrieve user');
       error.status = 500;
-      return next(error);
+      next(error);
     }
     req.session.regenerate(err => {
       if (err) {
         const error =  new Error('Failed to create token');
         error.status = 500;
-        return next(error);
+        next(error);
       }
     
       req.session.user = user;
@@ -179,7 +179,7 @@ async function login(req, res, next) {
     console.error('Error while logging in the user:', e.message);
     const error =  new Error('Server error during login');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -205,7 +205,7 @@ async function addUserToDatabase(req, res, next) {
     console.error(`Error while saving the user ${newUser.username}: `, e.message);
     const error =  new Error('Server error while adding new User');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
@@ -267,14 +267,14 @@ async function updateUser(req, res,  next) {
     if (!user) {
       const error =  new Error('User not found');
       error.status = 404;
-      return next(error);
+      next(error);
     }
     req.session.user = user;
     req.session.save(err => {
       if (err) {
         const error =  new Error('Failed to update session');
         error.status = 500;
-        return next(error);
+        next(error);
       }
       res.json({ user: user });
     });
@@ -282,7 +282,7 @@ async function updateUser(req, res,  next) {
     console.error('Error updating user:', errorM.message);
     const error =  new Error('Server error while updating user');
     error.status = 500;
-    return next(error);
+    next(error);
   }
 }
 
