@@ -4,7 +4,8 @@ import {getUserByName, getUsers,
   isAuthenticated, 
   checkSession, getGameByName} from '../controllers/controllers.mjs';
 import {getLobbies, getRooms, getHand, getChips, 
-  getCalled} from '../controllers/chatroomController.mjs';
+  getCalled,
+  getPlayerFold} from '../controllers/chatroomController.mjs';
 const routerGet = express.Router();
 
 routerGet.get('/user/:username', isAuthenticated, getUserByName);
@@ -60,5 +61,10 @@ routerGet.get('/getCalled/:game/:lobbyNumber/:username', (req, res) => {
   res.json(hand);
 });
 
+routerGet.get('/getFolded/:game/:lobbyNumber/:username', (req, res) => {
+  const { lobbyNumber, username } = req.params;
+  const hand = getPlayerFold(lobbyNumber, username);
+  res.json(hand);
+});
 
 export default routerGet;
