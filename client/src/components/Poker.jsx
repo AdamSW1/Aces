@@ -106,6 +106,20 @@ export default function Poker() {
       }
     });
 
+    socket.on('hasCalled', async() => {
+      try {
+        const response = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
+        const data = await response.json();
+        if (data.error) {
+          console.error(data.error);
+        } else {
+          setPlayerHasRaised(data.hasCalled);
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
+    });
+
     const onUnload = () => {
       socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
