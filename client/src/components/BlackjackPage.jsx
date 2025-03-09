@@ -68,6 +68,8 @@ export default function BlackjackPage() {
           setPlayerTotal,
           setDealerTotal
         );
+        // If no error triggered reset the message
+        setErrorMessage("");
       } catch (e) {
         setErrorMessage(e.message);
       }
