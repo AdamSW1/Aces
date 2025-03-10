@@ -6,6 +6,9 @@ import { useAuth } from "../../../hooks/useAuth";
 import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
 import { updateWinning, updateLosses } from "../../utils/update_utils.mjs";
 import RouletteMoneyMenu from "./rouletteBettingMenu";
+import Chat from "../../Chat";
+import { useLocation } from "react-router-dom";
+import Leaderboard from "../../Leaderboard";
 
 export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
@@ -17,6 +20,8 @@ export function RouletteGameScreen() {
   const [canSelect, setCanSelect] = useState([]);
   const [winnings, setWinnings] = useState(0);
   const spinTime = 13000;
+  const location = useLocation();
+  const lobby = location.state.lobby;
   //this code makes the timer go down and spins the wheel
 
   const betsRef = useRef({});
@@ -201,6 +206,14 @@ export function RouletteGameScreen() {
           onCategorySelect={handleCategorySelect}
           canSelect={canSelect}
         />
+      </section>
+      <section>
+        <div>
+          <Leaderboard />
+        </div>
+        <div id="chat">
+          <Chat lobbyName={`Roulette-${lobby}`} user={username} />
+        </div>
       </section>
     </div>
   );
