@@ -1,5 +1,5 @@
 import { Server } from 'socket.io';
-import {lobbies} from "../controllers/chatroomController.mjs"
+import {lobbies} from '../controllers/chatroomController.mjs';
 import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLobby, 
   getCommunityCards, pokerPay, nextTurn, getWinner, 
   getPot,
@@ -8,7 +8,7 @@ import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLob
   pokerFold,
   everyonePlayed} 
   from '../controllers/chatroomController.mjs';
-
+import  rouletteData  from './rouletteData.mjs';
 function setup(server) {
   const io = new Server(server);
   //Sockets
@@ -55,26 +55,35 @@ function setup(server) {
 
     socket.on('startRouletteSpin', (gameId, gameName, lobbyNumber) => {
       lobbyNumber = Number(lobbyNumber);
-      console.log('Lobbies:', lobbies['Roulette']);  // Check if the lobbies array exists and is populated
+      console.log('Lobbies:', lobbies['Roulette']);
+      
       const lobby = lobbies['Roulette'].find(l => l.lobby === lobbyNumber);
-    
+      
       if (!lobby) {
         console.error(`Lobby with number ${lobbyNumber} not found!`);
         return;
       }
-    
-      lobby.prizeNumber = 0; // No winner yet
-      lobby.spinning = true; // Wheel is spinning
+      
+      lobby.prizeNumber = 0; 
+      lobby.spinning = true;
       lobby.players.forEach(player => {
-        
+        // Handle player updates if needed
       });
-      lobby.winners = []; // Clear previous winners
+      lobby.winners = [];
+      
       const prizeNumber = Math.floor(Math.random() * 36);
-      lobby.winningNumber = prizeNumber;
-      console.log(lobby.winningNumber + "lobbywinning number")
-    
+      console.log(lobby.winningNumber + ' lobby winning number');
+      
       io.to(1).emit('startSpin', true);   
       io.to(1).emit('listenRoulettePrizeNumber', prizeNumber);
+      lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
+      console.log('actual prize number' + lobby.prizeNumber);
+      // Simulate spin completion with a timeout
+      setTimeout(() => {
+        // Emit stopSpin event to notify the client that the spin has ended
+        io.to(1).emit('startSpin', false); 
+        io.to(1).emit('spinTime', 5);
+      }, 19000);
     });
     
 
