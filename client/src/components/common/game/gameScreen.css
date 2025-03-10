@@ -56,7 +56,10 @@
   position: relative;
   background-color: lightgray;
 }
-
+#winning-display{
+  margin-top: "10px";
+  font-weight: "bold";
+}
 #game-screen-cont{
 display: flex;
 align-items: center;

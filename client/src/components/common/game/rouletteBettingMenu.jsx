@@ -1,4 +1,3 @@
-
 function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
   const handleBetClick = (amount) => {
     if (canSelect) {
@@ -6,7 +5,6 @@ function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
     }
   };
 
- 
   return (
     <section id="money-menu-cont">
       <button onClick={() => handleBetClick(5)}>5$</button>
@@ -17,12 +15,7 @@ function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
 
       <div id="user-bet">Selected Bet: {betAmount + "$"}</div>
 
-      <div
-        id="winnings-display"
-        style={{ marginTop: "10px", fontWeight: "bold" }}
-      >
-        Winnings: {winnings + "$"}
-      </div>
+      <div id="winnings-display">Winnings: {winnings + "$"}</div>
     </section>
   );
 }
