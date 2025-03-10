@@ -36,132 +36,97 @@ export default function Poker() {
   const lobbyNumber = roomInfo[1];
 
   useEffect(() => {
-  
-  
     let user = {
-      'username': username,
-      'hand': [],
-      'chips': 1000,
-      'hasPaid': false,
-      'hasCalled': true,
-      'balance': balance,
-      'hasPlayed': false,
-      'hasFolded': false
+      username,
+      hand: [],
+      chips: 1000,
+      hasPaid: false,
+      hasCalled: true,
+      balance,
+      hasPlayed: false,
+      hasFolded: false,
     };
   
-    socket.emit('joinPoker', room, gameName, lobbyNumber, user);
+    socket.emit("joinPoker", room, gameName, lobbyNumber, user);
   
-    socket.on('pokerOtherPlayers', (lobby) => {
-      const players = lobby.players;
-      setPlayers(players);
-    });
-
-    socket.on('updatePokerDeck', (cards) => {
-      setCommunityCards(cards);
-    });
-
-    socket.on('playerPaidUpdate', (updatedPlayers) => {
-      setPlayers(updatedPlayers);
-    });
-
-    socket.on('startPokerGame', async() => {
-      try {
-        const response = await fetch(`/api/getHand/${gameName}/${lobbyNumber}/${username}`);
-        const response2 = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
-        const data = await response.json();
-        const chips = await response2.json();
-        if (data.error) {
-          console.error(data.error);
-        } else {
-          setPlayerCards(data.hand);
-          setPlayerChips(chips.chips);
-          setStart(true);
-          setPlayerHasCalled(true);
-          setCurrentPlayerIndex(0);
-          setBetAmount(0);
-          setCurrentBet(0);
-          setRoundHasEnded(false);
-          setCommunityCards([]);
-          setText('Game Started');
+    const eventHandlers = {
+      pokerOtherPlayers: (lobby) => setPlayers(lobby.players),
+      updatePokerDeck: setCommunityCards,
+      playerPaidUpdate: setPlayers,
+      startPokerGame: async () => {
+        try {
+          const [handRes, chipsRes] = await Promise.all([
+            fetch(`/api/getHand/${gameName}/${lobbyNumber}/${username}`),
+            fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`),
+          ]);
+          const [data, chips] = await Promise.all([handRes.json(), chipsRes.json()]);
+          if (!data.error && !chips.error) {
+            setPlayerCards(data.hand);
+            setPlayerChips(chips.chips);
+            setStart(true);
+            setPlayerHasCalled(true);
+            setCurrentPlayerIndex(0);
+            setBetAmount(0);
+            setCurrentBet(0);
+            setRoundHasEnded(false);
+            setCommunityCards([]);
+            setText("Game Started");
+          }
+        } catch (error) {
+          console.error("Error fetching hand:", error);
         }
-      } catch (error) {
-        console.error("Error fetching hand:", error);
-      }
-    });
-
-    socket.on('nextTurn', (index) => {
-      setCurrentPlayerIndex(index);
-    });
-
-    socket.on('newText', (text) => {
-      setText(text);
-    });
-
-    socket.on('potUpdate', (pot) => {
-      setPot(pot);
-    });
-
-    socket.on('betUpdate', (bet) => {
-      setCurrentBet(bet);
-    });
-
-    socket.on('endGame', (end) => {
-      setStart(end);
-      setRoundHasEnded(true);
-    });
-
-    socket.on('chipsUpdate', async() => {
-      try {
-        const response = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
-        const chips = await response.json();
-        if (chips.error) {
-          console.error(chips.error);
-        } else {
-          setPlayerChips(chips.chips);
+      },
+      nextTurn: setCurrentPlayerIndex,
+      newText: setText,
+      potUpdate: setPot,
+      betUpdate: setCurrentBet,
+      endGame: (end) => {
+        setStart(end);
+        setRoundHasEnded(true);
+      },
+      chipsUpdate: async () => {
+        try {
+          const res = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
+          const chips = await res.json();
+          if (!chips.error) setPlayerChips(chips.chips);
+        } catch (error) {
+          console.error("Error fetching chips:", error);
         }
-      } catch (error) {
-        console.error("Error fetching hand:", error);
-      }
-    });
-
-    socket.on('hasCalled', async() => {
-      try {
-        const response = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
-        const data = await response.json();
-        if (data.error) {
-          console.error(data.error);
-        } else {
-          setPlayerHasCalled(data.hasCalled);
+      },
+      hasCalled: async () => {
+        try {
+          const res = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
+          const data = await res.json();
+          if (!data.error) setPlayerHasCalled(data.hasCalled);
+        } catch (error) {
+          console.error("Error fetching call status:", error);
         }
-      } catch (error) {
-        console.error("Error fetching hand:", error);
-      }
-    });
-
-    socket.on('playerFolded', async() => {
-      try {
-        const response = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
-        const data = await response.json();
-        if (data.error) {
-          console.error(data.error);
-        } else {
-          setFold(data.hasFolded);
+      },
+      playerFolded: async () => {
+        try {
+          const res = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
+          const data = await res.json();
+          if (!data.error) setFold(data.hasFolded);
+        } catch (error) {
+          console.error("Error fetching fold status:", error);
         }
-      } catch (error) {
-        console.error("Error fetching hand:", error);
-      }
-    });
-
+      },
+    };
+  
+    Object.entries(eventHandlers).forEach(([event, handler]) => socket.on(event, handler));
+  
     const onUnload = () => {
-      socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
+      socket.emit("leaveRoom", room, gameName, lobbyNumber, user);
+      Object.keys(eventHandlers).forEach((event) => socket.off(event));
     };
   
-    window.onbeforeunload = onUnload;
+    window.addEventListener("beforeunload", onUnload);
     return () => {
       onUnload();
+      window.removeEventListener("beforeunload", onUnload);
     };
+  }, []);
   
-  }, []);  
 
   async function handlePay() {
     if( balance < 1000) {
