@@ -21,7 +21,9 @@
     "google-auth-library": "^9.15.1",
     "http-errors": "^2.0.0",
     "mongodb": "^6.13.0",
-    "mongoose": "^8.9.6"
+    "mongoose": "^8.9.6",
+    "shuffle": "^0.2.5",
+    "socket.io": "^4.8.1"
   },
   "devDependencies": {
     "chai": "^5.1.2",
@@ -30,6 +32,7 @@
     "mocha": "^11.1.0",
     "nodemon": "^3.1.9",
     "sinon": "^19.0.2",
-    "supertest": "^7.0.0"
+    "supertest": "^7.0.0",
+    "supertest-session": "^5.0.1"
   }
 }

@@ -1,28 +1,99 @@
 import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
-import { useState, useEffect } from "react";
-import GameCard from "./common/game/card";
+import {useLocation} from 'react-router-dom';
+import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
+import { updateBalance } from "./utils/betting_utils.mjs";
+import { useAuth } from "../hooks/useAuth";
+import BlackjackCardSection from "./BlackjackCardSection";
+import BlackjackBetSection from "./BlackjackBetSection";
+import Chat from './Chat';
+import BlackjackButtons from "./BlackjackButtons";
+import { updateLosses, updateWinning } from "./utils/update_utils.mjs";
 
 export default function BlackjackPage() {
-  const [deck, setDeck] = useState();
+  const [deck, setDeck] = useState(Shuffle.shuffle());
   const [dealerCards, setDealerCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
-  // Going to move this into its own component eventually
-  // eslint-disable-next-line no-unused-vars
-  const [canDoubleDown, setCanDoubleDown] = useState(false);
   const [isTurnOver, setIsTurnOver] = useState(true);
+  const [isGameOver, setIsGameOver] = useState(false);
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
   const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
+  const [bet, setBet] = useState(0);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isPaidOut, setIsPaidOut] = useState(false);
+  const location = useLocation();
+  const lobby = location.state.lobby;
+  const { email, balance, losses, refreshSession, username } = useAuth() ?? {};
 
-  // Initializes the deck
-  useEffect(() => {
-    const newDeck = Shuffle.shuffle();
-    setDeck(newDeck);
-  }, []);
+  // Payout winning bets. If the player loses or has already been paid out, returns right away.
+  const payout = useCallback(
+    async (multiplier) => {
+      if (!multiplier && !isPaidOut){
+        const newLoss = (losses + parseInt(bet));
+        await updateLosses(newLoss, username, refreshSession);
+      }
+
+      if (multiplier > 0 && !isPaidOut) {
+        const payoutAmount = bet * multiplier;
+        const winnings = payoutAmount - bet;
+        try {
+          await updateWinning(winnings, username, "Blackjack", refreshSession);
+          await updateBalance(email, balance, losses, payoutAmount * -1, refreshSession);
+        } catch (e) {
+          setErrorMessage(e.message);
+        }
+      }
+    },
+    [balance, bet, email, isPaidOut, losses, refreshSession, username]
+  );
+
+  async function startGame() {
+    if (bet <= 0) {
+      setErrorMessage("Please enter a bet greater than 0");
+    } else {
+      try {
+        await updateBalance(email, balance, losses, bet, refreshSession);
+        setIsTurnOver(!isTurnOver);
+        setIsGameOver(false);
+        setIsPaidOut(false);
+        resetBoard(
+          setPlayerCards,
+          setDealerCards,
+          deck,
+          setDeck,
+          setPlayerTotal,
+          setDealerTotal
+        );
+        // If no error triggered reset the message
+        setErrorMessage("");
+      } catch (e) {
+        setErrorMessage(e.message);
+      }
+    }
+  }
+
+  function playerHit() {
+    hit(
+      playerCards,
+      setPlayerCards,
+      deck,
+      setDeck,
+      setPlayerTotal,
+      setDealerTotal
+    );
+  }
+
+  async function doubleDown(){
+    await updateBalance(email, balance, losses, bet, refreshSession);
+    const newBet = bet * 2;
+    setBet(newBet);
+    playerHit();
+    setIsTurnOver(true);
+  }
 
   // Checks player total and ends turn when 21 or higher.
   useEffect(() => {
@@ -32,99 +103,79 @@ export default function BlackjackPage() {
   }, [playerTotal]);
 
   // This useEffect's dependency array is a bit long, maybe refactor.
-  // Runs the dealers turn when player's is over.
+  // Runs the dealers turn when player's is over. If the dealer can't hit, the game is over.
   useEffect(() => {
     if (isTurnOver && dealerTotal !== undefined) {
-      if (dealerTotal <= 17 && playerTotal <= 21) {
+      if (dealerTotal < 17 && playerTotal <= 21) {
         hit(dealerCards, setDealerCards, deck, setDeck, setDealerTotal);
       } else {
-        determineWinner(playerTotal, dealerTotal, setResultMessage);
+        setIsGameOver(true);
       }
     }
-  }, [isTurnOver, dealerTotal, dealerCards, deck, playerTotal]);
+  }, [isTurnOver, playerTotal, dealerTotal, dealerCards, deck]);
+
+  // Pays out if the game is over and the player won.
+  useEffect(() => {
+    if (isGameOver) {
+      const payoutMultiplier = determineWinner(
+        playerTotal,
+        dealerTotal,
+        setResultMessage
+      );
+
+      payout(payoutMultiplier);
+      setIsPaidOut(true);
+    }
+  }, [dealerTotal, isGameOver, payout, playerTotal]);
 
   return (
-    <main>
-      <h1> Blackjack </h1>
+    <main id="blackjack-main">
       <div id="main-flex">
         <section id="blackjack-section">
           <p
-            id="result"
+            id="blackjack-result"
             style={{ visibility: isTurnOver ? "visible" : "hidden" }}
           >
             {resultMessage}
           </p>
-          <div className="cards-section">
-            <h2> Dealer Cards </h2>
-            {dealerCards.map((card, index) => {
-              return (
-                <GameCard
-                  text={`${card.description}${card.suit}`}
-                  key={card.description + "-" + card.suit}
-                  visible={index != 0 || isTurnOver}
-                ></GameCard>
-              );
-            })}
-          </div>
-          <p className="score"> Dealer Total: {dealerTotal} </p>
-          <div className="cards-section">
-            <h2> Player Cards </h2>
-            {playerCards.map((card) => {
-              return (
-                <GameCard
-                  text={`${card.description}${card.suit}`}
-                  key={card.description + "-" + card.suit}
-                ></GameCard>
-              );
-            })}
-          </div>
-          <p className="score"> Player Total: {playerTotal} </p>
-          <div id="blackjack-buttons">
-            <button
-              disabled={!isTurnOver}
-              onClick={() => {
-                setIsTurnOver(!isTurnOver);
-                resetBoard(
-                  setPlayerCards,
-                  setDealerCards,
-                  deck,
-                  setDeck,
-                  setPlayerTotal,
-                  setDealerTotal
-                );
-              }}
-            >
-              Start Game
-            </button>
-            <button
-              disabled={isTurnOver}
-              onClick={() =>
-                hit(
-                  playerCards,
-                  setPlayerCards,
-                  deck,
-                  setDeck,
-                  setPlayerTotal,
-                  setDealerTotal
-                )
-              }
-            >
-              Hit
-            </button>
-            <button
-              disabled={isTurnOver}
-              onClick={() => setIsTurnOver(!isTurnOver)}
-            >
-              Stand
-            </button>
-            <button disabled={!canDoubleDown}> Double Down </button>
-          </div>
+          <BlackjackCardSection
+            cards={dealerCards}
+            isTurnOver={isTurnOver}
+            isDealer={true}
+            total={dealerTotal}
+            playerName="Dealer"
+          />
+
+          <BlackjackCardSection
+            cards={playerCards}
+            isTurnOver={isTurnOver}
+            isDealer={false}
+            total={playerTotal}
+            playerName="Player"
+          ></BlackjackCardSection>
+
+          <BlackjackButtons
+            startGame={startGame}
+            playerHit={playerHit}
+            isTurnOver={isTurnOver}
+            setIsTurnOver={setIsTurnOver}
+            canDoubleDown={balance >= bet && !isTurnOver && playerCards.length === 2}
+            doubleDown={doubleDown}
+          />
+
+          <BlackjackBetSection
+            bet={bet}
+            setBet={setBet}
+            disabled={!isTurnOver}
+            errorMessage={errorMessage}
+          />
         </section>
         <section id="blackjack-leaderboard-and-chat">
           <Leaderboard></Leaderboard>
           <section id="chat-section">
-            <h2> Chat </h2>
-            <div id="chat"> </div>
+            <div id="chat">
+              <Chat lobbyName={`Blackjack-${lobby}`} user={username} />
+            </div>
           </section>
         </section>
       </div>

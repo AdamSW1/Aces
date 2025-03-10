@@ -10,7 +10,7 @@ export default function Login() {
 
   const handleError = error => {
     console.error(error);
-  }
+  };
 
   return (
     <div className='login'>
@@ -21,9 +21,9 @@ export default function Login() {
         <>
           <img src={picture}/>
           <button onClick={logout}>Logout</button>
-          <button onClick={() => navigate("/lootbox")}>Profile</button>
+          <button onClick={() => navigate("/profile")}>Profile</button>
         </>
          }
     </div>
-  )
+  );
 }

@@ -1,0 +1,62 @@
+#slots-main {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 0px 40px 0px 40px;
+}
+
+.bet {
+  font-size: 15px;
+}
+
+.side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 15px;
+  font-size:x-large
+}
+
+.prize-chart {
+  border: var(--highlight-colour-text) solid 3px;
+  box-shadow: 0 0 15px var(--highlight-colour-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: 40%
+}
+
+.prize-chart span {  
+  display: flex;
+  gap: 10px;
+  width:100%;
+  justify-content: space-evenly;
+}
+
+#monkey-gif {
+  height:70%;
+}
+
+.slots {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.chooseBet {
+  width: 30%;
+  background-color: rgb(255, 183, 2);
+  color: black;
+  font-weight: bold;
+  border-radius: 5px; 
+  cursor: pointer;
+}
+
+.chooseBet:hover {
+  background-color: rgb(255, 111, 0);
+}

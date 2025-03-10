@@ -1,0 +1,116 @@
+import { Server } from 'socket.io';
+import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLobby, 
+  getCommunityCards, pokerPay, nextTurn, getWinner, 
+  getPot,
+  pokerRaise,
+  pokerCall,
+  pokerFold,
+  everyonePlayed} 
+  from '../controllers/chatroomController.mjs';
+
+function setup(server) {
+  const io = new Server(server);
+  //Sockets
+  io.on('connection', (socket) => {
+    console.log('A user connected:', socket.id);
+
+    socket.on('joinRoom', (roomId, gameName, lobbyNumber, username) => {
+      updateLobby(gameName, lobbyNumber, username, 'addPlayer');
+      socket.join(roomId);
+    });
+
+    socket.on('sendMessage', (roomId, message) => {
+      io.to(roomId).emit('receiveMessage', message);
+    });
+
+    socket.on('leaveRoom', (roomId, gameName, lobbyNumber, username) => {
+      updateLobby(gameName, lobbyNumber, username, 'removePlayer');
+      const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
+      io.to(roomId).emit('pokerOtherPlayers', lobby);
+      socket.leave(roomId);
+    });
+
+    socket.on('disconnect', () => {
+      console.log('A user disconnected');
+    });
+
+    socket.on('getLobbyPlayers', (game)=>{
+      const playerCounts = getLobbiesPlayerCount(game);
+      io.to(game).emit('receivePlayerCount', playerCounts);
+    });
+
+    // Handle errors
+    socket.on('error', (error) => {
+      console.error('Error:', error);
+    });
+
+    socket.on('joinPoker', (gameId, gameName, lobbyNumber, user) => {
+      socket.join(gameId);
+      updateLobby(gameName, lobbyNumber, user, 'addPlayer');
+      const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
+      io.to(gameId).emit('pokerOtherPlayers', lobby);
+    });
+
+    socket.on('updatePokerDeck', (gameId, gameName, lobbyNumber) => {
+      updatePokerLobby(lobbyNumber, 'updateDeck');
+      const deck = getCommunityCards(lobbyNumber, gameName);
+      io.to(gameId).emit('updatePokerDeck', deck);
+    }); 
+
+    socket.on('startPokerGame', (gameId, gameName, lobbyNumber) => {
+      updatePokerLobby(lobbyNumber, 'startGame');
+      io.to(gameId).emit('startPokerGame');
+      const pot = getPot(lobbyNumber);
+      io.to(gameId).emit('potUpdate', pot);
+    }); 
+
+    socket.on('playerPaid', (room, gameName, lobbyNumber, username) => {
+      const players = pokerPay(lobbyNumber, username);
+      io.to(room).emit('playerPaidUpdate', players);
+    });
+
+    socket.on('pokerNextTurn', (room, lobbyNumber, currentPlayerIndex, text) => {
+      const currentIndex = nextTurn(lobbyNumber, currentPlayerIndex);
+      const allPlayed = everyonePlayed(lobbyNumber);
+      const winner = getWinner(lobbyNumber);
+      if(winner) {
+        io.to(room).emit('chipsUpdate');
+        const bestHand = winner.bestHand.name || 'BY DEFAULT';
+        io.to(room).
+          emit('newText', `The winner is ${winner.playerName} with a ${bestHand}`);
+        io.to(room).emit('endGame', false);
+        return;
+      }
+      if(allPlayed) {
+        updatePokerLobby(lobbyNumber, 'updateDeck');
+        const communityCards = getCommunityCards(lobbyNumber, 'Poker');
+        io.to(room).emit('updatePokerDeck', communityCards);
+      }
+      io.to(room).emit('nextTurn', currentIndex);
+      io.to(room).emit('newText', text);
+    });
+
+    socket.on('pokerRaise', (room, lobbyNumber, username, betAmount) => {
+      const pot = pokerRaise(lobbyNumber, username, betAmount);
+      io.to(room).emit('betUpdate', betAmount);
+      io.to(room).emit('potUpdate', pot);
+      io.to(room).emit('chipsUpdate');
+      io.to(room).emit('hasCalled');
+    });
+
+    socket.on('pokerCall', (room, lobbyNumber, username, betAmount) => {
+      const pot = pokerCall(lobbyNumber, username, betAmount);
+      io.to(room).emit('potUpdate', pot);
+      io.to(room).emit('chipsUpdate');
+      io.to(room).emit('hasCalled');
+    });
+
+    socket.on('pokerFold', (room, lobbyNumber, username,) => {
+      pokerFold(lobbyNumber, username);  
+      io.to(room).emit('playerFolded');
+    });
+  });
+}
+
+export default setup;
+

@@ -24,3 +24,23 @@
 - Code documenttion, alot of code is uncommented and/or hard to read
 
 - Seperation of code, we have some very large files that could be split up
+
+## sprint 2
+
+### What went well
+
+- Communication was good
+- Features were implemented on time
+- discussions were helpful and helped improve the project
+
+### What did not go well
+
+- Some of our merges were too big which lead to bad merge reviews
+
+### What to improve
+
+- More issues
+
+- code readability / documentation can be improved
+
+- Better issue and mr descriptions

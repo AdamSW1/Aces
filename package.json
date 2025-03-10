@@ -11,8 +11,5 @@
     "lintser": "cd server && npm run lint ."
   },
   "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "aces": "file:"
-  }
+  "license": "ISC"
 }

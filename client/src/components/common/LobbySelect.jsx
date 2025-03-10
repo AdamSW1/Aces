@@ -1,0 +1,58 @@
+import {useState, useEffect} from 'react';
+import { useNavigate } from "react-router-dom";
+import '../../styles/lobbySelect.css';
+
+import { io } from 'socket.io-client';
+const socket = io();
+
+export default function LobbySelect({game, setShowLobbyList}){
+  const [lobbies, setLobbies] = useState([]);
+  const navigate = useNavigate();
+
+  useEffect(() =>{
+    const getRooms = async () => {
+      try {
+        const resp = await fetch(`/api/chats/tables/${game}`);
+        const rooms = await resp.json();
+        setLobbies(rooms);
+      } catch (e) {
+        //need a proper UI
+        console.error('No rooms available' + e.message);
+      }
+    };
+    getRooms();
+
+    socket.emit('getLobbyPlayers', game);
+
+    socket.on('receivePlayerCount', (lobbiesWithPlayers) => {
+
+      const updatedLobbies = lobbies.map(lobby => {
+        const matchingLobby = lobbiesWithPlayers.find(l => l.lobby === lobby.lobby);
+        return matchingLobby ? { ...lobby, playerCount: matchingLobby.playerCount } : lobby;
+      });
+      setLobbies(updatedLobbies);
+    });
+
+  }, [game, lobbies]);
+
+
+  function handleLobbyClick(path, lobby){
+    navigate(path, {state: {"lobby":lobby}});
+  }
+
+  return(
+    <section className="lobby-select">
+        <div id="close-lobby-select" onClick={()=>{setShowLobbyList(false);}}>
+          X
+        </div>
+        <ul id="lobby-list">
+          {lobbies.map((l)=>(
+            <li className="lobby" key={`${game}-lobby-${l.lobby}`} onClick={()=>{handleLobbyClick(`/${game}`, l.lobby);}}>
+                <div className="lobby-number">Lobby {l.lobby}:</div> 
+                <div className="lobby-players">{l.playerCount} players</div> 
+            </li>
+          ))}
+        </ul>
+    </section>
+  );
+}
