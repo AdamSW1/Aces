@@ -204,7 +204,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
         {monkeyWin && <div id='winner'>CRAAZYYYYY MONKEYYYSSSS</div>}
         {maxWin && <div id='winner'>🎊🎊🎊  BIG WIN!!!  🎊🎊🎊</div>}
         {winner && <div id='winner'>You win!</div>}
-        {(winner || monkeyWin || maxWin) && <div id='winner'>Your prize: ${prize}.00!</div>}
+        {(winner || monkeyWin || maxWin) && <div id='winner'>Your prize: ${prize}!</div>}
         {lose && <div id='loser'>You lose</div>}
       </div>
     </>
