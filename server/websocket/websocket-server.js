@@ -1,4 +1,5 @@
 import { Server } from 'socket.io';
+import {lobbies} from "../controllers/chatroomController.mjs"
 import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLobby, 
   getCommunityCards, pokerPay, nextTurn, getWinner, 
   getPot,
@@ -43,6 +44,40 @@ function setup(server) {
     socket.on('error', (error) => {
       console.error('Error:', error);
     });
+
+    socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
+      socket.join(1);
+      updateLobby(gameName, lobbyNumber, user, 'addPlayer');
+      const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
+      io.to(1).emit('rouletteOtherPlayers', lobby);
+    });
+
+
+    socket.on('startRouletteSpin', (gameId, gameName, lobbyNumber) => {
+      lobbyNumber = Number(lobbyNumber);
+      console.log('Lobbies:', lobbies['Roulette']);  // Check if the lobbies array exists and is populated
+      const lobby = lobbies['Roulette'].find(l => l.lobby === lobbyNumber);
+    
+      if (!lobby) {
+        console.error(`Lobby with number ${lobbyNumber} not found!`);
+        return;
+      }
+    
+      lobby.prizeNumber = 0; // No winner yet
+      lobby.spinning = true; // Wheel is spinning
+      lobby.players.forEach(player => {
+        
+      });
+      lobby.winners = []; // Clear previous winners
+      const prizeNumber = Math.floor(Math.random() * 36);
+      lobby.winningNumber = prizeNumber;
+      console.log(lobby.winningNumber + "lobbywinning number")
+    
+      io.to(1).emit('startSpin', true);   
+      io.to(1).emit('listenRoulettePrizeNumber', prizeNumber);
+    });
+    
+
 
     socket.on('joinPoker', (gameId, gameName, lobbyNumber, user) => {
       socket.join(gameId);

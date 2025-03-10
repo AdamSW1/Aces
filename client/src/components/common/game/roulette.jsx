@@ -9,26 +9,138 @@ import RouletteMoneyMenu from "./rouletteBettingMenu";
 import Chat from "../../Chat";
 import { useLocation } from "react-router-dom";
 import Leaderboard from "../../Leaderboard";
+import { io } from "socket.io-client";
 
 export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
   const [, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
+  const [playGame, setPlayGame] = useState(false);
   const [timer, setTimer] = useState(5);
   const [selected, setSelected] = useState([]);
-  const [canSelect, setCanSelect] = useState([]);
+  const [canSelect, setCanSelect] = useState(true);
   const [winnings, setWinnings] = useState(0);
+  const [players, setPlayers] = useState([]);
+  const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
+
   const spinTime = 13000;
   const location = useLocation();
   const lobby = location.state.lobby;
-  //this code makes the timer go down and spins the wheel
+  const socket = io();
+  const room = `Roulette-${lobby}`;
+  const roomInfo = room.split("-");
+  const gameName = roomInfo[0];
+  const lobbyNumber = roomInfo[1];
 
   const betsRef = useRef({});
   const selectedRef = useRef([]);
   const betAmountRef = useRef();
+  useEffect(() => {
+    let user = {
+      username: username,
+      balance: balance,
+      isWinner: false,
+      selectedDescription: selected[0]?.category || "",
+      payout: winnings,
+      betAmount: betAmount,
+    };
 
-  const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
+    socket.emit("joinRoulette", room, gameName, lobbyNumber, user);
+
+    socket.on("listenRouletteOtherPlayers", (lobby) => {
+      setPlayers(lobby.players);
+    });
+
+    socket.on("startSpin", (start) => {
+      console.log("Recieve emit from startspin");
+      setMustSpin(start);
+    });
+
+    socket.on("listenRoulettePrizeNumber", (prizeNumber) => {
+      console.log("recieve prize number client side");
+      setPrizeNumber(prizeNumber);
+    });
+
+    // return () => {
+    //   // Cleanup socket listeners on unmount
+    //   socket.off("listenRouletteOtherPlayers");
+    //   socket.off("startSpin");
+    //   socket.off("listenRoulettePrizeNumber");
+    // };
+  }, [room, gameName, lobbyNumber, selected, betAmount, winnings]);
+  const handleStartSpin = () => {
+    // Assuming `gameId`, `gameName`, and `lobbyNumber` are defined as needed
+    socket.emit("startRouletteSpin", 1, gameName, lobbyNumber);
+  };
+  useEffect(() => {
+    // If the game is playing, start the countdown
+    if (playGame) {
+      const countdown = setInterval(() => {
+        setTimer((prev) => {
+          // If the timer hits 1 and the wheel isn't spinning, trigger the spin
+          if (prev === 1 && !mustSpin) {
+            spinWheel();
+            return 0; // Reset the timer to 0
+          }
+          return prev > 0 ? prev - 1 : 0;
+        });
+      }, 1000);
+
+      // Clean up the interval when playGame is false or the component is unmounted
+      return () => clearInterval(countdown);
+    }
+  }, [playGame, mustSpin, timer]);
+
+  useEffect(() => {
+    if (playGame) {
+      const countdown = setInterval(() => {
+        setTimer((prev) => {
+          if (prev === 1 && !mustSpin) {
+            spinWheel();
+            return 0;
+          }
+          return prev > 0 ? prev - 1 : 0;
+        });
+      }, 1000);
+
+      return () => clearInterval(countdown); // Clean up on playGame change
+    }
+  }, [playGame, mustSpin]);
+
+  function spinWheel() {
+    setMustSpin(true);
+    setCanSelect(false); // Disable selection during spin
+
+    // Delay the actual spin to simulate spin time
+    setTimeout(() => {
+      setMustSpin(false); // Spin finished
+
+      const winningNum = parseInt(rouletteData[prizeNumber]?.option);
+      if (betsRef.current[winningNum]) {
+        const { payout, amount } = betsRef.current[winningNum];
+        setWinnings(payout * amount);
+        addBalance(email, balance, payout * amount, refreshSession);
+        updateWinning(payout * amount, username, "Roulette", refreshSession);
+      } else if (betAmountRef.current) {
+        // Handle losses if no win
+        updateBalance(
+          email,
+          balance,
+          losses,
+          betAmountRef.current,
+          refreshSession
+        );
+        updateLosses(losses + betAmountRef.current, username, refreshSession);
+        setWinnings(-betAmountRef.current);
+      }
+
+      setSelected([]);
+      setBetAmount(0);
+      setBets({});
+      setCanSelect(true); // Re-enable selection after spin
+    }, spinTime);
+  }
 
   useEffect(() => {
     betAmountRef.current = betAmount;
@@ -47,71 +159,71 @@ export function RouletteGameScreen() {
     });
   }, [selected, betAmount]);
 
-  useEffect(() => {
-    const countdown = setInterval(() => {
-      setTimer((prev) => {
-        if (prev === 1 && !mustSpin) {
-          spinWheel();
-          return 0;
-        }
-        return prev > 0 ? prev - 1 : 0;
-      });
-    }, 1000);
-    return () => clearInterval(countdown);
-  }, [mustSpin]);
+  // useEffect(() => {
+  //   const countdown = setInterval(() => {
+  //     setTimer((prev) => {
+  //       if (prev === 1 && !mustSpin) {
+  //         spinWheel();
+  //         return 0;
+  //       }
+  //       return prev > 0 ? prev - 1 : 0;
+  //     });
+  //   }, 1000);
+  //   return () => clearInterval(countdown);
+  // }, [mustSpin]);
 
-  // Function for the wheel spin
-  const spinWheel = () => {
-    const indexOnWheel = Math.floor(Math.random() * 36);
-    //console.log(rouletteData[indexOnWheel].option + " winning number");
-    setPrizeNumber(indexOnWheel);
-    setMustSpin(true);
-    setCanSelect(false);
-    setTimeout(() => {
-      //console.log(betsRef.current + "bets after spinning");
-      setMustSpin(false);
-      let winningNum = parseInt(rouletteData[indexOnWheel].option);
-      if (winningNum in betsRef.current && betAmountRef.current) {
-        const payoutMultiplier = betsRef.current[winningNum].payout;
-        const amountBetted = betsRef.current[winningNum].amount;
-        //const totalPayout = payoutMultiplier * amountBetted;
-        console.log("you won " + payoutMultiplier * amountBetted);
-        setWinnings(payoutMultiplier * amountBetted);
-        addBalance(
-          email,
-          balance,
-          payoutMultiplier * amountBetted,
-          refreshSession
-        );
-        updateWinning(
-          payoutMultiplier * amountBetted,
-          username,
-          "Roulette",
-          refreshSession
-        );
-        //TODO betting needs to account for THE WINNING NUMBER MINUS how much money was spent on each number
-      } else if (betAmountRef.current && selectedRef.current) {
-        console.log("You lose money: " + betAmountRef.current);
+  // // Function for the wheel spin
+  // const spinWheel = () => {
+  //   const indexOnWheel = Math.floor(Math.random() * 36);
+  //   //console.log(rouletteData[indexOnWheel].option + " winning number");
+  //   setPrizeNumber(indexOnWheel);
+  //   setMustSpin(true);
+  //   setCanSelect(false);
+  //   setTimeout(() => {
+  //     //console.log(betsRef.current + "bets after spinning");
+  //     setMustSpin(false);
+  //     let winningNum = parseInt(rouletteData[indexOnWheel].option);
+  //     if (winningNum in betsRef.current && betAmountRef.current) {
+  //       const payoutMultiplier = betsRef.current[winningNum].payout;
+  //       const amountBetted = betsRef.current[winningNum].amount;
+  //       //const totalPayout = payoutMultiplier * amountBetted;
+  //       console.log("you won " + payoutMultiplier * amountBetted);
+  //       setWinnings(payoutMultiplier * amountBetted);
+  //       addBalance(
+  //         email,
+  //         balance,
+  //         payoutMultiplier * amountBetted,
+  //         refreshSession
+  //       );
+  //       updateWinning(
+  //         payoutMultiplier * amountBetted,
+  //         username,
+  //         "Roulette",
+  //         refreshSession
+  //       );
+  //       //TODO betting needs to account for THE WINNING NUMBER MINUS how much money was spent on each number
+  //     } else if (betAmountRef.current && selectedRef.current) {
+  //       console.log("You lose money: " + betAmountRef.current);
 
-        updateBalance(
-          email,
-          balance,
-          losses,
-          betAmountRef.current,
-          refreshSession
-        );
-        updateLosses(losses + betAmountRef.current, username, refreshSession);
-        setWinnings(-1 * betAmountRef.current);
-        console.log("This my total losses now from roulette: " + losses);
-      }
+  //       updateBalance(
+  //         email,
+  //         balance,
+  //         losses,
+  //         betAmountRef.current,
+  //         refreshSession
+  //       );
+  //       updateLosses(losses + betAmountRef.current, username, refreshSession);
+  //       setWinnings(-1 * betAmountRef.current);
+  //       console.log("This my total losses now from roulette: " + losses);
+  //     }
 
-      setTimer(5); //count down beforespinning
-      setSelected([]);
-      setBetAmount(0);
-      setBets({});
-      setCanSelect(true); // make the table not selectable while spinning
-    }, spinTime);
-  };
+  //     setTimer(5); //count down beforespinning
+  //     setSelected([]);
+  //     setBetAmount(0);
+  //     setBets({});
+  //     setCanSelect(true); // make the table not selectable while spinning
+  //   }, spinTime);
+  // };
 
   const handleNumberSelect = (number, betAmount) => {
     if (betAmount === 0) {
@@ -171,6 +283,7 @@ export function RouletteGameScreen() {
       const newBets = { ...prevBets };
       newSelectedNumbers.forEach((num) => {
         newBets[num] = {
+          category: category,
           amount: (newBets[num]?.amount || 0) + betAmount,
           payout: payoutMultiplier,
         };
@@ -206,6 +319,7 @@ export function RouletteGameScreen() {
           onCategorySelect={handleCategorySelect}
           canSelect={canSelect}
         />
+        <button onClick={handleStartSpin}>Start Spin</button>
       </section>
       <section>
         <div>

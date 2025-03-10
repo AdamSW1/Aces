@@ -1,6 +1,6 @@
 import Shuffle from 'shuffle';
 import {evaluateHand} from '../utils/poker_utils.mjs';
-const lobbies = {
+ const lobbies = {
   Blackjack: [
     {
       'lobby':1,
@@ -111,27 +111,42 @@ const lobbies = {
     {
       'lobby':1,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
     },
     {
       'lobby':2,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'prizeNumber':0,
+      'spinning': false,
+      'winners' : []
     },
     {
       'lobby':3,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
     },
     {
       'lobby':4,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
     },
     {
       'lobby':5,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
     },
   ],
   Slots: [
@@ -168,7 +183,7 @@ function getLobbiesPlayerCount(game){
   lobbies[game].map( (l)=>{
     lobbyPlayerCount.push(
       {
-        'lobby':l.lobby,
+        'lobby':l.lobbies,
         'playerCount':l.playerCount
       }
     );
@@ -227,6 +242,14 @@ function updateLobby(game, lobbyNumber, username, action){
 }
 const SMALL_BLIND = 10;
 const BIG_BLIND = 20;
+
+
+
+  
+
+
+
+
 function updatePokerLobby(lobbyNumber, action) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
@@ -492,4 +515,4 @@ function everyonePlayed(lobbyNumber) {
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
   updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips,
-  getPot, pokerRaise, getCalled, pokerCall, pokerFold, getPlayerFold, everyonePlayed};
+  getPot, pokerRaise, getCalled, pokerCall, pokerFold, getPlayerFold, everyonePlayed, lobbies};
