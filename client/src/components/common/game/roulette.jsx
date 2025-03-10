@@ -12,11 +12,11 @@ export function RouletteGameScreen() {
   const [, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
-  const [timer, setTimer] = useState(10);
+  const [timer, setTimer] = useState(5);
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState([]);
   const [winnings, setWinnings] = useState(0);
-  const spinTime = 15000;
+  const spinTime = 13000;
   //this code makes the timer go down and spins the wheel
 
   const betsRef = useRef({});
