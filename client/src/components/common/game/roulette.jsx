@@ -5,7 +5,7 @@ import { Wheel } from "react-custom-roulette";
 import { useAuth } from "../../../hooks/useAuth";
 import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
 import { updateWinning, updateLosses } from "../../utils/update_utils.mjs";
-import RouletteBettingMenu from "./rouletteBettingMenu";
+import RouletteMoneyMenu from "./rouletteBettingMenu";
 
 export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
@@ -25,6 +25,11 @@ export function RouletteGameScreen() {
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
+
+  useEffect(() => {
+    console.log("Updated winnings state in RouletteGameScreen:", winnings);
+  }, [winnings]);
+  
   useEffect(() => {
     betAmountRef.current = betAmount;
     selectedRef.current = selected;
@@ -66,20 +71,18 @@ export function RouletteGameScreen() {
       //console.log(betsRef.current + "bets after spinning");
       setMustSpin(false);
       let winningNum = parseInt(rouletteData[indexOnWheel].option);
-      if (winningNum in betsRef.current) {
+      if (winningNum in betsRef.current && betAmountRef.current) {
         const payoutMultiplier = betsRef.current[winningNum].payout;
         const amountBetted = betsRef.current[winningNum].amount;
-        const totalPayout = payoutMultiplier * amountBetted;
-        setWinnings(totalPayout);
-        console.log("you won " + amountBetted * payoutMultiplier);
-
-        addBalance(email, balance, totalPayout, refreshSession);
-
-        updateWinning(totalPayout, username, "roulette", refreshSession);
+        //const totalPayout = payoutMultiplier * amountBetted;
+        console.log("you won " + payoutMultiplier * amountBetted);
+        setWinnings(payoutMultiplier * amountBetted);
+        addBalance(email, balance, payoutMultiplier * amountBetted, refreshSession);
+        updateWinning(payoutMultiplier * amountBetted, username, "roulette", refreshSession);
         //TODO betting needs to account for THE WINNING NUMBER MINUS how much money was spent on each number
-      } else {
+      } else if(betAmountRef.current && selectedRef.current){
         console.log("You lose money: " + betAmountRef.current);
-        if (betAmountRef.current > 0 && selectedRef.current) {
+        
           updateBalance(
             email,
             balance,
@@ -87,16 +90,15 @@ export function RouletteGameScreen() {
             betAmountRef.current,
             refreshSession
           );
-          setWinnings(-betsRef.current);
           updateLosses(losses + betAmountRef.current, username, refreshSession);
-        }
-        console.log("This my total losses now: " + losses);
+          setWinnings(-1 * betAmountRef.current);
+        console.log("This my total losses now from roulette: " + losses);
       }
+      
       setTimer(5); //count down beforespinning
       setSelected([]);
       setBetAmount(0);
       setBets({});
-      setWinnings(0);
       setCanSelect(true); // make the table not selectable while spinning
     }, spinTime);
   };
@@ -173,7 +175,7 @@ export function RouletteGameScreen() {
 
   return (
     <div id="game-screen-cont">
-      <RouletteBettingMenu
+      <RouletteMoneyMenu
         winnings={winnings}
         betAmount={betAmount}
         setBetAmount={setBetAmount}
