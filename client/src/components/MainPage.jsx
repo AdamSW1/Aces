@@ -5,11 +5,13 @@ import { useEffect, useState } from 'react';
 import fetchInfo from './utils/request_utils';
 import LobbySelect from '../components/common/LobbySelect';
 import { useAuth } from "./../hooks/useAuth";
+import { useNavigate } from 'react-router-dom';
 
 export default function MainPage({ authed }) {
   const [games, setGames] = useState([]);
   const [showLobbyList, setShowLobbyList] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
+  const navigate = useNavigate();
 
   const { username } = useAuth() ?? {};
 
@@ -21,7 +23,12 @@ export default function MainPage({ authed }) {
   }, [username]);
 
   function handleClick(gameName){
+    const gamesWithoutLobbies = ["Solitaire", "Slots", "Roulette"];
     setSelectedGame(gameName);
+    if(gamesWithoutLobbies.includes(gameName)){
+      navigate(`/${gameName}`);
+      return;
+    }
     setShowLobbyList(!showLobbyList);
   }
 
