@@ -15,7 +15,6 @@ export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
   const [, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
-  const [isSpinning, setIsSpinning] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [playGame, setPlayGame] = useState(false);
   const [timer, setTimer] = useState(5);
@@ -95,12 +94,8 @@ export function RouletteGameScreen() {
       socket.off("listenRoulettePrizeNumber");
     };
   }, [room, gameName, lobbyNumber, selected, betAmount, winnings]);
+  
   const handleStartSpin = () => {
-    if (isSpinning) {
-      console.log("A spin is already in progress.");
-      return; // Exit early if a spin is already happening
-    }
-    setIsSpinning(true);
     // Emit the start of the spin event
     socket.emit("startRouletteSpin", 1, gameName, lobbyNumber);
   };
