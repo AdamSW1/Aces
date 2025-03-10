@@ -84,8 +84,70 @@ import {evaluateHand} from '../utils/poker_utils.mjs';
     {
       'lobby':1,
       'playerCount':0,
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
+    },
+    {
+      'lobby':2,
+      'playerCount':0,
+      'players': [],
+      'prizeNumber':0,
+      'spinning': false,
+      'winners' : []
+    },
+    {
+      'lobby':3,
+      'playerCount':0,
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
+    },
+    {
+      'lobby':4,
+      'playerCount':0,
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
+    },
+    {
+      'lobby':5,
+      'playerCount':0,
+      'players': [],
+      'prizeNumber':null,
+      'spinning': false,
+      'winners' : []
+    },
+  ],
+  Slots: [
+    {
+      'lobby':1,
+      'playerCount':0,
       'players': []
-    }
+    },
+    {
+      'lobby':2,
+      'playerCount':0,
+      'players': []
+    },
+    {
+      'lobby':3,
+      'playerCount':0,
+      'players': []
+    },
+    {
+      'lobby':4,
+      'playerCount':0,
+      'players': []
+    },
+    {
+      'lobby':5,
+      'playerCount':0,
+      'players': []
+    },
   ]
 };
 
