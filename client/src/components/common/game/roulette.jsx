@@ -94,7 +94,7 @@ export function RouletteGameScreen() {
       socket.off("listenRoulettePrizeNumber");
     };
   }, [room, gameName, lobbyNumber, selected, betAmount, winnings]);
-  
+
   const handleStartSpin = () => {
     // Emit the start of the spin event
     socket.emit("startRouletteSpin", 1, gameName, lobbyNumber);
@@ -126,7 +126,7 @@ export function RouletteGameScreen() {
     // Delay the actual spin to simulate spin time
     setTimeout(() => {
       setMustSpin(false); // Spin finished
-      setIsSpinning(false);
+
       const winningNum = parseInt(rouletteData[prizeNumber]?.option);
       if (betsRef.current[winningNum]) {
         console.log("you won");
@@ -160,19 +160,14 @@ export function RouletteGameScreen() {
       return;
     }
 
-    setBets((prevBets) => ({
-      ...prevBets,
+    setBets({
       [number]: {
-        amount: (prevBets[number]?.amount || 0) + betAmount,
+        amount: betAmount,
         payout: 35, // 35:1 payout for direct number bets
       },
-    }));
+    });
 
-    setSelected((prevSelected) =>
-      prevSelected.includes(number)
-        ? prevSelected.filter((num) => num !== number)
-        : [...prevSelected, number]
-    );
+    setSelected([number]); // Only keep the latest selection
   };
 
   const handleCategorySelect = (category) => {
@@ -209,21 +204,18 @@ export function RouletteGameScreen() {
     ) {
       payoutMultiplier = 2; // 2:1 payout
     }
-    setBets((prevBets) => {
-      const newBets = { ...prevBets };
-      newSelectedNumbers.forEach((num) => {
-        newBets[num] = {
+    setBets(
+      newSelectedNumbers.reduce((acc, num) => {
+        acc[num] = {
           category: category,
-          amount: (newBets[num]?.amount || 0) + betAmount,
+          amount: betAmount, // Only allow one active bet
           payout: payoutMultiplier,
         };
-      });
-      return newBets;
-    });
+        return acc;
+      }, {})
+    );
 
-    setSelected((prevSelected) => [
-      ...new Set([...prevSelected, ...newSelectedNumbers]),
-    ]);
+    setSelected(newSelectedNumbers);
   };
 
   return (

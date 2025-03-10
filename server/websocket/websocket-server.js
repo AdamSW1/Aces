@@ -66,9 +66,9 @@ function setup(server) {
       
       lobby.prizeNumber = 0; 
       lobby.spinning = true;
-      lobby.players.forEach(player => {
-        // Handle player updates if needed
-      });
+      // lobby.players.forEach(player => {
+      //   // Handle player updates if needed
+      // });
       lobby.winners = [];
       
       const prizeNumber = Math.floor(Math.random() * 36);
