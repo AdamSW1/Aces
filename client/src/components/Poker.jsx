@@ -1,15 +1,14 @@
 import GameCard from "./common/game/card";
-import Shuffle from "shuffle";
 import { useState, useEffect } from "react";
 import "../styles/poker.css";
 import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
-import evaluateHand from "./utils/poker_utils.mjs";
 import {updateBalance} from "./utils/betting_utils.mjs";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import { io } from 'socket.io-client';
+import { updateLosses, updateWinning } from "./utils/update_utils.mjs";
 
 export default function Poker() {
-  const [deck, setDeck] = useState(null);
   const [communityCards, setCommunityCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
   const [pot, setPot] = useState(0);
@@ -17,23 +16,152 @@ export default function Poker() {
   const [betAmount, setBetAmount] = useState(0);
   const [start, setStart] = useState(false);
   const [currentBet, setCurrentBet] = useState(0);
-  const [playerHasRaised, setPlayerHasRaised] = useState(false);
+  const [playerHasCalled, setPlayerHasCalled] = useState(false);
   const [currentPlayerIndex, setCurrentPlayerIndex] = useState(0);
   const [text, setText] = useState("");
   const [hasPayed, setHasPayed] = useState(false);
   const [roundEnded, setRoundHasEnded] = useState(false);
-  const navigate = useNavigate();
+  const [fold, setFold] = useState(false);
+  const [players, setPlayers] = useState([]);
+  
   const {username, email, balance, refreshSession, losses} = useAuth();
-  const players = [`${username}`, 'dealer'];
-
-  const SMALL_BLIND = 10;
-  const BIG_BLIND = 20;
- 
+  
+  const location = useLocation();
+  const navigate = useNavigate();
+  const socket = io();
+  const lobby = location.state.lobby;
+  const room = `Poker-${lobby}`;
+  const roomInfo = room.split('-');
+  const gameName = roomInfo[0];
+  const lobbyNumber = roomInfo[1];
 
   useEffect(() => {
-    const freshDeck = Shuffle.shuffle();
-    setDeck(freshDeck);
-  }, [start]);
+  
+  
+    let user = {
+      'username': username,
+      'hand': [],
+      'chips': 1000,
+      'hasPaid': false,
+      'hasCalled': true,
+      'balance': balance,
+      'hasPlayed': false,
+      'hasFolded': false
+    };
+  
+    socket.emit('joinPoker', room, gameName, lobbyNumber, user);
+  
+    socket.on('pokerOtherPlayers', (lobby) => {
+      const players = lobby.players;
+      setPlayers(players);
+    });
+
+    socket.on('updatePokerDeck', (cards) => {
+      setCommunityCards(cards);
+    });
+
+    socket.on('playerPaidUpdate', (updatedPlayers) => {
+      setPlayers(updatedPlayers);
+    });
+
+    socket.on('startPokerGame', async() => {
+      try {
+        const response = await fetch(`/api/getHand/${gameName}/${lobbyNumber}/${username}`);
+        const response2 = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
+        const data = await response.json();
+        const chips = await response2.json();
+        if (data.error) {
+          console.error(data.error);
+        } else {
+          setPlayerCards(data.hand);
+          setPlayerChips(chips.chips);
+          setStart(true);
+          setPlayerHasCalled(true);
+          setCurrentPlayerIndex(0);
+          setBetAmount(0);
+          setCurrentBet(0);
+          setRoundHasEnded(false);
+          setCommunityCards([]);
+          setText('Game Started');
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
+    });
+
+    socket.on('nextTurn', (index) => {
+      setCurrentPlayerIndex(index);
+    });
+
+    socket.on('newText', (text) => {
+      setText(text);
+    });
+
+    socket.on('potUpdate', (pot) => {
+      setPot(pot);
+    });
+
+    socket.on('betUpdate', (bet) => {
+      setCurrentBet(bet);
+    });
+
+    socket.on('endGame', (end) => {
+      setStart(end);
+      setRoundHasEnded(true);
+    });
+
+    socket.on('chipsUpdate', async() => {
+      try {
+        const response = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
+        const chips = await response.json();
+        if (chips.error) {
+          console.error(chips.error);
+        } else {
+          setPlayerChips(chips.chips);
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
+    });
+
+    socket.on('hasCalled', async() => {
+      try {
+        const response = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
+        const data = await response.json();
+        if (data.error) {
+          console.error(data.error);
+        } else {
+          setPlayerHasCalled(data.hasCalled);
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
+    });
+
+    socket.on('playerFolded', async() => {
+      try {
+        const response = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
+        const data = await response.json();
+        if (data.error) {
+          console.error(data.error);
+        } else {
+          setFold(data.hasFolded);
+        }
+      } catch (error) {
+        console.error("Error fetching hand:", error);
+      }
+    });
+
+    const onUnload = () => {
+      socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
+    };
+  
+    window.onbeforeunload = onUnload;
+    return () => {
+      onUnload();
+    };
+  
+  }, []);  
 
   async function handlePay() {
     if( balance < 1000) {
@@ -42,8 +170,11 @@ export default function Poker() {
     }
     try {
       await updateBalance(email, balance, losses, 1000, refreshSession);
+      const newLoss = losses - 1000;
+      await updateLosses(newLoss, username, refreshSession);
       setHasPayed(true);
       setPlayerChips(1000);
+      socket.emit('playerPaid', room, gameName, lobbyNumber, username);
     // eslint-disable-next-line no-unused-vars
     } catch (e) {
       setText("Payment failed");
@@ -51,116 +182,71 @@ export default function Poker() {
   }
 
   async function handleReward() {
+    await updateWinning(playerChips, username, 'Poker', refreshSession);
     await updateBalance(email, balance, losses, playerChips * -1, refreshSession);
     navigate("/");
   }
 
   function startGame() {
-    if (!deck || !hasPayed) {
-      setText("You must pay 1000 before playing");
+    const allPaid = players.every(player => player.hasPaid);
+    if (!allPaid) {
+      setText("All players must pay 1000 before starting");
       return;
     }
-    
-    setCommunityCards([]);
-    setPlayerCards(deck.draw(2));
-    setStart(true);
-    setPot(SMALL_BLIND + BIG_BLIND); 
-    setPlayerChips((chips) => chips - SMALL_BLIND);
-    setBetAmount(0);
-    setCurrentBet(0);
-    setPlayerHasRaised(false);
-    setRoundHasEnded(false);
+    socket.emit('startPokerGame', room, gameName, lobbyNumber);
   }
 
   function handleCheck() {
-    if (players[currentPlayerIndex] !== username) {
+    if (!isYourTurn) {
       return;
-    };
-    setText(`${username} checked`);
-    nextTurn();
+    }
+    nextTurn(`${username} checked`);
   }
 
   function handleCall() {
-    if (players[currentPlayerIndex] !== username) {
+    if (!isYourTurn) {
       return;
-    };
-    setText(`${username} called`);
-  
-    setPlayerHasRaised(false);
-    setPlayerChips(playerChips - currentBet);
-    setPot(pot + currentBet);
-    nextTurn();
+    }
+    socket.emit('pokerCall', room, lobbyNumber, username, currentBet);
+    nextTurn(`${username} called`);
   }
 
   function handleRaise() {
+    if (!isYourTurn) {
+      return;
+    }
     const raiseAmount = betAmount;
-    if (raiseAmount <= currentBet || raiseAmount > playerChips) {
+    if (raiseAmount <= currentBet ) {
+      setText("You have to bet more than the current bet.");
       return;
     };
-    setText(`${username} raised ${raiseAmount}`);
-  
-    setPlayerChips(playerChips - raiseAmount);
-    setPot(pot + raiseAmount);
-    setCurrentBet(raiseAmount);
-    setPlayerHasRaised(true);
-    nextTurn();
+    if(raiseAmount > playerChips) {
+      setText("You dont have enough chips to bet this amount.");
+      return;
+    }
+
+    socket.emit('pokerRaise', room, lobbyNumber, username, raiseAmount);
+    nextTurn(`${username} raised ${raiseAmount}`);
   }
 
   function handleFold() {
-    if (players[currentPlayerIndex] !== username) {
+    if (!isYourTurn) {
       return;
-    };
-    setText(`${username} folded`);
-    setStart(false);
-  }
-
-  function nextTurn() {
-    setCurrentPlayerIndex((prevIndex) => {
-      const nextIndex = (prevIndex + 1) % players.length;
-      if (players[nextIndex] === 'dealer') {
-        setTimeout(() => {
-          revealCommunityCard();
-          setCurrentPlayerIndex(0); 
-        }, 1000);
-      }
-      return nextIndex;
-    });
-  }
-  
-
-  function revealCommunityCard() {
-    if (communityCards.length < 3) {
-      setCommunityCards(deck.draw(3));
-      setPot(pot + BIG_BLIND * 2);
-      setCurrentBet(BIG_BLIND * 2);
-      setPlayerHasRaised(true);
-      setText(`Dealer raised`);
-    } else if (communityCards.length === 3) {
-      setCommunityCards([...communityCards, deck.draw(1)]);
-      setPot(pot + BIG_BLIND * 3);
-      setCurrentBet(BIG_BLIND * 3);
-      setPlayerHasRaised(true);
-      setText(`Dealer raised`);
-    } else if (communityCards.length === 4) {
-      setCommunityCards([...communityCards, deck.draw(1)]);
-      setText(`Dealer checked`);
-    } else {
-      const allHands = evaluateHand(playerCards, communityCards);
-      setText(`Your best hand is: ${allHands}`);
-      setPlayerChips(playerChips + pot);
-      setStart(false);
-      setRoundHasEnded(true);
     }
+    socket.emit('pokerFold', room, lobbyNumber, username);
+    nextTurn(`${username} folded`);
+  }
+
+  function nextTurn(text) {
+    socket.emit('pokerNextTurn', room, lobbyNumber, currentPlayerIndex, text);
   }
   
-  
-  const isDealerTurn = players[currentPlayerIndex] !== username;
+  const isYourTurn = players.length > 0 && players[currentPlayerIndex]?.username === username;
   
 
   return (
     <div className="poker-table">
       <h2>Pot: ${pot}</h2>
-
 
       <div className="hands">
         <div className="community-cards">
@@ -174,7 +260,7 @@ export default function Poker() {
             ))}
           </div>
         </div>
-        <h3>Current Turn: {players[currentPlayerIndex]}</h3>
+        <h3>Current Turn: {players.length > 0 && players[currentPlayerIndex].username}</h3>
         <h3>{text}</h3>
         <div className="player-hand">
           <h2>Your Hand</h2>
@@ -209,19 +295,19 @@ export default function Poker() {
               onChange={(e) => setBetAmount(Number(e.target.value))}
               placeholder="Bet Amount"
             />
-            {playerHasRaised ? (
-              <button onClick={handleCall} disabled={isDealerTurn}>
+            {!playerHasCalled ? (
+              <button onClick={handleCall} disabled={!isYourTurn || fold}>
                 Call
               </button>
             ) : (
-              <button onClick={handleCheck} disabled={isDealerTurn}>
+              <button onClick={handleCheck} disabled={!isYourTurn || fold}>
                 Check
               </button>
             )}
-            <button onClick={handleRaise} disabled={isDealerTurn}>
+            <button onClick={handleRaise} disabled={!isYourTurn || fold}>
               Raise
             </button>
-            <button onClick={handleFold} disabled={isDealerTurn}>
+            <button onClick={handleFold} disabled={!isYourTurn || fold}>
               Fold
             </button>
           </div>
