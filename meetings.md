@@ -147,3 +147,21 @@
 - Mitchell - refactor and double down
 - Adam - finished web sockets lobbies
 - Noah - working on fixing unit tests
+
+## 03/07/2025, 11:06am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Danny - add sockets to roulette, make 404 page, seperate roulette components
+- Rida - add sockets to poker, multiplayer
+- Mitchell - implement updateLosses and updateWinnings to blackjack
+- Adam - bug fixes
+- Noah - fix unit tests
