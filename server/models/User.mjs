@@ -12,7 +12,7 @@ const UserSchema = new Schema({
   age: { type: Number, required: true, min: 18 },
   losses: { type: Number, min: 0},
   pfp: { type: String },
-  balance: { type: Number },
+  balance: { type: Number, default: 0 },
   favGames: [{ type: Schema.Types.ObjectId, ref: 'Game' }],  
   inventory: [{ type: Schema.Types.ObjectId, ref: 'Item' }]  
 });
