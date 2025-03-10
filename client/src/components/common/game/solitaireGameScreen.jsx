@@ -220,6 +220,8 @@ export function SolitaireGameScreen() {
     // reset values
     setBetConfirmed(false);
     setBet(20);
+    setMoves(0);
+    setScore(-52);
     deck = Shuffle.shuffle();
     setCards(createInitialLayout(deck));
   }
