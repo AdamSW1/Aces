@@ -3,7 +3,9 @@ import {getUserByName, getUsers,
   getGames, getItems, getWinnings, 
   isAuthenticated, 
   checkSession, getGameByName} from '../controllers/controllers.mjs';
-import {getLobbies, getRooms} from '../controllers/chatroomController.mjs';
+import {getLobbies, getRooms, getHand, getChips, 
+  getCalled,
+  getPlayerFold} from '../controllers/chatroomController.mjs';
 const routerGet = express.Router();
 
 routerGet.get('/user/:username', isAuthenticated, getUserByName);
@@ -40,5 +42,29 @@ routerGet.get('/checkSession', checkSession);
 
 routerGet.get('/chats/', getRooms);
 routerGet.get('/chats/tables/:gameName', getLobbies);
+
+routerGet.get('/getHand/:game/:lobbyNumber/:username', (req, res) => {
+  const { game, lobbyNumber, username } = req.params;
+  const hand = getHand(lobbyNumber, game, username);
+  res.json(hand);
+});
+
+routerGet.get('/getChips/:game/:lobbyNumber/:username', (req, res) => {
+  const { game, lobbyNumber, username } = req.params;
+  const hand = getChips(lobbyNumber, game, username);
+  res.json(hand);
+});
+
+routerGet.get('/getCalled/:game/:lobbyNumber/:username', (req, res) => {
+  const { game, lobbyNumber, username } = req.params;
+  const hand = getCalled(lobbyNumber, game, username);
+  res.json(hand);
+});
+
+routerGet.get('/getFolded/:game/:lobbyNumber/:username', (req, res) => {
+  const { lobbyNumber, username } = req.params;
+  const hand = getPlayerFold(lobbyNumber, username);
+  res.json(hand);
+});
 
 export default routerGet;

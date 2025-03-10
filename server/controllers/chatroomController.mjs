@@ -1,4 +1,5 @@
-
+import Shuffle from 'shuffle';
+import {evaluateHand} from '../utils/poker_utils.mjs';
 const lobbies = {
   Blackjack: [
     {
@@ -58,27 +59,52 @@ const lobbies = {
     {
       'lobby':1,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'communityCards': [],
+      'pot': 0,
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':2,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'communityCards': [],
+      'pot': 0,
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':3,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'communityCards': [],
+      'pot': 0,
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':4,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'communityCards': [],
+      'pot': 0,
+      'currentPlayerIndex': 0,
+      'winner': null
     },
     {
       'lobby':5,
       'playerCount':0,
-      'players': []
+      'players': [],
+      'deck': [],
+      'communityCards': [],
+      'pot': 0,
+      'currentPlayerIndex': 0,
+      'winner': null
     },
   ],
   Roulette: [
@@ -150,12 +176,13 @@ function getLobbiesPlayerCount(game){
   return lobbyPlayerCount;
 }
 
-// function getLobbyPlayerNames(game, lobbyNumber){
-//   const playerNames = [];
-//   const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
+function getLobbyPlayerNames(game, lobbyNumber){
+  const playerNames = [];
+  const lobby = lobbies[game].find(l => Number(l.lobby) === Number(lobbyNumber));
+  lobby.players.forEach(p => playerNames.push(p.username));
 
-//   lobby.players.forEach(p => playerNames.push(p));
-// }
+  return lobby;
+}
 
 async function getRooms(req, res){
   const rooms = ['Red', 'Blue'];
@@ -197,8 +224,272 @@ function updateLobby(game, lobbyNumber, username, action){
       }
     });
   }
-  // const lobby = lobbies[game].find(l=> l.lobby === lobbyNumber);
-  // console.log(lobby);
+}
+const SMALL_BLIND = 10;
+const BIG_BLIND = 20;
+function updatePokerLobby(lobbyNumber, action) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if(action === 'startGame') {
+    lobby.deck = Shuffle.shuffle();
+    lobby.players.forEach(player => {
+      player.hand = [];
+      for (let i = 0; i < 2; i++) {
+        player.hand = lobby.deck.draw(2);
+      }
+    });
+    lobby.communityCards = [];
+    if(lobby.players.length > 1) {
+      lobby.players[0].chips -= SMALL_BLIND;
+      lobby.players[1].chips -= BIG_BLIND;
+      lobby.pot = BIG_BLIND + SMALL_BLIND;
+    } else {
+      lobby.players[0].chips -= SMALL_BLIND;
+      lobby.pot = SMALL_BLIND;
+    }
+
+  }
+  if(action === 'updateDeck') {
+    if(lobby.communityCards.length < 3) {
+      lobby.communityCards = lobby.deck.draw(3);
+    } else if(lobby.communityCards.length === 3) {
+      lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
+    } else if(lobby.communityCards.length === 4) {
+      lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
+    } else {
+      const activePlayers = lobby.players.filter(player => !player.hasFolded);
+      const playerHands = activePlayers.map((player) => {
+        const bestHand = evaluateHand(player.hand, lobby.communityCards);
+        return { playerName: player.username, bestHand };
+      });
+
+      const sortedPlayers = playerHands.sort((a, b) => {
+        const handRankA = a.bestHand.rank;
+        const handRankB = b.bestHand.rank;
+        return handRankB - handRankA;
+      });
+      lobby.winner = sortedPlayers[0];
+    }
+  }
+
+  if (action === 'payBuyIn') {
+    lobby.players.forEach(player => {
+      if (player.balance >= 1000 && !player.hasPaid) {
+        player.balance -= 1000;
+        player.hasPaid = true;
+      }
+    });
+  }
+
 }
 
-export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount};
+function getWinner(lobbyNumber) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (lobby) {
+    if(lobby.winner) {
+      const winner = lobby.players.find((p) => p.username === lobby.winner.playerName);
+      winner.chips += lobby.pot;
+
+    }
+    return lobby.winner;
+  } else {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+}
+
+function getPot(lobbyNumber) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (lobby) {
+    return lobby.pot;
+  } else {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+}
+
+function getCommunityCards(lobbyNumber, game) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
+  if (lobby) {
+    return lobby.communityCards;
+  } else {
+    return `Lobby ${lobbyNumber} not found for game ${game}.`;
+  }
+}
+
+function getHand(lobbyNumber, game, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
+
+  if (!lobby) {
+    return { error: `Lobby ${lobbyNumber} not found in game ${game}` };
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+
+  if (!player) {
+    return { error: `Player ${username} not found in lobby ${lobbyNumber}` };
+  }
+
+  return { username: player.username, hand: player.hand };
+}
+
+function getChips(lobbyNumber, game, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
+
+  if (!lobby) {
+    return { error: `Lobby ${lobbyNumber} not found in game ${game}` };
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+
+  if (!player) {
+    return { error: `Player ${username} not found in lobby ${lobbyNumber}` };
+  }
+
+  return { username: player.username, chips: player.chips };
+}
+
+function getCalled(lobbyNumber, game, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies[game].find(l => l.lobby === lobbyNumber);
+
+  if (!lobby) {
+    return { error: `Lobby ${lobbyNumber} not found in game ${game}` };
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+
+  if (!player) {
+    return { error: `Player ${username} not found in lobby ${lobbyNumber}` };
+  }
+
+  return { username: player.username, hasCalled: player.hasCalled };
+}
+
+
+function pokerPay(lobbyNumber, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (lobby) {
+    const player = lobby.players.find(p => p.username === username);
+    if (player) {
+      player.hasPaid = true;
+    }
+  }
+  return lobby.players;
+}
+
+function nextTurn(lobbyNumber, currentPlayerIndex) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+
+  if (!lobby) {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+
+  lobby.players[currentPlayerIndex].hasPlayed = true;
+
+  const activePlayers = lobby.players.filter(player => !player.hasFolded);
+  let nextIndex = (currentPlayerIndex + 1) % lobby.players.length;
+  while (lobby.players[nextIndex].hasFolded) {
+    nextIndex = (nextIndex + 1) % lobby.players.length;
+  }
+
+  if(activePlayers.length === 1) {
+    lobby.winner = { playerName: lobby.players[nextIndex].username, bestHand: 'default' };
+  }
+
+  lobby.currentPlayerIndex = nextIndex;
+  return lobby.currentPlayerIndex;
+}
+
+function pokerRaise(lobbyNumber, username, betAmount) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (!lobby) {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+
+  lobby.players.forEach((player) => {
+    if(player.username === username) {
+      player.chips -= betAmount;
+      lobby.pot += betAmount;
+    } else {
+      player.hasCalled = false;
+    }
+  });
+
+  return lobby.pot;
+
+}
+
+function pokerCall(lobbyNumber, username, betAmount) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (!lobby) {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+  if (player) {
+    player.hasCalled = true;
+    player.chips -= betAmount;
+    lobby.pot += betAmount;
+  }
+
+  return lobby.pot;
+}
+
+function pokerFold(lobbyNumber, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (!lobby) {
+    return `Lobby ${lobbyNumber} not found for game Poker.`;
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+  if (player) {
+    player.hasFolded = true;
+  }
+}
+function getPlayerFold(lobbyNumber, username) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+
+  if (!lobby) {
+    return { error: `Lobby ${lobbyNumber} not found in game Poker` };
+  }
+
+  const player = lobby.players.find(p => p.username === username);
+
+  if (!player) {
+    return { error: `Player ${username} not found in lobby ${lobbyNumber}` };
+  }
+
+  return { username: player.username, hasFolded: player.hasFolded };
+}
+
+function everyonePlayed(lobbyNumber) {
+  lobbyNumber = Number(lobbyNumber);
+  const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
+  if (!lobby) {
+    return { error: `Lobby ${lobbyNumber} not found in game Poker` };
+  }
+
+  const activePlayers = lobby.players.filter(player => !player.hasFolded);
+  const allPlayed = activePlayers.every(player => player.hasPlayed);
+
+  if (allPlayed) {
+    lobby.players.forEach(player => player.hasPlayed = false);
+    console.log(`All players have played. Starting a new round.`);
+  }
+
+  return allPlayed;
+}
+
+export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
+  updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips,
+  getPot, pokerRaise, getCalled, pokerCall, pokerFold, getPlayerFold, everyonePlayed};
