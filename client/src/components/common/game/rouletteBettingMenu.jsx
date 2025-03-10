@@ -1,9 +1,15 @@
-function RouletteBettingMenu({winnings, betAmount, setBetAmount, canSelect }) {
+import { useEffect } from "react";
+
+function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
   const handleBetClick = (amount) => {
     if (canSelect) {
       setBetAmount((prev) => prev + amount);
     }
   };
+
+  useEffect(() => {
+    console.log("Received winnings in RouletteMoneyMenu:", winnings);
+  }, [winnings]);
 
   return (
     <section id="money-menu-cont">
@@ -15,7 +21,10 @@ function RouletteBettingMenu({winnings, betAmount, setBetAmount, canSelect }) {
 
       <div id="user-bet">Selected Bet: {betAmount + "$"}</div>
 
-       <div id="winnings-display" style={{ marginTop: "10px", fontWeight: "bold" }}>
+      <div
+        id="winnings-display"
+        style={{ marginTop: "10px", fontWeight: "bold" }}
+      >
         Winnings: {winnings + "$"}
       </div>
     </section>
