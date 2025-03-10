@@ -191,9 +191,14 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       <h1 className='title'>The Crazy Monkey!</h1>
       <Spinner spin={isRunning} onStop={handleResult} started={hasStarted}/>
       <div className='buttons'>
-        <button id='button' onClick={handleStart} disabled={isRunning}>
+        { balance > bet ? 
+          <button id='button' onClick={handleStart} disabled={isRunning}>
           Start
-        </button>
+          </button>
+          :
+          <p className='minBet'>Cannot bet more than your balance!</p>
+        }
+        
       </div>
       <div data-testid="prize">
         {monkeyWin && <div id='winner'>CRAAZYYYYY MONKEYYYSSSS</div>}
