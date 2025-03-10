@@ -7,7 +7,6 @@ import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
 import { updateWinning, updateLosses } from "../../utils/update_utils.mjs";
 import RouletteMoneyMenu from "./rouletteBettingMenu";
 import Chat from "../../Chat";
-import { useLocation } from "react-router-dom";
 import Leaderboard from "../../Leaderboard";
 import { io } from "socket.io-client";
 
@@ -25,10 +24,9 @@ export function RouletteGameScreen() {
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
   const spinTime = 13000;
-  const location = useLocation();
-  const lobby = location.state.lobby;
+
   const socket = io();
-  const room = `Roulette-${lobby}`;
+  const room = `Roulette-${1}`;
   const roomInfo = room.split("-");
   const gameName = roomInfo[0];
   const lobbyNumber = roomInfo[1];
@@ -135,8 +133,10 @@ export function RouletteGameScreen() {
         setWinnings(payout * amount);
         addBalance(email, balance, payout * amount, refreshSession);
         updateWinning(payout * amount, username, "Roulette", refreshSession);
-      } else if (betAmountRef.current) {
+      }
+      if (betAmountRef.current && selectedRef.current.length >= 1) {
         console.log("you lost");
+        console.log(selectedRef.current);
         // Handle losses if no win
         updateBalance(
           email,
@@ -248,7 +248,7 @@ export function RouletteGameScreen() {
           <Leaderboard />
         </div>
         <div id="chat">
-          <Chat lobbyName={`Roulette-${lobby}`} user={username} />
+          <Chat lobbyName={`Roulette-${1}`} user={username} />
         </div>
       </section>
     </div>
