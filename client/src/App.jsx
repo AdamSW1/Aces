@@ -2,7 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AuthProvider } from "./hooks/useAuth.jsx";
 import { RootLayout } from "./components/RootLayout";
 import "./App.css";
-import { SolitaireGameScreen } from "./components/common/game/gameScreen.jsx";
+import { SolitaireGameScreen } from "./components/common/game/solitaireGameScreen.jsx";
 import { RouletteGameScreen } from "./components/common/game/roulette.jsx";
 import MainPage from "./components/MainPage";
 import Setup from "./components/common/Setup.jsx";

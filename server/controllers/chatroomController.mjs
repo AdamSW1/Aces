@@ -28,33 +28,6 @@ const lobbies = {
       'players': []
     },
   ],
-  Solitaire: [
-    {
-      'lobby':1,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':2,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':3,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':4,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':5,
-      'playerCount':0,
-      'players': []
-    },
-  ],
   Poker: [
     {
       'lobby':1,
@@ -112,54 +85,7 @@ const lobbies = {
       'lobby':1,
       'playerCount':0,
       'players': []
-    },
-    {
-      'lobby':2,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':3,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':4,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':5,
-      'playerCount':0,
-      'players': []
-    },
-  ],
-  Slots: [
-    {
-      'lobby':1,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':2,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':3,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':4,
-      'playerCount':0,
-      'players': []
-    },
-    {
-      'lobby':5,
-      'playerCount':0,
-      'players': []
-    },
+    }
   ]
 };
 
