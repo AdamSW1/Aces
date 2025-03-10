@@ -26,10 +26,6 @@ export function RouletteGameScreen() {
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
   useEffect(() => {
-    console.log("Updated winnings state in RouletteGameScreen:", winnings);
-  }, [winnings]);
-
-  useEffect(() => {
     betAmountRef.current = betAmount;
     selectedRef.current = selected;
     if (selected.length === 0) return;

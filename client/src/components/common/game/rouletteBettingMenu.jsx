@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 
 function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
   const handleBetClick = (amount) => {
@@ -7,10 +6,7 @@ function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
     }
   };
 
-  useEffect(() => {
-    console.log("Received winnings in RouletteMoneyMenu:", winnings);
-  }, [winnings]);
-
+ 
   return (
     <section id="money-menu-cont">
       <button onClick={() => handleBetClick(5)}>5$</button>
