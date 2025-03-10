@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import GameCard from "./card";
-import GameSection from "./gameSection";
+import SolitaireGameSection from "./solitaireGameSection";
 import Shuffle from "shuffle";
 import GameInfo from "../GameInfo";
 import "./gameScreen.css";
@@ -90,9 +90,9 @@ function renderGameLayout(cards) {
   );
 
   const stockReservesSection = (
-    <GameSection id="stockReserves" location="stockReserves" key="stockSection">
+    <SolitaireGameSection id="stockReserves" location="stockReserves" key="stockSection">
       {stockReservesCards.length > 0 ? stockReservesCards[0].component : null}
-    </GameSection>
+    </SolitaireGameSection>
   );
 
   // Stock dealt Pile this makes it so when you move another top card into this gamesection it shows the top one.
@@ -101,9 +101,9 @@ function renderGameLayout(cards) {
     stockDealt.length > 0 ? stockDealt[stockDealt.length - 1].component : null;
 
   const stockDealtSection = (
-    <GameSection id="stockDealt" location="stockDealt" key="stockDealt">
+    <SolitaireGameSection id="stockDealt" location="stockDealt" key="stockDealt">
       {stockDealtTopCard}
-    </GameSection>
+    </SolitaireGameSection>
   );
 
   // foundation piles
@@ -117,13 +117,13 @@ function renderGameLayout(cards) {
         ? foundationCards[foundationCards.length - 1].component
         : null;
     foundationPiles.push(
-      <GameSection
+      <SolitaireGameSection
         id={`foundation-${i}`}
         location={`foundation-${i}`}
         key={`foundationSection-${i}`}
       >
         {foundationTopCard}
-      </GameSection>
+      </SolitaireGameSection>
     );
   }
 
@@ -134,13 +134,13 @@ function renderGameLayout(cards) {
       (card) => card.location === `tableau-${i}`
     );
     tableauPiles.push(
-      <GameSection
+      <SolitaireGameSection
         id={`tableau-${i}`}
         location={`tableau-${i}`}
         key={`tableauSection-${i}`}
       >
         {tableauCards.map((card) => card.component)}
-      </GameSection>
+      </SolitaireGameSection>
     );
   }
 
@@ -220,6 +220,8 @@ export function SolitaireGameScreen() {
     // reset values
     setBetConfirmed(false);
     setBet(20);
+    setMoves(0);
+    setScore(-52);
     deck = Shuffle.shuffle();
     setCards(createInitialLayout(deck));
   }
@@ -232,8 +234,6 @@ export function SolitaireGameScreen() {
   useEffect(() => {
     const currentPayout = calculate_payout(bet, score);
     setPayout(Number(currentPayout.toFixed(2)));
-    
-
   }, [score, bet]);
 
   useEffect(() => {
