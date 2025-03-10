@@ -56,7 +56,10 @@
   position: relative;
   background-color: lightgray;
 }
-
+#winning-display{
+  margin-top: "10px";
+  font-weight: "bold";
+}
 #game-screen-cont{
 display: flex;
 align-items: center;
@@ -69,8 +72,11 @@ align-items: center;
 }
 #money-menu-cont button{
 font-size: 1em;
-width :100%;
+flex: 1x;
+width :70%;
 border: 1px solid black;
+color: black ;
+background-color: aliceblue;
 }
 #user-bet{
   width: 100%;
@@ -96,6 +102,8 @@ border: 1px solid black;
   align-items: center;
   display: flex;
   flex-direction: column;
+  margin-left: 2%;
+  margin-right: 2%;;
 }
 /* Container for the numbers 1-36 */
 #roulette-table-cont {
