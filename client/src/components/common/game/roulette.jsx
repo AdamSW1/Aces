@@ -25,11 +25,10 @@ export function RouletteGameScreen() {
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
-
   useEffect(() => {
     console.log("Updated winnings state in RouletteGameScreen:", winnings);
   }, [winnings]);
-  
+
   useEffect(() => {
     betAmountRef.current = betAmount;
     selectedRef.current = selected;
@@ -77,24 +76,34 @@ export function RouletteGameScreen() {
         //const totalPayout = payoutMultiplier * amountBetted;
         console.log("you won " + payoutMultiplier * amountBetted);
         setWinnings(payoutMultiplier * amountBetted);
-        addBalance(email, balance, payoutMultiplier * amountBetted, refreshSession);
-        updateWinning(payoutMultiplier * amountBetted, username, "roulette", refreshSession);
+        addBalance(
+          email,
+          balance,
+          payoutMultiplier * amountBetted,
+          refreshSession
+        );
+        updateWinning(
+          payoutMultiplier * amountBetted,
+          username,
+          "Roulette",
+          refreshSession
+        );
         //TODO betting needs to account for THE WINNING NUMBER MINUS how much money was spent on each number
-      } else if(betAmountRef.current && selectedRef.current){
+      } else if (betAmountRef.current && selectedRef.current) {
         console.log("You lose money: " + betAmountRef.current);
-        
-          updateBalance(
-            email,
-            balance,
-            losses,
-            betAmountRef.current,
-            refreshSession
-          );
-          updateLosses(losses + betAmountRef.current, username, refreshSession);
-          setWinnings(-1 * betAmountRef.current);
+
+        updateBalance(
+          email,
+          balance,
+          losses,
+          betAmountRef.current,
+          refreshSession
+        );
+        updateLosses(losses + betAmountRef.current, username, refreshSession);
+        setWinnings(-1 * betAmountRef.current);
         console.log("This my total losses now from roulette: " + losses);
       }
-      
+
       setTimer(5); //count down beforespinning
       setSelected([]);
       setBetAmount(0);
