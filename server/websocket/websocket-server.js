@@ -25,6 +25,19 @@ function setup(server) {
     });
 
     socket.on('leaveRoom', (roomId, gameName, lobbyNumber, username) => {
+      // When a user leaves, also remove them from roulette data if applicable
+      if (gameName === 'Roulette') {
+        const lobby = lobbies.Roulette[0];
+        if (lobby) {
+          lobby.playersData = lobby.playersData.filter(p => p.username !== username);
+          lobby.gameInProgress = false; 
+          // Reset game state when player leaves
+          io.to('Roulette-1').emit('receiveMessage', {
+            userId: 'server',
+            text: `${username} left the roulette game!`
+          });
+        }
+      }
       updateLobby(gameName, lobbyNumber, username, 'removePlayer');
       const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
       io.to(roomId).emit('pokerOtherPlayers', lobby);
@@ -33,6 +46,7 @@ function setup(server) {
 
     socket.on('disconnect', () => {
       console.log('A user disconnected');
+      // Could add cleanup here similar to leaveRoom if needed
     });
 
     socket.on('getLobbyPlayers', (game)=>{
@@ -61,48 +75,56 @@ function setup(server) {
     });
 
     socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
-     
-      
       const lobby = lobbies.Roulette[0];
    
       if(!user.username){
         return;
       }
-      const existingUser = lobby.playersData.find(p => p.username === user.username);
-      if (existingUser) {
-        return;
-      }
+
+      // Remove any existing instance of this user first
+      lobby.playersData = lobby.playersData.filter(p => p.username !== user.username);
+      
       socket.join('1');
-      lobby.playersData.push(user);
-      //add to my lobby list
+      lobby.playersData.push({
+        ...user,
+        isReady: false // Ensure ready state is reset on join
+      });
+
       io.to('Roulette-1').emit('receiveMessage', {
         userId: 'server', 
         text: `${user.username} joined the roulette game!`
       });
-  
     });
 
 
     socket.on('startRouletteSpin', ( username, isReady, lobbyNumber ) => {
-      
-      console.log('Lobbies:', lobbies['Roulette']);
-      
       const lobby = lobbies.Roulette[0];
      
       if (!lobby) {
         console.error(`Lobby with number ${lobbyNumber} not found!`);
         return;
       }
+
+      // Check if game is already in progress
+      if (lobby.gameInProgress) {
+        console.log('Game already in progress, ignoring ready signal');
+        return;
+      }
+
       const player = lobby.playersData.find(p => p.username === username);
       if (!player) {
         console.error(`Player with username ${username} not found in lobby ${lobbyNumber}`);
         return;
       }
-      console.log('found player and ready up');
+
       player.isReady = isReady;
       
-      const allPlayersReady = lobby.playersData.every(p => p.isReady);
+      // Only start if there are players and all are ready
+      const allPlayersReady = lobby.playersData.length > 0 && 
+                             lobby.playersData.every(p => p.isReady);
+                             
       if(allPlayersReady){
+        lobby.gameInProgress = true;
 
         console.log('All players are ready, starting the game!');
         io.to('Roulette-1').emit('receiveMessage', {
@@ -115,21 +137,20 @@ function setup(server) {
       
         io.to('1').emit('startSpin', true);   
         io.to('1').emit('listenRoulettePrizeNumber', prizeNumber);
-        lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
-        console.log('actual prize number' + lobby.prizeNumber);
+        lobby.prizeNumber = parseInt(rouletteData[prizeNumber]?.option);
+        
         // Simulate spin completion with a timeout
         setTimeout(() => {
-        // Emit stopSpin event to notify the client that the spin has ended
           io.to('1').emit('startSpin', false); 
           io.to('1').emit('spinTime', 5);
+          lobby.gameInProgress = false;
+          // Reset all players' ready state
+          lobby.playersData.forEach(player => {
+            player.isReady = false;
+          });
         }, 20000);
-
-        lobby.playersData.forEach(player => {
-          player.isReady = false;
-        });
       }
     });
-    
 
 
     socket.on('joinPoker', (gameId, gameName, lobbyNumber, user) => {
@@ -201,4 +222,3 @@ function setup(server) {
 }
 
 export default setup;
-
