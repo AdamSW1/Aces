@@ -45,11 +45,53 @@ function setup(server) {
       console.error('Error:', error);
     });
 
+    socket.on('isWinner', (username, payout, betAmount) =>{
+      console.log("inside iswinner");
+      const winningUser = lobbies.Roulette[0].players.find(username);
+      winningUser.betAmount = betAmount;
+      winningUser.payout = payout;
+    });
+
     socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
       socket.join(1);
-      updateLobby(gameName, lobbyNumber, user, 'addPlayer');
-      const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
-      io.to(1).emit('rouletteOtherPlayers', lobby);
+      //add to my lobby list
+      lobbies.Roulette[0].players.push(user);
+      
+      if(lobbies.Roulette[0].playerCount === 1){
+        console.log('Emitting socket to start the game one player has joined ');
+        lobbyNumber = Number(lobbyNumber);
+        console.log('Lobbies:', lobbies['Roulette']);
+        
+        const lobby = lobbies['Roulette'].find(l => l.lobby === lobbyNumber);
+        
+        if (!lobby) {
+          console.error(`Lobby with number ${lobbyNumber} not found!`);
+          return;
+        }
+        
+        lobby.prizeNumber = 0; 
+        lobby.spinning = true;
+        lobby.winners = [];
+        
+        const prizeNumber = Math.floor(Math.random() * 36);
+        console.log(lobby.winningNumber + ' lobby winning number');
+        
+        io.to(1).emit('startSpin', true);   
+        io.to(1).emit('listenRoulettePrizeNumber', prizeNumber);
+        lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
+        console.log('actual prize number' + lobby.prizeNumber);
+        // Simulate spin completion with a timeout
+        setTimeout(() => {
+          // Emit stopSpin event to notify the client that the spin has ended
+          io.to(1).emit('startSpin', false); 
+          io.to(1).emit('spinTime', 5);
+        }, 21000);
+      }else{
+        io.to(1).emit('startSpin', false); 
+      }
+      const lobbyNames = getLobbyPlayerNames(gameName, lobbyNumber);
+      console.log(lobbyNames);
+      io.to(1).emit('rouletteOtherPlayers', lobbyNames);
     });
 
 
