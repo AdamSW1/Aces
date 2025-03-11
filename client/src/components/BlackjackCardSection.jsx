@@ -1,4 +1,4 @@
-import GameCard from "./common/game/card";
+import GameCard from "./common/card";
 
 // The section which displays a player/dealers cards and total.
 export default function BlackjackCardSection(props) {
