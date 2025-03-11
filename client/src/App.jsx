@@ -5,7 +5,6 @@ import "./App.css";
 import { SolitaireGameScreen } from "./components/common/game/solitaireGameScreen.jsx";
 import { RouletteGameScreen } from "./components/common/game/roulette.jsx";
 import MainPage from "./components/MainPage";
-import Setup from "./components/common/Setup.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/BlackjackPage.jsx";
 import Slots from "./components/Slots.jsx";
@@ -38,10 +37,6 @@ function App() {
               <SolitaireGameScreen />
             </ProtectedRoute>
           ),
-        },
-        {
-          path: "setup",
-          element: <Setup />,
         },
         {
           path: "blackjack",
