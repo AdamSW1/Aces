@@ -67,13 +67,13 @@ async function getGameByName(req, res, next){
  * returns an object of an array of user objects 
  */
 async function getUsers(req, res, next){
-  const sortLosses = req.query.sortLosses;
+  const lossesLeaderboard = req.query.lossesLeaderboard;
 
   try {
     let userData;
-    // If the query param is true, sorts by losses.
-    if (sortLosses === 'true'){
-      userData = await User.find().sort({'losses': -1});
+    // If the query param is true, gets the losses leaderboard (top 20 losers).
+    if (lossesLeaderboard === 'true'){
+      userData = await User.find().limit(20).sort({'losses': -1});
     } else {
       userData = await User.find();
     }
