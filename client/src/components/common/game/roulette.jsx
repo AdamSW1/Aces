@@ -9,6 +9,66 @@ import RouletteMoneyMenu from "./rouletteBettingMenu";
 import Chat from "../../Chat";
 import Leaderboard from "../../Leaderboard";
 import { io } from "socket.io-client";
+import confetti from 'canvas-confetti';
+
+const shootConfetti = () => {
+  var duration = 5 * 1000;
+  var animationEnd = Date.now() + duration;
+  var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+  var scalar = 2;
+  var monkey = confetti.shapeFromText({ text: '🐵', scalar });
+  var defaultsWithEmoji = {
+    spread: 360,
+    ticks: 60,
+    gravity: 0,
+    decay: 0.96,
+    startVelocity: 20,
+    shapes: [monkey],
+    scalar,
+  };
+
+  function randomInRange(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  var interval = setInterval(function() {
+    var timeLeft = animationEnd - Date.now();
+
+    if (timeLeft <= 0) {
+      return clearInterval(interval);
+    }
+
+    var particleCount = 50 * (timeLeft / duration);
+    confetti({ ...defaultsWithEmoji, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+    confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+  }, 250);
+
+  function shoot() {
+    confetti({
+      ...defaults,
+      particleCount: 30,
+    });
+
+    confetti({
+      ...defaultsWithEmoji,
+      particleCount: 5,
+      flat: true,
+    });
+
+    confetti({
+      ...defaultsWithEmoji,
+      particleCount: 15,
+      scalar: scalar / 2,
+      shapes: [monkey],
+    });
+  }
+
+  setTimeout(shoot, 0);
+  setTimeout(shoot, 100);
+  setTimeout(shoot, 200);
+};
+
+
 export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
   const [mustSpin, setMustSpin] = useState(false);
@@ -20,11 +80,12 @@ export function RouletteGameScreen() {
   const [winnings, setWinnings] = useState(0);
   const [players, setPlayers] = useState([]);
   const [payout, setPayout] = useState([]);
+  const [joinGame, setJoinGame] = useState(false);
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
   const spinTime = 13000;
 
-  const socket = io();
+  const socketRef = useRef();
   const room = `Roulette-${1}`;
   const roomInfo = room.split("-");
   const gameName = roomInfo[0];
@@ -32,6 +93,17 @@ export function RouletteGameScreen() {
 
   const selectedRef = useRef([]);
   const betAmountRef = useRef();
+
+  useEffect(() => {
+    // Initialize socket connection only once
+    socketRef.current = io();
+
+    return () => {
+      if (socketRef.current) {
+        socketRef.current.disconnect();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     betAmountRef.current = betAmount;
@@ -42,6 +114,8 @@ export function RouletteGameScreen() {
   }, [selected, betAmount]);
 
   useEffect(() => {
+    if (!socketRef.current || !username || joinGame) return;
+
     let user = {
       username: username,
       balance: balance,
@@ -51,41 +125,46 @@ export function RouletteGameScreen() {
       betAmount: betAmount,
     };
 
-    socket.emit("joinRoulette", room, gameName, lobbyNumber, user);
+    socketRef.current.emit("joinRoulette", room, gameName, lobbyNumber, user);
+    setJoinGame(true);
 
-    socket.on("RouletteOtherPlayers", (lobbyPlayers) => {
+    socketRef.current.on("RouletteOtherPlayers", (lobbyPlayers) => {
       setPlayers(lobbyPlayers);
     });
 
-    socket.on("startSpin", (start) => {
-      console.log("Recieve emit from startspin from server to client setting true or false");
+    socketRef.current.on("startSpin", (start) => {
+      console.log(
+        "Recieve emit from startspin from server to client setting true or false"
+      );
       setPlayGame(start);
     });
 
-    socket.on("listenRoulettePrizeNumber", (prizeNumber) => {
+    socketRef.current.on("listenRoulettePrizeNumber", (prizeNumber) => {
       setPrizeNumber(prizeNumber);
     });
 
-    socket.on("spinTime", (spinTime) => {
+    socketRef.current.on("spinTime", (spinTime) => {
       setTimer(spinTime);
     });
-    socket.on("gameResults", (players) => {
+
+    socketRef.current.on("gameResults", (players) => {
       setPlayers((prevPlayers) => {
         return [...prevPlayers, ...players];
       });
       console.log(players);
     });
-    // return () => {
-    //   // Cleanup socket listeners on unmount
-    //   socket.off("RouletteOtherPlayers");
-    //   socket.off("startSpin");
-    //   socket.off("listenRoulettePrizeNumber");
-    //   socket.off("joinRoulette");
-    // };
-  }, [room, gameName, lobbyNumber, selected, betAmount, winnings]);
-  //testing
+
+    return () => {
+      socketRef.current.off("RouletteOtherPlayers");
+      socketRef.current.off("startSpin");
+      socketRef.current.off("listenRoulettePrizeNumber");
+      socketRef.current.off("spinTime");
+      socketRef.current.off("gameResults");
+    };
+  }, [username]);
+
   const handleStartSpin = () => {
-    socket.emit("startRouletteSpin", username, true, 1);
+    socketRef.current.emit("startRouletteSpin", username, true, 1);
   };
 
   useEffect(() => {
@@ -131,13 +210,13 @@ export function RouletteGameScreen() {
           "Roulette",
           refreshSession
         );
-        socket.emit(
+        socketRef.current.emit(
           "isWinner",
-          username,   
-          payout * betAmountRef.current,  
-          betAmountRef.current  
+          username,
+          payout * betAmountRef.current,
+          betAmountRef.current
         );
-        
+        shootConfetti(); // Shoot confetti when player wins
       }
       if (
         betAmountRef.current &&
@@ -221,14 +300,15 @@ export function RouletteGameScreen() {
       />
       <section id="wheel-cont">
         <h1 className="roulette-title">Ace&apos;s Casino Roulette</h1>
-        <p className="timer-text">Next spin in: <span className="timer-number">{timer}</span> seconds</p>
+        <p className="timer-text">
+          Next spin in: <span className="timer-number">{timer}</span> seconds
+        </p>
         <Wheel
           mustStartSpinning={mustSpin}
           prizeNumber={prizeNumber}
           data={rouletteData}
           onStopSpinning={() => setMustSpin(false)}
-          
-          textColors={['#E0E0E0']}
+          textColors={["#E0E0E0"]}
           outerBorderColor="#DAA520"
           outerBorderWidth={6}
           innerRadius={0}
@@ -243,7 +323,7 @@ export function RouletteGameScreen() {
           textDistance={80}
           pointerProps={{
             src: "../../../public/assets/roulette-pointer.png",
-            className: ""
+            className: "",
           }}
         />
         <RouletteTable
