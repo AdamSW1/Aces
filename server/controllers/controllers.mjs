@@ -67,8 +67,17 @@ async function getGameByName(req, res, next){
  * returns an object of an array of user objects 
  */
 async function getUsers(req, res, next){
+  const sortLosses = req.query.sortLosses;
+
   try {
-    const userData = await User.find();
+    let userData;
+    // If the query param is true, sorts by losses.
+    if (sortLosses === 'true'){
+      userData = await User.find().sort({'losses': -1});
+    } else {
+      userData = await User.find();
+    }
+
     if (userData.length === 0) {
       const error =  new Error('User not found');
       error.status = 404;
