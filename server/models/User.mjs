@@ -16,7 +16,10 @@ const UserSchema = new Schema({
   favGames: [{ type: Schema.Types.ObjectId, ref: 'Game' }],  
   inventory: [{ type: Schema.Types.ObjectId, ref: 'Item' }],
   status: {type: String, default: 'incomplete'},
-  role: {type: String, default: 'client'}
+  role: {type: String, default: 'client'},
+  timeoutTime: {type: Number, default: 0},
+  timeoutCount: {type: Number, default: 0},
+  timeoutDate: {type: Date},
 });
 
 
