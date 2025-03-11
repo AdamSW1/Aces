@@ -1,4 +1,4 @@
-import GameCard from "./common/game/card";
+import GameCard from "./common/card";
 import { useState, useEffect } from "react";
 import "../styles/poker.css";
 import "../hooks/useAuth";

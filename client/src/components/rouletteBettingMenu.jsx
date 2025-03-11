@@ -1,4 +1,4 @@
-function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect, readyToBet }) {
+function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect, readyToBet,  }) {
   const handleBetClick = (amount) => {
     if (canSelect) {
       setBetAmount((prev) => prev + amount);
