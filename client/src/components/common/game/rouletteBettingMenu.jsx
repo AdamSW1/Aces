@@ -1,4 +1,4 @@
-function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
+function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect, readyToBet }) {
   const handleBetClick = (amount) => {
     if (canSelect) {
       setBetAmount((prev) => prev + amount);
@@ -15,7 +15,8 @@ function RouletteBettingMenu({ winnings, betAmount, setBetAmount, canSelect }) {
 
       <div id="user-bet">Selected Bet: {betAmount + "$"}</div>
 
-      <div id="winnings-display">Winnings: {winnings + "$"}</div>
+      <p id="winnings-display">Winnings: {winnings + "$"}</p>
+      <button id="start-spin-btn" onClick={readyToBet}>Start Spin</button>
     </section>
   );
 }

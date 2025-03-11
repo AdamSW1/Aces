@@ -217,10 +217,11 @@ export function RouletteGameScreen() {
         betAmount={betAmount}
         setBetAmount={setBetAmount}
         canSelect={canSelect}
+        readyToBet={handleStartSpin}
       />
       <section id="wheel-cont">
-        <h1>Ace&apos;s Casino Roulette</h1>
-        <p>Next spin in: {timer} seconds</p>
+        <h1 className="roulette-title">Ace&apos;s Casino Roulette</h1>
+        <p className="timer-text">Next spin in: <span className="timer-number">{timer}</span> seconds</p>
         <Wheel
           mustStartSpinning={mustSpin}
           prizeNumber={prizeNumber}
@@ -233,7 +234,6 @@ export function RouletteGameScreen() {
           onCategorySelect={handleCategorySelect}
           canSelect={canSelect}
         />
-        <button onClick={handleStartSpin}>Start Spin</button>
       </section>
       <section>
         <div>
