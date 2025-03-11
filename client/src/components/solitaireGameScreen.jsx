@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
-import GameCard from "./card";
+import GameCard from "./common/card";
 import SolitaireGameSection from "./solitaireGameSection";
 import Shuffle from "shuffle";
-import GameInfo from "../GameInfo";
+import GameInfo from "./common/GameInfo";
 import "./gameScreen.css";
 
 
-import { updateLosses, updateWinning } from '../../utils/update_utils.mjs';
-import { updateBalance } from '../../utils/betting_utils.mjs';
-import { useAuth } from '../../../hooks/useAuth';
+import { updateLosses, updateWinning } from './utils/update_utils.mjs';
+import { updateBalance } from './utils/betting_utils.mjs';
+import { useAuth } from '../hooks/useAuth';
 
 
 

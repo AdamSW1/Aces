@@ -1,13 +1,13 @@
-import { rouletteData } from "../../utils/roulette-data";
+import { rouletteData } from "./utils/roulette-data";
 import RouletteTable from "./rouletteTable";
 import { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
-import { useAuth } from "../../../hooks/useAuth";
-import { addBalance, updateBalance } from "../../utils/betting_utils.mjs";
-import { updateWinning, updateLosses } from "../../utils/update_utils.mjs";
+import { useAuth } from "../hooks/useAuth";
+import { addBalance, updateBalance } from "./utils/betting_utils.mjs";
+import { updateWinning, updateLosses } from "./utils/update_utils.mjs";
 import RouletteMoneyMenu from "./rouletteBettingMenu";
-import Chat from "../../Chat";
-import Leaderboard from "../../Leaderboard";
+import Chat from "./Chat";
+import Leaderboard from "./Leaderboard";
 import { io } from "socket.io-client";
 import confetti from 'canvas-confetti';
 
