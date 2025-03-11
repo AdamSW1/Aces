@@ -165,3 +165,21 @@
 - Mitchell - implement updateLosses and updateWinnings to blackjack
 - Adam - bug fixes
 - Noah - fix unit tests
+
+## 03/07/2025, 11:06am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Danny - fixing sockets.
+- Rida - fix socket poker, dev deployment ci job
+- Mitchell - working on leaderboard
+- Adam - remove lobby for some games, fix bug score moves solitaire
+- Noah - set up dev deployment
