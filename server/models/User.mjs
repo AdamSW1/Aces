@@ -14,7 +14,9 @@ const UserSchema = new Schema({
   pfp: { type: String },
   balance: { type: Number, default: 0 },
   favGames: [{ type: Schema.Types.ObjectId, ref: 'Game' }],  
-  inventory: [{ type: Schema.Types.ObjectId, ref: 'Item' }]  
+  inventory: [{ type: Schema.Types.ObjectId, ref: 'Item' }],
+  status: {type: String, default: 'incomplete'},
+  role: {type: String, default: 'client'}
 });
 
 
