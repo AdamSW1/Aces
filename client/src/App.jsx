@@ -9,6 +9,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/BlackjackPage.jsx";
 import Slots from "./components/Slots.jsx";
 import Poker from "./components/Poker.jsx";
+import LootBoxes from "./components/LootBoxes.jsx";
 import NotFound from "./components/NotFound";
 function App() {
   const router = createBrowserRouter([
@@ -59,7 +60,7 @@ function App() {
           path: "lootbox",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
-              <h1>Lootbox Page WIP</h1>
+              <LootBoxes/>
             </ProtectedRoute>
           ),
         },
