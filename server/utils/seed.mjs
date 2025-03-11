@@ -47,6 +47,44 @@ async function getShoes() {
   }
 }
 
+async function getWatches() {
+  const results = [];
+  try {
+    await fsP.access('./data/watches.csv'); 
+    const stats = await fsP.stat('./data/watches.csv');
+    if (stats.isFile()){
+      await new Promise((resolve, reject) => {
+        fs.createReadStream('./data/watches.csv').
+          pipe(csv()).
+          on('data', (data)=>{
+            const prices = data.prices.split('₹');
+            const inrPrice = prices[1]?.replace(/,/g, '');
+            const dollarPrices = parseFloat(inrPrice) * 0.011;
+            const modifiedData = {
+              name: data.titles,
+              price: dollarPrices.toFixed(2),
+              images: data.images_links
+            };
+            results.push(modifiedData);
+          }).
+          on('end', ()=>{
+            resolve();
+          }).
+          on('error', (error) => {
+            reject(new Error(`Error reading CSV File: ${error.message}`));
+          });
+      });
+    }
+    console.log(results);
+    // await Item.insertMany(results);
+    console.log('items have been successfully added to the database!');
+  } catch(e){
+    throw new Error(e);
+  }
+}
+
+getWatches();
+
 async function createItem() {
   const item = [{name: 'shoe', price: 200, images: ['link']}];
   try {
