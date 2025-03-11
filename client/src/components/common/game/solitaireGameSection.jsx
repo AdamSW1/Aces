@@ -129,7 +129,7 @@ function canMove(
   return false;
 }
 
-export default function GameSection({ children, location }) {
+export default function SolitaireGameSection({ children, location }) {
   const ref = useRef(null);
   const [isDraggedOver, setIsDraggedOver] = useState(false);
 
