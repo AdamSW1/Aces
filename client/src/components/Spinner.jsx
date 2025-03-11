@@ -11,6 +11,13 @@ import bird from '../assets/slots/bird.jpg';
 
 const images = [num7, banana, monkey, pineapple, coconut, bird];
 
+/**
+ * handles the spinning of the slot machine
+ * @param {boolean} spin used to call the useEffect
+ * @param {Function} onStop function to handle stop of slot machine
+ * @param {boolean} started determines if slot machine started
+ * @returns 
+ */
 const Spinner = ({ spin, onStop, started }) => {
   const generateWheels = () => [
     Array(3).fill(null).map(randomImage),
@@ -35,11 +42,6 @@ const Spinner = ({ spin, onStop, started }) => {
 
     return () => clearInterval(interval);
   }, [spin]);
-
-  
-
-  
-
   return (
     <div className='wheels-container'>
       {wheels.map((row, rowIndex) => (
