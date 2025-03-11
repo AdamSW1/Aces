@@ -201,7 +201,14 @@ background-color: aliceblue;
     margin-top: -120px;
 }
 
-#solitaire-betting {
+#solitaire-game-end{
+  position: absolute;
+  z-index: 10;
+}
+
+#solitaire-game-end div{
+  width: 90%;
+}
     width: 100vw;
     height: 83vh;
     background: rgb(0 0 0 / 98%);
