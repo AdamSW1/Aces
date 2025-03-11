@@ -1,20 +1,85 @@
-import { getShoesData } from './readFile.mjs';
 import Item from '../models/Item.mjs';
 import Game from '../models/Game.mjs';
 import Winning from '../models/Winning.mjs';
 import User from '../models/User.mjs';
+import fsP from 'fs/promises';
+import fs from 'fs';
+import csv from 'csv-parser';
 
 
 async function getShoes() {
-  const data = await Promise.all([
-    await getShoesData('./data/nike_shoes_sales.csv'),
-  ]);
+  const results = [];
   try {
-    console.log(data);
-    await Item.insertMany(data); 
-    console.log('Users have been successfully added to the database!');
-  } catch (error) {
-    console.error('Error inserting users:', error);
+    await fsP.access('./data/nike_shoes_sales.csv'); 
+    const stats = await fsP.stat('./data/nike_shoes_sales.csv');
+    if (stats.isFile()){
+      await new Promise((resolve, reject) => {
+        fs.createReadStream('./data/nike_shoes_sales.csv').
+          pipe(csv()).
+          on('data', (data)=>{
+            let imagesArray;
+            try {
+              imagesArray = JSON.parse(data.images); 
+              if (!Array.isArray(imagesArray)) throw new Error(); 
+            } catch {
+              imagesArray = [data.images]; 
+            }
+            const modifiedData = {
+              name: data.product_name,
+              price: data.sale_price,
+              images: imagesArray
+            };
+            results.push(modifiedData);
+          }).
+          on('end', ()=>{
+            resolve();
+          }).
+          on('error', (error) => {
+            reject(new Error(`Error reading CSV File: ${error.message}`));
+          });
+      });
+    }
+    console.log(results);
+    await Item.insertMany(results);
+    console.log('items have been successfully added to the database!');
+  } catch(e){
+    throw new Error(e);
+  }
+}
+
+async function getWatches() {
+  const results = [];
+  try {
+    await fsP.access('./data/watches.csv'); 
+    const stats = await fsP.stat('./data/watches.csv');
+    if (stats.isFile()){
+      await new Promise((resolve, reject) => {
+        fs.createReadStream('./data/watches.csv').
+          pipe(csv()).
+          on('data', (data)=>{
+            const prices = data.prices.split('₹');
+            const inrPrice = prices[1]?.replace(/,/g, '');
+            const dollarPrices = parseFloat(inrPrice) * 0.011;
+            const modifiedData = {
+              name: data.titles,
+              price: dollarPrices.toFixed(2),
+              images: data.images_links
+            };
+            results.push(modifiedData);
+          }).
+          on('end', ()=>{
+            resolve();
+          }).
+          on('error', (error) => {
+            reject(new Error(`Error reading CSV File: ${error.message}`));
+          });
+      });
+    }
+    console.log(results);
+    await Item.insertMany(results);
+    console.log('items have been successfully added to the database!');
+  } catch(e){
+    throw new Error(e);
   }
 }
 
@@ -31,7 +96,7 @@ async function createItem() {
 
 async function createGames() {
   const games = [{name: 'Blackjack'}, {name: 'Solitaire'}, {name: 'Roulette'}, 
-    {name: 'Slots'}, {name: 'Uno'}];
+    {name: 'Slots'}, {name: 'Poker'}];
   try {
     console.log(games);
     await Game.insertMany(games);
@@ -55,7 +120,7 @@ async function createWinnings() {
 }
 
 async function createUsers() {
-  const users = [{name: 'Test', email:'test@gmail.com', age: 18, losses: 0, balance: 200,
+  const users = [{name: 'Test', email:'test@gmail.com', age: 18, balance: 200,
     favGames: ['67aa665e278280c55215319b'], 
     inventory: ['67aa665e278280c55215319f']}];
   try {
@@ -67,5 +132,5 @@ async function createUsers() {
   }
 }
 
-export {getShoes, createGames, createWinnings, createUsers, createItem}; 
+export {getShoes, createGames, createWinnings, createUsers, createItem, getWatches}; 
 
