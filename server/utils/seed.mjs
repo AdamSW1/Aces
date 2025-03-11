@@ -3,18 +3,41 @@ import Item from '../models/Item.mjs';
 import Game from '../models/Game.mjs';
 import Winning from '../models/Winning.mjs';
 import User from '../models/User.mjs';
+import fsP from 'fs/promises';
+import fs from 'fs';
+import csv from 'csv-parser';
 
 
 async function getShoes() {
-  const data = await Promise.all([
-    await getShoesData('./data/nike_shoes_sales.csv'),
-  ]);
+  const results = [];
   try {
-    console.log(data);
-    await Item.insertMany(data); 
+    await fsP.access('./data/nike_shoes_sales.csv'); 
+    const stats = await fsP.stat('./data/nike_shoes_sales.csv');
+    if (stats.isFile()){
+      await new Promise((resolve, reject) => {
+        fs.createReadStream('./data/nike_shoes_sales.csv').
+          pipe(csv()).
+          on('data', (data)=>{
+            const modifiedData = {
+              name: data.product_name,
+              price: data.sale_price,
+              images: data.images
+            };
+            results.push(modifiedData);
+          }).
+          on('end', ()=>{
+            resolve();
+          }).
+          on('error', (error) => {
+            reject(new Error(`Error reading CSV File: ${error.message}`));
+          });
+      });
+    }
+    console.log(results);
+    await Item.insertMany(results);
     console.log('Users have been successfully added to the database!');
-  } catch (error) {
-    console.error('Error inserting users:', error);
+  } catch(e){
+    throw new Error(e);
   }
 }
 
@@ -31,7 +54,7 @@ async function createItem() {
 
 async function createGames() {
   const games = [{name: 'Blackjack'}, {name: 'Solitaire'}, {name: 'Roulette'}, 
-    {name: 'Slots'}, {name: 'Uno'}];
+    {name: 'Slots'}];
   try {
     console.log(games);
     await Game.insertMany(games);
