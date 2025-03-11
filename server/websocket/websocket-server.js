@@ -60,10 +60,9 @@ function setup(server) {
       if (existingUser) {
         return;
       }
-      socket.join(1);
+      socket.join(lobbyNumber);
       //add to my lobby list
-      
-      lobby.players.push(user);
+    
       
       if(lobby.playerCount >= 1){
         console.log('Emitting socket to start the game one player has joined ');
@@ -90,14 +89,13 @@ function setup(server) {
         // Simulate spin completion with a timeout
         setTimeout(() => {
           // Emit stopSpin event to notify the client that the spin has ended
-          io.to(1).emit('startSpin', false); 
-          io.to(1).emit('spinTime', 5);
+          io.to(lobbyNumber).emit('startSpin', false); 
+          io.to(lobbyNumber).emit('spinTime', 5);
         }, 21000);
       }else{
         io.to(1).emit('startSpin', false); 
       }
-      const lobbyNames = lobby.players;
-      io.to(1).emit('RouletteOtherPlayers', lobbyNames);
+      io.to(lobbyNumber).emit('RouletteOtherPlayers', lobby.players);
     });
 
 

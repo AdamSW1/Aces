@@ -72,8 +72,9 @@ export function RouletteGameScreen() {
       setTimer(spinTime);
     });
     socket.on("gameResults", (players) => {
-      setPlayers(players);
-      console.log("winning players" + players);
+      setPlayers((prevPlayers) => {
+        return [...prevPlayers, ...players];
+      });
     });
     return () => {
       // Cleanup socket listeners on unmount
