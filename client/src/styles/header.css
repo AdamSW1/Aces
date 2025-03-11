@@ -22,4 +22,5 @@
 #balance-section button {
   margin-top: 1em;
   height: 50%;
+  cursor: pointer;
 }
