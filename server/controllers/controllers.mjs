@@ -73,7 +73,7 @@ async function getUsers(req, res, next){
     let userData;
     // If the query param is true, gets the losses leaderboard (top 20 losers).
     if (lossesLeaderboard === 'true'){
-      userData = await User.find().limit(20).sort({'losses': -1});
+      userData = await User.find({'losses': { $gt: 0 } }).limit(20).sort({'losses': -1});
     } else {
       userData = await User.find();
     }
