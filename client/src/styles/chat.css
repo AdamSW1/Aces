@@ -5,7 +5,9 @@
   gap: 2em;
 }
 
-#chat-header{
+#chat-header {
   cursor: pointer;
   display: flex;
+  justify-content: space-around;
+  align-items: center;
 }
