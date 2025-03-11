@@ -464,7 +464,7 @@ export function SolitaireGameScreen() {
       }
       {
         !betConfirmed &&
-        <section id="solitaire-betting">
+        <section className="solitaire-popup">
           <div className="prize-chart" id="solitaire-bet">
             <h3>Choose Bet</h3>
             <p className="bet">Default Bet: $20</p>
