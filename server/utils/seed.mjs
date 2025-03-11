@@ -17,10 +17,17 @@ async function getShoes() {
         fs.createReadStream('./data/nike_shoes_sales.csv').
           pipe(csv()).
           on('data', (data)=>{
+            let imagesArray;
+            try {
+              imagesArray = JSON.parse(data.images); 
+              if (!Array.isArray(imagesArray)) throw new Error(); 
+            } catch {
+              imagesArray = [data.images]; 
+            }
             const modifiedData = {
               name: data.product_name,
               price: data.sale_price,
-              images: data.images
+              images: imagesArray
             };
             results.push(modifiedData);
           }).
@@ -34,7 +41,7 @@ async function getShoes() {
     }
     console.log(results);
     await Item.insertMany(results);
-    console.log('Users have been successfully added to the database!');
+    console.log('items have been successfully added to the database!');
   } catch(e){
     throw new Error(e);
   }
