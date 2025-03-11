@@ -32,7 +32,6 @@ export function RouletteGameScreen() {
   const gameName = roomInfo[0];
   const lobbyNumber = roomInfo[1];
 
-  const betsRef = useRef({});
   const selectedRef = useRef([]);
   const betAmountRef = useRef();
 
@@ -48,7 +47,6 @@ export function RouletteGameScreen() {
     let user = {
       username: username,
       balance: balance,
-      isWinner: false,
       selectedDescription: selected[0]?.category || "",
       payout: winnings,
       betAmount: betAmount,
@@ -56,7 +54,8 @@ export function RouletteGameScreen() {
 
     socket.emit("joinRoulette", room, gameName, lobbyNumber, user);
 
-    socket.on("listenRouletteOtherPlayers", (lobbyPlayers) => {
+    socket.on("RouletteOtherPlayers", (lobbyPlayers) => {
+      console.log('Players:', JSON.stringify(lobbyPlayers, null, 2));
       setPlayers(lobbyPlayers);
     });
 
@@ -78,7 +77,7 @@ export function RouletteGameScreen() {
     });
     return () => {
       // Cleanup socket listeners on unmount
-      socket.off("listenRouletteOtherPlayers");
+      socket.off("RouletteOtherPlayers");
       socket.off("startSpin");
       socket.off("listenRoulettePrizeNumber");
       socket.off("joinRoulette");
@@ -134,16 +133,13 @@ export function RouletteGameScreen() {
         );
         socket.emit(
           "isWinner",
-          username,
-          true,
-          payout * betAmountRef.current,
-          betAmountRef.current
+          (username, true, payout * betAmountRef.current, betAmountRef.current)
         );
       }
       if (
         betAmountRef.current &&
         selectedRef.current.length >= 1 &&
-        !(selectedRef.current.includes(winningNum))
+        !selectedRef.current.includes(winningNum)
       ) {
         console.log("you lost");
         console.log(selectedRef.current);

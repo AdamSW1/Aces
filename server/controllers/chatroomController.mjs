@@ -86,7 +86,6 @@ const lobbies = {
       'playerCount':0,
       'players': [],
       'prizeNumber':null,
-      'spinning': false,
       'winners' : []
     },
    

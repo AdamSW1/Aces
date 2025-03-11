@@ -46,21 +46,29 @@ function setup(server) {
     });
 
     socket.on('isWinner', (username, payout, betAmount) =>{
-      console.log("inside iswinner");
-      const winningUser = lobbies.Roulette[0].players.find(username);
-      winningUser.betAmount = betAmount;
-      winningUser.payout = payout;
+      console.log('inside iswinner');
+      lobbies.Roulette.winners.push(
+        {'name':username, 'payout': payout, 'betamount':betAmount});
     });
 
     socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
+      const lobby = lobbies.Roulette[0];
+      if(!user.username){
+        return;
+      }
+      const existingUser = lobby.players.find(p => p.username === user.username);
+      if (existingUser) {
+        return;
+      }
       socket.join(1);
       //add to my lobby list
-      lobbies.Roulette[0].players.push(user);
       
-      if(lobbies.Roulette[0].playerCount === 1){
+      lobby.players.push(user);
+      
+      if(lobby.playerCount >= 1){
         console.log('Emitting socket to start the game one player has joined ');
         lobbyNumber = Number(lobbyNumber);
-        console.log('Lobbies:', lobbies['Roulette']);
+        //console.log('Lobbies:', lobbies['Roulette'][1]);
         
         const lobby = lobbies['Roulette'].find(l => l.lobby === lobbyNumber);
         
@@ -74,12 +82,11 @@ function setup(server) {
         lobby.winners = [];
         
         const prizeNumber = Math.floor(Math.random() * 36);
-        console.log(lobby.winningNumber + ' lobby winning number');
-        
+        lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
+        console.log(lobby.prizeNumber + ' lobby winning number');
+
         io.to(1).emit('startSpin', true);   
         io.to(1).emit('listenRoulettePrizeNumber', prizeNumber);
-        lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
-        console.log('actual prize number' + lobby.prizeNumber);
         // Simulate spin completion with a timeout
         setTimeout(() => {
           // Emit stopSpin event to notify the client that the spin has ended
@@ -89,9 +96,8 @@ function setup(server) {
       }else{
         io.to(1).emit('startSpin', false); 
       }
-      const lobbyNames = getLobbyPlayerNames(gameName, lobbyNumber);
-      console.log(lobbyNames);
-      io.to(1).emit('rouletteOtherPlayers', lobbyNames);
+      const lobbyNames = lobby.players;
+      io.to(1).emit('RouletteOtherPlayers', lobbyNames);
     });
 
 
@@ -99,7 +105,7 @@ function setup(server) {
       lobbyNumber = Number(lobbyNumber);
       console.log('Lobbies:', lobbies['Roulette']);
       
-      const lobby = lobbies['Roulette'].find(l => l.lobby === lobbyNumber);
+      const lobby = lobbies.Roulette[0];
       
       if (!lobby) {
         console.error(`Lobby with number ${lobbyNumber} not found!`);
@@ -107,14 +113,12 @@ function setup(server) {
       }
       
       lobby.prizeNumber = 0; 
-      lobby.spinning = true;
       // lobby.players.forEach(player => {
       //   // Handle player updates if needed
       // });
       lobby.winners = [];
       
       const prizeNumber = Math.floor(Math.random() * 36);
-      console.log(lobby.winningNumber + ' lobby winning number');
       
       io.to(1).emit('startSpin', true);   
       io.to(1).emit('listenRoulettePrizeNumber', prizeNumber);
