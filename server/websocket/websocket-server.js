@@ -30,8 +30,18 @@ function setup(server) {
         const lobby = lobbies.Roulette[0];
         if (lobby) {
           lobby.playersData = lobby.playersData.filter(p => p.username !== username);
-          lobby.gameInProgress = false; 
-          // Reset game state when player leaves
+          
+          // Check if all remaining players are ready
+          const allPlayersReady = lobby.playersData.length > 0 && 
+            lobby.playersData.every(player => player.isReady);
+
+          if (allPlayersReady) {
+            // Start the game if all remaining players are ready
+            lobby.gameInProgress = true;
+            startRouletteGame(io, lobby);
+          } 
+
+          // Notify room of player leaving
           io.to('Roulette-1').emit('receiveMessage', {
             userId: 'server',
             text: `${username} left the roulette game!`
@@ -76,7 +86,6 @@ function setup(server) {
 
     socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
       const lobby = lobbies.Roulette[0];
-   
       if(!user.username){
         return;
       }
@@ -87,7 +96,7 @@ function setup(server) {
       socket.join('1');
       lobby.playersData.push({
         ...user,
-        isReady: false // Ensure ready state is reset on join
+        isReady: false
       });
 
       io.to('Roulette-1').emit('receiveMessage', {
@@ -96,6 +105,29 @@ function setup(server) {
       });
     });
 
+    function startRouletteGame(io, lobby) {
+      console.log('All players are ready, starting the game!');
+      io.to('Roulette-1').emit('receiveMessage', {
+        userId: 'server', 
+        text: `All players are ready, starting the game!`
+      });
+      lobby.prizeNumber = 0; 
+      lobby.winners = [];
+      const prizeNumber = Math.floor(Math.random() * 36);
+    
+      io.to('1').emit('startSpin', true);   
+      io.to('1').emit('listenRoulettePrizeNumber', prizeNumber);
+      lobby.prizeNumber = parseInt(rouletteData[prizeNumber]?.option);
+      
+      setTimeout(() => {
+        io.to('1').emit('startSpin', false); 
+        io.to('1').emit('spinTime', 5);
+        lobby.gameInProgress = false;
+        lobby.playersData.forEach(player => {
+          player.isReady = false;
+        });
+      }, 20000);
+    }
 
     socket.on('startRouletteSpin', ( username, isReady, lobbyNumber ) => {
       const lobby = lobbies.Roulette[0];
@@ -105,50 +137,26 @@ function setup(server) {
         return;
       }
 
-      // Check if game is already in progress
       if (lobby.gameInProgress) {
         console.log('Game already in progress, ignoring ready signal');
         return;
       }
 
-      const player = lobby.playersData.find(p => p.username === username);
-      if (!player) {
-        console.error(`Player with username ${username} not found in lobby ${lobbyNumber}`);
-        return;
+      if(username){
+        const player = lobby.playersData.find(p => p.username === username);
+        if (!player) {
+          console.error(`Player with username ${username} not found in lobby ${lobbyNumber}`);
+          return;
+        }
+        player.isReady = isReady;
       }
-
-      player.isReady = isReady;
       
-      // Only start if there are players and all are ready
       const allPlayersReady = lobby.playersData.length > 0 && 
                              lobby.playersData.every(p => p.isReady);
                              
       if(allPlayersReady){
         lobby.gameInProgress = true;
-
-        console.log('All players are ready, starting the game!');
-        io.to('Roulette-1').emit('receiveMessage', {
-          userId: 'server', 
-          text: `All players are ready, starting the game!`
-        });
-        lobby.prizeNumber = 0; 
-        lobby.winners = [];
-        const prizeNumber = Math.floor(Math.random() * 36);
-      
-        io.to('1').emit('startSpin', true);   
-        io.to('1').emit('listenRoulettePrizeNumber', prizeNumber);
-        lobby.prizeNumber = parseInt(rouletteData[prizeNumber]?.option);
-        
-        // Simulate spin completion with a timeout
-        setTimeout(() => {
-          io.to('1').emit('startSpin', false); 
-          io.to('1').emit('spinTime', 5);
-          lobby.gameInProgress = false;
-          // Reset all players' ready state
-          lobby.playersData.forEach(player => {
-            player.isReady = false;
-          });
-        }, 20000);
+        startRouletteGame(io, lobby);
       }
     });
 
