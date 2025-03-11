@@ -11,6 +11,7 @@ import Leaderboard from "./Leaderboard";
 import { io } from "socket.io-client";
 import confetti from 'canvas-confetti';
 
+
 const shootConfetti = () => {
   var duration = 5 * 1000;
   var animationEnd = Date.now() + duration;

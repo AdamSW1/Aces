@@ -4,7 +4,7 @@ import GameCard from "./common/card";
 import SolitaireGameSection from "./solitaireGameSection";
 import Shuffle from "shuffle";
 import GameInfo from "./common/GameInfo";
-import "./gameScreen.css";
+import "../styles/gameScreen.css";
 
 
 import { updateLosses, updateWinning } from './utils/update_utils.mjs';
