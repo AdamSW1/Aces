@@ -10,7 +10,7 @@ const UserSchema = new Schema({
     match: [/^[a-zA-Z0-9\s]+$/, 'Name can only contain letters, numbers, and spaces'] },
   email: {type: String, required: true, unique: true},
   age: { type: Number, required: true, min: 18 },
-  losses: { type: Number, min: 0},
+  losses: { type: Number, min: 0, default: 0},
   pfp: { type: String },
   balance: { type: Number, default: 0 },
   favGames: [{ type: Schema.Types.ObjectId, ref: 'Game' }],  
