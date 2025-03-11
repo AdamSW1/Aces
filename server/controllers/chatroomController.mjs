@@ -84,9 +84,14 @@ const lobbies = {
     {
       'lobby':1,
       'playerCount':0,
-      'players': []
-    }
-  ]
+      'players': [],
+      'playersData':[],
+      'prizeNumber':null,
+      'gameInProgress':false,
+      'winners' : []
+    },
+   
+  ],
 };
 
 function getLobbiesPlayerCount(game){
@@ -94,7 +99,7 @@ function getLobbiesPlayerCount(game){
   lobbies[game].map( (l)=>{
     lobbyPlayerCount.push(
       {
-        'lobby':l.lobby,
+        'lobby':l.lobbies,
         'playerCount':l.playerCount
       }
     );
@@ -153,6 +158,14 @@ function updateLobby(game, lobbyNumber, username, action){
 }
 const SMALL_BLIND = 10;
 const BIG_BLIND = 20;
+
+
+
+  
+
+
+
+
 function updatePokerLobby(lobbyNumber, action) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
@@ -418,4 +431,4 @@ function everyonePlayed(lobbyNumber) {
 
 export{getLobbies, getRooms, updateLobby, getLobbiesPlayerCount, getLobbyPlayerNames, 
   updatePokerLobby, getCommunityCards, getHand, pokerPay, nextTurn, getWinner, getChips,
-  getPot, pokerRaise, getCalled, pokerCall, pokerFold, getPlayerFold, everyonePlayed};
+  getPot, pokerRaise, getCalled, pokerCall, pokerFold, getPlayerFold, everyonePlayed, lobbies};

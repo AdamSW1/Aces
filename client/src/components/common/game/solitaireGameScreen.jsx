@@ -196,6 +196,7 @@ export function SolitaireGameScreen() {
   const [bet, setBet] = useState(20);
   const [betConfirmed, setBetConfirmed] = useState(false);
   const [payout, setPayout] = useState(0);
+  const [gameEnded, setGameEnded] = useState(false);
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
@@ -218,7 +219,7 @@ export function SolitaireGameScreen() {
     }
 
     // reset values
-    setBetConfirmed(false);
+    setGameEnded(true);
     setBet(20);
     setMoves(0);
     setScore(-52);
@@ -442,8 +443,28 @@ export function SolitaireGameScreen() {
   return (
     <div id="game-page">
       {
+        gameEnded && 
+        <section id="solitaire-game-end" className="solitaire-popup">
+          <div className="prize-chart">
+            <div>
+              {payout <= 0 ?
+              "You lost"
+              : `You won ${payout}$`
+              }
+            </div>
+            <button 
+            className="chooseBet confirmation"
+            onClick={() => {
+              setGameEnded(false);
+              setBetConfirmed(false);
+            }
+            }>Continue</button>
+          </div>
+        </section>
+      }
+      {
         !betConfirmed &&
-        <section id="solitaire-betting">
+        <section className="solitaire-popup">
           <div className="prize-chart" id="solitaire-bet">
             <h3>Choose Bet</h3>
             <p className="bet">Default Bet: $20</p>
