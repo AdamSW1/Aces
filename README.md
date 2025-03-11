@@ -61,4 +61,8 @@ we use [socket io](https://www.npmjs.com/package/socket.io) & [socket io client]
 We use [Chakra ui](https://www.npmjs.com/package/@chakra-ui/react) for our chat components  
 
 ## Dev Deployment choices
-We decided to use azure for our dev deployment. We also decided to create a dev branch which will pull from staging and deploy when we want to test our deployment before deploying for production.
+We decided to use azure for our dev deployment. We also decided to create a dev branch which will pull from staging and deploy when we want to test our deployment before deploying for production. \
+We decided in the end not to do that. \
+Now:
+- **DEV**: To deploy in our dev deployment, create a tag from **YOUR FEATURE BRANCH** called ``dev-<your choice>``. EX. `dev-v1.0.0.0`
+- **PRODUCTION**: To deploy in our production deployment, create a tag from **STAGING** called ``prod-<your choice>``. EX. `prod-v1.0.0.0`
