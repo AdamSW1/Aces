@@ -87,6 +87,7 @@ const lobbies = {
       'players': [],
       'playersData':[],
       'prizeNumber':null,
+      'gameInProgress':false,
       'winners' : []
     },
    
