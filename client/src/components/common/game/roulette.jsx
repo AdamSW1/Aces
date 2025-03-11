@@ -78,7 +78,7 @@ export function RouletteGameScreen() {
   const [selected, setSelected] = useState([]);
   const [canSelect, setCanSelect] = useState(true);
   const [winnings, setWinnings] = useState(0);
-  const [players, setPlayers] = useState([]);
+  //const [players, setPlayers] = useState([]);
   const [payout, setPayout] = useState([]);
   const [joinGame, setJoinGame] = useState(false);
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
@@ -109,8 +109,6 @@ export function RouletteGameScreen() {
     betAmountRef.current = betAmount;
     selectedRef.current = selected;
     if (selected.length === 0) return;
-    console.log(selectedRef.current + " my bets");
-    console.log(betAmountRef.current + "Bet amount ");
   }, [selected, betAmount]);
 
   useEffect(() => {
@@ -128,9 +126,9 @@ export function RouletteGameScreen() {
     socketRef.current.emit("joinRoulette", room, gameName, lobbyNumber, user);
     setJoinGame(true);
 
-    socketRef.current.on("RouletteOtherPlayers", (lobbyPlayers) => {
-      setPlayers(lobbyPlayers);
-    });
+    // socketRef.current.on("RouletteOtherPlayers", (lobbyPlayers) => {
+    //   setPlayers(lobbyPlayers);
+    // });
 
     socketRef.current.on("startSpin", (start) => {
       console.log(
@@ -147,15 +145,14 @@ export function RouletteGameScreen() {
       setTimer(spinTime);
     });
 
-    socketRef.current.on("gameResults", (players) => {
-      setPlayers((prevPlayers) => {
-        return [...prevPlayers, ...players];
-      });
-      console.log(players);
-    });
+    // socketRef.current.on("gameResults", (players) => {
+    //   setPlayers((prevPlayers) => {
+    //     return [...prevPlayers, ...players];
+    //   });
+    // });
 
     return () => {
-      socketRef.current.off("RouletteOtherPlayers");
+      //socketRef.current.off("RouletteOtherPlayers");
       socketRef.current.off("startSpin");
       socketRef.current.off("listenRoulettePrizeNumber");
       socketRef.current.off("spinTime");
@@ -196,7 +193,6 @@ export function RouletteGameScreen() {
 
       const winningNum = parseInt(rouletteData[prizeNumber]?.option);
       if (selectedRef.current.includes(winningNum)) {
-        console.log("you won");
         setWinnings(payout * betAmountRef.current);
         addBalance(
           email,
@@ -223,8 +219,6 @@ export function RouletteGameScreen() {
         selectedRef.current.length >= 1 &&
         !selectedRef.current.includes(winningNum)
       ) {
-        console.log("you lost");
-        console.log(selectedRef.current);
         // Handle losses if no win
         updateBalance(
           email,
@@ -236,7 +230,6 @@ export function RouletteGameScreen() {
         updateLosses(losses + betAmountRef.current, username, refreshSession);
         setWinnings(-betAmountRef.current);
       }
-      console.log(players + "end of game here are the winners");
       setSelected([]);
       setBetAmount(0);
       setPayout(0);

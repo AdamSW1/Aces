@@ -70,8 +70,6 @@ function setup(server) {
     });
 
     socket.on('isWinner', (username, payout, betAmount) =>{
-      console.log(payout + ' ' + betAmount);
-      console.log('inside iswinner');
       const winners = lobbies.Roulette[0].winners;
       winners.push(
         {'name':username, 'payout': payout, 'betamount':betAmount});
@@ -80,7 +78,7 @@ function setup(server) {
         userId: 'server', 
         text: `${username} won ${payout} betting ${betAmount}!`
       });
-      io.to('1').emit('gameResults', winners);  
+      //io.to('1').emit('gameResults', winners);  
      
     });
 
@@ -106,7 +104,7 @@ function setup(server) {
     });
 
     function startRouletteGame(io, lobby) {
-      console.log('All players are ready, starting the game!');
+      console.log('All players are ready for roulette, starting the game!');
       io.to('Roulette-1').emit('receiveMessage', {
         userId: 'server', 
         text: `All players are ready, starting the game!`
@@ -138,7 +136,7 @@ function setup(server) {
       }
 
       if (lobby.gameInProgress) {
-        console.log('Game already in progress, ignoring ready signal');
+        console.error('Game already in progress in roulette, ignoring ready signal');
         return;
       }
 
