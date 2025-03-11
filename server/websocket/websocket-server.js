@@ -75,6 +75,10 @@ function setup(server) {
       socket.join('1');
       lobby.playersData.push(user);
       //add to my lobby list
+      io.to('Roulette-1').emit('receiveMessage', {
+        userId: 'server', 
+        text: `${user.username} joined the roulette game!`
+      });
   
     });
 
@@ -101,7 +105,10 @@ function setup(server) {
       if(allPlayersReady){
 
         console.log('All players are ready, starting the game!');
-     
+        io.to('Roulette-1').emit('receiveMessage', {
+          userId: 'server', 
+          text: `All players are ready, starting the game!`
+        });
         lobby.prizeNumber = 0; 
         lobby.winners = [];
         const prizeNumber = Math.floor(Math.random() * 36);
@@ -116,6 +123,10 @@ function setup(server) {
           io.to('1').emit('startSpin', false); 
           io.to('1').emit('spinTime', 5);
         }, 20000);
+
+        lobby.playersData.forEach(player => {
+          player.isReady = false;
+        });
       }
     });
     
