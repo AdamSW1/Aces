@@ -9,15 +9,14 @@ import RouletteMoneyMenu from "./rouletteBettingMenu";
 import Chat from "./Chat";
 import Leaderboard from "./Leaderboard";
 import { io } from "socket.io-client";
-import confetti from 'canvas-confetti';
-
+import confetti from "canvas-confetti";
 
 const shootConfetti = () => {
   var duration = 5 * 1000;
   var animationEnd = Date.now() + duration;
   var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
   var scalar = 2;
-  var monkey = confetti.shapeFromText({ text: '🐵', scalar });
+  var monkey = confetti.shapeFromText({ text: "🐵", scalar });
   var defaultsWithEmoji = {
     spread: 360,
     ticks: 60,
@@ -32,7 +31,7 @@ const shootConfetti = () => {
     return Math.random() * (max - min) + min;
   }
 
-  var interval = setInterval(function() {
+  var interval = setInterval(function () {
     var timeLeft = animationEnd - Date.now();
 
     if (timeLeft <= 0) {
@@ -40,8 +39,16 @@ const shootConfetti = () => {
     }
 
     var particleCount = 50 * (timeLeft / duration);
-    confetti({ ...defaultsWithEmoji, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
-    confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+    confetti({
+      ...defaultsWithEmoji,
+      particleCount,
+      origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+    });
+    confetti({
+      ...defaults,
+      particleCount,
+      origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+    });
   }, 250);
 
   function shoot() {
@@ -69,9 +76,8 @@ const shootConfetti = () => {
   setTimeout(shoot, 200);
 };
 
-
 export function RouletteGameScreen() {
-  const [betAmount, setBetAmount] = useState(5);
+  const [betAmount, setBetAmount] = useState(0);
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [playGame, setPlayGame] = useState(false);
@@ -291,6 +297,7 @@ export function RouletteGameScreen() {
         setBetAmount={setBetAmount}
         canSelect={canSelect}
         readyToBet={handleStartSpin}
+        balance={balance}
       />
       <section id="wheel-cont">
         <h1 className="roulette-title">Ace&apos;s Casino Roulette</h1>
