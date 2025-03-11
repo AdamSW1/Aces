@@ -15,6 +15,7 @@ export const AuthProvider = ({ children }) => {
    const [email, setEmail] = useState("");
    const [balance, setBalance] = useState(0);
    const [losses, setLosses] = useState(0);
+   const [status, setStatus] = useState("");
 
 
    useEffect(() => {
@@ -23,15 +24,20 @@ export const AuthProvider = ({ children }) => {
             const response = await fetch("/api/checkSession");
             if (response) {
                const data = await response.json();
-               setAuthed(true);
-               setUsername(data.user.name);
-               setPicture(data.user.pfp);
-               setEmail(data.user.email);
-               setBalance(data.user.balance);
-               setLosses(data.user.losses);
-               if(data.user.age){
-                  setAge(data.user.age);
+               if(data != null) {
+                  setAuthed(true);
+                  setUsername(data.user.name);
+                  setPicture(data.user.pfp);
+                  setEmail(data.user.email);
+                  setBalance(data.user.balance);
+                  setLosses(data.user.losses);
+                  if(data.user.age){
+                     setAge(data.user.age);
+                  }
+                  setStatus(data.user.status);
+
                }
+
             } else {
                console.error("Error fetching data");
             }
@@ -60,6 +66,7 @@ export const AuthProvider = ({ children }) => {
          setPicture(data.user.pfp);
          setBalance(data.user.balance);
          setLosses(data.user.losses);
+         setStatus(data.user.status);
        } catch(e) {
          console.error('Failed to login: ' + e);
        }
@@ -84,6 +91,7 @@ export const AuthProvider = ({ children }) => {
          setEmail(data.user.email);
          setBalance(data.user.balance);
          setLosses(data.user.losses);
+         setStatus(data.user.status);
         }
       } catch (error) {
         console.error("Error refreshing session:", error);
@@ -94,7 +102,7 @@ export const AuthProvider = ({ children }) => {
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession }}>
+      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
          {children}
       </AuthContext.Provider>
    );

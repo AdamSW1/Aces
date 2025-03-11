@@ -240,7 +240,7 @@ async function updateWinning(req, res, next) {
 }
 
 async function updateUser(req, res,  next) {
-  const { email, name, age, favGames, inventory, losses, balance } = req.body;
+  const { email, name, age, favGames, inventory, losses, balance, status } = req.body;
 
   if (!email) {
     const error =  new Error('Email is required to identify the user');
@@ -255,6 +255,7 @@ async function updateUser(req, res,  next) {
   if (inventory !== undefined) updates.inventory = inventory;
   if (losses !== undefined) updates.losses = losses;
   if (balance !== undefined) updates.balance = balance;
+  if (status !== undefined) updates.status = status;
 
 
   try {

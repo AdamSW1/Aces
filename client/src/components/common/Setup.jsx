@@ -10,6 +10,7 @@ export default function Setup() {
   const [name, setName] = useState("");
   const [age, setInputAge] = useState("");
   const [error, setError] = useState("");
+  const [status, setStatus] = useState("incomplete");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,12 +25,12 @@ export default function Setup() {
       return;
     }
 
-
+    setStatus("complete");
     setError("");
 
     const res = await fetch("/api/user/update", {
       method: "PUT",
-      body: JSON.stringify({ email, name, age }),
+      body: JSON.stringify({ email, name, age, status }),
       headers: { "Content-Type": "application/json" },
     });
     if (res.ok) {
