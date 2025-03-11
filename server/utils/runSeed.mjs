@@ -3,12 +3,11 @@ import { start } from '../bin/www';
 try {
   start();
   await Promise.all([
+    // getShoes(),
     createGames(),
-    createItem(),
-    createWinnings(),
-    createUsers(),
-    getShoes()
-
+    // createItem(),
+    // createWinnings(),
+    // createUsers(),
   ]);
 } catch (e) {
   console.error('could not seed');
