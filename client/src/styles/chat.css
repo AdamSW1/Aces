@@ -4,3 +4,8 @@
   justify-content: center;
   gap: 2em;
 }
+
+#chat-header{
+  cursor: pointer;
+  display: flex;
+}
