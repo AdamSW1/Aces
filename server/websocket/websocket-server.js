@@ -56,7 +56,6 @@ function setup(server) {
 
     socket.on('disconnect', () => {
       console.log('A user disconnected');
-      // Could add cleanup here similar to leaveRoom if needed
     });
 
     socket.on('getLobbyPlayers', (game)=>{
