@@ -47,87 +47,71 @@ function setup(server) {
 
     socket.on('isWinner', (username, payout, betAmount) =>{
       console.log('inside iswinner');
-      lobbies.Roulette.winners.push(
+      const winners = lobbies.Roulette[0].winners;
+      winners.push(
         {'name':username, 'payout': payout, 'betamount':betAmount});
+        //send the winner list back
+      socket.emit('rouletteGame', winners);
     });
 
     socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
+     
+      
       const lobby = lobbies.Roulette[0];
+   
       if(!user.username){
         return;
       }
-      const existingUser = lobby.players.find(p => p.username === user.username);
+      const existingUser = lobby.playersData.find(p => p.username === user.username);
       if (existingUser) {
         return;
       }
-      socket.join(lobbyNumber);
+      socket.join('rouletteGame');
+      lobby.playersData.push(user);
       //add to my lobby list
-    
-      
-      if(lobby.playerCount >= 1){
-        console.log('Emitting socket to start the game one player has joined ');
-        lobbyNumber = Number(lobbyNumber);
-        //console.log('Lobbies:', lobbies['Roulette'][1]);
-        
-        const lobby = lobbies['Roulette'].find(l => l.lobby === lobbyNumber);
-        
-        if (!lobby) {
-          console.error(`Lobby with number ${lobbyNumber} not found!`);
-          return;
-        }
-        
-        lobby.prizeNumber = 0; 
-        lobby.spinning = true;
-        lobby.winners = [];
-        
-        const prizeNumber = Math.floor(Math.random() * 36);
-        lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
-        console.log(lobby.prizeNumber + ' lobby winning number');
-
-        io.to(1).emit('startSpin', true);   
-        io.to(1).emit('listenRoulettePrizeNumber', prizeNumber);
-        // Simulate spin completion with a timeout
-        setTimeout(() => {
-          // Emit stopSpin event to notify the client that the spin has ended
-          io.to(lobbyNumber).emit('startSpin', false); 
-          io.to(lobbyNumber).emit('spinTime', 5);
-        }, 21000);
-      }else{
-        io.to(1).emit('startSpin', false); 
-      }
-      io.to(lobbyNumber).emit('RouletteOtherPlayers', lobby.players);
+  
     });
 
 
-    socket.on('startRouletteSpin', (gameId, gameName, lobbyNumber) => {
+    socket.on('startRouletteSpin', ( username, isReady, lobbyNumber ) => {
+      
       lobbyNumber = Number(lobbyNumber);
       console.log('Lobbies:', lobbies['Roulette']);
       
       const lobby = lobbies.Roulette[0];
-      
+     
       if (!lobby) {
         console.error(`Lobby with number ${lobbyNumber} not found!`);
         return;
       }
+      const player = lobby.playersData.find(p => p.username === username);
+      if (!player) {
+        console.error(`Player with username ${username} not found in lobby ${lobbyNumber}`);
+        return;
+      }
+      console.log('found player and ready up');
+      player.isReady = true;
       
-      lobby.prizeNumber = 0; 
-      // lobby.players.forEach(player => {
-      //   // Handle player updates if needed
-      // });
-      lobby.winners = [];
+      const allPlayersReady = lobby.playersData.every(p => p.isReady);
+      if(allPlayersReady){
+
+        console.log('All players are ready, starting the game!');
+     
+        lobby.prizeNumber = 0; 
+        lobby.winners = [];
+        const prizeNumber = Math.floor(Math.random() * 36);
       
-      const prizeNumber = Math.floor(Math.random() * 36);
-      
-      io.to(1).emit('startSpin', true);   
-      io.to(1).emit('listenRoulettePrizeNumber', prizeNumber);
-      lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
-      console.log('actual prize number' + lobby.prizeNumber);
-      // Simulate spin completion with a timeout
-      setTimeout(() => {
+        io.to('rouletteGame').emit('startSpin', true);   
+        io.to('rouletteGame').emit('listenRoulettePrizeNumber', prizeNumber);
+        lobby.prizeNumber =  parseInt(rouletteData[prizeNumber]?.option);
+        console.log('actual prize number' + lobby.prizeNumber);
+        // Simulate spin completion with a timeout
+        setTimeout(() => {
         // Emit stopSpin event to notify the client that the spin has ended
-        io.to(1).emit('startSpin', false); 
-        io.to(1).emit('spinTime', 5);
-      }, 19000);
+          io.to('rouletteGame').emit('startSpin', false); 
+          io.to('rouletteGame').emit('spinTime', 5);
+        }, 20000);
+      }
     });
     
 

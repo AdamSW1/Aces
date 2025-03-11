@@ -85,6 +85,7 @@ const lobbies = {
       'lobby':1,
       'playerCount':0,
       'players': [],
+      'playersData':[],
       'prizeNumber':null,
       'winners' : []
     },

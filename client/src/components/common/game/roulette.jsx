@@ -47,6 +47,7 @@ export function RouletteGameScreen() {
     let user = {
       username: username,
       balance: balance,
+      isReady: false,
       selectedDescription: selected[0]?.category || "",
       payout: winnings,
       betAmount: betAmount,
@@ -55,12 +56,12 @@ export function RouletteGameScreen() {
     socket.emit("joinRoulette", room, gameName, lobbyNumber, user);
 
     socket.on("RouletteOtherPlayers", (lobbyPlayers) => {
-      console.log('Players:', JSON.stringify(lobbyPlayers, null, 2));
+      console.log("Players:", JSON.stringify(lobbyPlayers, null, 2));
       setPlayers(lobbyPlayers);
     });
 
     socket.on("startSpin", (start) => {
-      console.log("Recieve emit from startspin");
+      console.log("Recieve emit from startspin from client");
       setPlayGame(start);
     });
 
@@ -86,7 +87,7 @@ export function RouletteGameScreen() {
   }, [room, gameName, lobbyNumber, selected, betAmount, winnings]);
   //testing
   const handleStartSpin = () => {
-    socket.emit("startRouletteSpin", 1, gameName, lobbyNumber);
+    socket.emit("startRouletteSpin", username, true, 1);
   };
 
   useEffect(() => {
