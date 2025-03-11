@@ -443,6 +443,26 @@ export function SolitaireGameScreen() {
   return (
     <div id="game-page">
       {
+        gameEnded && 
+        <section id="solitaire-game-end" className="solitaire-popup">
+          <div className="prize-chart">
+            <div>
+              {payout <= 0 ?
+              "You lost"
+              : `You won ${payout}$`
+              }
+            </div>
+            <button 
+            className="chooseBet confirmation"
+            onClick={() => {
+              setGameEnded(false);
+              setBetConfirmed(false);
+            }
+            }>Continue</button>
+          </div>
+        </section>
+      }
+      {
         !betConfirmed &&
         <section id="solitaire-betting">
           <div className="prize-chart" id="solitaire-bet">
