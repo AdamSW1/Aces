@@ -192,7 +192,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       <Spinner spin={isRunning} onStop={handleResult} started={hasStarted}/>
       <div className='buttons'>
         { balance > bet ? 
-          <button id='button' onClick={handleStart} disabled={isRunning}>
+          <button id='startButton' onClick={handleStart} disabled={isRunning}>
           Start
           </button>
           :
