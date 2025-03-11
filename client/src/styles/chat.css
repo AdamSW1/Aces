@@ -11,3 +11,9 @@
   justify-content: space-around;
   align-items: center;
 }
+
+#chat-header h1{
+  margin: unset;
+  padding: unset;
+}
+
