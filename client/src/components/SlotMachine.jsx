@@ -8,6 +8,9 @@ import { useAuth } from "./../hooks/useAuth";
 
 import Spinner from './Spinner';
 
+/**
+ * determines what confetti to shoot and how much for how long
+ */
 const shootConfetti = () => {
   var duration = 5 * 1000;
   var animationEnd = Date.now() + duration;
@@ -24,10 +27,19 @@ const shootConfetti = () => {
     scalar,
   };
 
+  /**
+   * 
+   * @param {Number} min minimum number in a range
+   * @param {Number} max maximum number in a range
+   * @returns 
+   */
   function randomInRange(min, max) {
     return Math.random() * (max - min) + min;
   }
 
+  /**
+   * sets an interval for the animation of the confetti shooting
+   */
   var interval = setInterval(function() {
     var timeLeft = animationEnd - Date.now();
 
@@ -40,6 +52,9 @@ const shootConfetti = () => {
     confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
   }, 250);
 
+  /**
+   * shoots the confetti on screen
+   */
   function shoot() {
     confetti({
       ...defaults,
@@ -65,6 +80,13 @@ const shootConfetti = () => {
   setTimeout(shoot, 200);
 };
 
+/**
+ * handles the logic behind the slot machine.
+ * @param {Number} bet the users bet on the game
+ * @param {boolean} isRunning if the game is currently running
+ * @param {boolean} setIsRunning to set the game as currently running or not
+ * @returns the slot machine react code to display
+ */
 const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   const [winner, setWinner] = useState(false);
   const [maxWin, setMaxWin] = useState(false);
@@ -90,6 +112,9 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     }
   }, [monkeyWin]);
 
+  /**
+   * handles when the slot machine starts spinning
+   */
   const handleStart = () => {
     updateBalance(email, balance, losses, bet, refreshSession);
     setIsRunning(true);
@@ -101,6 +126,9 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     setHasStarted(true);
   };
 
+  /**
+   * handles stopping the slot machine
+   */
   const handleStop = () => {
     setIsRunning(false);
   };
@@ -110,6 +138,11 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   let bigWin = 5 * bet;
   let hugeWin = 10 * bet;
 
+  /**
+   * handles the end of the wheel spinning, returning the amount of money the user won or  lost
+   * @param {List} wheels list of images (whats shown on the wheel)
+   * @returns 
+   */
   const handleResult = (wheels) => {
     const row1 = wheels.slice(0,3).map((wheel) => wheel.split('/').pop());
     const row2 = wheels.slice(3,6).map((wheel) => wheel.split('/').pop());
@@ -209,9 +242,5 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       </div>
     </>
   );
-};
-
-
-//Source code: https://github.com/chgasparoto/react-slot-machine
-          
+};          
 export default SlotMachine;

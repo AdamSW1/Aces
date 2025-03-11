@@ -6,10 +6,16 @@ import setup from '../websocket/websocket-server.js'
 const dbUrl = process.env.ATLAS_URI;
 const PORT = process.env.PORT || 3000;
 
+/**
+ * prints that server is starting
+ */
 function start(){
   console.log("Server Starting");
 }
 
+/**
+ * connects to mongoose
+ */
 async function startMongoose(){
   try {
     if (dbUrl){
