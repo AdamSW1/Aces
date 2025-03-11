@@ -18,9 +18,21 @@
     padding: 20px;
 }
 
-.gTLZXx
-{
-  height: 18%;
+
+
+.bhdLno img {
+  position: absolute;
+  z-index: 5;
+  width: 63%;
+  left: 308px;
+  top: -118px;
+  opacity: 0;
+  animation: fadeIn 0.3s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 #top-row {
@@ -96,6 +108,7 @@
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
+
 #start-spin-btn {
   width: 80% !important;
   font-size: 1.4em !important;

@@ -227,6 +227,24 @@ export function RouletteGameScreen() {
           prizeNumber={prizeNumber}
           data={rouletteData}
           onStopSpinning={() => setMustSpin(false)}
+          
+          textColors={['#E0E0E0']}
+          outerBorderColor="#DAA520"
+          outerBorderWidth={6}
+          innerRadius={0}
+          innerBorderColor="#DAA520"
+          innerBorderWidth={90}
+          radiusLineColor="#DAA520"
+          radiusLineWidth={1}
+          fontSize={20}
+          fontWeight="bold"
+          spinDuration={0.8}
+          perpendicularText={true}
+          textDistance={80}
+          pointerProps={{
+            src: "../../../public/assets/roulette-pointer.png",
+            className: ""
+          }}
         />
         <RouletteTable
           selected={selected}
