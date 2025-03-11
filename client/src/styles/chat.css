@@ -1,4 +1,4 @@
-#chat-buttons{
+#chat-buttons {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -17,3 +17,14 @@
   padding: unset;
 }
 
+#chat-arrow {
+  width: 2em;
+  height: 2em;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 35%;
+  border: 2px solid var(--highlight-colour-text);
+  box-shadow: 0px 0px 8px var(--box-shadow-colour);
+}
