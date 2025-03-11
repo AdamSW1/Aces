@@ -23,15 +23,18 @@ export const AuthProvider = ({ children }) => {
             const response = await fetch("/api/checkSession");
             if (response) {
                const data = await response.json();
-               setAuthed(true);
-               setUsername(data.user.name);
-               setPicture(data.user.pfp);
-               setEmail(data.user.email);
-               setBalance(data.user.balance);
-               setLosses(data.user.losses);
-               if(data.user.age){
-                  setAge(data.user.age);
+               if(data != null) {
+                  setAuthed(true);
+                  setUsername(data.user.name);
+                  setPicture(data.user.pfp);
+                  setEmail(data.user.email);
+                  setBalance(data.user.balance);
+                  setLosses(data.user.losses);
+                  if(data.user.age){
+                     setAge(data.user.age);
+                  }
                }
+
             } else {
                console.error("Error fetching data");
             }
