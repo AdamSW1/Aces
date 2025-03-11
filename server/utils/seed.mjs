@@ -6,7 +6,9 @@ import fsP from 'fs/promises';
 import fs from 'fs';
 import csv from 'csv-parser';
 
-
+/**
+ * gets shoes from shoes csv file and inserts to db
+ */
 async function getShoes() {
   const results = [];
   try {
@@ -48,6 +50,9 @@ async function getShoes() {
   }
 }
 
+/**
+ * gets watches from watches csv file and inserts to db
+ */
 async function getWatches() {
   const results = [];
   try {
@@ -96,6 +101,9 @@ async function createItem() {
   }
 }
 
+/**
+ * add a few hardcoded games to the db
+ */
 async function createGames() {
   const games = [{name: 'Blackjack'}, {name: 'Solitaire'}, {name: 'Roulette'}, 
     {name: 'Slots'}, {name: 'Poker'}];
@@ -108,6 +116,9 @@ async function createGames() {
   }
 }
 
+/**
+ * add a few hardcoded winnings to the db
+ */
 async function createWinnings() {
   const winnings = [{gameId: '67aa665e278280c55215319b', 
     userId: '67aa7b35f3785b2f21441955', winning: 200}, 
@@ -121,6 +132,9 @@ async function createWinnings() {
   }
 }
 
+/**
+ * add a few hardcoded users to the db
+ */
 async function createUsers() {
   const users = [{name: 'Test', email:'test@gmail.com', age: 18, balance: 200,
     favGames: ['67aa665e278280c55215319b'], 
