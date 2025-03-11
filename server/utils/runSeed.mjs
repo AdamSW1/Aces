@@ -3,8 +3,8 @@ import { start } from '../bin/www';
 try {
   start();
   await Promise.all([
-    // getShoes(),
-    createGames(),
+    getShoes(),
+    // createGames(),
     // createItem(),
     // createWinnings(),
     // createUsers(),
