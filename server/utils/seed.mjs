@@ -76,14 +76,12 @@ async function getWatches() {
       });
     }
     console.log(results);
-    // await Item.insertMany(results);
+    await Item.insertMany(results);
     console.log('items have been successfully added to the database!');
   } catch(e){
     throw new Error(e);
   }
 }
-
-getWatches();
 
 async function createItem() {
   const item = [{name: 'shoe', price: 200, images: ['link']}];
@@ -134,5 +132,5 @@ async function createUsers() {
   }
 }
 
-export {getShoes, createGames, createWinnings, createUsers, createItem}; 
+export {getShoes, createGames, createWinnings, createUsers, createItem, getWatches}; 
 
