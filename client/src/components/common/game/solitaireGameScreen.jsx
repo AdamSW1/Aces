@@ -196,6 +196,7 @@ export function SolitaireGameScreen() {
   const [bet, setBet] = useState(20);
   const [betConfirmed, setBetConfirmed] = useState(false);
   const [payout, setPayout] = useState(0);
+  const [gameEnded, setGameEnded] = useState(false);
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
@@ -218,7 +219,7 @@ export function SolitaireGameScreen() {
     }
 
     // reset values
-    setBetConfirmed(false);
+    setGameEnded(true);
     setBet(20);
     setMoves(0);
     setScore(-52);
