@@ -25,6 +25,7 @@ async function getShoes() {
               imagesArray = [data.images]; 
             }
             const modifiedData = {
+              type: 'nike shoes',
               name: data.product_name,
               price: data.sale_price,
               images: imagesArray
@@ -41,7 +42,7 @@ async function getShoes() {
     }
     console.log(results);
     await Item.insertMany(results);
-    console.log('items have been successfully added to the database!');
+    console.log('nike shoes have been successfully added to the database!');
   } catch(e){
     throw new Error(e);
   }
@@ -61,6 +62,7 @@ async function getWatches() {
             const inrPrice = prices[1]?.replace(/,/g, '');
             const dollarPrices = parseFloat(inrPrice) * 0.011;
             const modifiedData = {
+              type: 'watches',
               name: data.titles,
               price: dollarPrices.toFixed(2),
               images: data.images_links
@@ -77,7 +79,7 @@ async function getWatches() {
     }
     console.log(results);
     await Item.insertMany(results);
-    console.log('items have been successfully added to the database!');
+    console.log('watches have been successfully added to the database!');
   } catch(e){
     throw new Error(e);
   }
