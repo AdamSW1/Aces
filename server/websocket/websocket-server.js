@@ -1,4 +1,5 @@
 import { Server } from 'socket.io';
+import {lobbies} from '../controllers/chatroomController.mjs';
 import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLobby, 
   getCommunityCards, pokerPay, nextTurn, getWinner, 
   getPot,
@@ -7,7 +8,7 @@ import { getLobbiesPlayerCount, updateLobby, getLobbyPlayerNames, updatePokerLob
   pokerFold,
   everyonePlayed} 
   from '../controllers/chatroomController.mjs';
-
+import  rouletteData  from './rouletteData.mjs';
 function setup(server) {
   const io = new Server(server);
   //Sockets
@@ -24,6 +25,29 @@ function setup(server) {
     });
 
     socket.on('leaveRoom', (roomId, gameName, lobbyNumber, username) => {
+      // When a user leaves, also remove them from roulette data if applicable
+      if (gameName === 'Roulette') {
+        const lobby = lobbies.Roulette[0];
+        if (lobby) {
+          lobby.playersData = lobby.playersData.filter(p => p.username !== username);
+          
+          // Check if all remaining players are ready
+          const allPlayersReady = lobby.playersData.length > 0 && 
+            lobby.playersData.every(player => player.isReady);
+
+          if (allPlayersReady) {
+            // Start the game if all remaining players are ready
+            lobby.gameInProgress = true;
+            startRouletteGame(io, lobby);
+          } 
+
+          // Notify room of player leaving
+          io.to('Roulette-1').emit('receiveMessage', {
+            userId: 'server',
+            text: `${username} left the roulette game!`
+          });
+        }
+      }
       updateLobby(gameName, lobbyNumber, username, 'removePlayer');
       const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
       io.to(roomId).emit('pokerOtherPlayers', lobby);
@@ -43,6 +67,96 @@ function setup(server) {
     socket.on('error', (error) => {
       console.error('Error:', error);
     });
+
+    socket.on('isWinner', (username, payout, betAmount) =>{
+      const winners = lobbies.Roulette[0].winners;
+      winners.push(
+        {'name':username, 'payout': payout, 'betamount':betAmount});
+      //send the winner list back
+      io.to('Roulette-1').emit('receiveMessage', {
+        userId: 'server', 
+        text: `${username} won ${payout} betting ${betAmount}!`
+      });
+      //io.to('1').emit('gameResults', winners);  
+     
+    });
+
+    socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
+      const lobby = lobbies.Roulette[0];
+      if(!user.username){
+        return;
+      }
+
+      // Remove any existing instance of this user first
+      lobby.playersData = lobby.playersData.filter(p => p.username !== user.username);
+      
+      socket.join('1');
+      lobby.playersData.push({
+        ...user,
+        isReady: false
+      });
+
+      io.to('Roulette-1').emit('receiveMessage', {
+        userId: 'server', 
+        text: `${user.username} joined the roulette game!`
+      });
+    });
+
+    function startRouletteGame(io, lobby) {
+      console.log('All players are ready for roulette, starting the game!');
+      io.to('Roulette-1').emit('receiveMessage', {
+        userId: 'server', 
+        text: `All players are ready, starting the game!`
+      });
+      lobby.prizeNumber = 0; 
+      lobby.winners = [];
+      const prizeNumber = Math.floor(Math.random() * 36);
+    
+      io.to('1').emit('startSpin', true);   
+      io.to('1').emit('listenRoulettePrizeNumber', prizeNumber);
+      lobby.prizeNumber = parseInt(rouletteData[prizeNumber]?.option);
+      
+      setTimeout(() => {
+        io.to('1').emit('startSpin', false); 
+        io.to('1').emit('spinTime', 5);
+        lobby.gameInProgress = false;
+        lobby.playersData.forEach(player => {
+          player.isReady = false;
+        });
+      }, 20000);
+    }
+
+    socket.on('startRouletteSpin', ( username, isReady, lobbyNumber ) => {
+      const lobby = lobbies.Roulette[0];
+     
+      if (!lobby) {
+        console.error(`Lobby with number ${lobbyNumber} not found!`);
+        return;
+      }
+
+      if (lobby.gameInProgress) {
+        console.error('Game already in progress in roulette, ignoring ready signal');
+        return;
+      }
+
+      if(username){
+        const player = lobby.playersData.find(p => p.username === username);
+        if (!player) {
+          console.error(`Player with username ${username} not found in lobby ${lobbyNumber}`);
+          return;
+        }
+        player.isReady = isReady;
+      }
+      
+      const allPlayersReady = lobby.playersData.length > 0 && 
+                             lobby.playersData.every(p => p.isReady);
+                             
+      if(allPlayersReady){
+        lobby.gameInProgress = true;
+        startRouletteGame(io, lobby);
+      }
+    });
+
 
     socket.on('joinPoker', (gameId, gameName, lobbyNumber, user) => {
       socket.join(gameId);
@@ -113,4 +227,3 @@ function setup(server) {
 }
 
 export default setup;
-
