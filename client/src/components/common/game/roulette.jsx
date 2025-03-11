@@ -9,10 +9,8 @@ import RouletteMoneyMenu from "./rouletteBettingMenu";
 import Chat from "../../Chat";
 import Leaderboard from "../../Leaderboard";
 import { io } from "socket.io-client";
-
 export function RouletteGameScreen() {
   const [betAmount, setBetAmount] = useState(5);
-  const [, setBets] = useState({});
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [playGame, setPlayGame] = useState(false);
@@ -56,12 +54,11 @@ export function RouletteGameScreen() {
     socket.emit("joinRoulette", room, gameName, lobbyNumber, user);
 
     socket.on("RouletteOtherPlayers", (lobbyPlayers) => {
-      console.log("Players:", JSON.stringify(lobbyPlayers, null, 2));
       setPlayers(lobbyPlayers);
     });
 
     socket.on("startSpin", (start) => {
-      console.log("Recieve emit from startspin from client");
+      console.log("Recieve emit from startspin from server to client setting true or false");
       setPlayGame(start);
     });
 
@@ -76,14 +73,15 @@ export function RouletteGameScreen() {
       setPlayers((prevPlayers) => {
         return [...prevPlayers, ...players];
       });
+      console.log(players);
     });
-    return () => {
-      // Cleanup socket listeners on unmount
-      socket.off("RouletteOtherPlayers");
-      socket.off("startSpin");
-      socket.off("listenRoulettePrizeNumber");
-      socket.off("joinRoulette");
-    };
+    // return () => {
+    //   // Cleanup socket listeners on unmount
+    //   socket.off("RouletteOtherPlayers");
+    //   socket.off("startSpin");
+    //   socket.off("listenRoulettePrizeNumber");
+    //   socket.off("joinRoulette");
+    // };
   }, [room, gameName, lobbyNumber, selected, betAmount, winnings]);
   //testing
   const handleStartSpin = () => {
@@ -135,8 +133,11 @@ export function RouletteGameScreen() {
         );
         socket.emit(
           "isWinner",
-          (username, true, payout * betAmountRef.current, betAmountRef.current)
+          username,   
+          payout * betAmountRef.current,  
+          betAmountRef.current  
         );
+        
       }
       if (
         betAmountRef.current &&
