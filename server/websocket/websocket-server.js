@@ -189,9 +189,16 @@ function setup(server) {
       const winner = getWinner(lobbyNumber);
       if(winner) {
         io.to(room).emit('chipsUpdate');
-        const bestHand = winner.bestHand.name || 'BY DEFAULT';
-        io.to(room).
-          emit('newText', `The winner is ${winner.playerName} with a ${bestHand}`);
+        if (Array.isArray(winner)) {
+          const winnerNames = winner.map(w => w.playerName).join(', ');
+          const bestHand = winner[0].bestHand.name || 'BY DEFAULT';
+      
+          io.to(room).
+            emit('newText', `It's a tie! The winners are ${winnerNames} with a ${bestHand}`);
+        } else {
+          const bestHand = winner.bestHand.name || 'BY DEFAULT';
+          io.to(room).emit('newText', `The winner is ${winner.playerName} with a ${bestHand}`);
+        }
         io.to(room).emit('endGame', false);
         return;
       }
