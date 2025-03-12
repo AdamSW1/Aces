@@ -202,12 +202,10 @@ function updatePokerLobby(lobbyNumber, action) {
         return { playerName: player.username, bestHand };
       });
 
-      const sortedPlayers = playerHands.sort((a, b) => {
-        const handRankA = a.bestHand.rank;
-        const handRankB = b.bestHand.rank;
-        return handRankB - handRankA;
-      });
-      lobby.winner = sortedPlayers[0];
+      const sortedPlayers = playerHands.sort((a, b) => b.bestHand.rank - a.bestHand.rank);
+      const highestRank = sortedPlayers[0].bestHand.rank;
+      const winners = sortedPlayers.filter(player => player.bestHand.rank === highestRank);
+      lobby.winner = winners.length === 1 ? winners[0] : winners;
     }
   }
 
