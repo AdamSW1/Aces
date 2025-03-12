@@ -225,8 +225,25 @@ function getWinner(lobbyNumber) {
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
   if (lobby) {
     if(lobby.winner) {
-      const winner = lobby.players.find((p) => p.username === lobby.winner.playerName);
-      winner.chips += lobby.pot;
+      if (Array.isArray(lobby.winner)) {
+        const winners = lobby.winner.map(w => lobby.players.find(p => p.username === w.playerName));
+        const splitPot = Math.floor(lobby.pot / winners.length);
+        let remainingChips = lobby.pot % winners.length;
+    
+        winners.forEach((winner) => {
+          winner.chips += splitPot;
+          if (remainingChips > 0) {
+            winner.chips += 1;
+            remainingChips--;
+          }
+        });
+    
+        return lobby.winner;
+      } else {
+        const winner = lobby.players.find(p => p.username === lobby.winner.playerName);
+        winner.chips += lobby.pot;
+        return lobby.winner;
+      }
 
     }
     return lobby.winner;
