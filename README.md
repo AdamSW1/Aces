@@ -48,6 +48,9 @@ for different kinds of rewards.
 [Aces on azure](http://ace-hnasfuhthbckf9at.canadacentral-01.azurewebsites.net)
 ## References
 
+### Media
+We use https://www.me.uk/cards/ for our svg deck
+
 ### Libraries
 
 We use [React Router](https://reactrouter.com) to handle navigation between pages  
