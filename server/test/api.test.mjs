@@ -271,7 +271,8 @@ describe('API Route Tests', () => {
   describe('Get /api/items/:name', () => {
     before(() => {
       sinon.stub(Item, 'find').resolves([{
-        name: 'shoe',
+        name: 'watch',
+        type: 'watches',
         price: 100,
         images: null
       }]);
@@ -304,20 +305,80 @@ describe('API Route Tests', () => {
     });
 
     it('should respond with a json array', async () => {
-      const response = await serv.get('/api/items/shoe').set('Cookie', cookies);
+      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
       
       expect(response.body.itemData).to.deep.equal([{
-        name: 'shoe',
+        name: 'watch',
+        type: 'watches',
         price: 100,
         images: null
       }]);
     });
     it('should respond with status code 200', async () => {
-      const response = await serv.get('/api/items/shoe').set('Cookie', cookies);
+      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
       expect(response.statusCode).to.equal(200);
     });
     it('should respond with a application/type json', async () => {
-      const response = await serv.get('/api/items/shoe').set('Cookie', cookies);
+      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('Get /api/items/:type', () => {
+    before(() => {
+      sinon.stub(Item, 'find').resolves([{
+        name: 'watch',
+        type: 'watches',
+        price: 100,
+        images: null
+      }]);
+
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/items/watches').set('Cookie', cookies);
+      
+      expect(response.body.itemData).to.deep.equal([{
+        name: 'watch',
+        type: 'watches',
+        price: 100,
+        images: null
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
     after(()=>{
@@ -329,6 +390,7 @@ describe('API Route Tests', () => {
     before(() => {
       sinon.stub(Item, 'find').resolves([{
         name: 'Watch',
+        type: 'watches',
         price: 10,
         images: ['image']
       }]);
@@ -347,6 +409,7 @@ describe('API Route Tests', () => {
         getPayload: function () {
           return {
             name: 'Watch',
+            type: 'watches',
             price: 10,
             images: ['image']
           };
@@ -366,6 +429,7 @@ describe('API Route Tests', () => {
       
       expect(response.body.items).to.deep.equal([{
         name: 'Watch',
+        type: 'watches',
         price: 10,
         images: ['image']
       }]);
