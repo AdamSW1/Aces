@@ -29,7 +29,7 @@ export default function Leaderboard(props) {
       </thead>
       <tbody>
         {
-        props.leaderboardData.userData.map((data, index) => (
+        props.leaderboardData.userData?.map((data, index) => (
           <tr key={data._id} className={`leaderboard-entry ${getPodiumClassName(index)}`}>
             <td> {data.name} </td>
             <td> {data.losses}$ </td>
