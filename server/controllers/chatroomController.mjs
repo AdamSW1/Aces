@@ -1,5 +1,5 @@
 import Shuffle from 'shuffle';
-import {evaluateHand} from '../utils/poker_utils.mjs';
+import {evaluateHand, evaluateHighCard} from '../utils/poker_utils.mjs';
 const lobbies = {
   Blackjack: [
     {
@@ -217,9 +217,16 @@ function updatePokerLobby(lobbyNumber, action) {
       
       const highestRank = sortedPlayers[0].bestHand.rank;
       const winners = sortedPlayers.filter(player => 
-        player.bestHand.rank === highestRank &&
-        JSON.stringify(player.bestHand.highCard) === JSON.stringify(sortedPlayers[0].bestHand.highCard)
+        player.bestHand.rank === highestRank && 
+        JSON.stringify(player.bestHand.highCard) === 
+        JSON.stringify(sortedPlayers[0].bestHand.highCard)
       );
+      if(winners.length > 1) {
+        const firstPlayer = winners[0];
+        winners.filter(player => {
+          evaluateHighCard(player.hand) === evaluateHand(firstPlayer.hand);
+        });
+      }
       lobby.winner = winners.length === 1 ? winners[0] : winners;
     }
   }
