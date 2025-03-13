@@ -31,7 +31,7 @@ function evaluateHand(holeCards, communityCards) {
   const allCards = [...holeCards, ...communityCards];
   const allCombinations = Array.from(getCombinations(allCards, 5));
 
-  let bestHand = { rank: 0, name: 'High Card' };
+  let bestHand = { rank: 0, name: 'High Card', highCard: holeCards };
 
   for (const hand of allCombinations) {
     const handRank = getHandRank(hand);
@@ -41,6 +41,13 @@ function evaluateHand(holeCards, communityCards) {
   }
 
   return bestHand;
+}
+
+
+function evaluateHighCard(holeCards) {
+  console.log(holeCards);
+  const values = holeCards.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
+  return values[0];
 }
 
 function getHandRank(hand) {
@@ -102,4 +109,4 @@ function calculateRoyal(isFlush, isStraight, uniqueValues) {
 }
 
 
-export {evaluateHand};
+export {evaluateHand, evaluateHighCard};
