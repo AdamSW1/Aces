@@ -21,9 +21,7 @@ export default function MainPage({ authed }) {
   useEffect(() => {
     (async () => {
       const data = await fetchInfo("/api/games/");
-      const biggestLosers = await fetchInfo(
-        "/api/users?lossesLeaderboard=true"
-      );
+      const biggestLosers = await fetchInfo("/api/users?lossesLeaderboard=true");
       if (data != null) {
         setGames(data.games);
       }
