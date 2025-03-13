@@ -41,10 +41,6 @@ main h1 {
   padding: 5px;
 }
 
-#chat {
-  min-height: 25vh;
-}
-
 .gameCard{
   width: 4em;
   margin-right: 5px;

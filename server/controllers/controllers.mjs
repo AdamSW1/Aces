@@ -7,6 +7,13 @@ import dotenv from 'dotenv';
 dotenv.config();
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
+/**
+ * gets a specific user from db depending on a name input
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns that user object if it exists
+ */
 async function getUserByName(req, res, next){
   const username = req.params.username;
   try {
@@ -26,6 +33,13 @@ async function getUserByName(req, res, next){
   }
 }
 
+/**
+ * gets a specific game from db depending on a gamename input
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns that game object if it exists
+ */
 async function getGameByName(req, res, next){
   const gamename = req.params.gamename;
   try {
@@ -45,6 +59,13 @@ async function getGameByName(req, res, next){
   }
 }
 
+/**
+ * get all user objects from the db
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns an object of an array of user objects 
+ */
 async function getUsers(req, res, next){
   try {
     const userData = await User.find();
@@ -62,6 +83,13 @@ async function getUsers(req, res, next){
   }
 }
 
+/**
+ * get all games objects from the db
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns an object of an array of games objects 
+ */
 async function getGames(req, res, next) {
   try {
     const games = await Game.find();
@@ -81,7 +109,13 @@ async function getGames(req, res, next) {
   }
 }
 
-
+/**
+ * get all items objects from the db
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns an object of an array of items objects 
+ */
 async function getItems(req, res, next) {
   try {
     const items = await Item.find();
@@ -137,6 +171,13 @@ async function getItemsByType(req, res, next) {
   }
 }
 
+/**
+ * get all winnings objects from the db
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns an object of an array of winnings objects 
+ */
 async function getWinnings(req, res, next) {
   const game = req.params.gameName;
   const user = req.params.userName;
@@ -164,6 +205,13 @@ async function getWinnings(req, res, next) {
   }
 }
 
+/**
+ * logs in a user
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * @returns a user object
+ */
 async function login(req, res, next) {
   const {token} = req.body;
   if (!token) {
@@ -221,7 +269,13 @@ async function login(req, res, next) {
   }
 }
 
-
+/**
+ * checks to see if a user is logged in 
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * @returns an error if user is not logged in
+ */
 function isAuthenticated(req, res, next) {
   if (!req.session.user){
     return res.sendStatus(401);
@@ -229,6 +283,13 @@ function isAuthenticated(req, res, next) {
   next();
 }
 
+/**
+ * Adds a new user to the database
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns that new user object
+ */
 async function addUserToDatabase(req, res, next) {
   const newUser = req.body;
   try {
@@ -247,10 +308,23 @@ async function addUserToDatabase(req, res, next) {
   }
 }
 
+/**
+ * Checks if their is a current user session
+ * @param {*} req 
+ * @param {*} res 
+ * returns the user in the session as an object
+ */
 function checkSession(req, res) {
   res.json({user: req.session.user});
 }
 
+/**
+ * updates a specific winning object
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * @returns the newly updated winning object
+ */
 async function updateWinning(req, res, next) {
   const { userId, gameId, winning } = req.body;
   if (!userId || !gameId || winning === undefined) {
@@ -277,6 +351,13 @@ async function updateWinning(req, res, next) {
   }
 }
 
+/**
+ * updates a specific user
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * @returns the updated user object
+ */
 async function updateUser(req, res,  next) {
   const { email, name, age, favGames, inventory, losses, balance, status } = req.body;
 

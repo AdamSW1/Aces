@@ -48,6 +48,9 @@ for different kinds of rewards.
 [Aces on azure](http://ace-hnasfuhthbckf9at.canadacentral-01.azurewebsites.net)
 ## References
 
+### Media
+We use https://www.me.uk/cards/ for our svg deck
+
 ### Libraries
 
 We use [React Router](https://reactrouter.com) to handle navigation between pages  
@@ -59,6 +62,7 @@ We use [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) for the 
 We use [Lodash](https://www.npmjs.com/package/lodash) for some utilities  
 we use [socket io](https://www.npmjs.com/package/socket.io) & [socket io client](https://www.npmjs.com/package/socket.io-client) for our websockets  
 We use [Chakra ui](https://www.npmjs.com/package/@chakra-ui/react) for our chat components  
+We use [slots](https://github.com/chgasparoto/react-slot-machine) to spin the slot machine, the current slot machine is a scaled and edited version of this
 
 ## Dev Deployment choices
 We decided to use azure for our dev deployment. We also decided to create a dev branch which will pull from staging and deploy when we want to test our deployment before deploying for production. \

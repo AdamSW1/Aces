@@ -5,6 +5,10 @@ import monkeyGif from '../assets/slots/giphy.gif';
 import GameInfo from "./common/GameInfo";
 import { useState } from "react";
 
+/**
+ * Create and display the slots page
+ * @returns the entire slots page react code
+ */
 export default function Slots(){
   const [bet, setBet] = useState(20);
   const [isRunning, setIsRunning] = useState(false);
