@@ -1,5 +1,24 @@
 // Leaderboard to be used on the main menu and game screens. Will take a prop with data
 export default function Leaderboard(props) {
+  /**
+   * Takes an index and checks if the provided leaderboard entry is on the podium.
+   * @param {number} index - The location in the array 
+   * @returns - a class name or empty string if not on the podium
+   */
+  function getPodiumClassName(index){
+    if (index > 2){
+      return "";
+    }
+
+    if (index === 0){
+      return "gold";
+    } else if (index === 1){
+      return "silver";
+    } else if (index === 2){
+      return "bronze";
+    }
+  }
+
   return (
     <table>
       <thead>
@@ -9,8 +28,9 @@ export default function Leaderboard(props) {
         </tr>
       </thead>
       <tbody>
-        {props.leaderboardData.userData.map((data) => (
-          <tr key={data._id} className={`leaderboard-entry`}>
+        {
+        props.leaderboardData.userData.map((data, index) => (
+          <tr key={data._id} className={`leaderboard-entry ${getPodiumClassName(index)}`}>
             <td> {data.name} </td>
             <td> {data.losses}$ </td>
           </tr>
