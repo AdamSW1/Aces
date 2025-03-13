@@ -81,10 +81,48 @@ async function getGames(req, res, next) {
   }
 }
 
+
 async function getItems(req, res, next) {
+  try {
+    const items = await Item.find();
+
+    if (items.length === 0) {
+      const error =  new Error('Items not found');
+      error.status = 404;
+      next(error);
+    }
+
+    res.json({items}); 
+  }catch (e) {
+    console.error(`Error while fetching games: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+async function getItemsByName(req, res, next) {
   const name = req.params.name;
   try {
     const itemData = await Item.find({name: name});
+    if (itemData.length === 0) {
+      const error =  new Error('Items not found');
+      error.status = 404;
+      next(error);
+    }
+    res.json({itemData});
+  } catch (e){
+    console.error(`Error while fetching items: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+async function getItemsByType(req, res, next) {
+  const type = req.params.type;
+  try {
+    const itemData = await Item.find({type: type});
     if (itemData.length === 0) {
       const error =  new Error('Items not found');
       error.status = 404;
@@ -289,4 +327,5 @@ async function updateUser(req, res,  next) {
 
 
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
-  login, isAuthenticated, checkSession, updateUser, updateWinning, getGameByName};
+  login, isAuthenticated, checkSession, 
+  updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType};
