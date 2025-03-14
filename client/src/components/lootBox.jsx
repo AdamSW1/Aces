@@ -7,7 +7,6 @@ export default function LootBox ({ id, image}) {
         <img
           src={image}
           alt="Loot Box"
-          className="w-48 h-auto cursor-pointer"
         />
       </Link>
     </div>
