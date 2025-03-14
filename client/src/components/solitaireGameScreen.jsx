@@ -215,7 +215,7 @@ export function SolitaireGameScreen() {
     }
     else{
       //update balance to match payout
-      updateBalance(email, balance, losses, payout * -1, refreshSession);
+      updateBalance(email, balance, payout * -1, refreshSession);
       updateWinning(payout, username, 'Solitaire', refreshSession);
     }
 
@@ -230,7 +230,7 @@ export function SolitaireGameScreen() {
 
   function startGame() {
     setBetConfirmed(!betConfirmed);
-    updateBalance(email, balance, losses, bet, refreshSession);
+    updateBalance(email, balance, bet, refreshSession);
   }
 
   useEffect(() => {

@@ -51,7 +51,7 @@ export default function BlackjackPage() {
         const winnings = payoutAmount - bet;
         try {
           await updateWinning(winnings, username, "Blackjack", refreshSession);
-          await updateBalance(email, balance, losses, payoutAmount * -1, refreshSession);
+          await updateBalance(email, balance, payoutAmount * -1, refreshSession);
         } catch (e) {
           setErrorMessage(e.message);
         }
@@ -68,7 +68,7 @@ export default function BlackjackPage() {
       setErrorMessage("Please enter a bet greater than 0");
     } else {
       try {
-        await updateBalance(email, balance, losses, bet, refreshSession);
+        await updateBalance(email, balance, bet, refreshSession);
         setIsTurnOver(!isTurnOver);
         setIsGameOver(false);
         setIsPaidOut(false);
@@ -105,7 +105,7 @@ export default function BlackjackPage() {
    * Doubles the players bet, draws 1 card, and then stands.
    */
   async function doubleDown(){
-    await updateBalance(email, balance, losses, bet, refreshSession);
+    await updateBalance(email, balance, bet, refreshSession);
     const newBet = bet * 2;
     setBet(newBet);
     playerHit();
