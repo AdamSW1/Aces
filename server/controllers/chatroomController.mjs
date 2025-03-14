@@ -221,10 +221,16 @@ function updatePokerLobby(lobbyNumber, action) {
         JSON.stringify(player.bestHand.highCard) === 
         JSON.stringify(sortedPlayers[0].bestHand.highCard)
       );
+      console.log(winners);
       if(winners.length > 1) {
-        winners = winners.filter(player => 
-          evaluateHighCard(player.hand) === evaluateHighCard(winners[0].hand)
-        );
+        let most = evaluateHighCard(winners[0].hand);
+        for(let i = 1; i < winners.length; i++) {
+          if(evaluateHighCard(winners[i].hand) > most) {
+            most = evaluateHighCard(winners[i].hand);
+          }
+        }
+        winners = winners.filter(player => evaluateHighCard(player.hand) !== most);
+        console.log('I am in here');
       }
       lobby.winner = winners.length === 1 ? winners[0] : winners;
     }
