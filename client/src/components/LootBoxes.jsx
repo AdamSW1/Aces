@@ -7,10 +7,18 @@ import { useAuth } from "./../hooks/useAuth";
 
 
 export default function LootBoxes() {
-  const { watches, shoes, fetchItems } = useAuth() ?? {};
+  const {fetchItems, makeBoxes, watchesBox, shoesBox, watches, shoes } = useAuth() ?? {};
   useEffect(()=>{
     fetchItems();
   }, []);
+
+  useEffect(() => {
+    if (watches.length > 0 && shoes.length > 0) {
+      makeBoxes();
+    }
+  }, [watches, shoes]);
+  console.log(watchesBox);
+  console.log(shoesBox);
 
   const lootBoxRules = (
     <div>
