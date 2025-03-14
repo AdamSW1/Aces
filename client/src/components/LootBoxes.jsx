@@ -27,6 +27,8 @@ export default function LootBoxes() {
     { id: 1, image: "./assets/lootbox.svg", items: ["Gold", "Sword", "Shield"] },
     { id: 2, image: "./assets/lootbox.svg", items: ["Potion", "Helmet", "Ring"] },
     { id: 3, image: "./assets/lootbox.svg", items: ["Bow", "Arrows", "Boots"] },
+    { id: 4, image: "./assets/lootbox.svg", items: ["shoe", "foot", "sock"] },
+    { id: 5, image: "./assets/lootbox.svg", items: ["shoe", "foot", "sock"] }
   ];    
   return (
     <div id="lootBoxes">

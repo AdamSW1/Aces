@@ -27,7 +27,11 @@
 }
 
 .boxes {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  grid-column-gap: 0px;
+  grid-row-gap: 60px;
 }
 
 .infoLoot {
@@ -35,4 +39,8 @@
   padding: 20px;
   display: flex;
   justify-content: flex-end;
+}
+
+.indivBox {
+  flex:1;
 }
