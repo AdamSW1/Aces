@@ -20,10 +20,13 @@
   align-items: center;
   gap: 2em;
   padding-left: 1em;
+  /* giving a border that blends in to avoid the text shifting on hover */
+  border-left: 2px solid var(--bg-colour-standard);
 }
 
-.admin-aside-select:hover{
+.admin-aside-select:hover, .admin-selected-page{
   background-color: #303030;
+  border-left: 2px solid gold;
 }
 
 .admin-aside-select img {
@@ -32,4 +35,8 @@
 
 .admin-aside-select div{
   font-size: 1.5em;
+}
+
+#admin-main-page{
+  flex: 1;
 }
