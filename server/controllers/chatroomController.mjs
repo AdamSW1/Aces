@@ -1,5 +1,5 @@
 import Shuffle from 'shuffle';
-import {evaluateHand} from '../utils/poker_utils.mjs';
+import {evaluateHand, evaluateHighCard} from '../utils/poker_utils.mjs';
 const lobbies = {
   Blackjack: [
     {
@@ -189,25 +189,43 @@ function updatePokerLobby(lobbyNumber, action) {
 
   }
   if(action === 'updateDeck') {
-    if(lobby.communityCards.length < 3) {
+    if (lobby.communityCards.length < 3) {
       lobby.communityCards = lobby.deck.draw(3);
-    } else if(lobby.communityCards.length === 3) {
+    } else if (lobby.communityCards.length === 3) {
       lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
-    } else if(lobby.communityCards.length === 4) {
+    } else if (lobby.communityCards.length === 4) {
       lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
     } else {
       const activePlayers = lobby.players.filter(player => !player.hasFolded);
       const playerHands = activePlayers.map((player) => {
         const bestHand = evaluateHand(player.hand, lobby.communityCards);
-        return { playerName: player.username, bestHand };
+        return { playerName: player.username, bestHand: bestHand, hand: player.hand };
       });
-
+    
       const sortedPlayers = playerHands.sort((a, b) => {
-        const handRankA = a.bestHand.rank;
-        const handRankB = b.bestHand.rank;
-        return handRankB - handRankA;
+        if (b.bestHand.rank !== a.bestHand.rank) {
+          return b.bestHand.rank - a.bestHand.rank;
+        }
+        for (let i = 0; i < a.bestHand.highCard.length; i++) {
+          if (b.bestHand.highCard[i] !== a.bestHand.highCard[i]) {
+            return b.bestHand.highCard[i] - a.bestHand.highCard[i]; 
+          }
+        }
+        return 0;
       });
-      lobby.winner = sortedPlayers[0];
+      
+      const highestRank = sortedPlayers[0].bestHand.rank;
+      let winners = sortedPlayers.filter(player => 
+        player.bestHand.rank === highestRank && 
+        JSON.stringify(player.bestHand.highCard) === 
+        JSON.stringify(sortedPlayers[0].bestHand.highCard)
+      );
+      if(winners.length > 1) {
+        winners = winners.filter(player => 
+          evaluateHighCard(player.hand) === evaluateHighCard(winners[0].hand)
+        );
+      }
+      lobby.winner = winners.length === 1 ? winners[0] : winners;
     }
   }
 
@@ -227,8 +245,25 @@ function getWinner(lobbyNumber) {
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
   if (lobby) {
     if(lobby.winner) {
-      const winner = lobby.players.find((p) => p.username === lobby.winner.playerName);
-      winner.chips += lobby.pot;
+      if (Array.isArray(lobby.winner)) {
+        const winners = lobby.winner.map(w => lobby.players.find(p => p.username === w.playerName));
+        const splitPot = Math.floor(lobby.pot / winners.length);
+        let remainingChips = lobby.pot % winners.length;
+    
+        winners.forEach((winner) => {
+          winner.chips += splitPot;
+          if (remainingChips > 0) {
+            winner.chips += 1;
+            remainingChips--;
+          }
+        });
+    
+        return lobby.winner;
+      } else {
+        const winner = lobby.players.find(p => p.username === lobby.winner.playerName);
+        winner.chips += lobby.pot;
+        return lobby.winner;
+      }
 
     }
     return lobby.winner;
