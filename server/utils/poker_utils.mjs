@@ -45,7 +45,6 @@ function evaluateHand(holeCards, communityCards) {
 
 
 function evaluateHighCard(holeCards) {
-  console.log(holeCards);
   const values = holeCards.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
   return values[0];
 }
