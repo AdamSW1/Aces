@@ -2,7 +2,7 @@ import express from 'express';
 import {getUserByName, getUsers, 
   getGames, getItems, getWinnings, 
   isAuthenticated, 
-  checkSession, getGameByName} from '../controllers/controllers.mjs';
+  checkSession, getGameByName, getGameById} from '../controllers/controllers.mjs';
 import {getLobbies, getRooms, getHand, getChips, 
   getCalled,
   getPlayerFold} from '../controllers/chatroomController.mjs';
@@ -63,6 +63,23 @@ routerGet.get('/games', isAuthenticated, getGames);
  *         description: Game data retrieved successfully
  */
 routerGet.get('/game/:gamename', isAuthenticated, getGameByName);
+
+/**
+ * @swagger
+ * /game/id/{id}:
+ *   get:
+ *     summary: Get game by id
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Game data retrieved successfully
+ */
+routerGet.get('/game/id/:id', isAuthenticated, getGameById);
 
 /**
  * @swagger
