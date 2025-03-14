@@ -1,13 +1,18 @@
 import "../styles/lootboxes.css";
-import { Link } from "react-router-dom";
 import fetchInfo from "./utils/request_utils";
 import { useEffect, useState } from "react";
 import GameInfo from "./common/GameInfo";
 import BackButton from "./common/BackButton";
+import LootBox from "./lootBox";
+import { useAuth } from "./../hooks/useAuth";
+
 
 export default function LootBoxes() {
   const [watches, setWatches] = useState([]);
   const [shoes, setShoes] = useState([]);
+
+  const { lootBoxesData } = useAuth() ?? {};
+
   useEffect(() => {
       (async () => {
         const data = await fetchInfo("/api/items/");
@@ -49,9 +54,12 @@ export default function LootBoxes() {
           <GameInfo rules={lootBoxRules }/>
         </div>
       </section>
-      <Link to={"/openloot"}>
-        <img id="lootbox-image" src="./assets/lootbox.svg"/>
-      </Link>
+      <div className="boxes">
+        {lootBoxesData.map((box) => (
+          <LootBox key={box.id} id={box.id} image={box.image} />
+        ))}
+      </div>
+      
     </div>
   );
 }
