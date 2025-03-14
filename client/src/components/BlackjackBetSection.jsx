@@ -1,5 +1,7 @@
 /**
  * The section which allows users to bet on Blackjack. 
+ * @param {any} props containing all data passed to the component
+ * @returns an input to set the bet for the user
  */
 export default function BlackjackBetSection(props) {
   return (
