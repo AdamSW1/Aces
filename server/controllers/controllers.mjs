@@ -60,6 +60,32 @@ async function getGameByName(req, res, next){
 }
 
 /**
+ * gets a specific game from db depending on a id input
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns that game object if it exists
+ */
+async function getGameById(req, res, next){
+  const id = req.params.id;
+  try {
+    const gameData = await Game.find({_id: id});
+    if (gameData.length === 0) {
+      const error =  new Error('Game not found');
+      error.status = 404;
+      next(error);
+    }
+
+    res.json({gameData}); 
+  }catch (e) {
+    console.error(`Error while fetching game for name ${id}: `, e.message);
+    const error =  new Error('Server error while fetching game');
+    error.status = 500;
+    next(error);
+  }
+}
+
+/**
  * get all user objects from the db
  * @param {*} req 
  * @param {*} res 
@@ -380,4 +406,4 @@ async function updateUser(req, res,  next) {
 
 
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
-  login, isAuthenticated, checkSession, updateUser, updateWinning, getGameByName};
+  login, isAuthenticated, checkSession, updateUser, updateWinning, getGameByName, getGameById};

@@ -14,6 +14,11 @@ import Chat from './Chat';
 import BlackjackButtons from "./BlackjackButtons";
 import { updateLosses, updateWinning } from "./utils/update_utils.mjs";
 
+/**
+ * Holds all the components necessary to play Blackjack. Includign the logic.
+ * @param {any} props containing all data passed to the component
+ * @returns the entire blackjack page react code
+ */
 export default function BlackjackPage() {
   const [deck, setDeck] = useState(Shuffle.shuffle());
   const [dealerCards, setDealerCards] = useState([]);
@@ -30,7 +35,10 @@ export default function BlackjackPage() {
   const lobby = location.state.lobby;
   const { email, balance, losses, refreshSession, username } = useAuth() ?? {};
 
-  // Payout winning bets. If the player loses or has already been paid out, returns right away.
+  /**
+   * Payout winning bets. If the player loses updates losess. If already paid out does nothing.
+   * @param {number} multiplier - A multipler how much the user has won (compared to original bet)
+   */
   const payout = useCallback(
     async (multiplier) => {
       if (!multiplier && !isPaidOut){
@@ -43,7 +51,7 @@ export default function BlackjackPage() {
         const winnings = payoutAmount - bet;
         try {
           await updateWinning(winnings, username, "Blackjack", refreshSession);
-          await updateBalance(email, balance, losses, payoutAmount * -1, refreshSession);
+          await updateBalance(email, balance, payoutAmount * -1, refreshSession);
         } catch (e) {
           setErrorMessage(e.message);
         }
@@ -52,12 +60,15 @@ export default function BlackjackPage() {
     [balance, bet, email, isPaidOut, losses, refreshSession, username]
   );
 
+  /**
+   * Resets the board, deals cards to player/dealer, resets all states.
+   */
   async function startGame() {
     if (bet <= 0) {
       setErrorMessage("Please enter a bet greater than 0");
     } else {
       try {
-        await updateBalance(email, balance, losses, bet, refreshSession);
+        await updateBalance(email, balance, bet, refreshSession);
         setIsTurnOver(!isTurnOver);
         setIsGameOver(false);
         setIsPaidOut(false);
@@ -77,6 +88,9 @@ export default function BlackjackPage() {
     }
   }
 
+  /**
+   * Draws a card for the player and updates the deck/hand/total.
+   */
   function playerHit() {
     hit(
       playerCards,
@@ -84,12 +98,14 @@ export default function BlackjackPage() {
       deck,
       setDeck,
       setPlayerTotal,
-      setDealerTotal
     );
   }
 
+  /**
+   * Doubles the players bet, draws 1 card, and then stands.
+   */
   async function doubleDown(){
-    await updateBalance(email, balance, losses, bet, refreshSession);
+    await updateBalance(email, balance, bet, refreshSession);
     const newBet = bet * 2;
     setBet(newBet);
     playerHit();
