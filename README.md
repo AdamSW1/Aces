@@ -49,7 +49,9 @@ for different kinds of rewards.
 ## References
 
 ### Media
-We use https://www.me.uk/cards/ for our svg deck
+We use https://www.me.uk/cards/ for our svg deck  
+Our admin pages uses:
+- [Wikimedia commons people icons](https://commons.wikimedia.org/wiki/File:Noun_Project_people_icon_3376085.svg)
 
 ### Libraries
 
