@@ -52,6 +52,7 @@ for different kinds of rewards.
 We use https://www.me.uk/cards/ for our svg deck  
 Our admin pages uses:
 - [Wikimedia commons people icons](https://commons.wikimedia.org/wiki/File:Noun_Project_people_icon_3376085.svg)
+- [Wikimedia commons system monitor](https://commons.wikimedia.org/wiki/File:Arcticons-black_simple_system_monitor.svg)
 
 ### Libraries
 
