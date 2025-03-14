@@ -10,6 +10,7 @@ import BlackjackPage from "./components/BlackjackPage.jsx";
 import Slots from "./components/Slots.jsx";
 import Poker from "./components/Poker.jsx";
 import LootBoxes from "./components/LootBoxes.jsx";
+import OpenLoot from "./components/OpenLootPage.jsx";
 import NotFound from "./components/NotFound";
 function App() {
   const router = createBrowserRouter([
@@ -61,6 +62,14 @@ function App() {
           element: (
             <ProtectedRoute authed={true} to={"/"}>
               <LootBoxes/>
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "openloot",
+          element: (
+            <ProtectedRoute authed={true} to={"/"}>
+              <OpenLoot/>
             </ProtectedRoute>
           ),
         },
