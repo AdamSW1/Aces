@@ -31,7 +31,7 @@ function evaluateHand(holeCards, communityCards) {
   const allCards = [...holeCards, ...communityCards];
   const allCombinations = Array.from(getCombinations(allCards, 5));
 
-  let bestHand = { rank: 0, name: 'High Card' };
+  let bestHand = { rank: 0, name: 'High Card', highCard: holeCards };
 
   for (const hand of allCombinations) {
     const handRank = getHandRank(hand);
@@ -41,6 +41,12 @@ function evaluateHand(holeCards, communityCards) {
   }
 
   return bestHand;
+}
+
+
+function evaluateHighCard(holeCards) {
+  const values = holeCards.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
+  return values[0];
 }
 
 function getHandRank(hand) {
@@ -54,34 +60,37 @@ function getHandRank(hand) {
   const isRoyal = calculateRoyal(isFlush, isStraight, uniqueValues);
 
   if (isRoyal) {
-    return { rank: 9, name: 'Royal Flush' };
+    return { rank: 9, name: 'Royal Flush', highCard: values};
   }
   if (isStraight && isFlush) {
-    return { rank: 8, name: 'Straight Flush' };
+    return { rank: 8, name: 'Straight Flush', highCard: values};
   }
   if (Object.values(counts).includes(4)) {
-    return { rank: 7, name: 'Four of a Kind' };
+    const fourCard = Object.keys(counts).find(key => counts[key] === 4);
+    return { rank: 7, name: 'Four of a Kind', highCard: fourCard };
   }
   if (Object.values(counts).includes(3) && Object.values(counts).includes(2)) {
-    return { rank: 6, name: 'Full House' };
+    return { rank: 6, name: 'Full House', highCard: values};
   }
   if (isFlush) {
-    return { rank: 5, name: 'Flush' };
+    return { rank: 5, name: 'Flush', highCard: values };
   }
   if (isStraight) {
-    return { rank: 4, name: 'Straight' };
+    return { rank: 4, name: 'Straight', highCard: values };
   }
   if (Object.values(counts).includes(3)) {
-    return { rank: 3, name: 'Three of a Kind' };
+    const threeCard = Object.keys(counts).find(key => counts[key] === 3);
+    return { rank: 3, name: 'Three of a Kind', highCard: threeCard};
   }
   if (Object.values(counts).filter((v) => v === 2).length === 2) {
-    return { rank: 2, name: 'Two Pair' };
+    const twoPair = Object.values(counts).filter((v) => v === 2);
+    return { rank: 2, name: 'Two Pair', highCard: twoPair};
   }
   if (Object.values(counts).includes(2)) {
-    return { rank: 1, name: 'One Pair' };
+    const pair = Object.keys(counts).find(key => counts[key] === 2);
+    return { rank: 1, name: 'One Pair', highCard: pair };
   }
-
-  return { rank: 0, name: `High Card (${values[0]})` };
+  return { rank: 0, name: `High Card (${values[0]})`, highCard: values};
 }
 
 function calculateFlush(suits) {
@@ -89,7 +98,9 @@ function calculateFlush(suits) {
 }
 
 function calculateStraight(uniqueValues) {
-  return uniqueValues.length === 5 && uniqueValues[0] - uniqueValues[4] === 4;
+  if (uniqueValues.length !== 5) return false;
+  return (uniqueValues[0] - uniqueValues[4] === 4) || 
+         (uniqueValues.join(',') === '14,5,4,3,2'); 
 }
 
 function calculateRoyal(isFlush, isStraight, uniqueValues) {
@@ -97,4 +108,4 @@ function calculateRoyal(isFlush, isStraight, uniqueValues) {
 }
 
 
-export {evaluateHand};
+export {evaluateHand, evaluateHighCard};
