@@ -1,8 +1,19 @@
 import { useState, useEffect } from "react";
+import ReactPaginate from "react-paginate";
+import '../../styles/adminUserPage.css';
+
 export default function UserList() {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    // pagination settings
+    const [itemOffset, setItemOffset] = useState(0);
+    const itemsPerPage = 5;
+
+    const endOffset = itemOffset + itemsPerPage;
+    const currentUsers = users.slice(itemOffset, endOffset);
+    const pageCount = Math.ceil(users.length / itemsPerPage);
 
     useEffect(() => {
         const fetchUsers = async () => {
@@ -24,6 +35,12 @@ export default function UserList() {
 
     if (loading) return <div>Loading users...</div>;
     if (error) return <div className="error">{error}</div>;
+
+    const handlePageClick = (event) => {
+        const newOffset = (event.selected * itemsPerPage) % users.length;
+        setItemOffset(newOffset);
+    };
+
     return (
         <div className="user-list-page">
             <div className="user-table-container">
@@ -42,6 +59,7 @@ export default function UserList() {
                                     <div className="user-row">
                                         <div className="avatar">
                                             <img
+                                                // if the user doesnt have a profile picture for any reason, this api makes one using their name! 
                                                 src={`${user.pfp ? user.pfp : `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=random`}`}
                                                 alt={user.name}
                                             />
@@ -60,6 +78,21 @@ export default function UserList() {
                     </tbody>
                 </table>
             </div>
+            
+            <ReactPaginate
+                breakLabel="..."
+                nextLabel="Next >"
+                onPageChange={handlePageClick}
+                pageRangeDisplayed={3}
+                pageCount={pageCount}
+                previousLabel="< Previous"
+                renderOnZeroPageCount={null}
+                containerClassName="pagination"
+                pageLinkClassName="page-num"
+                previousLinkClassName="page-num"
+                nextLinkClassName="page-num"
+                activeLinkClassName="active"
+            />
         </div>
     );
 }
