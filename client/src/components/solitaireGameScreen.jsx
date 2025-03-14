@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import BackButton from "./common/BackButton";
 import { monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import GameCard from "./common/card";
 import SolitaireGameSection from "./solitaireGameSection";
@@ -442,6 +443,7 @@ export function SolitaireGameScreen() {
 
   return (
     <div id="game-page">
+      <BackButton />
       {
         gameEnded && 
         <section id="solitaire-game-end" className="solitaire-popup">
