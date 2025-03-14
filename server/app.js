@@ -21,13 +21,19 @@ const swaggerOptions = {
   apis: ['./routers/getRouters.mjs', './routers/postRouters.mjs', './routers/putRouters.mjs'], 
 };
 
+const options = {
+  swaggerOptions: {
+    supportedSubmitMethods: []
+  }
+};
+
 const swaggerSpec = swaggerJSDoc(swaggerOptions);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, options));
 app.use(express.json());
 app.use(compression());
 
