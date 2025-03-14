@@ -1,6 +1,10 @@
 import GameCard from "./common/card";
 
-// The section which displays a player/dealers cards and total.
+/**
+ * Shows player/dealer cards.
+ * @param {any} props containing all data passed to the component
+ * @returns a section for cards with each card mapped to a GameCard and the total score.
+*/
 export default function BlackjackCardSection(props) {
   return (
     <>
