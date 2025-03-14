@@ -1,44 +1,52 @@
 // import { useEffect, useState } from 'react';
-import '../styles/main.css';
+import "../styles/main.css";
 import Leaderboard from "./Leaderboard";
-import { useEffect, useState } from 'react';
-import fetchInfo from './utils/request_utils';
-import LobbySelect from '../components/common/LobbySelect';
+import { useEffect, useState } from "react";
+import fetchInfo from "./utils/request_utils";
+import LobbySelect from "../components/common/LobbySelect";
 import { useAuth } from "./../hooks/useAuth";
-import { useNavigate } from 'react-router-dom';
-import Setup from './common/Setup';
+import { useNavigate } from "react-router-dom";
+import Setup from "./common/Setup";
 
 export default function MainPage({ authed }) {
   const [games, setGames] = useState([]);
   const [showLobbyList, setShowLobbyList] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
+  const [leaderboardData, setLeaderboardData] = useState([]);
   const navigate = useNavigate();
 
   const { username, status } = useAuth() ?? {};
 
   useEffect(() => {
-    (async () => {
-      const data = await fetchInfo("/api/games/");
-      if(data != null) {
-        setGames(data.games);
-      }
-    })();
+    if (username !== "") {
+      (async () => {
+        const data = await fetchInfo("/api/games/");
+        const biggestLosers = await fetchInfo(
+          "/api/users?lossesLeaderboard=true"
+        );
+        if (data != null) {
+          setGames(data.games);
+        }
+        if (biggestLosers != null) {
+          setLeaderboardData(biggestLosers);
+        }
+      })();
+    }
   }, [username]);
 
   useEffect(() => {
     if (status === "incomplete") {
       setShowSetup(true);
-    }
-    else {
+    } else {
       setShowSetup(false);
     }
   }, [status]);
 
-  function handleClick(gameName){
+  function handleClick(gameName) {
     const gamesWithoutLobbies = ["Solitaire", "Slots", "Roulette"];
     setSelectedGame(gameName);
-    if(gamesWithoutLobbies.includes(gameName)){
+    if (gamesWithoutLobbies.includes(gameName)) {
       navigate(`/${gameName}`);
       return;
     }
@@ -48,24 +56,39 @@ export default function MainPage({ authed }) {
   return (
     <>
       <div id="main-flex" className={showSetup ? "blur-background" : ""}>
-        {showLobbyList && <LobbySelect game={selectedGame} setShowLobbyList={setShowLobbyList} />}
+        {showLobbyList && (
+          <LobbySelect
+            game={selectedGame}
+            setShowLobbyList={setShowLobbyList}
+          />
+        )}
         <div id="game-section">
           {!authed && !username && <h3>Must be logged in to play a game!</h3>}
           <h2> Games </h2>
           <div id="game-menu">
-              {games.map((game) => (
-                <div className="column" key={game.name} onClick={() => handleClick(game.name)}>
-                  <div className="game">
-                    <img src={`/assets/${game.name.toLowerCase()}-logo.png`} alt={`${game.name} logo`} />
-                    <h2> {game.name} </h2>
-                  </div>
+            {games.map((game) => (
+              <div
+                className="column"
+                key={game.name}
+                onClick={() => handleClick(game.name)}
+              >
+                <div className="game">
+                  <img
+                    src={`/assets/${game.name.toLowerCase()}-logo.png`}
+                    alt={`${game.name} logo`}
+                  />
+                  <h2> {game.name} </h2>
                 </div>
-              ))}
+              </div>
+            ))}
           </div>
         </div>
         <div id="leaderboard">
           <h2> Leaderboard </h2>
-          <Leaderboard />
+          <Leaderboard
+            secondColumn="Money Lost"
+            leaderboardData={leaderboardData}
+          ></Leaderboard>
         </div>
       </div>
 
