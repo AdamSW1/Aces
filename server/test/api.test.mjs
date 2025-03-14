@@ -268,7 +268,7 @@ describe('API Route Tests', () => {
     });
   });
 
-  describe('Get /api/items/:name', () => {
+  describe('Get /api/items/name/:name', () => {
     before(() => {
       sinon.stub(Item, 'find').resolves([{
         name: 'watch',
@@ -305,7 +305,7 @@ describe('API Route Tests', () => {
     });
 
     it('should respond with a json array', async () => {
-      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
+      const response = await serv.get('/api/items/name/watch').set('Cookie', cookies);
       
       expect(response.body.itemData).to.deep.equal([{
         name: 'watch',
@@ -315,11 +315,11 @@ describe('API Route Tests', () => {
       }]);
     });
     it('should respond with status code 200', async () => {
-      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
+      const response = await serv.get('/api/items/name/watch').set('Cookie', cookies);
       expect(response.statusCode).to.equal(200);
     });
     it('should respond with a application/type json', async () => {
-      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
+      const response = await serv.get('/api/items/name/watch').set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
     after(()=>{
@@ -327,7 +327,7 @@ describe('API Route Tests', () => {
     });
   });
 
-  describe('Get /api/items/:type', () => {
+  describe('Get /api/items/type/:type', () => {
     before(() => {
       sinon.stub(Item, 'find').resolves([{
         name: 'watch',
@@ -364,7 +364,7 @@ describe('API Route Tests', () => {
     });
 
     it('should respond with a json array', async () => {
-      const response = await serv.get('/api/items/watches').set('Cookie', cookies);
+      const response = await serv.get('/api/items/type/watches').set('Cookie', cookies);
       
       expect(response.body.itemData).to.deep.equal([{
         name: 'watch',
@@ -374,11 +374,11 @@ describe('API Route Tests', () => {
       }]);
     });
     it('should respond with status code 200', async () => {
-      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
+      const response = await serv.get('/api/items/type/watch').set('Cookie', cookies);
       expect(response.statusCode).to.equal(200);
     });
     it('should respond with a application/type json', async () => {
-      const response = await serv.get('/api/items/watch').set('Cookie', cookies);
+      const response = await serv.get('/api/items/type/watch').set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
     after(()=>{

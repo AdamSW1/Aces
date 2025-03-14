@@ -19,9 +19,9 @@ routerGet.get('/items', isAuthenticated, getItems);
 
 routerGet.get('/game/:gamename', isAuthenticated, getGameByName);
 
-routerGet.get('/items/:name', isAuthenticated, getItemsByName);
+routerGet.get('/items/name/:name', isAuthenticated, getItemsByName);
 
-routerGet.get('/items/:type', isAuthenticated, getItemsByType);
+routerGet.get('/items/type/:type', isAuthenticated, getItemsByType);
 
 routerGet.get('/winnings/:userName/:gameName', isAuthenticated, getWinnings);
 
