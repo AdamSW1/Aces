@@ -19,16 +19,20 @@ export default function MainPage({ authed }) {
   const { username, status } = useAuth() ?? {};
 
   useEffect(() => {
-    (async () => {
-      const data = await fetchInfo("/api/games/");
-      const biggestLosers = await fetchInfo("/api/users?lossesLeaderboard=true");
-      if (data != null) {
-        setGames(data.games);
-      }
-      if (biggestLosers != null) {
-        setLeaderboardData(biggestLosers);
-      }
-    })();
+    if (username !== "") {
+      (async () => {
+        const data = await fetchInfo("/api/games/");
+        const biggestLosers = await fetchInfo(
+          "/api/users?lossesLeaderboard=true"
+        );
+        if (data != null) {
+          setGames(data.games);
+        }
+        if (biggestLosers != null) {
+          setLeaderboardData(biggestLosers);
+        }
+      })();
+    }
   }, [username]);
 
   useEffect(() => {
