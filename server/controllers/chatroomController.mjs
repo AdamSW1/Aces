@@ -170,6 +170,7 @@ function updatePokerLobby(lobbyNumber, action) {
   lobbyNumber = Number(lobbyNumber);
   const lobby = lobbies['Poker'].find(l => l.lobby === lobbyNumber);
   if(action === 'startGame') {
+    lobby.winner = null;
     lobby.deck = Shuffle.shuffle();
     lobby.players.forEach(player => {
       player.hand = [];
