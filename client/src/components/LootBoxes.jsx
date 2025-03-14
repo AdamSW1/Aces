@@ -11,8 +11,7 @@ export default function LootBoxes() {
   useEffect(()=>{
     fetchItems();
   }, []);
-  console.log(watches[0]);
-  console.log(shoes[0]);
+
   const lootBoxRules = (
     <div>
       <h1 className="infoTabLoot">LootBoxes information</h1>

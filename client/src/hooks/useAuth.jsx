@@ -107,12 +107,12 @@ export const AuthProvider = ({ children }) => {
          if (item.type === 'watches'){
             return item;
          }
-         }));
+         }).map((item, id) => ({ id, ...item })));
          setShoes(data.items.filter((item)=>{
          if (item.type === 'nike shoes'){
             return item;
          }
-         }));
+         }).map((item, id) => ({ id, ...item })));
       }
    }; 
 
