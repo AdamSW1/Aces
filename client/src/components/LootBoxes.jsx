@@ -1,5 +1,4 @@
 import "../styles/lootboxes.css";
-import OpenLoot from "./OpenLootPage";
 import { Link } from "react-router-dom";
 import fetchInfo from "./utils/request_utils";
 import { useEffect, useState } from "react";
