@@ -1,5 +1,6 @@
-
-// The section which allows users to bet on Blackjack (can be reused).
+/**
+ * The section which allows users to bet on Blackjack. 
+ */
 export default function BlackjackBetSection(props) {
   return (
     <div id="bet-section">
