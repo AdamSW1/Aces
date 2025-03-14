@@ -55,7 +55,7 @@ export default function Profile() {
           <Typography color='white' variant="h2" sx={{ ml: 3 }}>
             John Doe
           </Typography>
-          <Typography color='yellow' variant="h3" sx={{ ml: 'auto', mr: 4 }}>
+          <Typography color='green' variant="h3" sx={{ ml: 'auto', mr: 4, pr: 16 }}>
             $1,234
           </Typography>
         </Box>
@@ -147,7 +147,7 @@ export default function Profile() {
             }}
           >
             <Box display="flex" flexWrap="wrap" gap={2}>
-              {[...Array(12)].map((_, index) => (
+              {[...Array(20)].map((_, index) => (
                 <Box key={index} display="flex" flexDirection="column" alignItems="center">
                   <Avatar
                     src={`https://via.placeholder.com/80`}
