@@ -3,6 +3,7 @@ import '../styles/slots.css';
 import SlotMachine from "./SlotMachine";
 import monkeyGif from '../assets/slots/giphy.gif';
 import GameInfo from "./common/GameInfo";
+import BackButton from "./common/BackButton";
 import { useState } from "react";
 
 /**
@@ -38,6 +39,7 @@ export default function Slots(){
   );
   return (
     <main id="slots-main">
+      <BackButton />
       <div className="side">
         <div className="prize-chart">
           <h3>Prize Chart</h3>

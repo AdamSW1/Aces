@@ -2,6 +2,7 @@ import "../styles/main.css";
 import "../styles/blackjack.css";
 import Leaderboard from "./Leaderboard";
 import {useLocation} from 'react-router-dom';
+import BackButton from "./common/BackButton";
 import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
 import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
@@ -130,6 +131,7 @@ export default function BlackjackPage() {
 
   return (
     <main id="blackjack-main">
+      <BackButton />
       <div id="main-flex">
         <section id="blackjack-section">
           <p
