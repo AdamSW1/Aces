@@ -39,7 +39,6 @@ function evaluateHand(holeCards, communityCards) {
       bestHand = handRank;
     }
   }
-
   return bestHand;
 }
 
@@ -55,57 +54,61 @@ function getHandRank(hand) {
   const uniqueValues = [...new Set(values)];
   const counts = values.reduce((acc, v) => (acc[v] = (acc[v] || 0) + 1, acc), {});
 
-  const isFlush = calculateFlush(suits);
-  const isStraight = calculateStraight(uniqueValues);
-  const isRoyal = calculateRoyal(isFlush, isStraight, uniqueValues);
+  const isFlush = new Set(suits).size === 1;
+  const isStraight = uniqueValues.length === 5 && 
+                     (uniqueValues[0] - uniqueValues[4] === 4 || 
+                      uniqueValues.join(',') === '14,5,4,3,2');
+                      
+  if (isFlush && isStraight && uniqueValues[0] === 14) {
+    return { rank: 9, name: 'Royal Flush', highCard: uniqueValues };
+  }
 
-  if (isRoyal) {
-    return { rank: 9, name: 'Royal Flush', highCard: values};
+  if (isFlush && isStraight) {
+    return { rank: 8, name: 'Straight Flush', highCard: uniqueValues };
   }
-  if (isStraight && isFlush) {
-    return { rank: 8, name: 'Straight Flush', highCard: values};
-  }
+
   if (Object.values(counts).includes(4)) {
-    const fourCard = Object.keys(counts).find(key => counts[key] === 4);
-    return { rank: 7, name: 'Four of a Kind', highCard: fourCard };
+    const fourCard = parseInt(Object.keys(counts).find(key => counts[key] === 4));
+    const kicker = uniqueValues.filter(v => v !== fourCard)[0];
+    return { rank: 7, name: 'Four of a Kind', highCard: [fourCard, kicker] };
   }
+
   if (Object.values(counts).includes(3) && Object.values(counts).includes(2)) {
-    return { rank: 6, name: 'Full House', highCard: values};
+    const threeCard = parseInt(Object.keys(counts).find(key => counts[key] === 3));
+    const pair = parseInt(Object.keys(counts).find(key => counts[key] === 2));
+    return { rank: 6, name: 'Full House', highCard: [threeCard, pair] };
   }
+
   if (isFlush) {
     return { rank: 5, name: 'Flush', highCard: values };
   }
+
   if (isStraight) {
-    return { rank: 4, name: 'Straight', highCard: values };
+    return { rank: 4, name: 'Straight', highCard: uniqueValues };
   }
+
   if (Object.values(counts).includes(3)) {
-    const threeCard = Object.keys(counts).find(key => counts[key] === 3);
-    return { rank: 3, name: 'Three of a Kind', highCard: threeCard};
+    const threeCard = parseInt(Object.keys(counts).find(key => counts[key] === 3));
+    const kickers = uniqueValues.filter(v => v !== threeCard).slice(0, 2);
+    return { rank: 3, name: 'Three of a Kind', highCard: [threeCard, ...kickers] };
   }
-  if (Object.values(counts).filter((v) => v === 2).length === 2) {
-    const twoPair = Object.values(counts).filter((v) => v === 2);
-    return { rank: 2, name: 'Two Pair', highCard: twoPair};
+
+  if (Object.values(counts).filter(v => v === 2).length === 2) {
+    const pairs = Object.keys(counts).
+      filter(key => counts[key] === 2).
+      map(Number).
+      sort((a, b) => b - a);
+    const kicker = uniqueValues.find(v => !pairs.includes(v));
+    return { rank: 2, name: 'Two Pair', highCard: [...pairs, kicker] };
   }
+
   if (Object.values(counts).includes(2)) {
-    const pair = Object.keys(counts).find(key => counts[key] === 2);
-    return { rank: 1, name: 'One Pair', highCard: pair };
+    const pair = parseInt(Object.keys(counts).find(key => counts[key] === 2));
+    const kickers = uniqueValues.filter(v => v !== pair).slice(0, 3);
+    return { rank: 1, name: 'One Pair', highCard: [pair, ...kickers] };
   }
-  return { rank: 0, name: `High Card (${values[0]})`, highCard: values};
-}
 
-function calculateFlush(suits) {
-  return new Set(suits).length === 1;
+  return { rank: 0, name: `High Card (${values[0]})`, highCard: values };
 }
-
-function calculateStraight(uniqueValues) {
-  if (uniqueValues.length !== 5) return false;
-  return (uniqueValues[0] - uniqueValues[4] === 4) || 
-         (uniqueValues.join(',') === '14,5,4,3,2'); 
-}
-
-function calculateRoyal(isFlush, isStraight, uniqueValues) {
-  return isStraight && isFlush && uniqueValues.includes(14);
-}
-
 
 export {evaluateHand, evaluateHighCard};
