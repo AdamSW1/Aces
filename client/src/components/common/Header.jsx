@@ -24,7 +24,7 @@ export default function Header(){
           }}
         > Add 1000 </button>
       </div>
-      <Link to={"/lootbox"}>
+      <Link to={"/lootboxes"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
       </Link>
     </header>
