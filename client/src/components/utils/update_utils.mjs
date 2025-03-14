@@ -1,3 +1,11 @@
+/**
+ * updates a users winnings ub a certain game
+ * @param {*} winning the amount they have won
+ * @param {*} username username of person
+ * @param {*} gamename game they won in 
+ * @param {*} refreshSession refreshes the session
+ * @returns Winning object
+ */
 async function updateWinning(winning, username, gamename, refreshSession) {
   try {
     const result1 = await fetch(`/api/user/${username}`);
@@ -37,6 +45,13 @@ async function updateWinning(winning, username, gamename, refreshSession) {
   }
 }
 
+/**
+ * Updates a users losses field
+ * @param {*} losses new losses
+ * @param {*} username current user username
+ * @param {*} refreshSession refreshes the session
+ * @returns User object
+ */
 async function updateLosses(losses, username, refreshSession) {
   try{
     const user = await fetch(`/api/user/${username}`);
