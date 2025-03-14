@@ -231,7 +231,6 @@ export function RouletteGameScreen() {
         updateBalance(
           email,
           balance,
-          losses,
           betAmountRef.current,
           refreshSession
         );
