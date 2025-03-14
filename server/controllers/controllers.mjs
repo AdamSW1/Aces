@@ -144,6 +144,13 @@ async function getItems(req, res, next) {
   }
 }
 
+/**
+ * get item object by name
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns an item object
+ */
 async function getItemsByName(req, res, next) {
   const name = req.params.name;
   try {
@@ -162,6 +169,13 @@ async function getItemsByName(req, res, next) {
   }
 }
 
+/**
+ * get all items with a certain type
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * return list of item objects
+ */
 async function getItemsByType(req, res, next) {
   const type = req.params.type;
   try {
