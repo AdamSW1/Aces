@@ -1,5 +1,6 @@
 // /src/hooks/useAuth.tsx
 import { useState, createContext, useContext, useEffect } from "react";
+import fetchInfo from "../components/utils/request_utils";
 
 // Create the context 
 const AuthContext = createContext(null);
@@ -16,7 +17,8 @@ export const AuthProvider = ({ children }) => {
    const [balance, setBalance] = useState(0);
    const [losses, setLosses] = useState(0);
    const [status, setStatus] = useState("");
-
+   const [watches, setWatches] = useState([]);
+   const [shoes, setShoes] = useState([]);
 
    useEffect(() => {
       const fetchData = async () => {
@@ -96,18 +98,28 @@ export const AuthProvider = ({ children }) => {
       } catch (error) {
         console.error("Error refreshing session:", error);
       }
-    };
+   };
 
-    const lootBoxesData = [
-      { id: 1, image: "./assets/lootbox.svg", items: ["Gold", "Sword", "Shield"] },
-      { id: 2, image: "./assets/lootbox.svg", items: ["Potion", "Helmet", "Ring"] },
-      { id: 3, image: "./assets/lootbox.svg", items: ["Bow", "Arrows", "Boots"] },
-    ];    
+   const fetchItems = async () => {
+      const data = await fetchInfo("/api/items/");
+      if(data != null) {
+         setWatches(data.items.filter((item)=>{
+         if (item.type === 'watches'){
+            return item;
+         }
+         }));
+         setShoes(data.items.filter((item)=>{
+         if (item.type === 'nike shoes'){
+            return item;
+         }
+         }));
+      }
+   }; 
 
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{lootBoxesData ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
+      <AuthContext.Provider value={{fetchItems, watches, shoes ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
          {children}
       </AuthContext.Provider>
    );

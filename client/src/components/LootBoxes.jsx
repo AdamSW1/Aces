@@ -1,6 +1,5 @@
 import "../styles/lootboxes.css";
-import fetchInfo from "./utils/request_utils";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import GameInfo from "./common/GameInfo";
 import BackButton from "./common/BackButton";
 import LootBox from "./lootBox";
@@ -8,29 +7,12 @@ import { useAuth } from "./../hooks/useAuth";
 
 
 export default function LootBoxes() {
-  const [watches, setWatches] = useState([]);
-  const [shoes, setShoes] = useState([]);
-
-  const { lootBoxesData } = useAuth() ?? {};
-
-  useEffect(() => {
-      (async () => {
-        const data = await fetchInfo("/api/items/");
-        if(data != null) {
-          setWatches(data.items.filter((item)=>{
-            if (item.type === 'watches'){
-              return item;
-            }
-          }));
-          setShoes(data.items.filter((item)=>{
-            if (item.type === 'nike shoes'){
-              return item;
-            }
-          }));
-        }
-      })();
+  const { watches, shoes, fetchItems } = useAuth() ?? {};
+  useEffect(()=>{
+    fetchItems();
   }, []);
-
+  console.log(watches[0]);
+  console.log(shoes[0]);
   const lootBoxRules = (
     <div>
       <h1 className="infoTabLoot">LootBoxes information</h1>
@@ -42,7 +24,11 @@ export default function LootBoxes() {
       The value of the items in a specific box depend on the value of the box itself.
     </div>
   );
-
+  const lootBoxesData = [
+    { id: 1, image: "./assets/lootbox.svg", items: ["Gold", "Sword", "Shield"] },
+    { id: 2, image: "./assets/lootbox.svg", items: ["Potion", "Helmet", "Ring"] },
+    { id: 3, image: "./assets/lootbox.svg", items: ["Bow", "Arrows", "Boots"] },
+  ];    
   return (
     <div id="lootBoxes">
       <section className="topLoot">
