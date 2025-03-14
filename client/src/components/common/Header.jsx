@@ -27,6 +27,9 @@ export default function Header(){
       <Link to={"/lootbox"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
       </Link>
+      <Link to={"/admin"}>
+          temp admin button
+      </Link>
     </header>
   );
 }
