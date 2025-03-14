@@ -183,3 +183,21 @@
 - Mitchell - working on leaderboard
 - Adam - remove lobby for some games, fix bug score moves solitaire
 - Noah - set up dev deployment
+
+## 03/14/2025, 12:05am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Noah: made a back button, started working on lootboxes
+- Mitchell: leaderboard for homescreen
+- Danny: profile and setting components were started
+- Rida: Worked on fixing bugs in poker
+- Adam: Added a win/loss message to solitaire and made the chatbox toggleable
