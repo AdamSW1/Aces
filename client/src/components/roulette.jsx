@@ -1,4 +1,5 @@
 import { rouletteData } from "./utils/roulette-data";
+import BackButton from "./common/BackButton";
 import RouletteTable from "./rouletteTable";
 import { useEffect, useState, useRef } from "react";
 import { Wheel } from "react-custom-roulette";
@@ -291,6 +292,7 @@ export function RouletteGameScreen() {
 
   return (
     <div id="game-screen-cont">
+      <BackButton />
       <RouletteMoneyMenu
         winnings={winnings}
         betAmount={betAmount}
