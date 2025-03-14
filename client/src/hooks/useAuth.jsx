@@ -97,12 +97,17 @@ export const AuthProvider = ({ children }) => {
         console.error("Error refreshing session:", error);
       }
     };
-    
+
+    const lootBoxesData = [
+      { id: 1, image: "./assets/lootbox.svg", items: ["Gold", "Sword", "Shield"] },
+      { id: 2, image: "./assets/lootbox.svg", items: ["Potion", "Helmet", "Ring"] },
+      { id: 3, image: "./assets/lootbox.svg", items: ["Bow", "Arrows", "Boots"] },
+    ];    
 
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
+      <AuthContext.Provider value={{lootBoxesData ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
          {children}
       </AuthContext.Provider>
    );
