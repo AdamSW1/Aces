@@ -1,0 +1,29 @@
+#lootBoxes {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.topLoot {
+  display: flex;
+  flex-direction: row;
+}
+
+.back {
+  flex: 1;
+  display: flex;
+  padding: 20px;
+}
+
+.titleLoot {
+  flex:1;
+  padding: 30px 0;
+  font-size: xxx-large;
+}
+
+.infoLoot {
+  flex:1;
+  padding: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
