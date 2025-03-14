@@ -1,5 +1,6 @@
 import GameCard from "./common/card";
 import { useState, useEffect } from "react";
+import BackButton from "./common/BackButton";
 import "../styles/poker.css";
 import "../hooks/useAuth";
 import { useAuth } from "../hooks/useAuth";
@@ -211,6 +212,7 @@ export default function Poker() {
 
   return (
     <div className="poker-table">
+      <BackButton />
       <h2>Pot: ${pot}</h2>
 
       <div className="hands">
