@@ -10,6 +10,7 @@ import BlackjackPage from "./components/BlackjackPage.jsx";
 import Slots from "./components/Slots.jsx";
 import Poker from "./components/Poker.jsx";
 import NotFound from "./components/NotFound";
+import AdminPage from "./components/adminUI/AdminPage.jsx";
 function App() {
   const router = createBrowserRouter([
     {
@@ -26,6 +27,15 @@ function App() {
           ),
         },
         // add an object for each additional page
+        {
+          path: "admin",
+          element:(
+            <ProtectedRoute authed={true} to={"/"}>
+              <AdminPage />
+            </ProtectedRoute>
+
+          )
+        },
         {
           path: "profile",
           element: <div>User profile page</div>,
