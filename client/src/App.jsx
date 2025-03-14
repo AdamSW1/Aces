@@ -10,6 +10,7 @@ import BlackjackPage from "./components/BlackjackPage.jsx";
 import Slots from "./components/Slots.jsx";
 import Poker from "./components/Poker.jsx";
 import NotFound from "./components/NotFound";
+import Setting from "./components/setting.jsx";
 function App() {
   const router = createBrowserRouter([
     {
@@ -28,7 +29,11 @@ function App() {
         // add an object for each additional page
         {
           path: "profile",
-          element: <div>User profile page</div>,
+          element: (
+            <ProtectedRoute authed={true} to={"/"}>
+              <Setting />
+            </ProtectedRoute>
+          ),
         },
         {
           path: "solitaire",
@@ -67,7 +72,7 @@ function App() {
           path: "profile",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
-              <h1>Profile page WIP</h1>
+              <Setting/>
             </ProtectedRoute>
           ),
         },
