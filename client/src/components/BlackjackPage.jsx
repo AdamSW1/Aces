@@ -131,7 +131,7 @@ export default function BlackjackPage() {
 
   return (
     <main id="blackjack-main">
-      <BackButton />
+      <BackButton route="/"/>
       <div id="main-flex">
         <section id="blackjack-section">
           <p

@@ -212,7 +212,7 @@ export default function Poker() {
 
   return (
     <div className="poker-table">
-      <BackButton />
+      <BackButton route="/"/>
       <h2>Pot: ${pot}</h2>
 
       <div className="hands">

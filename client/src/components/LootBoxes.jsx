@@ -2,6 +2,7 @@ import "../styles/lootboxes.css";
 import { Link } from "react-router-dom";
 import fetchInfo from "./utils/request_utils";
 import { useEffect, useState } from "react";
+import BackButton from "./common/BackButton";
 
 export default function LootBoxes() {
   const [watches, setWatches] = useState([]);
@@ -25,6 +26,7 @@ export default function LootBoxes() {
     }, []);
   return (
     <div>
+      <BackButton route="/"/>
       <h1>LootBoxes!</h1>
       <Link to={"/openloot"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>

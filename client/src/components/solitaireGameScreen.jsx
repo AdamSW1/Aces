@@ -443,7 +443,7 @@ export function SolitaireGameScreen() {
 
   return (
     <div id="game-page">
-      <BackButton />
+      <BackButton route="/"/>
       {
         gameEnded && 
         <section id="solitaire-game-end" className="solitaire-popup">

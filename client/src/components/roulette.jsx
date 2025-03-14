@@ -292,7 +292,7 @@ export function RouletteGameScreen() {
 
   return (
     <div id="game-screen-cont">
-      <BackButton />
+      <BackButton route="/"/>
       <RouletteMoneyMenu
         winnings={winnings}
         betAmount={betAmount}

@@ -39,7 +39,7 @@ export default function Slots(){
   );
   return (
     <main id="slots-main">
-      <BackButton />
+      <BackButton route="/"/>
       <div className="side">
         <div className="prize-chart">
           <h3>Prize Chart</h3>
