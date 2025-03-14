@@ -199,8 +199,7 @@ function updatePokerLobby(lobbyNumber, action) {
       const activePlayers = lobby.players.filter(player => !player.hasFolded);
       const playerHands = activePlayers.map((player) => {
         const bestHand = evaluateHand(player.hand, lobby.communityCards);
-        console.log(`Player: ${player.username}, Best Hand:`, bestHand);
-        return { playerName: player.username, bestHand };
+        return { playerName: player.username, bestHand: bestHand, hand: player.hand };
       });
     
       const sortedPlayers = playerHands.sort((a, b) => {
@@ -216,16 +215,15 @@ function updatePokerLobby(lobbyNumber, action) {
       });
       
       const highestRank = sortedPlayers[0].bestHand.rank;
-      const winners = sortedPlayers.filter(player => 
+      let winners = sortedPlayers.filter(player => 
         player.bestHand.rank === highestRank && 
         JSON.stringify(player.bestHand.highCard) === 
         JSON.stringify(sortedPlayers[0].bestHand.highCard)
       );
       if(winners.length > 1) {
-        const firstPlayer = winners[0];
-        winners.filter(player => {
-          evaluateHighCard(player.hand) === evaluateHand(firstPlayer.hand);
-        });
+        winners = winners.filter(player => 
+          evaluateHighCard(player.hand) === evaluateHighCard(winners[0].hand)
+        );
       }
       lobby.winner = winners.length === 1 ? winners[0] : winners;
     }
