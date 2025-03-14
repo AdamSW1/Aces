@@ -21,6 +21,10 @@
   font-size: xxx-large;
 }
 
+.infoTabLoot {
+  font-size: x-large;
+}
+
 .infoLoot {
   flex:1;
   padding: 20px;

@@ -28,23 +28,13 @@ export default function LootBoxes() {
 
   const lootBoxRules = (
     <div>
-      <strong>Objective:</strong> Press the start button to activate the slots machine, and hope you hit the <strong>Jackpot!</strong>
+      <h1 className="infoTabLoot">LootBoxes information</h1>
+      <br />
+      This page offers multiple lootboxes ranging many prices.
       <br /><br />
-      <strong>Prizing Chart</strong>
-      <ul>
-        <li>
-          Small win: If any 2 of the same icon are touching sides, you win .25x your bet!
-        </li>
-        <li>
-          Medium Win: If any 3 of the same icon are in a row, you win .6x your bet!
-        </li>
-        <li>
-          Big Win: If any 6 of the same icon are on the board, you win <strong>5x</strong> your bet!!
-        </li>
-        <li>
-          Crazy Monkey Win 🐵: if there are 6 monkey icons on the board, you win <strong>10x</strong> your bet!!!
-        </li>
-      </ul>
+      Each box contains 20 items varying in value and type. 
+      <br /><br />
+      The value of the items in a specific box depend on the value of the box itself.
     </div>
   );
 
