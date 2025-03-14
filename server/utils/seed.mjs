@@ -29,7 +29,7 @@ async function getShoes() {
             const modifiedData = {
               type: 'nike shoes',
               name: data.product_name,
-              price: data.sale_price,
+              price: (data.sale_price / 100).toFixed(2),
               images: imagesArray
             };
             results.push(modifiedData);
