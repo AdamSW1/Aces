@@ -25,7 +25,8 @@
   border-left: 2px solid var(--bg-colour-standard);
 }
 
-.admin-aside-select:hover, .admin-selected-page{
+.admin-aside-select:hover,
+.admin-selected-page {
   background-color: var(--highlighted-section-colour);
   border-left: 2px solid gold;
 }
@@ -34,10 +35,12 @@
   width: 5em;
 }
 
-.admin-aside-select div{
+.admin-aside-select div {
   font-size: 1.3em;
 }
 
-#admin-main-page{
+#admin-main-page {
   flex: 1;
+  display: flex;
+  flex-direction: row;
 }
