@@ -23,7 +23,7 @@ export default function LootBoxes() {
           }));
         }
       })();
-    }, []);
+  }, []);
   return (
     <div>
       <BackButton route="/"/>
