@@ -1,0 +1,31 @@
+#admin-page {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+
+#admin-page-select {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  flex: 0.2;
+  padding-top: 2em;
+  gap: 5em;
+  background: var(--bg-colour-with-gradient);
+}
+
+.admin-aside-select {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 2em;
+  padding-left: 1em;
+}
+
+.admin-aside-select img {
+  width: 5em;
+}
+
+.admin-aside-select div{
+  font-size: 1.5em;
+}
