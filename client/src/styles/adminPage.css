@@ -22,6 +22,10 @@
   padding-left: 1em;
 }
 
+.admin-aside-select:hover{
+  background-color: #303030;
+}
+
 .admin-aside-select img {
   width: 5em;
 }
