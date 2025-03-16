@@ -19,9 +19,6 @@ export default function LootBoxes() {
       makeBoxes();
     }
   }, [watches, shoes]);
-  // console.log(watchesBox);
-  // console.log(shoesBox);
-
   const lootBoxRules = (
     <div>
       <h1 className="infoTabLoot">LootBoxes information</h1>
@@ -47,14 +44,13 @@ export default function LootBoxes() {
       </section>
       <div className="boxes">
         {watchesBox.map((box, id) => (
-          <LootBox key={id} id={id} image={cheaperBox} />
+          <LootBox key={id} id={id} image={cheaperBox} price={box.price} name={box.name}/>
         ))}
 
         {shoesBox.map((box, id) => (
-          <LootBox key={id} id={id} image={expensiveBox} />
+          <LootBox key={id} id={id} image={expensiveBox} price={box.price} name={box.name}/>
         ))}
       </div>
-      
     </div>
   );
 }
