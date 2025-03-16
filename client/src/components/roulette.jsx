@@ -7,7 +7,7 @@ import { useAuth } from "../hooks/useAuth";
 import { addBalance, updateBalance } from "./utils/betting_utils.mjs";
 import { updateWinning, updateLosses } from "./utils/update_utils.mjs";
 import RouletteMoneyMenu from "./rouletteBettingMenu";
-import Chat from "./Chat";
+import Chat from "./chat/Chat";
 import Leaderboard from "./Leaderboard";
 import { io } from "socket.io-client";
 import confetti from "canvas-confetti";

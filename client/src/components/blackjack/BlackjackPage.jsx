@@ -10,7 +10,7 @@ import { updateBalance } from "../utils/betting_utils.mjs";
 import { useAuth } from "../../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
 import BlackjackBetSection from "./BlackjackBetSection";
-import Chat from '../Chat';
+import Chat from '../chat/Chat';
 import BlackjackButtons from "./BlackjackButtons";
 import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
 
