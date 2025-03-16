@@ -1,5 +1,5 @@
 // /src/hooks/useAuth.tsx
-import { useState, createContext, useContext, useEffect } from "react";
+import { useState, createContext, useContext, useEffect, useCallback } from "react";
 import fetchInfo from "../components/utils/request_utils";
 
 // Create the context 
@@ -19,6 +19,8 @@ export const AuthProvider = ({ children }) => {
    const [status, setStatus] = useState("");
    const [watches, setWatches] = useState([]);
    const [shoes, setShoes] = useState([]);
+   const [watchesBox, setWatchesBox] = useState([]);
+   const [shoesBox, setShoesBox] = useState([]);
 
    useEffect(() => {
       const fetchData = async () => {
@@ -102,24 +104,56 @@ export const AuthProvider = ({ children }) => {
 
    const fetchItems = async () => {
       const data = await fetchInfo("/api/items/");
-      if(data != null) {
-         setWatches(data.items.filter((item)=>{
-         if (item.type === 'watches'){
-            return item;
-         }
-         }).map((item, id) => ({ id, ...item })));
-         setShoes(data.items.filter((item)=>{
-         if (item.type === 'nike shoes'){
-            return item;
-         }
-         }).map((item, id) => ({ id, ...item })));
+      if (!data) return;
+    
+      const { watches, shoes } = data.items.reduce(
+        (acc, item, id) => {
+          if (item.type === "watches") acc.watches.push({ id, ...item });
+          else if (item.type === "nike shoes") acc.shoes.push({ id, ...item });
+          return acc;
+        },
+        { watches: [], shoes: [] }
+      );
+    
+      setWatches(watches);
+      setShoes(shoes);
+    };
+
+   const chunkArray = (array, size) => {
+      return Array.from({ length: Math.ceil(array.length / size) }, (_, index) =>
+        array.slice(index * size, index * size + size)
+      );
+   };
+
+   const distributeItemsEvenly = (items, boxSize) => {
+      const result = [];
+      for (let i = 0; i < boxSize; i++) {
+        let index = i * 10; 
+        if (index < items.length) {
+          result.push(items[index]);
+        }
       }
-   }; 
+      return result;
+    };
+    
+    const makeBoxes = useCallback(() => {
+      if (watches && shoes) {
+        setWatchesBox(() => {
+          const sortedWatches = [...watches].sort((a, b) => a.price - b.price);
+          return chunkArray(distributeItemsEvenly(sortedWatches, sortedWatches.length), 14).slice(0, 10);
+        });
+    
+        setShoesBox(() => {
+          const sortedShoes = [...shoes].sort((a, b) => a.price - b.price);
+          return chunkArray(distributeItemsEvenly(sortedShoes, sortedShoes.length), 13).slice(0, 10);
+        });
+      }
+    }, [watches, shoes]);
 
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{fetchItems, watches, shoes ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
+      <AuthContext.Provider value={{makeBoxes, fetchItems, watchesBox, shoesBox ,watches, shoes ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
          {children}
       </AuthContext.Provider>
    );
