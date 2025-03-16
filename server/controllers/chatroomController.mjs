@@ -198,10 +198,11 @@ function updatePokerLobby(lobbyNumber, action) {
       lobby.communityCards = lobby.communityCards.concat(lobby.deck.draw(1));
     } else {
       const activePlayers = lobby.players.filter(player => !player.hasFolded);
-      const playerHands = activePlayers.map((player) => {
-        const bestHand = evaluateHand(player.hand, lobby.communityCards);
-        return { playerName: player.username, bestHand: bestHand, hand: player.hand };
-      });
+      const playerHands = activePlayers.map(player => ({
+        playerName: player.username,
+        bestHand: evaluateHand(player.hand, lobby.communityCards),
+        hand: player.hand
+      }));
     
       const sortedPlayers = playerHands.sort((a, b) => {
         if (b.bestHand.rank !== a.bestHand.rank) {
@@ -214,20 +215,28 @@ function updatePokerLobby(lobbyNumber, action) {
         }
         return 0;
       });
-      
+    
       const highestRank = sortedPlayers[0].bestHand.rank;
       let winners = sortedPlayers.filter(player => 
-        player.bestHand.rank === highestRank && 
-        JSON.stringify(player.bestHand.highCard) === 
-        JSON.stringify(sortedPlayers[0].bestHand.highCard)
+        player.bestHand.rank === highestRank &&
+        player.bestHand.highCard.every((value, index) => 
+          value === sortedPlayers[0].bestHand.highCard[index]
+        )
       );
-      if(winners.length > 1) {
-        winners = winners.filter(player => 
-          evaluateHighCard(player.hand) === evaluateHighCard(winners[0].hand)
-        );
+      if (winners.length > 1) {
+        const highCardValues = winners.map(player => ({
+          player,
+          highCardValue: evaluateHighCard(player.hand)
+        }));
+    
+        const maxHighCard = Math.max(...highCardValues.map(p => p.highCardValue));
+        winners = highCardValues.
+          filter(p => p.highCardValue === maxHighCard).
+          map(p => p.player);
       }
       lobby.winner = winners.length === 1 ? winners[0] : winners;
     }
+    
   }
 
   if (action === 'payBuyIn') {
