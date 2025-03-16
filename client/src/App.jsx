@@ -3,7 +3,7 @@ import { AuthProvider } from "./hooks/useAuth.jsx";
 import { RootLayout } from "./components/RootLayout";
 import "./App.css";
 import { SolitaireGameScreen } from "./components/solitaireGameScreen.jsx";
-import { RouletteGameScreen } from "./components/roulette.jsx";
+import { RouletteGameScreen } from "./components/roulette/roulette.jsx";
 import MainPage from "./components/MainPage";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
