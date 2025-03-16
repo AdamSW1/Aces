@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import PropTypes from 'prop-types';
 import '../../styles/spinner.css';
-import Wheel from '../Wheel';
+import Wheel from './Wheel';
 import num7 from '../../assets/slots/num7.jpg';
 import banana from '../../assets/slots/banana.jpg';
 import monkey from '../../assets/slots/monkey.avif';
