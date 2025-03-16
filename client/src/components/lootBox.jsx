@@ -8,6 +8,7 @@ export default function LootBox ({ id, image}) {
         <img
           src={image}
           alt="Loot Box"
+          className="lootBoxImage"
         />
       </Link>
     </div>

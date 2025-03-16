@@ -44,3 +44,8 @@
 .indivBox {
   flex:1;
 }
+
+.lootBoxImage {
+  max-width: 40%;
+  max-height: 80%;
+}

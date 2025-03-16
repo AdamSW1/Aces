@@ -4,6 +4,8 @@ import GameInfo from "./common/GameInfo";
 import BackButton from "./common/BackButton";
 import LootBox from "./lootBox";
 import { useAuth } from "./../hooks/useAuth";
+import cheaperBox from '../assets/lessExpenBox.webp';
+import expensiveBox from '../assets/moreExpenBox.avif';
 
 
 export default function LootBoxes() {
@@ -17,8 +19,8 @@ export default function LootBoxes() {
       makeBoxes();
     }
   }, [watches, shoes]);
-  console.log(watchesBox);
-  console.log(shoesBox);
+  // console.log(watchesBox);
+  // console.log(shoesBox);
 
   const lootBoxRules = (
     <div>
@@ -31,13 +33,7 @@ export default function LootBoxes() {
       The value of the items in a specific box depend on the value of the box itself.
     </div>
   );
-  const lootBoxesData = [
-    { id: 1, image: "./assets/lootbox.svg", items: ["Gold", "Sword", "Shield"] },
-    { id: 2, image: "./assets/lootbox.svg", items: ["Potion", "Helmet", "Ring"] },
-    { id: 3, image: "./assets/lootbox.svg", items: ["Bow", "Arrows", "Boots"] },
-    { id: 4, image: "./assets/lootbox.svg", items: ["shoe", "foot", "sock"] },
-    { id: 5, image: "./assets/lootbox.svg", items: ["shoe", "foot", "sock"] }
-  ];    
+  
   return (
     <div id="lootBoxes">
       <section className="topLoot">
@@ -50,8 +46,12 @@ export default function LootBoxes() {
         </div>
       </section>
       <div className="boxes">
-        {lootBoxesData.map((box) => (
-          <LootBox key={box.id} id={box.id} image={box.image} />
+        {watchesBox.map((box, id) => (
+          <LootBox key={id} id={id} image={cheaperBox} />
+        ))}
+
+        {shoesBox.map((box, id) => (
+          <LootBox key={id} id={id} image={expensiveBox} />
         ))}
       </div>
       
