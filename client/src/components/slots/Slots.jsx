@@ -1,9 +1,9 @@
-import "../styles/main.css";
-import '../styles/slots.css';
+import "../../styles/main.css";
+import '../../styles/slots.css';
 import SlotMachine from "./SlotMachine";
-import monkeyGif from '../assets/slots/giphy.gif';
-import GameInfo from "./common/GameInfo";
-import BackButton from "./common/BackButton";
+import monkeyGif from '../../assets/slots/giphy.gif';
+import GameInfo from "../common/GameInfo";
+import BackButton from "../common/BackButton";
 import { useState } from "react";
 
 /**

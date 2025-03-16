@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import uniq from 'lodash/uniq';
-import '../styles/slotMachine.css';
-import { updateLosses, updateWinning } from './utils/update_utils.mjs';
-import {updateBalance} from './utils/betting_utils.mjs';
-import { useAuth } from "./../hooks/useAuth";
+import '../../styles/slotMachine.css';
+import { updateLosses, updateWinning } from '../utils/update_utils.mjs';
+import {updateBalance} from '../utils/betting_utils.mjs';
+import { useAuth } from "../../hooks/useAuth";
 
-import Spinner from './Spinner';
+import Spinner from '../Spinner';
 
 /**
  * determines what confetti to shoot and how much for how long

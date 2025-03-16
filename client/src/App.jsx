@@ -7,7 +7,7 @@ import { RouletteGameScreen } from "./components/roulette.jsx";
 import MainPage from "./components/MainPage";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
-import Slots from "./components/Slots.jsx";
+import Slots from "./components/slots/Slots.jsx";
 import Poker from "./components/Poker.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
