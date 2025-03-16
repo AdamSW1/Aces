@@ -8,7 +8,7 @@ import MainPage from "./components/MainPage";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
 import Slots from "./components/slots/Slots.jsx";
-import Poker from "./components/Poker.jsx";
+import Poker from "./components/poker/Poker.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
 function App() {
