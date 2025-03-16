@@ -138,3 +138,54 @@ table {
   align-content: center;
   z-index: 1000;
 }
+
+@media (max-width: 768px) {
+  #main-flex {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  #game-section, #leaderboard {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  #game-menu {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .game {
+    width: 80%;
+    font-size: 1.2rem;
+  }
+
+  .game img {
+    width: 60%;
+  }
+
+  #leaderboard {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .game {
+    width: 90%;
+    font-size: 1rem;
+  }
+
+  .game img {
+    width: 70%;
+  }
+}
