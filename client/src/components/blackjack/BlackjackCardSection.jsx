@@ -1,4 +1,4 @@
-import GameCard from "./common/card";
+import GameCard from "../common/card";
 
 /**
  * Shows player/dealer cards.

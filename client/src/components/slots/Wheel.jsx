@@ -1,4 +1,4 @@
-import '../styles/wheel.css';
+import '../../styles/wheel.css';
 import PropTypes from 'prop-types';
 
 

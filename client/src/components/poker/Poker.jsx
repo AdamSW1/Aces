@@ -1,13 +1,13 @@
-import GameCard from "./common/card";
+import GameCard from "../common/card";
 import { useState, useEffect } from "react";
-import BackButton from "./common/BackButton";
-import "../styles/poker.css";
-import "../hooks/useAuth";
-import { useAuth } from "../hooks/useAuth";
-import {updateBalance} from "./utils/betting_utils.mjs";
+import BackButton from "../common/BackButton";
+import "../../styles/poker.css";
+import "../../hooks/useAuth";
+import { useAuth } from "../../hooks/useAuth";
+import {updateBalance} from "../utils/betting_utils.mjs";
 import { useNavigate, useLocation } from "react-router-dom";
 import { io } from 'socket.io-client';
-import { updateLosses, updateWinning } from "./utils/update_utils.mjs";
+import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
 
 export default function Poker() {
   const [communityCards, setCommunityCards] = useState([]);

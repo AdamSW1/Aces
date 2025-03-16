@@ -2,13 +2,13 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AuthProvider } from "./hooks/useAuth.jsx";
 import { RootLayout } from "./components/RootLayout";
 import "./App.css";
-import { SolitaireGameScreen } from "./components/solitaireGameScreen.jsx";
-import { RouletteGameScreen } from "./components/roulette.jsx";
+import { SolitaireGameScreen } from "./components/solitaire/solitaireGameScreen.jsx";
+import { RouletteGameScreen } from "./components/roulette/roulette.jsx";
 import MainPage from "./components/MainPage";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import BlackjackPage from "./components/BlackjackPage.jsx";
-import Slots from "./components/Slots.jsx";
-import Poker from "./components/Poker.jsx";
+import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
+import Slots from "./components/slots/Slots.jsx";
+import Poker from "./components/poker/Poker.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
 function App() {

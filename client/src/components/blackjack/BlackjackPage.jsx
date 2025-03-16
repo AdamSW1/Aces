@@ -1,18 +1,18 @@
-import "../styles/main.css";
-import "../styles/blackjack.css";
-import Leaderboard from "./Leaderboard";
+import "../../styles/main.css";
+import "../../styles/blackjack.css";
+import Leaderboard from "../Leaderboard";
 import {useLocation} from 'react-router-dom';
-import BackButton from "./common/BackButton";
+import BackButton from "../common/BackButton";
 import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
-import { determineWinner, hit, resetBoard } from "./utils/blackjack_utils.mjs";
-import { updateBalance } from "./utils/betting_utils.mjs";
-import { useAuth } from "../hooks/useAuth";
+import { determineWinner, hit, resetBoard } from "../utils/blackjack_utils.mjs";
+import { updateBalance } from "../utils/betting_utils.mjs";
+import { useAuth } from "../../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
 import BlackjackBetSection from "./BlackjackBetSection";
-import Chat from './Chat';
+import Chat from '../chat/Chat';
 import BlackjackButtons from "./BlackjackButtons";
-import { updateLosses, updateWinning } from "./utils/update_utils.mjs";
+import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
 
 /**
  * Holds all the components necessary to play Blackjack. Includign the logic.
