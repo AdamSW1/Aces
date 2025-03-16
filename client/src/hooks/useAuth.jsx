@@ -1,6 +1,7 @@
 // /src/hooks/useAuth.tsx
 import { useState, createContext, useContext, useEffect, useCallback } from "react";
 import fetchInfo from "../components/utils/request_utils";
+import { chunkArray, distributeItemsEvenly } from "../components/utils/lootboxes_utils.mjs";
 
 // Create the context 
 const AuthContext = createContext(null);
@@ -117,23 +118,6 @@ export const AuthProvider = ({ children }) => {
     
       setWatches(watches);
       setShoes(shoes);
-    };
-
-   const chunkArray = (array, size) => {
-      return Array.from({ length: Math.ceil(array.length / size) }, (_, index) =>
-        array.slice(index * size, index * size + size)
-      );
-   };
-
-   const distributeItemsEvenly = (items, boxSize) => {
-      const result = [];
-      for (let i = 0; i < boxSize; i++) {
-        let index = i * 10; 
-        if (index < items.length) {
-          result.push(items[index]);
-        }
-      }
-      return result;
     };
     
     const makeBoxes = useCallback(() => {
