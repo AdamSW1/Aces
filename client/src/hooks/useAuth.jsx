@@ -140,12 +140,30 @@ export const AuthProvider = ({ children }) => {
       if (watches && shoes) {
         setWatchesBox(() => {
           const sortedWatches = [...watches].sort((a, b) => a.price - b.price);
-          return chunkArray(distributeItemsEvenly(sortedWatches, sortedWatches.length), 14).slice(0, 10);
+          const chunks = chunkArray(distributeItemsEvenly(sortedWatches, sortedWatches.length), 14).slice(0, 10);
+          return chunks.map((chunk, index)=>{
+            const avgPrice = chunk.reduce((sum, item) => sum + item.price, 0) / chunk.length;
+            return  {
+              id: index,
+              name: `Watches Box ${index + 1}`,  
+              price: avgPrice.toFixed(2),
+              items: chunk 
+            };
+          });
         });
     
         setShoesBox(() => {
           const sortedShoes = [...shoes].sort((a, b) => a.price - b.price);
-          return chunkArray(distributeItemsEvenly(sortedShoes, sortedShoes.length), 13).slice(0, 10);
+          const chunks = chunkArray(distributeItemsEvenly(sortedShoes, sortedShoes.length), 13).slice(0, 10);
+          return chunks.map((chunk, index)=>{
+            const avgPrice = chunk.reduce((sum, item) => sum + item.price, 0) / chunk.length;
+            return  {
+              id: index,
+              name: `Shoes Box ${index + 1}`,  
+              price: avgPrice.toFixed(2),
+              items: chunk 
+            };
+          });
         });
       }
     }, [watches, shoes]);
