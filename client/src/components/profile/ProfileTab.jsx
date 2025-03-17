@@ -1,29 +1,49 @@
-import { Card, CardContent, Avatar, Typography, Box } from "@mui/material";
-
-
+import {
+  Card,
+  CardContent,
+  Avatar,
+  Typography,
+  Box,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+} from "@mui/material";
+import { useState } from "react";
 
 const featuredItems = [
   {
     src: "../../../public/assets/itemPlaceHolder.webp",
     alt: "Item 1",
     title: "Angel Wings",
-    value:100000
+    value: 100000,
   },
   {
     src: "../../../public/assets/itemPlaceholder2.webp",
     alt: "Item 2",
     title: "Sword",
-    value:100000
+    value: 100000,
   },
   {
     src: "../../../public/assets/itemPlaceholder3.webp",
     alt: "Item 3",
     title: "Hat",
-    value:100000
+    value: 100000,
   },
 ];
 
 export default function ProfileTab() {
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  const handleItemClick = (item) => {
+    setSelectedItem(item);
+  };
+
+  const handleCloseDialog = () => {
+    setSelectedItem(null);
+  };
+
   return (
     <Box>
       <Card
@@ -61,7 +81,6 @@ export default function ProfileTab() {
               },
             }}
           />
-          {/* Name */}
           <Typography color="white" variant="h2" sx={{ ml: 3 }}>
             John Doe
           </Typography>
@@ -90,28 +109,35 @@ export default function ProfileTab() {
             mt={2}
           >
             {featuredItems.map((item, index) => (
-          <Box display="flex" flexDirection="column" alignItems="center" key={index}>
-            <Avatar
-              src={item.src}
-              alt={item.alt}
-              sx={{
-                width: 150,
-                height: 150,
-                borderRadius: "8px",
-                transition: "transform 0.3s ease",
-                "&:hover": {
-                  transform: "scale(1.1)",
-                },
-              }}
-            />
-            <Typography color="yellow" variant="h6" sx={{ mt: 1 }}>
-              {item.title}
-            </Typography>
-          </Box>
-        ))}
+              <Box
+                display="flex"
+                flexDirection="column"
+                alignItems="center"
+                key={index}
+                sx={{ cursor: "pointer" }}
+                onClick={() => handleItemClick(item)}
+              >
+                <Avatar
+                  src={item.src}
+                  alt={item.alt}
+                  sx={{
+                    width: 150,
+                    height: 150,
+                    borderRadius: "8px",
+                    transition: "transform 0.3s ease",
+                    "&:hover": {
+                      transform: "scale(1.1)",
+                    },
+                  }}
+                />
+                <Typography color="yellow" variant="h4" sx={{ mt: 1 }}>
+                  {item.title}
+                </Typography>
+              </Box>
+            ))}
           </Box>
 
-          {/* Other Items - Scrollable */}
+          {/* Scrollable Itemslist */}
           <Box
             sx={{
               ml: 4,
@@ -134,43 +160,109 @@ export default function ProfileTab() {
             }}
           >
             <Box
-              component="itemImageContainer"
               display="flex"
               justifyContent="center"
               flexWrap="wrap"
               gap={10}
             >
-              {[...Array(20)].map((_, index) => (
-                <Box
-                  key={index}
-                  display="flex"
-                  flexDirection="column"
-                  alignItems="center"
-                  alignSelf="center"
-                >
-                  <Avatar
-                    src={"../../../public/assets/itemPlaceHolder.webp"}
-                    alt={`Collection Item ${index + 1}`}
-                    sx={{
-                      width: 200,
-                      height: 200,
-                      borderRadius: "4px",
-                      opacity: 0.7,
-                      transition: "opacity 0.3s ease",
-                      "&:hover": {
-                        opacity: 1,
-                      },
-                    }}
-                  />
-                  <Typography color="gray" variant="body2" sx={{ mt: 0.5 }}>
-                    Item {index + 1}
-                  </Typography>
-                </Box>
-              ))}
+              {[...Array(20)].map((_, index) => {
+                const itemData = {
+                  src: "../../../public/assets/itemPlaceHolder.webp",
+                  alt: `Collection Item ${index + 1}`,
+                  title: `Item ${index + 1}`,
+                  value: Math.floor(Math.random() * 100000),
+                };
+
+                return (
+                  <Box
+                    key={index}
+                    display="flex"
+                    flexDirection="column"
+                    alignItems="center"
+                    sx={{ cursor: "pointer" }}
+                    onClick={() => handleItemClick(itemData)}
+                  >
+                    <Avatar
+                      src={itemData.src}
+                      alt={itemData.alt}
+                      sx={{
+                        width: 200,
+                        height: 200,
+                        border: "solid white 1px",
+                        borderRadius: "4px",
+                        opacity: 0.7,
+                        transition: "opacity 0.3s ease",
+                        "&:hover": {
+                          opacity: 1,
+                        },
+                      }}
+                    />
+                    <Typography color="white" variant="h5" sx={{ mt: 0.5 }}>
+                      {itemData.title}
+                    </Typography>
+                  </Box>
+                );
+              })}
             </Box>
           </Box>
         </CardContent>
       </Card>
+
+      {/* Dialog for Item Details */}
+      <Dialog
+        open={!!selectedItem}
+        onClose={handleCloseDialog}
+        fullWidth
+        maxWidth="sm"
+        PaperProps={{
+          sx: {
+            backgroundColor: "rgb(56, 56, 56)",
+            textAlign: "center",
+            color: "white",
+            p: 3,
+          },
+        }}
+      >
+        {selectedItem && (
+          <>
+            <DialogTitle>{selectedItem.title}</DialogTitle>
+            <DialogContent>
+              <Avatar
+                src={selectedItem.src}
+                alt={selectedItem.alt}
+                sx={{
+                  width: 200,
+                  height: 200,
+                  mx: "auto",
+                  mb: 2,
+                }}
+              />
+              <Typography variant="h6">Value: ${selectedItem.value}</Typography>
+            </DialogContent>
+            <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
+              <Button
+                variant="contained"
+                color="primary"
+                onClick={() => {
+                  alert("Feature clicked!");
+                }}
+              >
+                Feature
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => {
+                  //Some backend logic to sell the item add the money into user in db and remove the item from the UI
+                  alert("Sell clicked!");
+                }}
+              >
+                Sell
+              </Button>
+            </DialogActions>
+          </>
+        )}
+      </Dialog>
     </Box>
   );
 }
