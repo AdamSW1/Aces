@@ -12,6 +12,7 @@ export default function OpenLoot() {
   const { id, type } = useParams();
   const { watchesBox, shoesBox } = useAuth() ?? {};
   const [start, setStart] = useState(false);
+  const [prizeIndex, setPrizeIndex] = useState(null);
   const watchBox = watchesBox.find(box => box.id === Number(id));
   const shoeBox = shoesBox.find(box => box.id === Number(id));
   let boxToShow; 
@@ -25,8 +26,6 @@ export default function OpenLoot() {
     image: item.images?.[0] || defaultBox,
     text: `$${item.price}`
   }));
-
-  const winPrizeIndex = 0;
 
   const reproductionArray = (array = [], length = 0) => [
     ...Array(length)
@@ -49,14 +48,18 @@ export default function OpenLoot() {
     id: typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : generateId(),
   }));
 
-  const prizeIndex = formattedItems.length * 4 + winPrizeIndex;
-
   const handleStart = () => {
-    setStart((prevState) => !prevState);
+    const randomIndex = Math.floor(Math.random() * prizeList.length); 
+    setPrizeIndex(randomIndex);
+    setStart(false); 
+    setTimeout(() => {
+      setStart(true); 
+    }, 100);
   };
 
   const handlePrizeDefined = () => {
-    console.log('🥳 Prize defined! 🥳');
+    const prize = prizeList[prizeIndex];
+    console.log(prize);
   };
 
   const lootBoxRules = (
@@ -74,7 +77,7 @@ export default function OpenLoot() {
     <div id="lootBoxesInd"> 
       <section className="topLoot">
               <div className="back">
-                <BackButton route="/"/>
+                <BackButton route="/lootboxes"/>
               </div>
               <h1 className="titleLoot">LootBoxes!</h1>
               <div className="infoLoot">
