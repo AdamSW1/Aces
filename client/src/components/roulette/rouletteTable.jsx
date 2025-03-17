@@ -1,4 +1,4 @@
-import { tableLayout } from "./utils/roulette-data";
+import { tableLayout } from "../utils/roulette-data";
 
 export default function RouletteTable({
   selected,

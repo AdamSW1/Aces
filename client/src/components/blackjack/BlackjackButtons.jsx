@@ -1,5 +1,8 @@
-
-// The section which allows users to bet on Blackjack (can be reused).
+/**
+ * Provides buttons for all possible moves in Blackjack. 
+ * @param {any} props containing all data passed to the component
+ * @returns buttons to start game, double down, stand, hit.
+*/
 export default function BlackjackButtons(props) {
   return (
     <div id="blackjack-buttons">

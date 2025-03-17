@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import uniq from 'lodash/uniq';
-import '../styles/slotMachine.css';
-import { updateLosses, updateWinning } from './utils/update_utils.mjs';
-import {updateBalance} from './utils/betting_utils.mjs';
-import { useAuth } from "./../hooks/useAuth";
+import '../../styles/slotMachine.css';
+import { updateLosses, updateWinning } from '../utils/update_utils.mjs';
+import {updateBalance} from '../utils/betting_utils.mjs';
+import { useAuth } from "../../hooks/useAuth";
 
 import Spinner from './Spinner';
 
@@ -116,7 +116,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
    * handles when the slot machine starts spinning
    */
   const handleStart = () => {
-    updateBalance(email, balance, losses, bet, refreshSession);
+    updateBalance(email, balance, bet, refreshSession);
     setIsRunning(true);
     setWinner(false);
     setLose(false);
@@ -168,14 +168,14 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       setMonkeyWin(true);
       setPrize(tempPrize);
       updateWinning(tempPrize, username, 'Slots', refreshSession());
-      updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
+      updateBalance(email, balance, tempPrize*-1, refreshSession);
       return;
     }else if (maxWin.length > 0){
       tempPrize += bigWin;
       setMaxWin(true);
       setPrize(tempPrize);
       updateWinning(tempPrize, username, 'Slots', refreshSession());
-      updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
+      updateBalance(email, balance, tempPrize*-1, refreshSession);
       return;
     }
     for (let i = 0;i < results.length;i++){
@@ -216,7 +216,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     }
     setPrize(tempPrize);
     updateWinning(tempPrize, username, 'Slots', refreshSession());
-    updateBalance(email, balance, losses, tempPrize*-1, refreshSession);
+    updateBalance(email, balance, tempPrize*-1, refreshSession);
   };
 
   return (
