@@ -12,8 +12,10 @@ import {
 import ProfileTab from "./ProfileTab";
 import SettingTab from "./SettingTab";
 import { useState } from "react";
-
+import { useAuth } from "../../hooks/useAuth";
 export default function Profile() {
+
+  
   const [selectedTab, setSelectedTab] = useState(0);
 
   const handleTabChange = (event, newValue) => {

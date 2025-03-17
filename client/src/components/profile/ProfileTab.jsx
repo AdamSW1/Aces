@@ -32,10 +32,11 @@ const featuredItems = [
     value: 100000,
   },
 ];
+import { useAuth } from "../../hooks/useAuth";
 
 export default function ProfileTab() {
   const [selectedItem, setSelectedItem] = useState(null);
-
+  const {username, email, balance, refreshSession, losses, picture} = useAuth();
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };
@@ -69,7 +70,7 @@ export default function ProfileTab() {
           }}
         >
           <Avatar
-            src="https://via.placeholder.com/150"
+            src={picture}
             alt="Profile Image"
             sx={{
               width: 100,
@@ -82,14 +83,14 @@ export default function ProfileTab() {
             }}
           />
           <Typography color="white" variant="h2" sx={{ ml: 3 }}>
-            John Doe
+           {username}
           </Typography>
           <Typography
             color="green"
             variant="h3"
             sx={{ ml: "auto", mr: 4, pr: 16 }}
           >
-            $1,234
+            {balance}$
           </Typography>
         </Box>
 
