@@ -6,6 +6,7 @@ import { useAuth } from "../hooks/useAuth";
 import RoulettePro from 'react-roulette-pro';
 import 'react-roulette-pro/dist/index.css';
 import defaultBox from '../assets/defaultLootBox.webp';
+import GameInfo from "./common/GameInfo";
 
 export default function OpenLoot() {
   const { id, type } = useParams();
@@ -19,7 +20,6 @@ export default function OpenLoot() {
   }else{
     boxToShow = shoeBox;
   }
-  console.log(boxToShow);
   const formattedItems = boxToShow.items.map(item => ({
     ...item,
     image: item.images?.[0] || defaultBox,
@@ -59,12 +59,28 @@ export default function OpenLoot() {
     console.log('🥳 Prize defined! 🥳');
   };
 
-  
-  return (
+  const lootBoxRules = (
     <div>
-      
-      <BackButton route="/lootboxes"/>
-      <h1>Individual Loot Box!</h1>
+      <h1 className="infoTabLoot">LootBoxes information</h1>
+      <br />
+      This page offers multiple lootboxes ranging many prices.
+      <br /><br />
+      Each box contains 20 items varying in value and type. 
+      <br /><br />
+      The value of the items in a specific box depend on the value of the box itself.
+    </div>
+  );
+  return (
+    <div id="lootBoxesInd"> 
+      <section className="topLoot">
+              <div className="back">
+                <BackButton route="/"/>
+              </div>
+              <h1 className="titleLoot">LootBoxes!</h1>
+              <div className="infoLoot">
+                <GameInfo rules={lootBoxRules }/>
+              </div>
+            </section>
       <div className="lootBoxDiv">
         <RoulettePro
           prizes={prizeList}
@@ -74,7 +90,9 @@ export default function OpenLoot() {
           defaultDesignOptions={{ prizesWithText: true }}
         />
       </div>
-      <button className="lootButton" onClick={handleStart}>Start</button>
+      <div className="startBoxSpin">
+        <button className="lootButton" onClick={handleStart}>Start</button>
+      </div>
     </div>
   );
 }

@@ -5,6 +5,13 @@
   flex:1;
 }
 
+#lootBoxesInd {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  flex:1;
+}
+
 .topLoot {
   display: flex;
   flex-direction: row;
@@ -61,7 +68,6 @@
 }
 
 .lootButton {
-  position: relative;
   z-index: 2;
   width: 35%;
   font-size: 21px;
@@ -72,4 +78,8 @@
   background: linear-gradient(to bottom, #ffc12f 0%, #ffe324 50%, #ffc12f 100%);
   font-weight: 700;
   cursor: pointer;
+}
+
+.startBoxSpin{
+  width:100%;
 }
