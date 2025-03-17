@@ -129,7 +129,7 @@ export const AuthProvider = ({ children }) => {
             const avgPrice = chunk.reduce((sum, item) => sum + item.price, 0) / chunk.length;
             return  {
               id: index,
-              type: "watch",
+              type: "watches",
               name: `Watches Box ${index + 1}`,  
               price: avgPrice.toFixed(2),
               items: chunk 
@@ -144,7 +144,7 @@ export const AuthProvider = ({ children }) => {
             const avgPrice = chunk.reduce((sum, item) => sum + item.price, 0) / chunk.length;
             return  {
               id: index,
-              type: "shoe",
+              type: "shoes",
               name: `Shoes Box ${index + 1}`,  
               price: avgPrice.toFixed(2),
               items: chunk 

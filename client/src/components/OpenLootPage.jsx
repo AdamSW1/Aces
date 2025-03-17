@@ -13,10 +13,11 @@ export default function OpenLoot() {
   const { watchesBox, shoesBox } = useAuth() ?? {};
   const [start, setStart] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(null);
+  const [isDisplayed, setIsDisplayed] = useState(false);
   const watchBox = watchesBox.find(box => box.id === Number(id));
   const shoeBox = shoesBox.find(box => box.id === Number(id));
   let boxToShow; 
-  if (type==="watch"){
+  if (type==="watches"){
     boxToShow = watchBox;
   }else{
     boxToShow = shoeBox;
@@ -57,10 +58,28 @@ export default function OpenLoot() {
     }, 100);
   };
 
-  const handlePrizeDefined = () => {
-    const prize = prizeList[prizeIndex];
-    console.log(prize);
+  const handleClick = () => {
+    setIsDisplayed(!isDisplayed);
   };
+
+
+
+  function ShowPrize() {
+    const prize = prizeList[prizeIndex];
+    return (
+      <>
+        <img src={prize.image} alt="prize image" className="popupImage"/>
+        <h3>{prize.name}</h3>
+        <br></br>
+        <h3>Worth: ${prize.price}</h3>
+        <div id="lootButtons">
+          <button className="lootButton" onClick={handleClick}>Sell to Us for 80% value! ({(prize.price*.80).toFixed(2)})</button>
+          <button className="lootButton" onClick={handleClick}>Add to Inventory!</button>
+        </div>
+        
+      </>
+    );
+  }
 
   const lootBoxRules = (
     <div>
@@ -68,9 +87,9 @@ export default function OpenLoot() {
       <br />
       This page offers multiple lootboxes ranging many prices.
       <br /><br />
-      Each box contains 20 items varying in value and type. 
+      This box contains {boxToShow.items.length} {type} varying in value. 
       <br /><br />
-      The value of the items in a specific box depend on the value of the box itself.
+      The value of this box is ${boxToShow.price}, which is the average value of all items in this box.
     </div>
   );
   return (
@@ -79,7 +98,7 @@ export default function OpenLoot() {
               <div className="back">
                 <BackButton route="/lootboxes"/>
               </div>
-              <h1 className="titleLoot">LootBoxes!</h1>
+              <h1 className="titleLoot">Open Your Lootbox!</h1>
               <div className="infoLoot">
                 <GameInfo rules={lootBoxRules }/>
               </div>
@@ -89,13 +108,19 @@ export default function OpenLoot() {
           prizes={prizeList}
           prizeIndex={prizeIndex}
           start={start}
-          onPrizeDefined={handlePrizeDefined}
+          onPrizeDefined={handleClick}
           defaultDesignOptions={{ prizesWithText: true }}
         />
       </div>
       <div className="startBoxSpin">
         <button className="lootButton" onClick={handleStart}>Start</button>
       </div>
+
+      {isDisplayed &&
+        <section id="rules">
+          <ShowPrize/>
+        </section>
+      }
     </div>
   );
 }
