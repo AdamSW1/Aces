@@ -144,7 +144,7 @@ routerGet.get('/game/id/:id', isAuthenticated, getGameById);
  *       401:
  *         description: Unauthorized, authentication required
  */
-routerGet.get('/items/:name', isAuthenticated, getItems);
+routerGet.get('/items', isAuthenticated, getItems);
 
 /**
  * @swagger
