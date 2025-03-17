@@ -23,7 +23,9 @@
     "mongodb": "^6.13.0",
     "mongoose": "^8.9.6",
     "shuffle": "^0.2.5",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
     "chai": "^5.1.2",

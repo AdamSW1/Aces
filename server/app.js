@@ -7,11 +7,33 @@ import compression from 'compression';
 import session from 'express-session';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
+
+const swaggerOptions = {
+  swaggerDefinition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'Aces',
+      version: '1.0.0',
+    },
+  },
+  apis: ['./routers/getRouters.mjs', './routers/postRouters.mjs', './routers/putRouters.mjs'], 
+};
+
+const options = {
+  swaggerOptions: {
+    supportedSubmitMethods: []
+  }
+};
+
+const swaggerSpec = swaggerJSDoc(swaggerOptions);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, options));
 app.use(express.json());
 app.use(compression());
 

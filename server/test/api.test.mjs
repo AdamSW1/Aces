@@ -201,6 +201,65 @@ describe('API Route Tests', () => {
     });
   });
 
+  describe('Get /api/game/id/:id', () => {
+    let testGameId;
+    before(() => {
+      testGameId = new mongoose.Types.ObjectId();
+      sinon.stub(Game, 'find').resolves([{
+        _id: testGameId,
+        name: 'Blackjack'
+      }]);
+
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await serv.get(`/api/game/id/${testGameId}`).
+        set('Cookie', cookies);
+      expect(response.body.gameData).to.deep.equal([{
+        _id: testGameId.toString(),
+        name: 'Blackjack'
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get(`/api/game/id/${testGameId}`).
+        set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get(`/api/game/id/${testGameId}`).
+        set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
   describe('Get /api/user/username', () => {
     before(() => {
       sinon.stub(User, 'find').resolves([{

@@ -2,16 +2,15 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { AuthProvider } from "./hooks/useAuth.jsx";
 import { RootLayout } from "./components/RootLayout";
 import "./App.css";
-import { SolitaireGameScreen } from "./components/solitaireGameScreen.jsx";
-import { RouletteGameScreen } from "./components/roulette.jsx";
+import { SolitaireGameScreen } from "./components/solitaire/solitaireGameScreen.jsx";
+import { RouletteGameScreen } from "./components/roulette/roulette.jsx";
 import MainPage from "./components/MainPage";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import BlackjackPage from "./components/BlackjackPage.jsx";
-import Slots from "./components/Slots.jsx";
-import Poker from "./components/Poker.jsx";
+import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
+import Slots from "./components/slots/Slots.jsx";
+import Poker from "./components/poker/Poker.jsx";
 import NotFound from "./components/NotFound";
-import Setting from "./components/setting.jsx";
-import Profile from "./components/profile.jsx";
+import AdminPage from "./components/adminUI/AdminPage.jsx";
 function App() {
   const router = createBrowserRouter([
     {
@@ -28,6 +27,19 @@ function App() {
           ),
         },
         // add an object for each additional page
+        {
+          path: "admin",
+          element:(
+            <ProtectedRoute authed={true} to={"/"}>
+              <AdminPage />
+            </ProtectedRoute>
+
+          )
+        },
+        {
+          path: "profile",
+          element: <div>User profile page</div>,
+        },
         {
           path: "solitaire",
           element: (

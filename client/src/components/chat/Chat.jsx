@@ -1,7 +1,7 @@
 import ChatBox from './Chatbox';
 import { ChakraProvider, Box, Heading } from '@chakra-ui/react';
 import { useState } from 'react';
-import '../styles/chat.css';
+import '../../styles/chat.css';
 
 export default function Chat({ lobbyName, user }) {
 
