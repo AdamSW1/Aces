@@ -68,10 +68,11 @@ We use [Chakra ui](https://www.npmjs.com/package/@chakra-ui/react) for our chat 
 We use [slots](https://github.com/chgasparoto/react-slot-machine) to spin the slot machine, the current slot machine is a scaled and edited version of this
 We use [lucide](https://lucide.dev/guide/packages/lucide-react) to display a back button icon 
 We use [React Paginate](https://www.npmjs.com/package/react-paginate) to handle pagination in the admin UI
+We use [lootbox](https://www.npmjs.com/package/react-roulette-pro) to display a lootbox type spinner mechanic.
 
 ### APIs
 
-We used [ui avatars](https://ui-avatars.com/) to auto generate profile pictures using user names in the admin ui if one isnt set
+We use [ui avatars](https://ui-avatars.com/) to auto generate profile pictures using user names in the admin ui if one isnt set
 
 ## Dev Deployment choices
 We decided to use azure for our dev deployment. We also decided to create a dev branch which will pull from staging and deploy when we want to test our deployment before deploying for production. \
