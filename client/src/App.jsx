@@ -11,6 +11,7 @@ import Slots from "./components/slots/Slots.jsx";
 import Poker from "./components/poker/Poker.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
+import Profile from "./components/profile/Profile.jsx";
 function App() {
   const router = createBrowserRouter([
     {
@@ -36,10 +37,7 @@ function App() {
 
           )
         },
-        {
-          path: "profile",
-          element: <div>User profile page</div>,
-        },
+   
         {
           path: "solitaire",
           element: (
