@@ -106,7 +106,7 @@ export const AuthProvider = ({ children }) => {
    const fetchItems = async () => {
       const data = await fetchInfo("/api/items/");
       if (!data) return;
-    
+      
       const { watches, shoes } = data.items.reduce(
         (acc, item, id) => {
           if (item.type === "watches") acc.watches.push({ id, ...item });

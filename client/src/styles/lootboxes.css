@@ -31,7 +31,8 @@
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(3, 1fr);
   grid-column-gap: 0px;
-  grid-row-gap: 60px;
+  grid-row-gap: 15%;
+  overflow: auto;
 }
 
 .infoLoot {
@@ -43,6 +44,11 @@
 
 .indivBox {
   flex:1;
+}
+
+.lootBoxImage {
+  max-width: 40%;
+  max-height: 80%;
 }
 
 .lootBoxDiv {

@@ -5,6 +5,7 @@ import { useParams } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import RoulettePro from 'react-roulette-pro';
 import 'react-roulette-pro/dist/index.css';
+import defaultBox from '../assets/defaultLootBox.webp';
 
 export default function OpenLoot() {
   const { id } = useParams();
@@ -14,15 +15,15 @@ export default function OpenLoot() {
   const shoeBox = shoesBox.find(box => box.id === Number(id));
   
   let boxToShow; 
-  if (watchBox){
-    boxToShow = watchBox;
-  }else{
+  if (shoesBox){
     boxToShow = shoeBox;
+  }else{
+    boxToShow = watchBox;
   }
-
+  console.log(boxToShow);
   const formattedItems = boxToShow.items.map(item => ({
     ...item,
-    image: item.images?.[0],
+    image: item.images?.[0] || defaultBox,
     text: `$${item.price}`
   }));
 
@@ -55,8 +56,8 @@ export default function OpenLoot() {
     setStart((prevState) => !prevState);
   };
 
-  const handlePrizeDefined = () => {
-    console.log('🥳 Prize defined! 🥳');
+  const handlePrizeDefined = (prize) => {
+    console.log('🥳 Prize defined! 🥳', prize);
   };
 
   
