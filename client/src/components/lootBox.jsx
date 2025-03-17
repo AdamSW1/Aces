@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import "../styles/lootboxes.css";
 
-export default function LootBox ({ id, image, price, name}) {
+export default function LootBox ({ id, image, price, name, type}) {
   return (
     <div className="indivBox">
-      <Link to={`/lootbox/${id}`}>
+      <Link to={`/lootbox/${id}/${type}`}>
         <img
           src={image}
           alt="Loot Box"

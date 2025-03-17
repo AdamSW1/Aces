@@ -8,17 +8,16 @@ import 'react-roulette-pro/dist/index.css';
 import defaultBox from '../assets/defaultLootBox.webp';
 
 export default function OpenLoot() {
-  const { id } = useParams();
+  const { id, type } = useParams();
   const { watchesBox, shoesBox } = useAuth() ?? {};
   const [start, setStart] = useState(false);
   const watchBox = watchesBox.find(box => box.id === Number(id));
   const shoeBox = shoesBox.find(box => box.id === Number(id));
-  
   let boxToShow; 
-  if (shoesBox){
-    boxToShow = shoeBox;
-  }else{
+  if (type==="watch"){
     boxToShow = watchBox;
+  }else{
+    boxToShow = shoeBox;
   }
   console.log(boxToShow);
   const formattedItems = boxToShow.items.map(item => ({
@@ -56,8 +55,8 @@ export default function OpenLoot() {
     setStart((prevState) => !prevState);
   };
 
-  const handlePrizeDefined = (prize) => {
-    console.log('🥳 Prize defined! 🥳', prize);
+  const handlePrizeDefined = () => {
+    console.log('🥳 Prize defined! 🥳');
   };
 
   

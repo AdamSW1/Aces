@@ -44,11 +44,11 @@ export default function LootBoxes() {
       </section>
       <div className="boxes">
         {watchesBox.map((box, id) => (
-          <LootBox key={id} id={id} image={cheaperBox} price={box.price} name={box.name}/>
+          <LootBox key={id} type={box.type} id={id} image={cheaperBox} price={box.price} name={box.name}/>
         ))}
 
         {shoesBox.map((box, id) => (
-          <LootBox key={id} id={id} image={expensiveBox} price={box.price} name={box.name}/>
+          <LootBox key={id} type={box.type} id={id} image={expensiveBox} price={box.price} name={box.name}/>
         ))}
       </div>
     </div>
