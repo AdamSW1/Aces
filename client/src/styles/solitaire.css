@@ -1,0 +1,72 @@
+#stock {
+    grid-column: 1 / 2;
+    display: flex;
+    gap: 20px;
+}
+
+#foundations {
+    display: flex;
+    gap: 20px;
+    grid-column: 3 / 7;
+}
+
+#tableau {
+    display: flex;
+    gap: 20px;
+    grid-column: 1;
+}
+
+#solitaire-game-end {
+    position: absolute;
+    z-index: 10;
+}
+
+#solitaire-game-end div {
+    width: 90%;
+}
+
+#top-row {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.solitaire-popup {
+    width: 100vw;
+    height: 83vh;
+    background: rgb(0 0 0 / 98%);
+    position: absolute;
+    top: 12%;
+    display: flex;
+    align-items: center;
+    z-index: 5;
+    justify-content: center;
+}
+
+#solitaire-bet {
+    position: absolute;
+    z-index: 10;
+    width: 90%;
+}
+
+.confirmation {
+    height: 10%;
+}
+
+#end-game-btn {
+    width: 10em;
+    background-color: rgb(255, 183, 2);
+    color: black;
+    font-weight: bold;
+    border-radius: 5px;
+    position: relative;
+    align-self: flex-end;
+    margin-right: 2rem;
+    height: 2em;
+    cursor: pointer;
+}
+
+/* Add overlapping effect for stacked cards */
+.game-section .gameCard:not(:first-child) {
+    margin-top: -120px;
+}

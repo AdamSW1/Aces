@@ -6,6 +6,7 @@ import SolitaireGameSection from "./solitaireGameSection";
 import Shuffle from "shuffle";
 import GameInfo from "../common/GameInfo";
 import "../../styles/gameScreen.css";
+import "../../styles/solitaire.css";
 
 
 import { updateLosses, updateWinning } from '../utils/update_utils.mjs';
