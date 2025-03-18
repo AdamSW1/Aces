@@ -43,7 +43,7 @@ export default function BlackjackPage() {
     async (multiplier) => {
       if (!multiplier && !isPaidOut){
         const newLoss = (losses + parseInt(bet));
-        await updateLosses(newLoss, username, refreshSession);
+        await updateLosses(newLoss, email, refreshSession);
       }
 
       if (multiplier > 0 && !isPaidOut) {
@@ -147,7 +147,7 @@ export default function BlackjackPage() {
 
   return (
     <main id="blackjack-main">
-      <BackButton />
+      <BackButton route="/"/>
       <div id="main-flex">
         <section id="blackjack-section">
           <p

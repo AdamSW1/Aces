@@ -211,7 +211,7 @@ export function SolitaireGameScreen() {
     //update losses if nothing is won
     if (payout < 0) {
       const newLoss = (losses + (bet - payout));
-      updateLosses(newLoss, username, refreshSession);
+      updateLosses(newLoss, email, refreshSession);
     }
     else{
       //update balance to match payout
@@ -443,7 +443,7 @@ export function SolitaireGameScreen() {
 
   return (
     <div id="game-page">
-      <BackButton />
+      <BackButton route="/"/>
       {
         gameEnded && 
         <section id="solitaire-game-end" className="solitaire-popup">

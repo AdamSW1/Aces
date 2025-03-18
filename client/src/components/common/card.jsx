@@ -1,6 +1,6 @@
 import { draggable } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { useEffect, useRef, useState } from "react";
-import "./card.css";
+import "../../styles/card.css";
 
 export default function GameCard({ location, text, rank, suit, visible = true, isDraggable = true }) {
   const ref = useRef(null);

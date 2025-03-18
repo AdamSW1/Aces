@@ -16,7 +16,7 @@ export async function updateBalance(email, balance, bet, refreshSession) {
   const updated = await fetchInfo(`/api/user/update`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: email, balance: newBalance}),
+    body: JSON.stringify({ email: email, balance: newBalance.toFixed(2)}),
   });
 
   if (updated){
