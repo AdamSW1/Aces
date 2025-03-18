@@ -93,17 +93,9 @@ async function getGameById(req, res, next){
  * returns an object of an array of user objects 
  */
 async function getUsers(req, res, next){
-  const lossesLeaderboard = req.query.lossesLeaderboard;
-
   try {
-    let userData;
-    // If the query param is true, gets the losses leaderboard (top 20 losers).
-    if (lossesLeaderboard === 'true'){
-      userData = await User.find({'losses': { $gt: 0 } }).limit(20).sort({'losses': -1});
-    } else {
-      userData = await User.find();
-    }
-
+    const userData = await User.find();
+    
     if (userData.length === 0) {
       const error =  new Error('User not found');
       error.status = 404;
@@ -215,6 +207,31 @@ async function getItemsByType(req, res, next) {
   } catch (e){
     console.error(`Error while fetching items: `, e.message);
     const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+/**
+ * Gets the 20 users who have lost the most money on the site.
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next
+ * returns an array of Users. 
+ */
+async function getLossesLeaderboard(req, res, next){
+  try {
+    const leaderboardData = await User.find({'losses': { $gt: 0 } }).limit(20).sort({'losses': -1});
+
+    if (leaderboardData.length === 0) {
+      const error =  new Error('No Users found for the leaderboard');
+      error.status = 404;
+      next(error);
+    }
+    res.json({leaderboardData}); 
+  }catch (e) {
+    console.error(`Error while fetching losses leaderboard: `, e.message);
+    const error =  new Error('Server error while fetching losses leaderboard');
     error.status = 500;
     next(error);
   }
@@ -457,5 +474,5 @@ async function updateUser(req, res,  next) {
 
 
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
-  login, isAuthenticated, checkSession, 
+  login, isAuthenticated, checkSession, getLossesLeaderboard,
   updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById};
