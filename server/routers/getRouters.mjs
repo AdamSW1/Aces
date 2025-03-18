@@ -3,7 +3,8 @@ import {getUserByName, getUsers,
   getGames, getItems, getWinnings, 
   isAuthenticated, 
   checkSession, getGameByName, 
-  getItemsByName, getItemsByType, getGameById} from '../controllers/controllers.mjs';
+  getItemsByName, getItemsByType, getGameById,
+  getLossesLeaderboard} from '../controllers/controllers.mjs';
 import {getLobbies, getRooms, getHand, getChips, 
   getCalled,
   getPlayerFold} from '../controllers/chatroomController.mjs';
@@ -36,6 +37,17 @@ routerGet.get('/user/:username', isAuthenticated, getUserByName);
  *         description: List of users retrieved successfully
  */
 routerGet.get('/users', isAuthenticated, getUsers);
+
+/**
+ * @swagger
+ * /leaderboard:
+ *   get:
+ *     summary: Get 20 users with most balance lost
+ *     responses:
+ *       200:
+ *         description: List of users retrieved successfully
+ */
+routerGet.get('/leaderboard', getLossesLeaderboard);
 
 /**
  * @swagger
