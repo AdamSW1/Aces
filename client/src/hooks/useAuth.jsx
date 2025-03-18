@@ -131,7 +131,7 @@ export const AuthProvider = ({ children }) => {
               id: index,
               type: "watches",
               name: `Watches Box ${index + 1}`,  
-              price: avgPrice.toFixed(2),
+              price: avgPrice.toFixed(0),
               items: chunk 
             };
           });
@@ -146,7 +146,7 @@ export const AuthProvider = ({ children }) => {
               id: index,
               type: "shoes",
               name: `Shoes Box ${index + 1}`,  
-              price: avgPrice.toFixed(2),
+              price: avgPrice.toFixed(0),
               items: chunk 
             };
           });

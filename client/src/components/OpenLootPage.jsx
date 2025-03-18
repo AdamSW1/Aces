@@ -69,7 +69,7 @@ export default function OpenLoot() {
       updateLosses((losses + (price-prize)), email, refreshSession);
     }
     if (action==="sell"){
-      updateBalance(email, balance, (prize*.80)*-1, refreshSession);
+      updateBalance(email, balance, ((prize*.80)*-1).toFixed(2), refreshSession);
     }else if(action==="add"){
       updateInventory(email, name, username);
     }
@@ -101,6 +101,10 @@ export default function OpenLoot() {
       This box contains {boxToShow.items.length} {type} varying in value. 
       <br /><br />
       The value of this box is ${boxToShow.price}, which is the average value of all items in this box.
+      <br /><br />
+      Every time you click the start button, {boxToShow.price} will be deducted from your account.
+      <br/><br />
+      Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!
     </div>
   );
   return (
@@ -110,10 +114,12 @@ export default function OpenLoot() {
                 <BackButton route="/lootboxes"/>
               </div>
               <h1 className="titleLoot">Open Your Lootbox!</h1>
+              
               <div className="infoLoot">
                 <GameInfo rules={lootBoxRules }/>
               </div>
-            </section>
+      </section>
+      <p id="displayPriceBox">${price}</p>
       <div className="lootBoxDiv">
         <RoulettePro
           prizes={prizeList}
