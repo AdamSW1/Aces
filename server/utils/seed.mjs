@@ -65,7 +65,7 @@ async function getWatches() {
           on('data', (data)=>{
             const prices = data.prices.split('₹');
             const inrPrice = prices[1]?.replace(/,/g, '');
-            const dollarPrices = parseFloat(inrPrice) * 0.011;
+            const dollarPrices = parseFloat(inrPrice);
             const modifiedData = {
               type: 'watches',
               name: data.titles,
