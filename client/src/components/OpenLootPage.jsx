@@ -7,10 +7,12 @@ import RoulettePro from 'react-roulette-pro';
 import 'react-roulette-pro/dist/index.css';
 import defaultBox from '../assets/defaultLootBox.webp';
 import GameInfo from "./common/GameInfo";
+import { updateLosses, updateInventory } from "./utils/update_utils.mjs";
+import { updateBalance } from "./utils/betting_utils.mjs";
 
 export default function OpenLoot() {
-  const { id, type } = useParams();
-  const { watchesBox, shoesBox } = useAuth() ?? {};
+  const { id, type, price } = useParams();
+  const { watchesBox, shoesBox, refreshSession, losses, email, balance, username } = useAuth() ?? {};
   const [start, setStart] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(null);
   const [isDisplayed, setIsDisplayed] = useState(false);
@@ -50,22 +52,32 @@ export default function OpenLoot() {
   }));
 
   const handleStart = () => {
+    updateBalance(email, balance, price, refreshSession);
     const randomIndex = Math.floor(Math.random() * prizeList.length); 
+
     setPrizeIndex(randomIndex);
     setStart(false); 
     setTimeout(() => {
       setStart(true); 
     }, 100);
+    
   };
 
-  const handleClick = () => {
+  const handleClick = (prize, action, name) => {
     setIsDisplayed(!isDisplayed);
+    if (prize < price){
+      updateLosses((losses + (price-prize)), email, refreshSession);
+    }
+    if (action==="sell"){
+      updateBalance(email, balance, (prize*.80)*-1, refreshSession);
+    }else if(action==="add"){
+      updateInventory(email, name, username);
+    }
   };
-
-
 
   function ShowPrize() {
-    const prize = prizeList[prizeIndex];
+    const safePrizeIndex = prizeIndex % formattedItems.length; 
+    const prize = formattedItems[safePrizeIndex];
     return (
       <>
         <img src={prize.image} alt="prize image" className="popupImage"/>
@@ -73,10 +85,9 @@ export default function OpenLoot() {
         <br></br>
         <h3>Worth: ${prize.price}</h3>
         <div id="lootButtons">
-          <button className="lootButton" onClick={handleClick}>Sell to Us for 80% value! ({(prize.price*.80).toFixed(2)})</button>
-          <button className="lootButton" onClick={handleClick}>Add to Inventory!</button>
+          <button className="lootButton" onClick={()=>handleClick(prize.price, "sell", prize._id)}>Sell to Us for 80% value! ({(prize.price*.80).toFixed(2)})</button>
+          <button className="lootButton" onClick={()=>handleClick(prize.price, "add", prize._id)}>Add to Inventory!</button>
         </div>
-        
       </>
     );
   }
@@ -110,6 +121,7 @@ export default function OpenLoot() {
           start={start}
           onPrizeDefined={handleClick}
           defaultDesignOptions={{ prizesWithText: true }}
+          options={{stopInCenter: true}}
         />
       </div>
       <div className="startBoxSpin">

@@ -1,3 +1,5 @@
+import fetchInfo from "./request_utils";
+
 /**
  * updates a users winnings ub a certain game
  * @param {*} winning the amount they have won
@@ -71,12 +73,18 @@ async function updateLosses(losses, email, refreshSession) {
   }
 }
 
-async function updateInventory(email, item){
+async function updateInventory(email, prize, username){
   try{
-    
+    const user = await fetch(`/api/user/${username}`);
+    const userObj = await user.json();
+    if (!userObj){
+      console.error(user.status);
+    }
+    let inventory = userObj.userData[0].inventory;
+    inventory.push(prize);
     const res = await fetch("/api/user/update", {
       method: "PUT",
-      body: JSON.stringify({ email, item }),
+      body: JSON.stringify({ email, inventory }),
       headers: { "Content-Type": "application/json" },
     });
     if (!res){
@@ -91,4 +99,4 @@ async function updateInventory(email, item){
   }
 }
 
-export {updateLosses, updateWinning}
+export {updateLosses, updateWinning, updateInventory}
