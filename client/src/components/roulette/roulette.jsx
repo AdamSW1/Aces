@@ -228,12 +228,7 @@ export function RouletteGameScreen() {
         !selectedRef.current.includes(winningNum)
       ) {
         // Handle losses if no win
-        updateBalance(
-          email,
-          balance,
-          betAmountRef.current,
-          refreshSession
-        );
+        updateBalance(email, balance, betAmountRef.current, refreshSession);
         updateLosses(losses + betAmountRef.current, email, refreshSession);
         setWinnings(-betAmountRef.current);
       }
@@ -291,7 +286,7 @@ export function RouletteGameScreen() {
 
   return (
     <div id="game-screen-cont">
-      <BackButton route="/"/>
+      <BackButton route="/" />
       <RouletteMoneyMenu
         winnings={winnings}
         betAmount={betAmount}
@@ -337,7 +332,10 @@ export function RouletteGameScreen() {
       </section>
       <section>
         <div>
-          <Leaderboard />
+          <Leaderboard
+            secondColumn="Money Won"
+            gameName="Roulette"
+          ></Leaderboard>
         </div>
         <div id="chat">
           <Chat lobbyName={`Roulette-${1}`} user={username} />
