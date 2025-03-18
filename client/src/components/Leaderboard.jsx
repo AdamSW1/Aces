@@ -6,13 +6,20 @@ export default function Leaderboard(props) {
   const [fetchedData, setFetchedData] = useState([]);
 
   useEffect(() => {
-    if (props.gameName){
+    if (props.gameName) {
       (async () => {
         // If the game is the home page, fetch the biggest losers.
-        if (props.gameName === "home"){
+        if (props.gameName === "home") {
           const biggestLosers = await fetchInfo("/api/leaderboard");
           if (biggestLosers != null) {
             setFetchedData(biggestLosers);
+          }
+        } else {
+          const biggestWinners = await fetchInfo(
+            `/api/leaderboard/${props.gameName}`
+          );
+          if (biggestWinners != null) {
+            setFetchedData(biggestWinners);
           }
         }
       })();
@@ -21,19 +28,19 @@ export default function Leaderboard(props) {
 
   /**
    * Takes an index and checks if the provided leaderboard entry is on the podium.
-   * @param {number} index - The location in the array 
+   * @param {number} index - The location in the array
    * @returns - a class name or empty string if not on the podium
    */
-  function getPodiumClassName(index){
-    if (index > 2){
+  function getPodiumClassName(index) {
+    if (index > 2) {
       return "";
     }
 
-    if (index === 0){
+    if (index === 0) {
       return "gold";
-    } else if (index === 1){
+    } else if (index === 1) {
       return "silver";
-    } else if (index === 2){
+    } else if (index === 2) {
       return "bronze";
     }
   }
