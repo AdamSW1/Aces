@@ -10,6 +10,10 @@ import GameInfo from "../common/GameInfo";
 import { updateLosses, updateInventory } from "../utils/update_utils.mjs";
 import { updateBalance } from "../utils/betting_utils.mjs";
 
+/**
+ * Displays the screen of opening a lootbox and handles all logic
+ * @returns lootbox opening ui
+ */
 export default function OpenLoot() {
   const { id, type } = useParams();
   const { watchesBox, shoesBox, refreshSession, losses, email, balance, username } = useAuth() ?? {};

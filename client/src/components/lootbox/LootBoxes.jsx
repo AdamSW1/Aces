@@ -7,6 +7,10 @@ import { useAuth } from "../../hooks/useAuth";
 import cheaperBox from '../../assets/lessExpenBox.webp';
 import expensiveBox from '../../assets/moreExpenBox.avif';
 
+/**
+ * Displays all the lootboxes
+ * @returns a grid of the lootboxes
+ */
 export default function LootBoxes() {
   const {fetchItems, makeBoxes, watchesBox, shoesBox, watches, shoes } = useAuth() ?? {};
   useEffect(()=>{
