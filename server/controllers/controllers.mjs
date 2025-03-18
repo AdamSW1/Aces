@@ -93,17 +93,9 @@ async function getGameById(req, res, next){
  * returns an object of an array of user objects 
  */
 async function getUsers(req, res, next){
-  const lossesLeaderboard = req.query.lossesLeaderboard;
-
   try {
-    let userData;
-    // If the query param is true, gets the losses leaderboard (top 20 losers).
-    if (lossesLeaderboard === 'true'){
-      userData = await User.find({'losses': { $gt: 0 } }).limit(20).sort({'losses': -1});
-    } else {
-      userData = await User.find();
-    }
-
+    const userData = await User.find();
+    
     if (userData.length === 0) {
       const error =  new Error('User not found');
       error.status = 404;
@@ -215,6 +207,73 @@ async function getItemsByType(req, res, next) {
   } catch (e){
     console.error(`Error while fetching items: `, e.message);
     const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+/**
+ * Gets the 20 users who have lost the most money on the site.
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next
+ * returns an array of Users. 
+ */
+async function getLossesLeaderboard(req, res, next){
+  try {
+    const leaderboardData = await User.find({'losses': { $gt: 0 } }).limit(20).sort({'losses': -1});
+
+    if (leaderboardData.length === 0) {
+      const error =  new Error('No Users found for the leaderboard');
+      error.status = 404;
+      next(error);
+    }
+    res.json({leaderboardData}); 
+  }catch (e) {
+    console.error(`Error while fetching losses leaderboard: `, e.message);
+    const error =  new Error('Server error while fetching losses leaderboard');
+    error.status = 500;
+    next(error);
+  }
+}
+
+/**
+ * Gets the top 20 winners for a provided game
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns the top 20 users with the most winnings
+ */
+async function getGameLeaderboard(req, res, next){
+  const game = req.params.gameName;
+  try {
+    const gameData = await Game.find({name: game});
+    if (gameData === 0){
+      const error =  new Error(`No game found with name: ${game}`);
+      error.status = 404;
+      next(error);
+    }
+    const winnings = await Winning.find({gameId: gameData[0]._id}).limit(20).sort({'winning': -1});
+    if (!winnings) {
+      const error =  new Error('Winnings not found');
+      error.status = 404;
+      next(error);
+    }
+    // Query user data that isn't in the Winnings table. (specifically need usernames)
+    const leaderboardData = await Promise.all(
+      winnings.map(async (winner) => {
+        const user = await User.find({ _id: winner.userId });
+        return {
+          username: user[0].name,
+          winnings: winner
+        };
+      })
+    );
+
+    res.json({leaderboardData});
+  } catch (e) {
+    console.error(`Error while fetching winnings: `, e.message);
+    const error =  new Error(`Server error while fetching ${game} leaderboard`);
     error.status = 500;
     next(error);
   }
@@ -457,5 +516,5 @@ async function updateUser(req, res,  next) {
 
 
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
-  login, isAuthenticated, checkSession, 
+  login, isAuthenticated, checkSession, getLossesLeaderboard, getGameLeaderboard,
   updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById};

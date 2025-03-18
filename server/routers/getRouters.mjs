@@ -3,7 +3,9 @@ import {getUserByName, getUsers,
   getGames, getItems, getWinnings, 
   isAuthenticated, 
   checkSession, getGameByName, 
-  getItemsByName, getItemsByType, getGameById} from '../controllers/controllers.mjs';
+  getItemsByName, getItemsByType, getGameById,
+  getLossesLeaderboard,
+  getGameLeaderboard} from '../controllers/controllers.mjs';
 import {getLobbies, getRooms, getHand, getChips, 
   getCalled,
   getPlayerFold} from '../controllers/chatroomController.mjs';
@@ -36,6 +38,37 @@ routerGet.get('/user/:username', isAuthenticated, getUserByName);
  *         description: List of users retrieved successfully
  */
 routerGet.get('/users', isAuthenticated, getUsers);
+
+/**
+ * @swagger
+ * /leaderboard:
+ *   get:
+ *     summary: Get 20 users with most balance lost
+ *     responses:
+ *       200:
+ *         description: List of users retrieved successfully
+ */
+routerGet.get('/leaderboard', getLossesLeaderboard);
+
+/**
+ * @swagger
+ * /leaderboard/{name}:
+ *   get:
+ *     summary: Get 20 biggest winners for a given game
+ *     parameters:
+ *       - in: path
+ *         name: gameName
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The name of the game to get the leaderboard for.
+ *     responses:
+ *       200:
+ *         description: Leaderboard retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGet.get('/leaderboard/:gameName', isAuthenticated, getGameLeaderboard);
 
 /**
  * @swagger
