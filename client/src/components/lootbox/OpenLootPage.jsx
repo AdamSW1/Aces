@@ -67,6 +67,12 @@ export default function OpenLoot() {
     
   };
 
+  /**
+   * this method handles click of buttons on the screen, can either show/hide the popup, sell the item, or add to inventory
+   * @param {Number} prize value of item 
+   * @param {String} action what to do with item
+   * @param {String} name of the item
+   */
   const handleClick = (prize, action, name) => {
     setIsDisplayed(!isDisplayed);
     if (prize < boxToShow.price){
@@ -79,6 +85,10 @@ export default function OpenLoot() {
     }
   };
 
+  /**
+   * displays the item info that you won
+   * @returns a popup with an image, name, price and two buttons with actions
+   */
   function ShowPrize() {
     const safePrizeIndex = prizeIndex % formattedItems.length; 
     const prize = formattedItems[safePrizeIndex];
@@ -96,6 +106,9 @@ export default function OpenLoot() {
     );
   }
 
+  /**
+   * displays the rules for opening a lootbox
+   */
   const lootBoxRules = (
     <div>
       <h1 className="infoTabLoot">LootBoxes information</h1>
