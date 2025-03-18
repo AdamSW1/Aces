@@ -13,7 +13,6 @@ export default function MainPage({ authed }) {
   const [showLobbyList, setShowLobbyList] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
-  const [leaderboardData, setLeaderboardData] = useState([]);
   const navigate = useNavigate();
 
   const { username, status } = useAuth() ?? {};
@@ -22,14 +21,8 @@ export default function MainPage({ authed }) {
     if (username !== "") {
       (async () => {
         const data = await fetchInfo("/api/games/");
-        const biggestLosers = await fetchInfo(
-          "/api/users?lossesLeaderboard=true"
-        );
         if (data != null) {
           setGames(data.games);
-        }
-        if (biggestLosers != null) {
-          setLeaderboardData(biggestLosers);
         }
       })();
     }
@@ -87,7 +80,7 @@ export default function MainPage({ authed }) {
           <h2> Leaderboard </h2>
           <Leaderboard
             secondColumn="Money Lost"
-            leaderboardData={leaderboardData}
+            gameName="home"
           ></Leaderboard>
         </div>
       </div>

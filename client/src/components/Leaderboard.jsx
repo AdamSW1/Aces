@@ -1,5 +1,24 @@
+import { useEffect, useState } from "react";
+import fetchInfo from "./utils/request_utils";
+
 // Leaderboard to be used on the main menu and game screens. Will take a prop with data
 export default function Leaderboard(props) {
+  const [fetchedData, setFetchedData] = useState([]);
+
+  useEffect(() => {
+    if (props.gameName){
+      (async () => {
+        // If the game is the home page, fetch the biggest losers.
+        if (props.gameName === "home"){
+          const biggestLosers = await fetchInfo("/api/leaderboard");
+          if (biggestLosers != null) {
+            setFetchedData(biggestLosers);
+          }
+        }
+      })();
+    }
+  }, [props.gameName]);
+
   /**
    * Takes an index and checks if the provided leaderboard entry is on the podium.
    * @param {number} index - The location in the array 
@@ -28,8 +47,7 @@ export default function Leaderboard(props) {
         </tr>
       </thead>
       <tbody>
-        {props.leaderboardData &&
-        props.leaderboardData.userData?.map((data, index) => (
+        {fetchedData.leaderboardData?.map((data, index) => (
           <tr key={data._id} className={`leaderboard-entry ${getPodiumClassName(index)}`}>
             <td> {data.name} </td>
             <td> {data.losses}$ </td>
