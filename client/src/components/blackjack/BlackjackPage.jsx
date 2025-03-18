@@ -189,7 +189,10 @@ export default function BlackjackPage() {
           />
         </section>
         <section id="blackjack-leaderboard-and-chat">
-          <Leaderboard></Leaderboard>
+          <Leaderboard
+            secondColumn="Money Won"
+            gameName="Blackjack"
+          ></Leaderboard>
           <section id="chat-section">
             <div id="chat">
               <Chat lobbyName={`Blackjack-${lobby}`} user={username} />
