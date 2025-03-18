@@ -48,21 +48,35 @@ async function updateWinning(winning, username, gamename, refreshSession) {
 /**
  * Updates a users losses field
  * @param {*} losses new losses
- * @param {*} username current user username
+ * @param {*} email current user email
  * @param {*} refreshSession refreshes the session
  * @returns User object
  */
-async function updateLosses(losses, username, refreshSession) {
+async function updateLosses(losses, email, refreshSession) {
   try{
-    const user = await fetch(`/api/user/${username}`);
-    if (!user){
-      console.error(user.status);
-    }
-    const userObj = await user.json();
-    const email = userObj.userData[0].email;
     const res = await fetch("/api/user/update", {
       method: "PUT",
       body: JSON.stringify({ email, losses }),
+      headers: { "Content-Type": "application/json" },
+    });
+    if (!res){
+      console.error(res.status);
+    }
+    refreshSession();
+    const obj = await res.json();
+    return obj
+  }catch(error){
+    console.error('Error Fetching Data:', error);
+    return null;
+  }
+}
+
+async function updateInventory(email, item){
+  try{
+    
+    const res = await fetch("/api/user/update", {
+      method: "PUT",
+      body: JSON.stringify({ email, item }),
       headers: { "Content-Type": "application/json" },
     });
     if (!res){

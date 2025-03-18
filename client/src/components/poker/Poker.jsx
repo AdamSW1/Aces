@@ -137,7 +137,7 @@ export default function Poker() {
     try {
       await updateBalance(email, balance, 1000, refreshSession);
       const newLoss = losses + 1000;
-      await updateLosses(newLoss, username, refreshSession);
+      await updateLosses(newLoss, email, refreshSession);
       setHasPayed(true);
       setPlayerChips(1000);
       socket.emit('playerPaid', room, gameName, lobbyNumber, username);

@@ -234,7 +234,7 @@ export function RouletteGameScreen() {
           betAmountRef.current,
           refreshSession
         );
-        updateLosses(losses + betAmountRef.current, username, refreshSession);
+        updateLosses(losses + betAmountRef.current, email, refreshSession);
         setWinnings(-betAmountRef.current);
       }
       setSelected([]);

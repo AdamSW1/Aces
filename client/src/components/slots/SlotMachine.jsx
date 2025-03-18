@@ -212,7 +212,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     }
     if (tempPrize < bet){
       const newLoss = (losses + (bet-tempPrize));
-      updateLosses(newLoss, username, refreshSession);
+      updateLosses(newLoss, email, refreshSession);
     }
     setPrize(tempPrize);
     updateWinning(tempPrize, username, 'Slots', refreshSession());
