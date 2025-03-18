@@ -96,7 +96,7 @@ export default function UserList() {
                                     className="full-name-column"
                                     onClick={() => handleSort('name')}
                                 >
-                                    Full Name {getSortIndicator('name')}
+                                    Username {getSortIndicator('name')}
                                 </th>
                                 <th
                                     className="status-column"
