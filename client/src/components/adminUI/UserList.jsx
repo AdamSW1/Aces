@@ -53,11 +53,13 @@ export default function UserList() {
                                 <th className="full-name-column">Full Name</th>
                                 <th className="status-column">Status</th>
                                 <th className="email-column">Email</th>
+                                <th className="balance-column">Balance</th>
+                                <th className="timeOuts-column">Timeouts</th>
                             </tr>
                         </thead>
                         <tbody>
                             {currentUsers.map((user) => (
-                                <tr key={user._id} onClick={()=>setSelectedUser(user)}>
+                                <tr key={user._id} onClick={() => setSelectedUser(user)}>
                                     <td className="user-info">
                                         <div className="user-row">
                                             <div className="avatar">
@@ -75,7 +77,9 @@ export default function UserList() {
                                             {user.status}
                                         </span>
                                     </td>
-                                    <td className="email">{user.email}</td>
+                                    <td className="email"> {user.email}</td>
+                                    <td className="balance"> {user.balance} </td>
+                                    <td className="timeOuts"> {user.timeoutCount} </td>
                                 </tr>
                             ))}
                         </tbody>
@@ -97,7 +101,7 @@ export default function UserList() {
                     activeLinkClassName="active"
                 />
             </div>
-            <SelectedUser user={selectedUser}/>
+            <SelectedUser user={selectedUser} />
         </section>
     );
 }
