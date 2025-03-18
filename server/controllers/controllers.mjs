@@ -259,7 +259,18 @@ async function getGameLeaderboard(req, res, next){
       error.status = 404;
       next(error);
     }
-    res.json({winnings});
+    // Query user data that isn't in the Winnings table. (specifically need usernames)
+    const leaderboardData = await Promise.all(
+      winnings.map(async (winner) => {
+        const user = await User.find({ _id: winner.userId });
+        return {
+          username: user[0].name,
+          winnings: winner
+        };
+      })
+    );
+
+    res.json({leaderboardData});
   } catch (e) {
     console.error(`Error while fetching winnings: `, e.message);
     const error =  new Error(`Server error while fetching ${game} leaderboard`);
