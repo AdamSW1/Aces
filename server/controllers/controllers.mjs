@@ -238,6 +238,37 @@ async function getLossesLeaderboard(req, res, next){
 }
 
 /**
+ * Gets the top 20 winners for a provided game
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns the top 20 users with the most winnings
+ */
+async function getGameLeaderboard(req, res, next){
+  const game = req.params.gameName;
+  try {
+    const gameData = await Game.find({name: game});
+    if (gameData === 0){
+      const error =  new Error(`No game found with name: ${game}`);
+      error.status = 404;
+      next(error);
+    }
+    const winnings = await Winning.find({gameId: gameData[0]._id}).limit(20).sort({'winning': -1});
+    if (!winnings) {
+      const error =  new Error('Winnings not found');
+      error.status = 404;
+      next(error);
+    }
+    res.json({winnings});
+  } catch (e) {
+    console.error(`Error while fetching winnings: `, e.message);
+    const error =  new Error(`Server error while fetching ${game} leaderboard`);
+    error.status = 500;
+    next(error);
+  }
+}
+
+/**
  * get all winnings objects from the db
  * @param {*} req 
  * @param {*} res 
@@ -474,5 +505,5 @@ async function updateUser(req, res,  next) {
 
 
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
-  login, isAuthenticated, checkSession, getLossesLeaderboard,
+  login, isAuthenticated, checkSession, getLossesLeaderboard, getGameLeaderboard,
   updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById};
