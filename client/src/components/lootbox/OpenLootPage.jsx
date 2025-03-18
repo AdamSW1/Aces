@@ -1,14 +1,14 @@
-import "../styles/lootboxes.css";
-import BackButton from "./common/BackButton";
+import "../../styles/lootboxes.css";
+import BackButton from "../common/BackButton";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../../hooks/useAuth";
 import RoulettePro from 'react-roulette-pro';
 import 'react-roulette-pro/dist/index.css';
-import defaultBox from '../assets/defaultLootBox.webp';
-import GameInfo from "./common/GameInfo";
-import { updateLosses, updateInventory } from "./utils/update_utils.mjs";
-import { updateBalance } from "./utils/betting_utils.mjs";
+import defaultBox from '../../assets/defaultLootBox.webp';
+import GameInfo from "../common/GameInfo";
+import { updateLosses, updateInventory } from "../utils/update_utils.mjs";
+import { updateBalance } from "../utils/betting_utils.mjs";
 
 export default function OpenLoot() {
   const { id, type } = useParams();

@@ -9,8 +9,8 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
 import Slots from "./components/slots/Slots.jsx";
 import Poker from "./components/poker/Poker.jsx";
-import LootBoxes from "./components/LootBoxes.jsx";
-import OpenLoot from "./components/OpenLootPage.jsx";
+import LootBoxes from "./components/lootbox/LootBoxes.jsx";
+import OpenLoot from "./components/lootbox/OpenLootPage.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
 function App() {

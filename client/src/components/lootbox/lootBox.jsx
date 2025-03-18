@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import "../styles/lootboxes.css";
+import "../../styles/lootboxes.css";
 
 export default function LootBox ({ id, image, price, name, type}) {
   return (

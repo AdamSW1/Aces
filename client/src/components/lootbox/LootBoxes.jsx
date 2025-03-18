@@ -1,11 +1,11 @@
-import "../styles/lootboxes.css";
+import "../../styles/lootboxes.css";
 import { useEffect } from "react";
-import GameInfo from "./common/GameInfo";
-import BackButton from "./common/BackButton";
+import GameInfo from "../common/GameInfo";
+import BackButton from "../common/BackButton";
 import LootBox from "./lootBox";
-import { useAuth } from "./../hooks/useAuth";
-import cheaperBox from '../assets/lessExpenBox.webp';
-import expensiveBox from '../assets/moreExpenBox.avif';
+import { useAuth } from "../../hooks/useAuth";
+import cheaperBox from '../../assets/lessExpenBox.webp';
+import expensiveBox from '../../assets/moreExpenBox.avif';
 
 export default function LootBoxes() {
   const {fetchItems, makeBoxes, watchesBox, shoesBox, watches, shoes } = useAuth() ?? {};
