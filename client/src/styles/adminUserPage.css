@@ -22,6 +22,7 @@
     border: 1px solid #e0e0e0;
     border-radius: 8px;
     overflow: hidden;
+    table-layout: fixed;
 }
 
 .user-table th {
@@ -31,10 +32,32 @@
     color: #333;
     font-weight: 600;
     border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-left: 2px solid var(--text-shadow-colour);
 }
 
 .full-name-column {
-    text-align: left;
+    width: 30%;
+}
+
+.status-column {
+    width: 15%;
+}
+
+.email-column {
+    width: 30%;
+}
+
+.balance-column {
+    width: 12.5%;
+}
+
+.timeOuts-column {
+    width: 12.5%;
+    border-left: unset;
 }
 
 .user-table tbody {
@@ -165,26 +188,26 @@
     background: linear-gradient(70deg, #111 0%, #222 100%);
 }
 
-#user-info-section{
+#user-info-section {
     margin-top: 2em;
 }
 
-#user-pfp-name{
+#user-pfp-name {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1em;
 }
 
-#user-pfp-name img{
+#user-pfp-name img {
     width: 7em;
 }
 
-#user-pfp-name div{
+#user-pfp-name div {
     font-size: 1.5em;
 }
 
-#user-info{
+#user-info {
     margin-top: 1em;
     display: flex;
     flex-direction: column;
