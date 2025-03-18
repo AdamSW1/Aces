@@ -11,7 +11,7 @@ import { updateLosses, updateInventory } from "./utils/update_utils.mjs";
 import { updateBalance } from "./utils/betting_utils.mjs";
 
 export default function OpenLoot() {
-  const { id, type, price } = useParams();
+  const { id, type } = useParams();
   const { watchesBox, shoesBox, refreshSession, losses, email, balance, username } = useAuth() ?? {};
   const [start, setStart] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(null);
@@ -52,7 +52,7 @@ export default function OpenLoot() {
   }));
 
   const handleStart = () => {
-    updateBalance(email, balance, price, refreshSession);
+    updateBalance(email, balance, boxToShow.price, refreshSession);
     const randomIndex = Math.floor(Math.random() * prizeList.length); 
 
     setPrizeIndex(randomIndex);
@@ -65,8 +65,8 @@ export default function OpenLoot() {
 
   const handleClick = (prize, action, name) => {
     setIsDisplayed(!isDisplayed);
-    if (prize < price){
-      updateLosses((losses + (price-prize)), email, refreshSession);
+    if (prize < boxToShow.price){
+      updateLosses((losses + (boxToShow.price-prize)), email, refreshSession);
     }
     if (action==="sell"){
       updateBalance(email, balance, ((prize*.80)*-1).toFixed(2), refreshSession);
@@ -119,7 +119,7 @@ export default function OpenLoot() {
                 <GameInfo rules={lootBoxRules }/>
               </div>
       </section>
-      <p id="displayPriceBox">${price}</p>
+      <p id="displayPriceBox">${boxToShow.price} Per Spin!</p>
       <div className="lootBoxDiv">
         <RoulettePro
           prizes={prizeList}

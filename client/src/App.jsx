@@ -76,7 +76,7 @@ function App() {
           ),
         },
         {
-          path: "lootbox/:id/:type/:price",
+          path: "lootbox/:id/:type",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
               <OpenLoot/>

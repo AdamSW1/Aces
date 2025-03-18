@@ -4,7 +4,7 @@ import "../styles/lootboxes.css";
 export default function LootBox ({ id, image, price, name, type}) {
   return (
     <div className="indivBox">
-      <Link to={`/lootbox/${id}/${type}/${price}`}>
+      <Link to={`/lootbox/${id}/${type}`}>
         <img
           src={image}
           alt="Loot Box"
