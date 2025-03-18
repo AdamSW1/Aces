@@ -4,17 +4,20 @@ import fetchInfo from "./utils/request_utils";
 // Leaderboard to be used on the main menu and game screens. Will take a prop with data
 export default function Leaderboard(props) {
   const [fetchedData, setFetchedData] = useState([]);
+  const [isMainPage, setIsMainPage] = useState();
 
   useEffect(() => {
     if (props.gameName) {
       (async () => {
         // If the game is the home page, fetch the biggest losers.
         if (props.gameName === "home") {
+          setIsMainPage(true);
           const biggestLosers = await fetchInfo("/api/leaderboard");
           if (biggestLosers != null) {
             setFetchedData(biggestLosers);
           }
         } else {
+          setIsMainPage(false);
           const biggestWinners = await fetchInfo(
             `/api/leaderboard/${props.gameName}`
           );
@@ -54,12 +57,17 @@ export default function Leaderboard(props) {
         </tr>
       </thead>
       <tbody>
-        {fetchedData.leaderboardData?.map((data, index) => (
-          <tr key={data._id} className={`leaderboard-entry ${getPodiumClassName(index)}`}>
-            <td> {data.name} </td>
-            <td> {data.losses}$ </td>
-          </tr>
-        ))}
+        {fetchedData.leaderboardData?.map((data, index) => {
+          return (
+            <tr
+              key={isMainPage ? data._id : data.winnings._id}
+              className={`leaderboard-entry ${getPodiumClassName(index)}`}
+            >
+              <td>{isMainPage ? data.name : data.username}</td>
+              <td>{isMainPage ? data.losses : data.winnings.winning}$</td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
