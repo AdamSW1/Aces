@@ -36,7 +36,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 export default function ProfileTab() {
   const [selectedItem, setSelectedItem] = useState(null);
-  const {username, email, balance, refreshSession, losses, picture} = useAuth();
+  const {username, balance, picture} = useAuth();
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };

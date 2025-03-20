@@ -11,8 +11,9 @@ import {
 } from "@mui/material";
 import ProfileTab from "./ProfileTab";
 import SettingTab from "./SettingTab";
+import StatsTab from "./StatsTab";
 import { useState } from "react";
-import { useAuth } from "../../hooks/useAuth";
+//import { useAuth } from "../../hooks/useAuth";
 export default function Profile() {
 
   
@@ -41,7 +42,7 @@ export default function Profile() {
         {/* Show ProfileTab when "Profile" is selected */}
         {selectedTab === 1 && <div><SettingTab/></div>}{" "}
         {/* Placeholder for Settings */}
-        {selectedTab === 2 && <div>Stats Content</div>}{" "}
+        {selectedTab === 2 && <div><StatsTab/></div>}{" "}
         {/* Placeholder for Stats */}
       </Box>
     </>
