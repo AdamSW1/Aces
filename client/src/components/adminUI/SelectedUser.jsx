@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from "../../hooks/useAuth";
 
 
+export default function SelectedUser({ user, onUserUpdate }) {
     const [editMode, setEditMode] = useState(false);
     const [updatedUser, setUpdatedUser] = useState(null);
     const [timeoutDuration, setTimeoutDuration] = useState("");
