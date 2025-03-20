@@ -154,7 +154,7 @@ export default function UserList() {
                                         </span>
                                     </td>
                                     <td className="email">{user.email}</td>
-                                    <td className="balance">{user.balance}</td>
+                                    <td className="balance">{user.balance}$</td>
                                     <td className="timeOuts">{user.timeoutCount}</td>
                                 </tr>
                             ))}
