@@ -4,6 +4,11 @@ import { useState } from 'react';
     const [updatedUser, setUpdatedUser] = useState(null);
     const [timeoutDuration, setTimeoutDuration] = useState("");
     const [showTimeoutPrompt, setShowTimeoutPrompt] = useState(false);
+    const handleEditClick = () => {
+        setUpdatedUser({ ...user });
+        setEditMode(true);
+    };
+
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setUpdatedUser({ ...updatedUser, [name]: value });
