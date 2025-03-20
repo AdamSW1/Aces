@@ -1,5 +1,9 @@
+import { useState } from 'react';
 
-export default function SelectedUser({ user }) {
+    const [editMode, setEditMode] = useState(false);
+    const [updatedUser, setUpdatedUser] = useState(null);
+    const [timeoutDuration, setTimeoutDuration] = useState("");
+    const [showTimeoutPrompt, setShowTimeoutPrompt] = useState(false);
 
     return (
         <section id="selected-user-section">
