@@ -25,6 +25,21 @@ import { useState } from 'react';
             setUpdatedUser({ ...updatedUser, status: newStatus });
         }
     };
+
+    const applyTimeout = () => {
+        const currentDate = new Date().toISOString();
+
+        const timeoutUpdates = {
+            ...updatedUser,
+            timeoutDate: currentDate,
+            timeoutTime: timeoutDuration,
+            timeoutCount: (user.timeoutCount || 0) + 1
+        };
+
+        setUpdatedUser(timeoutUpdates);
+        setShowTimeoutPrompt(false);
+    };
+
     const handleCancel = () => {
         setEditMode(false);
         setShowTimeoutPrompt(false);
