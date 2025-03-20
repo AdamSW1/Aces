@@ -1,9 +1,14 @@
 import { useState } from 'react';
+import { useAuth } from "../../hooks/useAuth";
+
 
     const [editMode, setEditMode] = useState(false);
     const [updatedUser, setUpdatedUser] = useState(null);
     const [timeoutDuration, setTimeoutDuration] = useState("");
     const [showTimeoutPrompt, setShowTimeoutPrompt] = useState(false);
+    const { username, role, refreshSession } = useAuth() ?? {};
+
+
     const handleEditClick = () => {
         setUpdatedUser({ ...user });
         setEditMode(true);
