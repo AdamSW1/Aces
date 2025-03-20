@@ -4,6 +4,37 @@ import { useState } from 'react';
     const [updatedUser, setUpdatedUser] = useState(null);
     const [timeoutDuration, setTimeoutDuration] = useState("");
     const [showTimeoutPrompt, setShowTimeoutPrompt] = useState(false);
+    const handleCancel = () => {
+        setEditMode(false);
+        setShowTimeoutPrompt(false);
+        setTimeoutDuration("");
+    };
+
+    const handleSave = async () => {
+        try {
+            const response = await fetch('/api/user/update', {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(updatedUser),
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                onUserUpdate(data.user);
+                setEditMode(false);
+                setShowTimeoutPrompt(false);
+                setTimeoutDuration("");
+                refreshSession();
+            } else {
+                console.error('Failed to update user');
+            }
+        } catch (error) {
+            console.error('Error updating user:', error);
+        }
+    };
+
     const canModifyRoles = username && (role === 'owner');
 
     return (
