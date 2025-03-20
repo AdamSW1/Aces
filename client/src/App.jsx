@@ -13,6 +13,7 @@ import LootBoxes from "./components/lootbox/LootBoxes.jsx";
 import OpenLoot from "./components/lootbox/OpenLootPage.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
+import Profile from "./components/profile/Profile.jsx";
 function App() {
   const router = createBrowserRouter([
     {
@@ -38,10 +39,7 @@ function App() {
 
           )
         },
-        {
-          path: "profile",
-          element: <div>User profile page</div>,
-        },
+   
         {
           path: "solitaire",
           element: (
@@ -87,7 +85,7 @@ function App() {
           path: "profile",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
-              <h1>Profile page WIP</h1>
+              <Profile />
             </ProtectedRoute>
           ),
         },
