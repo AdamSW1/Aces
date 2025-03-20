@@ -81,12 +81,60 @@ export default function SelectedUser({ user, onUserUpdate }) {
 
     return (
         <section id="selected-user-section">
-            {user ?
+            {user ? (
                 <>
-                    <h2>User Information</h2>
-                    <div className={`status-badge ${user.status.toLowerCase()}`}>
-                        <strong>Status:</strong> {user.status}
+                    <div className="section-header">
+                        <h2>User Information</h2>
+                        {!editMode ? (
+                            <button
+                                className="edit-button"
+                                onClick={handleEditClick}
+                            >
+                                Edit User
+                            </button>
+                        ) : (
+                            <div className="edit-controls">
+                                <button className="save-button edit-button" onClick={handleSave}>Save</button>
+                                <button className="cancel-button edit-button" onClick={handleCancel}>Cancel</button>
+                            </div>
+                        )}
                     </div>
+
+                    <div className={`status-badge ${editMode ? updatedUser.status.toLowerCase() : user.status.toLowerCase()}`}>
+                        {editMode ? (
+                            <>
+                                <strong>Status:</strong>
+                                <select
+                                    name="status"
+                                    value={updatedUser.status}
+                                    onChange={handleStatusChange}
+                                >
+                                    <option value="timedOut">Timed Out</option>
+                                    <option value="complete">Complete</option>
+                                </select>
+                            </>
+                        ) : (
+                            <>
+                                <strong>Status:</strong> {user.status}
+                            </>
+                        )}
+                    </div>
+
+                    {showTimeoutPrompt && (
+                        <div className="timeout-prompt">
+                            <label>
+                                Timeout Duration (hours):
+                                <input
+                                    type="number"
+                                    min="1"
+                                    value={timeoutDuration}
+                                    onChange={(e) => setTimeoutDuration(e.target.value)}
+                                />
+                            </label>
+                            <button onClick={applyTimeout}>Apply Timeout</button>
+                        </div>
+                    )}
+
                     <div id="user-info-section">
                         <div id="user-pfp-name">
                             <img src={`${user.pfp ? user.pfp : `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=random`}`} />
@@ -94,20 +142,56 @@ export default function SelectedUser({ user, onUserUpdate }) {
                         </div>
                         <div id="user-info">
                             <div><strong>Email:</strong> {user.email}</div>
-                            <div><strong>Role:</strong> {user.role}</div>
-                            <div><strong>Balance:</strong> {user.balance}$</div>
+
+                            <div>
+                                <strong>Role: </strong>
+                                {editMode ? (
+                                    canModifyRoles ? (
+                                        <select
+                                            name="role"
+                                            value={updatedUser.role}
+                                            onChange={handleInputChange}
+                                        >
+                                            <option value="client">Client</option>
+                                            <option value="admin">Admin</option>
+                                            <option value="owner">Owner</option>
+                                        </select>
+                                    ) : (
+                                        user.role
+                                    )
+                                ) : (
+                                    user.role
+                                )}
+                            </div>
+
+                            <div>
+                                <strong>Balance: </strong>
+                                {editMode ? (
+                                    <input
+                                        type="number"
+                                        name="balance"
+                                        value={updatedUser.balance}
+                                        onChange={handleInputChange}
+                                    />
+                                ) : (
+                                    `${user.balance}$`
+                                )}
+                            </div>
+
                             <div><strong>Losses:</strong> {user.losses}$</div>
                             <div><strong>Times timed out:</strong> {user.timeoutCount}</div>
-                            {user.status === 'timedOut'
-                                ?
-                                <div><strong>Timedout since:</strong> {user.timeoutTime}</div>
-                                : ''
-                            }
+                            {(editMode ? updatedUser.status : user.status) === 'timedOut' && (
+                                <div>
+                                    <strong>Timedout since:</strong>
+                                    {editMode ? updatedUser.timeoutTime : user.timeoutTime}
+                                </div>
+                            )}
                         </div>
                     </div>
                 </>
-                : <div id="user-unselected"> no user selected</div>
-            }
+            ) : (
+                <div id="user-unselected">No user selected</div>
+            )}
         </section>
     );
 }
