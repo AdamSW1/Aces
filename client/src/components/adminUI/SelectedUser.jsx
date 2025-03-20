@@ -4,6 +4,7 @@ import { useState } from 'react';
     const [updatedUser, setUpdatedUser] = useState(null);
     const [timeoutDuration, setTimeoutDuration] = useState("");
     const [showTimeoutPrompt, setShowTimeoutPrompt] = useState(false);
+    const canModifyRoles = username && (role === 'owner');
 
     return (
         <section id="selected-user-section">
