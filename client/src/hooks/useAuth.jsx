@@ -1,5 +1,7 @@
 // /src/hooks/useAuth.tsx
-import { useState, createContext, useContext, useEffect } from "react";
+import { useState, createContext, useContext, useEffect, useCallback } from "react";
+import fetchInfo from "../components/utils/request_utils";
+import { chunkArray, distributeItemsEvenly } from "../components/utils/lootboxes_utils.mjs";
 
 // Create the context 
 const AuthContext = createContext(null);
@@ -16,7 +18,10 @@ export const AuthProvider = ({ children }) => {
    const [balance, setBalance] = useState(0);
    const [losses, setLosses] = useState(0);
    const [status, setStatus] = useState("");
-
+   const [watches, setWatches] = useState([]);
+   const [shoes, setShoes] = useState([]);
+   const [watchesBox, setWatchesBox] = useState([]);
+   const [shoesBox, setShoesBox] = useState([]);
 
    useEffect(() => {
       const fetchData = async () => {
@@ -96,13 +101,63 @@ export const AuthProvider = ({ children }) => {
       } catch (error) {
         console.error("Error refreshing session:", error);
       }
+   };
+
+   const fetchItems = async () => {
+      const data = await fetchInfo("/api/items/");
+      if (!data) return;
+      
+      const { watches, shoes } = data.items.reduce(
+        (acc, item, id) => {
+          if (item.type === "watches") acc.watches.push({ id, ...item });
+          else if (item.type === "nike shoes") acc.shoes.push({ id, ...item });
+          return acc;
+        },
+        { watches: [], shoes: [] }
+      );
+    
+      setWatches(watches);
+      setShoes(shoes);
     };
     
+    const makeBoxes = useCallback(() => {
+      if (watches && shoes) {
+        setWatchesBox(() => {
+          const sortedWatches = [...watches].sort((a, b) => a.price - b.price);
+          const chunks = chunkArray(distributeItemsEvenly(sortedWatches, sortedWatches.length), 14).slice(0, 10);
+          return chunks.map((chunk, index)=>{
+            const avgPrice = chunk.reduce((sum, item) => sum + item.price, 0) / chunk.length;
+            return  {
+              id: index,
+              type: "watches",
+              name: `Watches Box ${index + 1}`,  
+              price: avgPrice.toFixed(0),
+              items: chunk 
+            };
+          });
+        });
+    
+        setShoesBox(() => {
+          const sortedShoes = [...shoes].sort((a, b) => a.price - b.price);
+          const chunks = chunkArray(distributeItemsEvenly(sortedShoes, sortedShoes.length), 13).slice(0, 10);
+          return chunks.map((chunk, index)=>{
+            const avgPrice = chunk.reduce((sum, item) => sum + item.price, 0) / chunk.length;
+            return  {
+              id: index,
+              type: "shoes",
+              name: `Shoes Box ${index + 1}`,  
+              price: avgPrice.toFixed(0),
+              items: chunk 
+            };
+          });
+        });
+      }
+    }, [watches, shoes]);
 
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
+      <AuthContext.Provider value={{makeBoxes, fetchItems, watchesBox, shoesBox ,watches, shoes ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
          {children}
       </AuthContext.Provider>
    );

@@ -9,8 +9,6 @@ const routerPut = express.Router();
  * /user/update:
  *   put:
  *     summary: Update user information
- *     security:
- *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -27,6 +25,8 @@ const routerPut = express.Router();
  *         description: User updated successfully
  *       400:
  *         description: Bad request
+ *       401:
+ *         description: Unauthorized, authentication required
  */
 routerPut.put('/user/update', isAuthenticated, updateUser);
 
@@ -35,8 +35,6 @@ routerPut.put('/user/update', isAuthenticated, updateUser);
  * /winning/update:
  *   put:
  *     summary: Update user winnings
- *     security:
- *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -55,6 +53,8 @@ routerPut.put('/user/update', isAuthenticated, updateUser);
  *         description: Winnings updated successfully
  *       400:
  *         description: Bad request
+ *       401:
+ *         description: Unauthorized, authentication required
  */
 routerPut.put('/winning/update', isAuthenticated, updateWinning);
 
