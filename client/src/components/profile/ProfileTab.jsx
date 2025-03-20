@@ -36,7 +36,7 @@ import { useAuth } from "../../hooks/useAuth";
 
 export default function ProfileTab() {
   const [selectedItem, setSelectedItem] = useState(null);
-  const {username, balance, picture} = useAuth();
+  const { username, balance, picture } = useAuth();
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };
@@ -83,7 +83,7 @@ export default function ProfileTab() {
             }}
           />
           <Typography color="white" variant="h2" sx={{ ml: 3 }}>
-           {username}
+            {username}
           </Typography>
           <Typography
             color="green"
@@ -132,7 +132,10 @@ export default function ProfileTab() {
                   }}
                 />
                 <Typography color="yellow" variant="h4" sx={{ mt: 1 }}>
-                  {item.title}
+                  <Box display="flex" flexDirection="column">
+                    <div>{item.title}</div>
+                    <div>{item.value + "$"}</div>
+                  </Box>
                 </Typography>
               </Box>
             ))}
