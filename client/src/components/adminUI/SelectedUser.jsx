@@ -13,6 +13,18 @@ import { useState } from 'react';
         const { name, value } = e.target;
         setUpdatedUser({ ...updatedUser, [name]: value });
     };
+
+    const handleStatusChange = (e) => {
+        const newStatus = e.target.value;
+
+        if (newStatus === 'timedOut' && user.status !== 'timedOut') {
+            setShowTimeoutPrompt(true);
+            setUpdatedUser({ ...updatedUser, status: newStatus });
+        } else {
+            setShowTimeoutPrompt(false);
+            setUpdatedUser({ ...updatedUser, status: newStatus });
+        }
+    };
     const handleCancel = () => {
         setEditMode(false);
         setShowTimeoutPrompt(false);
