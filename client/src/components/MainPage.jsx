@@ -134,6 +134,7 @@ export default function MainPage({ authed }) {
             <p>Your account is currently timed out.</p>
             <p>Time remaining: {formatTimeRemaining(timeoutDate, timeoutTime)}</p>
             <p>You will be able to play again after the timeout period ends.</p>
+            <button onClick={() => setShowTimeoutPopup(false)}>Close</button>
           </div>
         </div>
       )}
