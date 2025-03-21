@@ -13,9 +13,11 @@ export default function MainPage({ authed }) {
   const [showLobbyList, setShowLobbyList] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
+  const [showTimeoutPopup, setShowTimeoutPopup] = useState(false);
+  const [isTimedOut, setIsTimedOut] = useState(false);
   const navigate = useNavigate();
 
-  const { username, status } = useAuth() ?? {};
+  const { username, status, timeoutTime, timeoutDate } = useAuth() ?? {};
 
   useEffect(() => {
     if (username !== "") {
@@ -36,7 +38,37 @@ export default function MainPage({ authed }) {
     }
   }, [status]);
 
+  // Checking if the user has been timed out
+  useEffect(() => {
+    if (status === 'timedOut' && timeoutDate && timeoutTime) {
+      const timeoutStartDate = new Date(timeoutDate);
+      const currentTime = new Date();
+
+      // Calculate end of timeout period 
+      const timeoutEndDate = new Date(timeoutStartDate);
+      timeoutEndDate.setHours(timeoutEndDate.getHours() + timeoutTime);
+
+      if (currentTime < timeoutEndDate) {
+        setShowTimeoutPopup(true);
+        setIsTimedOut(true);
+      } else {
+        setShowTimeoutPopup(false);
+        setIsTimedOut(false);
+      }
+    } else {
+      setShowTimeoutPopup(false);
+      setIsTimedOut(false);
+    }
+  }, [status, timeoutDate, timeoutTime]);
+
   function handleClick(gameName) {
+
+    // if user is timed out stop them from going to games 
+    if(isTimedOut){
+      setShowTimeoutPopup(true);
+      return;
+    }
+
     const gamesWithoutLobbies = ["Solitaire", "Slots", "Roulette"];
     setSelectedGame(gameName);
     if (gamesWithoutLobbies.includes(gameName)) {
@@ -44,6 +76,21 @@ export default function MainPage({ authed }) {
       return;
     }
     setShowLobbyList(!showLobbyList);
+  }
+
+  function formatTimeRemaining(timeoutDateStr, timeoutHours) {
+    const timeoutStartDate = new Date(timeoutDateStr);
+    const timeoutEndDate = new Date(timeoutStartDate);
+    timeoutEndDate.setHours(timeoutEndDate.getHours() + timeoutHours);
+    
+    const currentTime = new Date();
+    const timeDiff = timeoutEndDate - currentTime;
+    
+    // this is for converting milliseconds to hours and minutes
+    const hours = Math.floor(timeDiff / (1000 * 60 * 60));
+    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+    
+    return `${hours} hour${hours !== 1 ? 's' : ''} and ${minutes} minute${minutes !== 1 ? 's' : ''}`;
   }
 
   return (
@@ -88,6 +135,18 @@ export default function MainPage({ authed }) {
       {showSetup && (
         <div className="setup-overlay">
           <Setup />
+        </div>
+      )}
+
+      {showTimeoutPopup && (
+        <div className="setup-overlay">
+          <div className="timeout-popup">
+            <h2>Account Temporarily Suspended</h2>
+            <p>Your account is currently timed out.</p>
+            <p>Time remaining: {formatTimeRemaining(timeoutDate, timeoutTime)}</p>
+            <p>You will be able to play again after the timeout period ends.</p>
+            <button onClick={() => setShowTimeoutPopup(false)}>Close</button>
+          </div>
         </div>
       )}
     </>

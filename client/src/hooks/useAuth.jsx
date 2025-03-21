@@ -22,6 +22,11 @@ export const AuthProvider = ({ children }) => {
    const [shoes, setShoes] = useState([]);
    const [watchesBox, setWatchesBox] = useState([]);
    const [shoesBox, setShoesBox] = useState([]);
+   const [role, setRole] = useState("");
+   const [timeoutTime, setTimeoutTime] = useState("");
+   const [timeoutCount, setTimeoutCount] = useState("");
+   const [timeoutDate, setTimeoutDate] = useState("");
+
 
    useEffect(() => {
       const fetchData = async () => {
@@ -40,6 +45,10 @@ export const AuthProvider = ({ children }) => {
                      setAge(data.user.age);
                   }
                   setStatus(data.user.status);
+                  setRole(data.user.role);
+                  setTimeoutTime(data.user.timeoutTime);
+                  setTimeoutCount(data.user.timeoutCount);
+                  setTimeoutDate(data.user.timeoutDate);
 
                }
 
@@ -72,6 +81,11 @@ export const AuthProvider = ({ children }) => {
          setBalance(data.user.balance);
          setLosses(data.user.losses);
          setStatus(data.user.status);
+         setRole(data.user.role);
+         setTimeoutTime(data.user.timeoutTime);
+         setTimeoutCount(data.user.timeoutCount);
+         setTimeoutDate(data.user.timeoutDate);
+
        } catch(e) {
          console.error('Failed to login: ' + e);
        }
@@ -97,6 +111,10 @@ export const AuthProvider = ({ children }) => {
          setBalance(data.user.balance);
          setLosses(data.user.losses);
          setStatus(data.user.status);
+         setRole(data.user.role);
+         setTimeoutTime(data.user.timeoutTime);
+         setTimeoutCount(data.user.timeoutCount);
+         setTimeoutDate(data.user.timeoutDate);
         }
       } catch (error) {
         console.error("Error refreshing session:", error);
@@ -157,7 +175,7 @@ export const AuthProvider = ({ children }) => {
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{makeBoxes, fetchItems, watchesBox, shoesBox ,watches, shoes ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status }}>
+      <AuthContext.Provider value={{ makeBoxes, fetchItems, watchesBox, shoesBox ,watches, shoes ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status, role, timeoutTime, timeoutCount, timeoutDate }}>
          {children}
       </AuthContext.Provider>
    );
