@@ -11,6 +11,7 @@ import Chat from "../chat/Chat";
 import Leaderboard from "../Leaderboard";
 import { io } from "socket.io-client";
 import confetti from "canvas-confetti";
+import '../../styles/roulette.css';
 
 const shootConfetti = () => {
   var duration = 5 * 1000;

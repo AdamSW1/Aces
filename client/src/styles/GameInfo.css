@@ -59,3 +59,14 @@
   background-color: var(--highlight-colour-text);
   color: var(--bg-colour-standard)
 }
+
+@media (max-width: 768px) {
+  #rules {
+    width: 50%;
+    height: 50%;
+  }
+
+  #rules-text {
+    font-size: 50%;
+  }
+}
