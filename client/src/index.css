@@ -38,7 +38,7 @@
   --light-box-shadow-colour: rgba(0, 0, 0, 0.1);
   --light-highlighted-section-colour: #de8383; 
   --light-border-user-table:#e0e0e0;
-  --light-chat-border: lightgrey;
+  --light-chat-border: darkgrey;
 }
 
 body {
