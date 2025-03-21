@@ -3,7 +3,7 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: dark;
+  color-scheme: light dark;
   color: #ffffff;
   background-color: #121212;
 
@@ -12,12 +12,27 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Colour variables */
-  --bg-colour-standard: #111;
+  /* --bg-colour-standard: #111;
   --bg-colour-with-gradient: linear-gradient(90deg, #111 0%, #222 100%);
   --highlight-colour-text: gold;
   --text-shadow-colour: rgba(255, 215, 0, 0.6);
-  --box-shadow-colour: rgba(255, 215, 0, 0.4);
+  --box-shadow-colour: rgba(255, 215, 0, 0.4); */
+
+  --dark-bg-colour-standard: #111;
+  --dark-bg-colour-login:#b70e0e;
+  --dark-hover-colour-login:#ff9900;
+  --dark-bg-colour-with-gradient: linear-gradient(90deg, #111 0%, #222 100%);
+  --dark-highlight-colour-text: gold;
+  --dark-text-shadow-colour: rgba(255, 215, 0, 0.6);
+  --dark-box-shadow-colour: rgba(255, 215, 0, 0.4);
+
+  --light-bg-colour-standard: #f0f0f0;
+  --light-bg-colour-login:#644f4f;
+  --light-hover-colour-login:#000000;
+  --light-bg-colour-gradient: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 100%);
+  --light-highlight-colour: #ffbf00;
+  --light-text-shadow-colour: rgba(0, 0, 0, 0.1);
+  --light-box-shadow-colour: rgba(0, 0, 0, 0.1);
 }
 
 body {

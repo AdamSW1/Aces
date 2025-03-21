@@ -1,3 +1,17 @@
+:root{
+  --dark-bg-colour-standard: #111;
+  --dark-bg-colour-with-gradient: linear-gradient(90deg, #111 0%, #222 100%);
+  --dark-highlight-colour-text: gold;
+  --dark-text-shadow-colour: rgba(255, 215, 0, 0.6);
+  --dark-box-shadow-colour: rgba(255, 215, 0, 0.4);
+
+  --light-bg-color-standard: #f0f0f0;
+  --light-bg-color-gradient: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 100%);
+  --light-highlight-color: #ffbf00;
+  --light-text-shadow-color: rgba(0, 0, 0, 0.1);
+  --light-box-shadow-color: rgba(0, 0, 0, 0.1);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -58,7 +72,7 @@
   border-radius: 15px;
   width: 50%;
   text-align: center;
-  background-color: #222;
+  background-color: var(--bg-colour-standard);
   color: white;
   font-size: 1.5rem;
   font-weight: bold;
@@ -76,7 +90,7 @@
 #leaderboard {
   width: 25%;
   margin: 0 50px;
-  background-color: #222;
+  background-color: var(--bg-colour-standard);
   padding: 1rem;
   border-radius: 10px;
   border: 2px solid var(--highlight-colour-text);

@@ -2,10 +2,10 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  background-color: #111;
+  background-color: var(--bg-colour-standard);
   padding: 1rem;
   border-radius: 10px;
-  box-shadow: 0px 0px 10px rgba(255, 215, 0, 0.6);
+  box-shadow: 0px 0px 10px var(--box-shadow-colour);
 }
 
 .login img {
@@ -17,7 +17,7 @@
 }
 
 .login button {
-  background-color: #b70e0e;
+  background-color:var(--bg-colour-login);
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -28,7 +28,7 @@
 }
 
 .login button:hover {
-  background-color: #ff9900;
+  background-color: var(--hover-colour-login);
   transform: translateY(-3px);
   box-shadow: 0px 8px 15px rgba(255, 215, 0, 0.8);
 }

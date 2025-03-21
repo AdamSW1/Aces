@@ -3,6 +3,7 @@ import Login from './Login';
 import { Link } from "react-router-dom";
 import { useAuth } from '../../hooks/useAuth';
 import { addBalance } from '../utils/betting_utils.mjs';
+import ToggleTheme from './ToggleTheme';
 
 export default function Header(){
   const { email, balance, username, refreshSession } = useAuth();
@@ -30,6 +31,7 @@ export default function Header(){
       <Link to={"/admin"}>
           temp admin button
       </Link>
+      <ToggleTheme></ToggleTheme>
     </header>
   );
 }
