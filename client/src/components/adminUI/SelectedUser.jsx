@@ -32,16 +32,8 @@ export default function SelectedUser({ user, onUserUpdate }) {
         }
     };
 
-    function getDate() {
-        const today = new Date();
-        const month = today.getMonth() + 1;
-        const year = today.getFullYear();
-        const date = today.getDate();
-        return `${month}/${date}/${year}`;
-    }
-
     const applyTimeout = () => {
-        const currentDate = getDate();
+        const currentDate = new Date().toISOString();
 
         const timeoutUpdates = {
             ...updatedUser,
