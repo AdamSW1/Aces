@@ -55,7 +55,7 @@ Our admin pages uses:
 - [Wikimedia commons system monitor](https://commons.wikimedia.org/wiki/File:Arcticons-white_simple_system_monitor.svg)
 
 ### Libraries
-
+We use [MUI](https://mui.com/?srsltid=AfmBOorueEGSJBs66kwtKvXlq-2yd9MbG3DPosUJpi-HTYcMXCOFpHIX)For UI styling for certain pages
 We use [React Router](https://reactrouter.com) to handle navigation between pages  
 We use [Shuffle](https://github.com/troygoode/node-shuffle/) to handle shuffling the card decks  
 We use [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/about) for drag and drop features like moving the cards in solitaire  
@@ -65,12 +65,14 @@ We use [Canvas Confetti](https://www.npmjs.com/package/canvas-confetti) for the 
 We use [Lodash](https://www.npmjs.com/package/lodash) for some utilities  
 we use [socket io](https://www.npmjs.com/package/socket.io) & [socket io client](https://www.npmjs.com/package/socket.io-client) for our websockets  
 We use [Chakra ui](https://www.npmjs.com/package/@chakra-ui/react) for our chat components  
-We use [slots](https://github.com/chgasparoto/react-slot-machine) to spin the slot machine, the current slot machine is a scaled and edited version of this  
+We use [slots](https://github.com/chgasparoto/react-slot-machine) to spin the slot machine, the current slot machine is a scaled and edited version of this
+We use [lucide](https://lucide.dev/guide/packages/lucide-react) to display a back button icon 
 We use [React Paginate](https://www.npmjs.com/package/react-paginate) to handle pagination in the admin UI
+We use [lootbox](https://www.npmjs.com/package/react-roulette-pro) to display a lootbox type spinner mechanic.
 
 ### APIs
 
-We used [ui avatars](https://ui-avatars.com/) to auto generate profile pictures using user names in the admin ui if one isnt set
+We use [ui avatars](https://ui-avatars.com/) to auto generate profile pictures using user names in the admin ui if one isnt set
 
 ## Dev Deployment choices
 We decided to use azure for our dev deployment. We also decided to create a dev branch which will pull from staging and deploy when we want to test our deployment before deploying for production. \

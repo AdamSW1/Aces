@@ -4,13 +4,16 @@ import { RootLayout } from "./components/RootLayout";
 import "./App.css";
 import { SolitaireGameScreen } from "./components/solitaire/solitaireGameScreen.jsx";
 import { RouletteGameScreen } from "./components/roulette/roulette.jsx";
-import MainPage from "./components/MainPage";
+import MainPage from "./components/MainPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
 import Slots from "./components/slots/Slots.jsx";
 import Poker from "./components/poker/Poker.jsx";
+import LootBoxes from "./components/lootbox/LootBoxes.jsx";
+import OpenLoot from "./components/lootbox/OpenLootPage.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
+import Profile from "./components/profile/Profile.jsx";
 function App() {
   const router = createBrowserRouter([
     {
@@ -36,10 +39,7 @@ function App() {
 
           )
         },
-        {
-          path: "profile",
-          element: <div>User profile page</div>,
-        },
+   
         {
           path: "solitaire",
           element: (
@@ -66,10 +66,18 @@ function App() {
           ),
         },
         {
-          path: "lootbox",
+          path: "lootboxes",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
-              <h1>Lootbox Page WIP</h1>
+              <LootBoxes/>
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "lootbox/:id/:type",
+          element: (
+            <ProtectedRoute authed={true} to={"/"}>
+              <OpenLoot/>
             </ProtectedRoute>
           ),
         },
@@ -77,7 +85,7 @@ function App() {
           path: "profile",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
-              <h1>Profile page WIP</h1>
+              <Profile />
             </ProtectedRoute>
           ),
         },

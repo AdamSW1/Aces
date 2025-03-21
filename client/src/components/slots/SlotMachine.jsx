@@ -212,7 +212,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     }
     if (tempPrize < bet){
       const newLoss = (losses + (bet-tempPrize));
-      updateLosses(newLoss, username, refreshSession);
+      updateLosses(newLoss, email, refreshSession);
     }
     setPrize(tempPrize);
     updateWinning(tempPrize, username, 'Slots', refreshSession());
@@ -225,7 +225,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       <Spinner spin={isRunning} onStop={handleResult} started={hasStarted}/>
       <div className='buttons'>
         { balance > bet ? 
-          <button id='button' onClick={handleStart} disabled={isRunning}>
+          <button id='startButton' onClick={handleStart} disabled={isRunning}>
           Start
           </button>
           :

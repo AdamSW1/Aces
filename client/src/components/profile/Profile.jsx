@@ -1,0 +1,50 @@
+// Settings page
+//profile page
+//Leader board game stats page
+//contains a dropdown for the user to select the language
+//contains a dropdown for the user to select the theme
+//contains a dropdown for user to change contrast
+import {
+  Box,
+  Tabs,
+  Tab,
+} from "@mui/material";
+import ProfileTab from "./ProfileTab";
+import SettingTab from "./SettingTab";
+import StatsTab from "./StatsTab";
+import { useState } from "react";
+//import { useAuth } from "../../hooks/useAuth";
+export default function Profile() {
+
+  
+  const [selectedTab, setSelectedTab] = useState(0);
+
+  const handleTabChange = (event, newValue) => {
+    setSelectedTab(newValue);
+  };
+
+  return (
+    <>
+      <Box sx={{ flex:"1", width: "100%", height: "90vh" }}>
+        <Box sx={{ borderBottom: 1, mb: 2 }}>
+          <Tabs
+            value={selectedTab}
+            onChange={handleTabChange}
+            centered
+            sx={{ color: "yellow" }}
+          >
+            <Tab label="Profile" sx={{ fontSize: "2rem", color: "yellow" }} />
+            <Tab label="Settings" sx={{ fontSize: "2rem", color: "yellow" }} />
+            <Tab label="Stats" sx={{ fontSize: "2rem", color: "yellow" }} />
+          </Tabs>
+        </Box>
+        {selectedTab === 0 && <ProfileTab />}{" "}
+        {/* Show ProfileTab when "Profile" is selected */}
+        {selectedTab === 1 && <div><SettingTab/></div>}{" "}
+        {/* Placeholder for Settings */}
+        {selectedTab === 2 && <div><StatsTab/></div>}{" "}
+        {/* Placeholder for Stats */}
+      </Box>
+    </>
+  );
+}

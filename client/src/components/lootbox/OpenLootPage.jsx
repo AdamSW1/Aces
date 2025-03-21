@@ -1,0 +1,161 @@
+import "../../styles/lootboxes.css";
+import BackButton from "../common/BackButton";
+import { useState } from "react";
+import { useParams } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
+import RoulettePro from 'react-roulette-pro';
+import 'react-roulette-pro/dist/index.css';
+import defaultBox from '../../assets/defaultLootBox.webp';
+import GameInfo from "../common/GameInfo";
+import { updateLosses, updateInventory } from "../utils/update_utils.mjs";
+import { updateBalance } from "../utils/betting_utils.mjs";
+
+/**
+ * Displays the screen of opening a lootbox and handles all logic
+ * @returns lootbox opening ui
+ */
+export default function OpenLoot() {
+  const { id, type } = useParams();
+  const { watchesBox, shoesBox, refreshSession, losses, email, balance, username } = useAuth() ?? {};
+  const [start, setStart] = useState(false);
+  const [prizeIndex, setPrizeIndex] = useState(null);
+  const [isDisplayed, setIsDisplayed] = useState(false);
+  const watchBox = watchesBox.find(box => box.id === Number(id));
+  const shoeBox = shoesBox.find(box => box.id === Number(id));
+  let boxToShow; 
+  if (type==="watches"){
+    boxToShow = watchBox;
+  }else{
+    boxToShow = shoeBox;
+  }
+  const formattedItems = boxToShow.items.map(item => ({
+    ...item,
+    image: item.images?.[0] || defaultBox,
+    text: `$${item.price}`
+  }));
+
+  const reproductionArray = (array = [], length = 0) => [
+    ...Array(length)
+      .fill('_')
+      .map(() => array[Math.floor(Math.random() * array.length)]),
+  ];
+
+  const reproducedPrizeList = [
+    ...formattedItems,
+    ...reproductionArray(formattedItems, formattedItems.length * 3),
+    ...formattedItems,
+    ...reproductionArray(formattedItems, formattedItems.length),
+  ];
+
+  const generateId = () =>
+    `${Date.now().toString(36)}-${Math.random().toString(36).substring(2)}`;
+
+    const prizeList = reproducedPrizeList.map((prize) => ({
+    ...prize,
+    id: typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : generateId(),
+  }));
+
+  const handleStart = () => {
+    updateBalance(email, balance, boxToShow.price, refreshSession);
+    const randomIndex = Math.floor(Math.random() * prizeList.length); 
+
+    setPrizeIndex(randomIndex);
+    setStart(false); 
+    setTimeout(() => {
+      setStart(true); 
+    }, 100);
+    
+  };
+
+  /**
+   * this method handles click of buttons on the screen, can either show/hide the popup, sell the item, or add to inventory
+   * @param {Number} prize value of item 
+   * @param {String} action what to do with item
+   * @param {String} name of the item
+   */
+  const handleClick = (prize, action, name) => {
+    setIsDisplayed(!isDisplayed);
+    if (prize < boxToShow.price){
+      updateLosses((losses + (boxToShow.price-prize)), email, refreshSession);
+    }
+    if (action==="sell"){
+      updateBalance(email, balance, ((prize*.80)*-1).toFixed(2), refreshSession);
+    }else if(action==="add"){
+      updateInventory(email, name, username);
+    }
+  };
+
+  /**
+   * displays the item info that you won
+   * @returns a popup with an image, name, price and two buttons with actions
+   */
+  function ShowPrize() {
+    const safePrizeIndex = prizeIndex % formattedItems.length; 
+    const prize = formattedItems[safePrizeIndex];
+    return (
+      <>
+        <img src={prize.image} alt="prize image" className="popupImage"/>
+        <h3>{prize.name}</h3>
+        <br></br>
+        <h3>Worth: ${prize.price}</h3>
+        <div id="lootButtons">
+          <button className="lootButton" onClick={()=>handleClick(prize.price, "sell", prize._id)}>Sell to Us for 80% value! ({(prize.price*.80).toFixed(2)})</button>
+          <button className="lootButton" onClick={()=>handleClick(prize.price, "add", prize._id)}>Add to Inventory!</button>
+        </div>
+      </>
+    );
+  }
+
+  /**
+   * displays the rules for opening a lootbox
+   */
+  const lootBoxRules = (
+    <div>
+      <h1 className="infoTabLoot">LootBoxes information</h1>
+      <br />
+      This page offers multiple lootboxes ranging many prices.
+      <br /><br />
+      This box contains {boxToShow.items.length} {type} varying in value. 
+      <br /><br />
+      The value of this box is ${boxToShow.price}, which is the average value of all items in this box.
+      <br /><br />
+      Every time you click the start button, {boxToShow.price} will be deducted from your account.
+      <br/><br />
+      Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!
+    </div>
+  );
+  return (
+    <div id="lootBoxesInd"> 
+      <section className="topLoot">
+              <div className="back">
+                <BackButton route="/lootboxes"/>
+              </div>
+              <h1 className="titleLoot">Open Your Lootbox!</h1>
+              
+              <div className="infoLoot">
+                <GameInfo rules={lootBoxRules }/>
+              </div>
+      </section>
+      <p id="displayPriceBox">${boxToShow.price} Per Spin!</p>
+      <div className="lootBoxDiv">
+        <RoulettePro
+          prizes={prizeList}
+          prizeIndex={prizeIndex}
+          start={start}
+          onPrizeDefined={handleClick}
+          defaultDesignOptions={{ prizesWithText: true }}
+          options={{stopInCenter: true}}
+        />
+      </div>
+      <div className="startBoxSpin">
+        <button className="lootButton" onClick={handleStart}>Start</button>
+      </div>
+
+      {isDisplayed &&
+        <section id="rules">
+          <ShowPrize/>
+        </section>
+      }
+    </div>
+  );
+}

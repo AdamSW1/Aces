@@ -2,7 +2,10 @@ import express from 'express';
 import {getUserByName, getUsers, 
   getGames, getItems, getWinnings, 
   isAuthenticated, 
-  checkSession, getGameByName, getGameById} from '../controllers/controllers.mjs';
+  checkSession, getGameByName, 
+  getItemsByName, getItemsByType, getGameById,
+  getLossesLeaderboard,
+  getGameLeaderboard} from '../controllers/controllers.mjs';
 import {getLobbies, getRooms, getHand, getChips, 
   getCalled,
   getPlayerFold} from '../controllers/chatroomController.mjs';
@@ -38,6 +41,37 @@ routerGet.get('/users', isAuthenticated, getUsers);
 
 /**
  * @swagger
+ * /leaderboard:
+ *   get:
+ *     summary: Get 20 users with most balance lost
+ *     responses:
+ *       200:
+ *         description: List of users retrieved successfully
+ */
+routerGet.get('/leaderboard', getLossesLeaderboard);
+
+/**
+ * @swagger
+ * /leaderboard/{name}:
+ *   get:
+ *     summary: Get 20 biggest winners for a given game
+ *     parameters:
+ *       - in: path
+ *         name: gameName
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The name of the game to get the leaderboard for.
+ *     responses:
+ *       200:
+ *         description: Leaderboard retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGet.get('/leaderboard/:gameName', isAuthenticated, getGameLeaderboard);
+
+/**
+ * @swagger
  * /games:
  *   get:
  *     summary: Get all games
@@ -46,6 +80,47 @@ routerGet.get('/users', isAuthenticated, getUsers);
  *         description: List of games retrieved successfully
  */
 routerGet.get('/games', isAuthenticated, getGames);
+
+/**
+ * @swagger
+ * /items/name/{name}:
+ *   get:
+ *     summary: Get items by name
+ *     parameters:
+ *       - in: path
+ *         name: name
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The name of the item to search for.
+ *     responses:
+ *       200:
+ *         description: Items retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGet.get('/items/name/:name', isAuthenticated, getItemsByName);
+
+/**
+ * @swagger
+ * /items/type/{type}:
+ *   get:
+ *     summary: Get items by type
+ *     parameters:
+ *       - in: path
+ *         name: type
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The type of items to search for.
+ *     responses:
+ *       200:
+ *         description: Items retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGet.get('/items/type/:type', isAuthenticated, getItemsByType);
+
 
 /**
  * @swagger
@@ -61,6 +136,8 @@ routerGet.get('/games', isAuthenticated, getGames);
  *     responses:
  *       200:
  *         description: Game data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
  */
 routerGet.get('/game/:gamename', isAuthenticated, getGameByName);
 
@@ -78,6 +155,8 @@ routerGet.get('/game/:gamename', isAuthenticated, getGameByName);
  *     responses:
  *       200:
  *         description: Game data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
  */
 routerGet.get('/game/id/:id', isAuthenticated, getGameById);
 
@@ -95,8 +174,10 @@ routerGet.get('/game/id/:id', isAuthenticated, getGameById);
  *     responses:
  *       200:
  *         description: Items retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
  */
-routerGet.get('/items/:name', isAuthenticated, getItems);
+routerGet.get('/items', isAuthenticated, getItems);
 
 /**
  * @swagger
@@ -117,6 +198,8 @@ routerGet.get('/items/:name', isAuthenticated, getItems);
  *     responses:
  *       200:
  *         description: Winnings data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
  */
 routerGet.get('/winnings/:userName/:gameName', isAuthenticated, getWinnings);
 
@@ -128,6 +211,8 @@ routerGet.get('/winnings/:userName/:gameName', isAuthenticated, getWinnings);
  *     responses:
  *       200:
  *         description: Access granted
+ *       401:
+ *         description: Unauthorized, authentication required
  */
 routerGet.get('/protected', isAuthenticated, (req, res) => {
   res.sendStatus(200);
@@ -141,6 +226,8 @@ routerGet.get('/protected', isAuthenticated, (req, res) => {
  *     responses:
  *       200:
  *         description: Logout successful
+ *       401:
+ *         description: Unauthorized, authentication required
  */
 routerGet.get('/logout', isAuthenticated, (req, res) => {
   req.session.destroy((err) => {
