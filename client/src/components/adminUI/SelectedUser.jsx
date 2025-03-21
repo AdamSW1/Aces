@@ -32,14 +32,22 @@ export default function SelectedUser({ user, onUserUpdate }) {
         }
     };
 
+    function getDate() {
+        const today = new Date();
+        const month = today.getMonth() + 1;
+        const year = today.getFullYear();
+        const date = today.getDate();
+        return `${month}/${date}/${year}`;
+    }
+
     const applyTimeout = () => {
-        const currentDate = new Date().toISOString();
+        const currentDate = getDate();
 
         const timeoutUpdates = {
             ...updatedUser,
             timeoutDate: currentDate,
             timeoutTime: timeoutDuration,
-            timeoutCount: (user.timeoutCount || 0) + 1
+            timeoutCount: user.timeoutCount + 1
         };
 
         setUpdatedUser(timeoutUpdates);
@@ -130,7 +138,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                                     onChange={(e) => setTimeoutDuration(e.target.value)}
                                 />
                             </label>
-                            <button onClick={applyTimeout}>Apply Timeout</button>
+                            <button className="edit-button" onClick={applyTimeout}>Apply Timeout</button>
                         </div>
                     )}
 
@@ -182,7 +190,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                             {(editMode ? updatedUser.status : user.status) === 'timedOut' && (
                                 <div>
                                     <strong>Timedout since:</strong>
-                                    {editMode ? updatedUser.timeoutTime : user.timeoutTime}
+                                    {editMode ? updatedUser.timeoutDate : user.timeoutDate}
                                 </div>
                             )}
                         </div>
