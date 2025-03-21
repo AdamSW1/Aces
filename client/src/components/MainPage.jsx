@@ -111,6 +111,16 @@ export default function MainPage({ authed }) {
           <Setup />
         </div>
       )}
+
+      {showTimeoutPopup && (
+        <div className="setup-overlay">
+          <div className="timeout-popup">
+            <h2>Account Temporarily Suspended</h2>
+            <p>Your account is currently timed out.</p>
+            <p>You will be able to play again after the timeout period ends.</p>
+          </div>
+        </div>
+      )}
     </>
   );
 }
