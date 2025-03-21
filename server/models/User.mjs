@@ -20,6 +20,7 @@ const UserSchema = new Schema({
   timeoutTime: {type: Number, default: 0},
   timeoutCount: {type: Number, default: 0},
   timeoutDate: {type: Date},
+  
 });
 
 

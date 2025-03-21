@@ -5,7 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { addBalance } from '../utils/betting_utils.mjs';
 
 export default function Header(){
-  const { email, balance, username, refreshSession } = useAuth();
+  const { email, balance, username, refreshSession, role } = useAuth();
 
   return(
     <header id="header">
@@ -27,9 +27,14 @@ export default function Header(){
       <Link to={"/lootboxes"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
       </Link>
-      <Link to={"/admin"}>
-          temp admin button
-      </Link>
+
+      { role === 'admin' || role === 'owner' &&
+        <Link to={"/admin"}>
+            <div id="admin-dash-btn">
+              Admin Dashboard
+            </div>
+        </Link>
+      }
     </header>
   );
 }
