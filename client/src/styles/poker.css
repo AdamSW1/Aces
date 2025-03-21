@@ -70,9 +70,9 @@
 }
 
 .poker-button:hover {
-  box-shadow: 0 0 15px gold;
-  border-color: gold;
-  color: gold;
+  box-shadow: 0 0 15px var(--highlight-colour-text);
+  border-color: var(--highlight-colour-text);
+  color: var(--highlight-colour-text);
 }
 
 .hand-title {

@@ -39,10 +39,9 @@
     justify-content: center;
     width: 15%;
     height: 80%;
-    background-color: #1c2023;
+    background-color: var(--roulette-background);
     padding: 15px;
     border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     margin: 0 1rem;
 }
 
@@ -53,7 +52,7 @@
     padding: 8px;
     border: none;
     border-radius: 5px;
-    color: #fff;
+    color: var(--text-colour);
     background: linear-gradient(145deg, #db3434, #b92929);
     cursor: pointer;
     transition: all 0.3s ease;
@@ -96,7 +95,7 @@
     padding: 15px;
     background-color: #000;
     border-radius: 5px;
-    border: 2px solid #ffff00;
+    border: 2px solid var(--highlight-colour-text);
     width: 90%;
 }
 
@@ -119,7 +118,7 @@
 
 .timer-number {
     font-weight: bold;
-    color: #ffff00;
+    color: var(--highlight-colour-text);
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
 
@@ -134,7 +133,7 @@
     padding: 15px;
     background-color: #000;
     border-radius: 5px;
-    border: 2px solid #ffff00;
+    border: 2px solid var(--highlight-colour-text);
     width: 90%;
 }
 
@@ -155,7 +154,7 @@
     align-items: center;
     width: 100%;
     padding: 20px;
-    background-color: #222;
+    background-color: var(--222);
     border-radius: 15px;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
 }
@@ -187,11 +186,11 @@
 
 
 .roulette-number.selected {
-    background-color: #c41e3a;
+    background-color: var(--roulette-num);
 }
 
 .selected {
-    background-color: #c41e3a;
+    background-color: var(--roulette-num);
 }
 
 #roulette-table-1-36 div {
@@ -201,7 +200,7 @@
     align-items: center;
     font-size: 2vw;
     border: 2px solid #555;
-    color: white;
+    color: var(--text-colour);
     border-radius: 8px;
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
     transition: background-color 0.3s;
@@ -209,7 +208,7 @@
 }
 
 #roulette-table-1-36 div div:hover {
-    background-color: #c41e3a;
+    background-color: var(--roulette-num);
     box-shadow: 0px 0px 10px rgba(196, 30, 58, 0.5);
 }
 
@@ -229,7 +228,7 @@
 }
 
 .roulette-table-bottom-row div:hover {
-    background-color: #c41e3a;
+    background-color: var(--roulette-num);
     box-shadow: 0px 0px 10px rgba(196, 30, 58, 0.5);
 }
 
@@ -252,7 +251,7 @@
     width: 10vw;
     height: 5vh;
     border: 2px solid #555;
-    color: white;
+    color: var(--text-colour);
     font-size: 16px;
     display: flex;
     justify-content: center;
@@ -264,6 +263,6 @@
 }
 
 #roulette-table-bottom-cont>div div:hover {
-    background-color: #c41e3a;
+    background-color: var(--roulette-num);
     box-shadow: 0px 0px 10px rgba(196, 30, 58, 0.5);
 }

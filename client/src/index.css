@@ -12,12 +12,6 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* --bg-colour-standard: #111;
-  --bg-colour-with-gradient: linear-gradient(90deg, #111 0%, #222 100%);
-  --highlight-colour-text: gold;
-  --text-shadow-colour: rgba(255, 215, 0, 0.6);
-  --box-shadow-colour: rgba(255, 215, 0, 0.4); */
-
   --dark-bg-colour-standard: #111;
   --dark-bg-colour-login:#b70e0e;
   --dark-hover-colour-login:#ff9900;
@@ -30,12 +24,15 @@
   --dark-chat-border: lightgrey;
   --dark-222: #222;
   --dark-333: #333;
+  --dark-roulette-background:#1c2023;
+  --dark-text-colour:white;
+  --dark-roulette-num: #c41e3a;
 
   --light-bg-colour-standard: #f0f0f0;
   --light-bg-colour-login:#644f4f;
   --light-hover-colour-login:#000000;
   --light-bg-colour-gradient: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 100%);
-  --light-highlight-colour-text: #ffbf00;
+  --light-highlight-colour-text: #ffd042;
   --light-text-shadow-colour: rgba(0, 0, 0, 0.1);
   --light-box-shadow-colour: rgba(0, 0, 0, 0.1);
   --light-highlighted-section-colour: #de8383; 
@@ -43,6 +40,9 @@
   --light-chat-border: darkgrey;
   --light-222: #222;
   --light-333: #333;
+  --light-text-colour:black;
+  --light-roulette-background:#1c2023;
+  --light-roulette-num: #6d565a;
 }
 
 body {
