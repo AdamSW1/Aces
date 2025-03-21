@@ -7,7 +7,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
     const [updatedUser, setUpdatedUser] = useState(null);
     const [timeoutDuration, setTimeoutDuration] = useState("");
     const [showTimeoutPrompt, setShowTimeoutPrompt] = useState(false);
-    const { username, role, refreshSession } = useAuth() ?? {};
+    const { username, role } = useAuth() ?? {};
 
 
     const handleEditClick = () => {
@@ -68,7 +68,6 @@ export default function SelectedUser({ user, onUserUpdate }) {
                 setEditMode(false);
                 setShowTimeoutPrompt(false);
                 setTimeoutDuration("");
-                refreshSession();
             } else {
                 console.error('Failed to update user');
             }
