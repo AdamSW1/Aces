@@ -26,6 +26,8 @@
   --dark-text-shadow-colour: rgba(255, 215, 0, 0.6);
   --dark-box-shadow-colour: rgba(255, 215, 0, 0.4);
   --dark-highlighted-section-colour: #303030; 
+  --dark-border-user-table:#e0e0e0;
+  --dark-chat-border: lightgrey;
 
   --light-bg-colour-standard: #f0f0f0;
   --light-bg-colour-login:#644f4f;
@@ -35,6 +37,8 @@
   --light-text-shadow-colour: rgba(0, 0, 0, 0.1);
   --light-box-shadow-colour: rgba(0, 0, 0, 0.1);
   --light-highlighted-section-colour: #de8383; 
+  --light-border-user-table:#e0e0e0;
+  --light-chat-border: lightgrey;
 }
 
 body {

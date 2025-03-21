@@ -35,7 +35,7 @@ main h1 {
 }
 
 #chat-section {
-  border: 2px solid lightgrey;
+  border: 2px solid var(--chat-border);
   margin-top: 10px;
   margin-bottom: 10px;
   padding: 5px;
