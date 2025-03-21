@@ -189,7 +189,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                             <div><strong>Times timed out:</strong> {user.timeoutCount}</div>
                             {(editMode ? updatedUser.status : user.status) === 'timedOut' && (
                                 <div>
-                                    <strong>Timedout since:</strong>
+                                    <strong>Timed out since:</strong>
                                     {editMode ? updatedUser.timeoutDate : user.timeoutDate}
                                 </div>
                             )}
