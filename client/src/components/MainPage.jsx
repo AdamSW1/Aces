@@ -67,6 +67,21 @@ export default function MainPage({ authed }) {
     setShowLobbyList(!showLobbyList);
   }
 
+  function formatTimeRemaining(timeoutDateStr, timeoutHours) {
+    const timeoutStartDate = new Date(timeoutDateStr);
+    const timeoutEndDate = new Date(timeoutStartDate);
+    timeoutEndDate.setHours(timeoutEndDate.getHours() + timeoutHours);
+    
+    const currentTime = new Date();
+    const timeDiff = timeoutEndDate - currentTime;
+    
+    // this is for converting milliseconds to hours and minutes
+    const hours = Math.floor(timeDiff / (1000 * 60 * 60));
+    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+    
+    return `${hours} hour${hours !== 1 ? 's' : ''} and ${minutes} minute${minutes !== 1 ? 's' : ''}`;
+  }
+
   return (
     <>
       <div id="main-flex" className={showSetup ? "blur-background" : ""}>
@@ -117,6 +132,7 @@ export default function MainPage({ authed }) {
           <div className="timeout-popup">
             <h2>Account Temporarily Suspended</h2>
             <p>Your account is currently timed out.</p>
+            <p>Time remaining: {formatTimeRemaining(timeoutDate, timeoutTime)}</p>
             <p>You will be able to play again after the timeout period ends.</p>
           </div>
         </div>
