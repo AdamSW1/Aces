@@ -498,8 +498,8 @@ async function updateUser(req, res, next) {
   if (status !== undefined) updates.status = status;
   if (role !== undefined) updates.role = role;
   if (timeoutTime !== undefined) updates.timeoutTime = timeoutTime;
-  if (timeoutCount !== undefined) updates.timeoutCount = timeoutTime;
-  if (timeoutDate !== undefined) updates.timeoutDate = timeoutTime;
+  if (timeoutCount !== undefined) updates.timeoutCount = timeoutCount;
+  if (timeoutDate !== undefined) updates.timeoutDate = timeoutDate;
 
 
   try {
