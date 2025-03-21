@@ -35,6 +35,16 @@ export default function UserList() {
         fetchUsers();
     }, []);
 
+    // function for when a user is updated in the SelectedUser component
+    const handleUserUpdate = (updatedUser) => {
+        setSelectedUser(updatedUser);
+        setUsers(prevUsers => 
+            prevUsers.map(user => 
+                user._id === updatedUser._id ? updatedUser : user
+            )
+        );
+    };
+
     const sortedUsers = [...users].sort((a, b) => {
 
         // sort numbers
@@ -144,7 +154,7 @@ export default function UserList() {
                                         </span>
                                     </td>
                                     <td className="email">{user.email}</td>
-                                    <td className="balance">{user.balance}</td>
+                                    <td className="balance">{user.balance}$</td>
                                     <td className="timeOuts">{user.timeoutCount}</td>
                                 </tr>
                             ))}
@@ -168,7 +178,7 @@ export default function UserList() {
                     forcePage={currentPage}
                 />
             </div>
-            <SelectedUser user={selectedUser} />
+            <SelectedUser user={selectedUser} onUserUpdate={handleUserUpdate} />
         </section>
     );
 }
