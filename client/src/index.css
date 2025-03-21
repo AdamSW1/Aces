@@ -28,6 +28,8 @@
   --dark-highlighted-section-colour: #303030; 
   --dark-border-user-table:#e0e0e0;
   --dark-chat-border: lightgrey;
+  --dark-222: #222;
+  --dark-333: #333;
 
   --light-bg-colour-standard: #f0f0f0;
   --light-bg-colour-login:#644f4f;
@@ -39,6 +41,8 @@
   --light-highlighted-section-colour: #de8383; 
   --light-border-user-table:#e0e0e0;
   --light-chat-border: darkgrey;
+  --light-222: #222;
+  --light-333: #333;
 }
 
 body {
