@@ -14,6 +14,7 @@ export default function MainPage({ authed }) {
   const [showSetup, setShowSetup] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
   const [showTimeoutPopup, setShowTimeoutPopup] = useState(false);
+  const [isTimedOut, setIsTimedOut] = useState(false);
   const navigate = useNavigate();
 
   const { username, status, timeoutTime, timeoutDate } = useAuth() ?? {};
@@ -49,15 +50,25 @@ export default function MainPage({ authed }) {
 
       if (currentTime < timeoutEndDate) {
         setShowTimeoutPopup(true);
+        setIsTimedOut(true);
       } else {
         setShowTimeoutPopup(false);
+        setIsTimedOut(false);
       }
     } else {
       setShowTimeoutPopup(false);
+      setIsTimedOut(false);
     }
   }, [status, timeoutDate, timeoutTime]);
 
   function handleClick(gameName) {
+
+    // if user is timed out stop them from going to games 
+    if(isTimedOut){
+      setShowTimeoutPopup(true);
+      return;
+    }
+
     const gamesWithoutLobbies = ["Solitaire", "Slots", "Roulette"];
     setSelectedGame(gameName);
     if (gamesWithoutLobbies.includes(gameName)) {
