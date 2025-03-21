@@ -13,9 +13,10 @@ export default function MainPage({ authed }) {
   const [showLobbyList, setShowLobbyList] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
+  const [showTimeoutPopup, setShowTimeoutPopup] = useState(false);
   const navigate = useNavigate();
 
-  const { username, status } = useAuth() ?? {};
+  const { username, status, timeoutTime, timeoutDate } = useAuth() ?? {};
 
   useEffect(() => {
     if (username !== "") {
@@ -35,6 +36,26 @@ export default function MainPage({ authed }) {
       setShowSetup(false);
     }
   }, [status]);
+
+  // Checking if the user has been timed out
+  useEffect(() => {
+    if (status === 'timedOut' && timeoutDate && timeoutTime) {
+      const timeoutStartDate = new Date(timeoutDate);
+      const currentTime = new Date();
+
+      // Calculate end of timeout period 
+      const timeoutEndDate = new Date(timeoutStartDate);
+      timeoutEndDate.setHours(timeoutEndDate.getHours() + timeoutTime);
+
+      if (currentTime < timeoutEndDate) {
+        setShowTimeoutPopup(true);
+      } else {
+        setShowTimeoutPopup(false);
+      }
+    } else {
+      setShowTimeoutPopup(false);
+    }
+  }, [status, timeoutDate, timeoutTime]);
 
   function handleClick(gameName) {
     const gamesWithoutLobbies = ["Solitaire", "Slots", "Roulette"];
