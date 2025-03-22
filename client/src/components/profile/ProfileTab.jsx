@@ -10,29 +10,10 @@ import {
   DialogActions,
   Button,
 } from "@mui/material";
+
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 
-const featuredItems = [
-  {
-    src: "../../../public/assets/itemPlaceHolder.webp", // Placeholder image
-    alt: "Item 1",
-    title: "Angel Wings",
-    value: 100000,
-  },
-  {
-    src: "../../../public/assets/itemPlaceholder2.webp", // Placeholder image
-    alt: "Item 2",
-    title: "Sword",
-    value: 100000,
-  },
-  {
-    src: "../../../public/assets/itemPlaceholder3.webp", // Placeholder image
-    alt: "Item 3",
-    title: "Hat",
-    value: 100000,
-  },
-];
 
 export default function ProfileTab() {
   const [selectedItem, setSelectedItem] = useState(null);
@@ -52,7 +33,6 @@ export default function ProfileTab() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-       
         const response = await fetch(`/api/user/${username}`);
         if (!response.ok) {
           throw new Error("Network response was not ok");
@@ -76,12 +56,9 @@ export default function ProfileTab() {
           }
         });
 
-        
         const fetchedItemDetails = await Promise.all(itemDetailsPromises);
 
-        
         const validItems = fetchedItemDetails.filter((item) => item !== null);
-        console.log("Fetched inventory details:", validItems);
         setInventory(validItems);
       } catch (error) {
         console.error("Could not fetch user data: ", error);
@@ -89,8 +66,17 @@ export default function ProfileTab() {
     };
 
     fetchData();
-  }, [username]); 
+  }, [username]);
 
+  // Get the top 3 expensive items from inventory
+  const featuredItems = inventory
+    .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0)) // Sort by price descending
+    .slice(0, 3); // Get top 3 expensive items
+
+  // Filter out the top 3 items from the inventory for the bottom section
+  const remainingItems = inventory.filter(
+    (item) => !featuredItems.some((featured) => featured === item)
+  );
   return (
     <Box>
       <Card
@@ -165,29 +151,24 @@ export default function ProfileTab() {
                 onClick={() => handleItemClick(item)}
               >
                 <Avatar
-                  src={item.src}
-                  alt={item.alt}
+                  src={
+                    item.itemData?.images[0] ||
+                    "../../../public/assets/itemPlaceHolder.webp"
+                  }
+                  alt={item.itemData?.name || "Featured Item"}
                   sx={{
-                    width: 150,
-                    height: 150,
+                    width: 250,
+                    height: 250,
                     borderRadius: "8px",
                     transition: "transform 0.3s ease",
-                    "&:hover": {
-                      transform: "scale(1.1)",
-                    },
+                    boxShadow: "0 0 20px rgb(140, 166, 57)", // Optional glow effect
                   }}
                 />
-                <Typography color="yellow" variant="h4" sx={{ mt: 1 }}>
-                  <Box display="flex" flexDirection="column">
-                    <div>{item.title}</div>
-                    <div>{item.value + "$"}</div>
-                  </Box>
-                </Typography>
               </Box>
             ))}
           </Box>
 
-          {/* Scrollable Items List from User Inventory */}
+          {/* Scrollable Items List from User Inventory excluding the top 3 */}
           <Box
             sx={{
               ml: 4,
@@ -215,11 +196,11 @@ export default function ProfileTab() {
               flexWrap="wrap"
               gap={10}
             >
-              {inventory.length > 0 ? (
-                inventory.map((item, index) => {
-                  const itemData = item.itemData; 
-                  const itemImage = itemData?.images[0]; 
-                  const itemName = itemData?.name || `Item ${index + 1}`; 
+              {remainingItems.length > 0 ? (
+                remainingItems.map((item, index) => {
+                  const itemData = item.itemData;
+                  const itemImage = itemData?.images[0];
+                  const itemName = itemData?.name || `Item ${index + 1}`;
 
                   return (
                     <Box
@@ -248,9 +229,6 @@ export default function ProfileTab() {
                           },
                         }}
                       />
-                      {/* <Typography color="white" variant="h5" sx={{ mt: 0.5 }}>
-                        {itemName}
-                      </Typography> */}
                     </Box>
                   );
                 })
@@ -264,69 +242,64 @@ export default function ProfileTab() {
         </CardContent>
       </Card>
 
-  {/* Dialog for Item Details */}
-<Dialog
-  open={!!selectedItem}
-  onClose={handleCloseDialog}
-  fullWidth
-  maxWidth="sm"
-  PaperProps={{
-    sx: {
-      backgroundColor: "rgb(56, 56, 56)",
-      textAlign: "center",
-      color: "white",
-      p: 3,
-      borderRadius: "12px", 
-    },
-  }}
->
-  {selectedItem && (
-    <>
-      <DialogTitle sx={{ fontSize: "1.5rem", fontWeight: "bold" }}>
-        {selectedItem.itemData?.name} 
-      </DialogTitle>
-      <DialogContent>
-        <Avatar
-          src={selectedItem.itemData?.images[0] || "../../../public/assets/itemPlaceHolder.webp"} // Use first image or placeholder
-          alt={selectedItem.itemData?.name || "Item"}
-          sx={{
-            width: 200,
-            height: 200,
-            mx: "auto",  
-            mb: 2,
-            border: "2px solid white",
-          }}
-        />
-        <Typography variant="h6">
-          Value: ${selectedItem.itemData?.price} 
-        </Typography>
-      </DialogContent>
-      <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
-        <Button
-          variant="contained"
-          color="primary"
-          onClick={() => {
-            alert("Feature clicked!");
-          }}
-          sx={{ width: "45%", marginRight: "10px" }} 
-        >
-          Feature
-        </Button>
-        <Button
-          variant="contained"
-          color="secondary"
-          onClick={() => {
-            // Backend logic for selling the item and updating the inventory
-            alert("Sell clicked!");
-          }}
-          sx={{ width: "45%" }} 
-        >
-          Sell
-        </Button>
-      </DialogActions>
-    </>
-  )}
-</Dialog>
+      {/* Dialog for Item Details */}
+      <Dialog
+        open={!!selectedItem}
+        onClose={handleCloseDialog}
+        fullWidth
+        maxWidth="sm"
+        PaperProps={{
+          sx: {
+            backgroundColor: "rgb(56, 56, 56)",
+            textAlign: "center",
+            color: "white",
+            p: 3,
+            borderRadius: "12px",
+          },
+        }}
+      >
+        {selectedItem && (
+          <>
+            <DialogTitle sx={{ fontSize: "1.5rem", fontWeight: "bold" }}>
+              {selectedItem.itemData?.name}
+            </DialogTitle>
+            <DialogContent>
+              <Avatar
+                src={
+                  selectedItem.itemData?.images[0] ||
+                  "../../../public/assets/itemPlaceHolder.webp"
+                }
+                alt={selectedItem.itemData?.name || "Item"}
+                sx={{
+                  width: 200,
+                  height: 200,
+                  mx: "auto",
+                  mb: 2,
+                  borderRadius: "4px",
+                  border: "2px solid white",
+               
+                }}
+              />
+              <Typography variant="h6">
+                Value: ${selectedItem.itemData?.price}
+              </Typography>
+            </DialogContent>
+            <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => {
+                  // Backend logic for selling the item and updating the inventory
+                  alert("Sell clicked!");
+                }}
+                sx={{ width: "45%" }}
+              >
+                Sell
+              </Button>
+            </DialogActions>
+          </>
+        )}
+      </Dialog>
     </Box>
   );
 }
