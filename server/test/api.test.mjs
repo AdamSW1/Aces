@@ -515,7 +515,7 @@ describe('API Route Tests', () => {
     });
   });
 
-  describe('Get /api/winnings/:userName/:gameName', () => {
+  describe('Get /api/winnings/:username/:gameName', () => {
     let testGameId; 
     let testUserId;
     before(() => {
@@ -534,7 +534,8 @@ describe('API Route Tests', () => {
       sinon.stub(User, 'findOneAndUpdate').resolves({
         name: 'Danny',
         email: 'Dan@gmail.com',
-        pfp: 'unavailable'
+        pfp: 'unavailable',
+        role: 'admin'
       });
     });
 
@@ -546,7 +547,8 @@ describe('API Route Tests', () => {
           return {
             email: 'Dan@gmail.com',
             name: 'Danny',
-            picture: 'unavailable'
+            picture: 'unavailable',
+            role: 'admin'
           };
         }
       });
