@@ -12,7 +12,4 @@
   },
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "aces": "file:"
-  }
 }
