@@ -70,8 +70,8 @@ export default function ProfileTab() {
 
   // Get the top 3 expensive items from inventory
   const featuredItems = inventory
-    .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0)) // Sort by price descending
-    .slice(0, 3); // Get top 3 expensive items
+    .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0)) 
+    .slice(0, 3);
 
   // Filter out the top 3 items from the inventory for the bottom section
   const remainingItems = inventory.filter(
@@ -161,7 +161,7 @@ export default function ProfileTab() {
                     height: 250,
                     borderRadius: "8px",
                     transition: "transform 0.3s ease",
-                    boxShadow: "0 0 20px rgb(140, 166, 57)", // Optional glow effect
+                    boxShadow: "0 0 20px rgb(140, 166, 57)",
                   }}
                 />
               </Box>
@@ -215,7 +215,7 @@ export default function ProfileTab() {
                         src={
                           itemImage ||
                           "../../../public/assets/itemPlaceHolder.webp"
-                        } // Fallback image if no image exists
+                        } //  if no image exists
                         alt={itemName}
                         sx={{
                           width: 200,
@@ -268,6 +268,7 @@ export default function ProfileTab() {
                 src={
                   selectedItem.itemData?.images[0] ||
                   "../../../public/assets/itemPlaceHolder.webp"
+                  //If not image exists
                 }
                 alt={selectedItem.itemData?.name || "Item"}
                 sx={{
@@ -289,7 +290,7 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
-                  // Backend logic for selling the item and updating the inventory
+                  //Some backend logic to sell the item add the money into user in db and remove the item from the UI
                   alert("Sell clicked!");
                 }}
                 sx={{ width: "45%" }}
