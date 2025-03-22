@@ -22,7 +22,6 @@
     "http-errors": "^2.0.0",
     "mongodb": "^6.13.0",
     "mongoose": "^8.9.6",
-    "server": "file:",
     "shuffle": "^0.2.5",
     "socket.io": "^4.8.1",
     "swagger-jsdoc": "^6.2.8",
