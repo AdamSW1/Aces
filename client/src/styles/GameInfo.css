@@ -10,7 +10,7 @@
   width: 30px;
   height: 30px;
   background-color: var(--highlight-colour-text);
-  color: var(--bg-colour-standard);
+  color: black;
   border-radius: 50%;
   text-align: center;
   line-height: 30px;
@@ -34,6 +34,7 @@
 
 #rules-text{
   text-align: justify;
+  color:var(--text-colour)
 }
 
 #rules-text ul{
@@ -51,13 +52,14 @@
   line-height: 29px;
   text-align: center;
   border-radius: 35%;
+  color:var(--text-colour);
   border: 2px solid var(--highlight-colour-text);
   box-shadow: 0px 0px 8px var(--box-shadow-colour);
 }
 
 #close-rules:hover{
   background-color: var(--highlight-colour-text);
-  color: var(--bg-colour-standard)
+  color: black
 }
 
 @media (max-width: 768px) {
