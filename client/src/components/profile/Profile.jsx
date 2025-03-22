@@ -16,7 +16,7 @@ import { useState, useEffect } from "react";
 //import { useAuth } from "../../hooks/useAuth";
 export default function Profile() {
   const [highlightColor, setHighlightColor] = useState("yellow"); 
-
+  const [selectedTab, setSelectedTab] = useState(0);
   useEffect(() => {
     const updateColor = () => {
       const rootStyle = getComputedStyle(document.documentElement);
@@ -29,9 +29,6 @@ export default function Profile() {
       window.removeEventListener("themeChange", updateColor);
     };
   }, []);
-  
-  const [selectedTab, setSelectedTab] = useState(0);
-
   const handleTabChange = (event, newValue) => {
     setSelectedTab(newValue);
   };

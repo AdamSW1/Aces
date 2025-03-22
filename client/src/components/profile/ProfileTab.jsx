@@ -37,7 +37,9 @@ import { useAuth } from "../../hooks/useAuth";
 export default function ProfileTab() {
   const [highlightColor, setHighlightColor] = useState("yellow"); 
   const [textColor, setTextColor] = useState("white"); 
-  
+  const [selectedItem, setSelectedItem] = useState(null);
+  const { username, balance, picture } = useAuth();
+
   useEffect(() => {
     const updateColor = () => {
       const rootStyle = getComputedStyle(document.documentElement);
@@ -53,8 +55,6 @@ export default function ProfileTab() {
     };
   }, []);
 
-  const [selectedItem, setSelectedItem] = useState(null);
-  const { username, balance, picture } = useAuth();
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };
