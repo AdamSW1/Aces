@@ -107,7 +107,7 @@ table {
 }
 
 .gold {
-  background-color: var(--highlight-colour-text);
+  background-color: gold;
   color: black;
 }
 

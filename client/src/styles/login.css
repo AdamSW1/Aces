@@ -18,7 +18,7 @@
 
 .login button {
   background-color:var(--bg-colour-login);
-  color: white;
+  color: var(--text-colour);
   border: none;
   padding: 0.5rem 1rem;
   border-radius: 5px;

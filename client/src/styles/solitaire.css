@@ -34,7 +34,7 @@
 .solitaire-popup {
     width: 100vw;
     height: 83vh;
-    background: rgb(0 0 0 / 98%);
+    background: var(--inverse-text-colour);
     position: absolute;
     top: 12%;
     display: flex;

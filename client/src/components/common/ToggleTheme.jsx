@@ -14,8 +14,8 @@ export default function ToggleTheme() {
       root.style.setProperty('--bg-colour-login', 'var(--light-bg-colour-login)');
       root.style.setProperty('--hover-colour-login', 'var(--light-hover-colour-login');
       root.style.setProperty('--highlight-colour-text', 'var(--light-highlight-colour-text)');
-      root.style.setProperty('--text-shadow-color', 'var(--light-text-shadow-colour)');
-      root.style.setProperty('--box-shadow-color', 'var(--light-box-shadow-colour)');
+      root.style.setProperty('--text-shadow-colour', 'var(--light-text-shadow-colour)');
+      root.style.setProperty('--box-shadow-colour', 'var(--light-box-shadow-colour)');
       root.style.setProperty('--highlighted-section-colour', 'var(--light-highlighted-section-colour)');
       root.style.setProperty('--chat-border', 'var(--light-chat-border)');
       root.style.setProperty('--222', 'var(--light-222)');
@@ -25,6 +25,7 @@ export default function ToggleTheme() {
       root.style.setProperty('--roulette-num', 'var(--light-roulette-num)');
       root.style.setProperty('--normal-text-colour', 'var(--light-normal-text-colour)');
       root.style.setProperty('--slots-borders', 'var(--light-slots-border');
+      root.style.setProperty('--inverse-text-colour', 'var(--light-inverse-text-colour');
     } else {
       root.style.setProperty('--bg-colour-standard', 'var(--dark-bg-colour-standard)');
       root.style.setProperty('--bg-colour-login', 'var(--dark-bg-colour-login)');
@@ -42,6 +43,7 @@ export default function ToggleTheme() {
       root.style.setProperty('--roulette-num', 'var(--dark-roulette-num)');
       root.style.setProperty('--normal-text-colour', 'var(--dark-normal-text-colour)');
       root.style.setProperty('--slots-borders', 'var(--dark-slots-border');
+      root.style.setProperty('--inverse-text-colour', 'var(--dark-inverse-text-colour');
     }
 
     localStorage.setItem('theme', theme);
