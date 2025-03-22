@@ -84,4 +84,4 @@ Now:
 
 ## Health Check choices
 
-We decided to go with [betteruptime](https://betterstack.com/uptime). It's an all-in-one monitoring solution. It has uptime monitoring, incident management and alerting.
+We decided to go with [betteruptime](https://betterstack.com/uptime). It's an all-in-one monitoring solution. It has uptime monitoring, incident management and alerting. We were going to go with StatusCake because of it's advanced performance check, however the simple UI setup of betterUptime made us pivot.
