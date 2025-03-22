@@ -19,7 +19,7 @@
 #root {
   width: 100%;
   background-color: var(--bg-colour-standard);
-  color: white;
+  color: var(--text-colour);
 }
 
 #main-flex {
@@ -58,7 +58,7 @@
   border-radius: 15px;
   width: 50%;
   text-align: center;
-  background-color: #222;
+  background-color: var(--bg-colour-standard);
   color: white;
   font-size: 1.5rem;
   font-weight: bold;
@@ -69,14 +69,14 @@
 .game:hover {
   transform: translateY(-5px);
   box-shadow: 0px 0px 15px var(--text-shadow-colour);
-  background-color: #333;
+  background-color: var(--333);
   cursor: pointer;
 }
 
 #leaderboard {
   width: 25%;
   margin: 0 50px;
-  background-color: #222;
+  background-color: var(--bg-colour-standard);
   padding: 1rem;
   border-radius: 10px;
   border: 2px solid var(--highlight-colour-text);
@@ -95,7 +95,7 @@ table {
   width: 100%;
   border: 1px solid var(--highlight-colour-text);
   border-collapse: collapse;
-  color: white;
+  color: var(--text-colour);
 }
 
 #table-headers td {
@@ -107,7 +107,7 @@ table {
 }
 
 .gold {
-  background-color: var(--highlight-colour-text);
+  background-color: gold;
   color: black;
 }
 

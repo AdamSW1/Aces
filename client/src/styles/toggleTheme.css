@@ -1,0 +1,9 @@
+.modeIcon{
+  max-width: 3%;
+  max-height: 3%;
+  cursor: pointer; 
+}
+
+.modeIcon:hover{
+  transform: scale(1.15);
+}

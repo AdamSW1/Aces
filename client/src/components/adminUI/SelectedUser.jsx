@@ -107,9 +107,10 @@ export default function SelectedUser({ user, onUserUpdate }) {
                                     name="status"
                                     value={updatedUser.status}
                                     onChange={handleStatusChange}
+                                    className="option"
                                 >
-                                    <option value="timedOut">Timed Out</option>
-                                    <option value="complete">Complete</option>
+                                    <option value="timedOut" className="option">Timed Out</option>
+                                    <option value="complete" className="option">Complete</option>
                                 </select>
                             </>
                         ) : (
@@ -128,6 +129,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                                     min="1"
                                     value={timeoutDuration}
                                     onChange={(e) => setTimeoutDuration(e.target.value)}
+                                    className="option"
                                 />
                             </label>
                             <button className="edit-button" onClick={applyTimeout}>Apply Timeout</button>
@@ -150,10 +152,11 @@ export default function SelectedUser({ user, onUserUpdate }) {
                                             name="role"
                                             value={updatedUser.role}
                                             onChange={handleInputChange}
+                                            className="option"
                                         >
-                                            <option value="client">Client</option>
-                                            <option value="admin">Admin</option>
-                                            <option value="owner">Owner</option>
+                                            <option value="client" className="option">Client</option>
+                                            <option value="admin" className="option">Admin</option>
+                                            <option value="owner" className="option">Owner</option>
                                         </select>
                                     ) : (
                                         user.role
@@ -171,6 +174,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                                         name="balance"
                                         value={updatedUser.balance}
                                         onChange={handleInputChange}
+                                        className="option"
                                     />
                                 ) : (
                                     `${user.balance}$`

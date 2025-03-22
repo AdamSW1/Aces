@@ -8,7 +8,7 @@ import GameCard from "../common/card";
 export default function BlackjackCardSection(props) {
   return (
     <>
-      <h2> {props.playerName} Cards </h2>
+      <h2 className="blackJackText"> {props.playerName} Cards </h2>
       <div className="cards-section">
         {props.cards.map((card, index) => {
           return (
@@ -21,7 +21,7 @@ export default function BlackjackCardSection(props) {
         })}
       </div>
       <p
-        className="score"
+        className={`score blackJackText`} 
         style={{
           visibility:
             props.isTurnOver || !props.isDealer ? "visible" : "hidden",

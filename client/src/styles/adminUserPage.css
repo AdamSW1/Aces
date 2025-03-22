@@ -19,19 +19,22 @@
 .user-table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid #e0e0e0;
     border-radius: 8px;
     overflow: hidden;
     table-layout: fixed;
+}
+
+.option {
+    color: var(--text-colour);
+    background-color: var(--inverse-text-colour);
 }
 
 .user-table th {
     padding: 10px 15px;
     text-align: center;
     background-color: var(--highlight-colour-text);
-    color: #333;
+    color: var(--333);
     font-weight: 600;
-    border-bottom: 1px solid #e0e0e0;
     cursor: pointer;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -65,7 +68,7 @@
 }
 
 .user-table tbody tr {
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--border-user-table);
 }
 
 .user-table tbody tr:hover {
@@ -185,7 +188,7 @@
 #selected-user-section {
     flex: 1;
     color: var(--highlight-colour-text);
-    background: linear-gradient(70deg, #111 0%, #222 100%);
+    background: var(--bg-colour-with-gradient)
 }
 
 #user-info-section {

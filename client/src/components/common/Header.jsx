@@ -3,6 +3,7 @@ import Login from './Login';
 import { Link } from "react-router-dom";
 import { useAuth } from '../../hooks/useAuth';
 import { addBalance } from '../utils/betting_utils.mjs';
+import ToggleTheme from './ToggleTheme';
 
 export default function Header(){
   const { email, balance, username, refreshSession, role } = useAuth();
@@ -35,6 +36,7 @@ export default function Header(){
             </div>
         </Link>
       }
+      <ToggleTheme/>
     </header>
   );
 }

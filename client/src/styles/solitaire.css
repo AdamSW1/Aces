@@ -34,7 +34,7 @@
 .solitaire-popup {
     width: 100vw;
     height: 83vh;
-    background: rgb(0 0 0 / 98%);
+    background: var(--inverse-text-colour);
     position: absolute;
     top: 12%;
     display: flex;
@@ -55,8 +55,8 @@
 
 #end-game-btn {
     width: 10em;
-    background-color: rgb(255, 183, 2);
-    color: black;
+    background-color: var(--highlight-colour-text);
+    color: var(--inverse-text-colour);
     font-weight: bold;
     border-radius: 5px;
     position: relative;

@@ -13,12 +13,30 @@ import {
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
+import fetchInfo from "../utils/request_utils";
 
 
 export default function ProfileTab() {
+  const [highlightColor, setHighlightColor] = useState("yellow"); 
+  const [textColor, setTextColor] = useState("white"); 
   const [selectedItem, setSelectedItem] = useState(null);
   const [inventory, setInventory] = useState([]);
   const { username, balance, picture } = useAuth();
+
+  useEffect(() => {
+    const updateColor = () => {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const themeColor = rootStyle.getPropertyValue("--highlight-colour-text").trim();
+      const textColor = rootStyle.getPropertyValue("--text-colour").trim();
+      setHighlightColor(themeColor);
+      setTextColor(textColor);
+    };
+    window.addEventListener("themeChange", updateColor);
+    updateColor();
+    return () => {
+      window.removeEventListener("themeChange", updateColor);
+    };
+  }, []);
 
   // Handle item click for dialog display
   const handleItemClick = (item) => {
@@ -33,31 +51,20 @@ export default function ProfileTab() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`/api/user/${username}`);
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-        const result = await response.json();
-
-        const userInventory = result.userData[0]?.inventory || [];
+        const response = await fetchInfo(`/api/user/${username}`);
+        const userInventory = response.userData[0]?.inventory || [];
 
         // Fetch each item by ID from the inventory
         const itemDetailsPromises = userInventory.map(async (itemId) => {
           try {
-            const itemResponse = await fetch(`/api/items/id/${itemId}`);
-            if (!itemResponse.ok) {
-              throw new Error(`Failed to fetch item: ${itemId}`);
-            }
-            const itemResult = await itemResponse.json();
-            return itemResult;
+            const itemResponse = await fetchInfo(`/api/items/id/${itemId}`);
+            return itemResponse;
           } catch (error) {
             console.error("Error fetching item details:", error);
             return null;
           }
         });
-
         const fetchedItemDetails = await Promise.all(itemDetailsPromises);
-
         const validItems = fetchedItemDetails.filter((item) => item !== null);
         setInventory(validItems);
       } catch (error) {
@@ -72,7 +79,6 @@ export default function ProfileTab() {
   const featuredItems = inventory
     .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0)) 
     .slice(0, 3);
-
   // Filter out the top 3 items from the inventory for the bottom section
   const remainingItems = inventory.filter(
     (item) => !featuredItems.some((featured) => featured === item)
@@ -107,14 +113,14 @@ export default function ProfileTab() {
             sx={{
               width: 100,
               height: 100,
-              color: "yellow",
+              color: highlightColor,
               transition: "transform 0.3s ease",
               "&:hover": {
                 transform: "scale(1.1)",
               },
             }}
           />
-          <Typography color="white" variant="h2" sx={{ ml: 3 }}>
+          <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
             {username}
           </Typography>
           <Typography
@@ -164,6 +170,12 @@ export default function ProfileTab() {
                     boxShadow: "0 0 20px rgb(140, 166, 57)",
                   }}
                 />
+                <Typography color={highlightColor} variant="h4" sx={{ mt: 1 }}>
+                  <Box display="flex" flexDirection="column">
+                    <div>{item.itemData.name}</div>
+                    <div>{item.itemData.price + "$"}</div>
+                  </Box>
+                </Typography>
               </Box>
             ))}
           </Box>
@@ -201,7 +213,6 @@ export default function ProfileTab() {
                   const itemData = item.itemData;
                   const itemImage = itemData?.images[0];
                   const itemName = itemData?.name || `Item ${index + 1}`;
-
                   return (
                     <Box
                       key={index}
@@ -233,7 +244,7 @@ export default function ProfileTab() {
                   );
                 })
               ) : (
-                <Typography color="white">
+                <Typography color={textColor}>
                   No items in your inventory.
                 </Typography>
               )}

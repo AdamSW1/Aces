@@ -12,13 +12,23 @@ import {
 import ProfileTab from "./ProfileTab";
 import SettingTab from "./SettingTab";
 import StatsTab from "./StatsTab";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 //import { useAuth } from "../../hooks/useAuth";
 export default function Profile() {
-
-  
+  const [highlightColor, setHighlightColor] = useState("yellow"); 
   const [selectedTab, setSelectedTab] = useState(0);
-
+  useEffect(() => {
+    const updateColor = () => {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const themeColor = rootStyle.getPropertyValue("--highlight-colour-text").trim();
+      setHighlightColor(themeColor);
+    };
+    window.addEventListener("themeChange", updateColor);
+    updateColor();
+    return () => {
+      window.removeEventListener("themeChange", updateColor);
+    };
+  }, []);
   const handleTabChange = (event, newValue) => {
     setSelectedTab(newValue);
   };
@@ -31,11 +41,11 @@ export default function Profile() {
             value={selectedTab}
             onChange={handleTabChange}
             centered
-            sx={{ color: "yellow" }}
+            sx={{ color: highlightColor }}
           >
-            <Tab label="Profile" sx={{ fontSize: "2rem", color: "yellow" }} />
-            <Tab label="Settings" sx={{ fontSize: "2rem", color: "yellow" }} />
-            <Tab label="Stats" sx={{ fontSize: "2rem", color: "yellow" }} />
+            <Tab label="Profile" sx={{ fontSize: "2rem", color: highlightColor }} />
+            <Tab label="Settings" sx={{ fontSize: "2rem", color: highlightColor }} />
+            <Tab label="Stats" sx={{ fontSize: "2rem", color: highlightColor }} />
           </Tabs>
         </Box>
         {selectedTab === 0 && <ProfileTab />}{" "}

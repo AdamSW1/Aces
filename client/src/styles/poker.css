@@ -13,6 +13,10 @@
   overflow: hidden;
 }
 
+.pokerHeader {
+  color:white;
+}
+
 .hands {
   position: relative;
   height: 80%;
