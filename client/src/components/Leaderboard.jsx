@@ -64,7 +64,7 @@ export default function Leaderboard(props) {
               className={`leaderboard-entry ${getPodiumClassName(index)}`}
             >
               <td>{isMainPage ? data.name : data.username}</td>
-              <td>{isMainPage ? data.losses : data.winnings.winning}$</td>
+              <td>{isMainPage ? new Intl.NumberFormat().format(data.losses) : new Intl.NumberFormat().format(data.winnings.winning)}$</td>
             </tr>
           );
         })}
