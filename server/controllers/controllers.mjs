@@ -315,7 +315,7 @@ async function getGameLeaderboard(req, res, next){
  */
 async function getWinnings(req, res, next) {
   const game = req.params.gameName;
-  const user = req.params.userName;
+  const user = req.params.username;
   try {
     const gameData = await Game.find({name: game});
     const userData = await User.find({name: user});
