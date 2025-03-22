@@ -1,3 +1,5 @@
+import '../../styles/blackjack.css';
+
 /**
  * The section which allows users to bet on Blackjack. 
  * @param {any} props containing all data passed to the component
@@ -6,7 +8,7 @@
 export default function BlackjackBetSection(props) {
   return (
     <div id="bet-section">
-    <label htmlFor="bet-input"> Bet Amount: </label>
+    <label htmlFor="bet-input" className="blackJackText"> Bet Amount: </label>
     <input
       type="number"
       value={props.bet}

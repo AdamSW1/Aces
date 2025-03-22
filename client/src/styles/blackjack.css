@@ -87,6 +87,10 @@ main h1 {
   justify-content: center;
 }
 
+.blackJackText{
+  color: white;
+}
+
 #bet-section label {
   margin-left: 1em;
   margin-right: 1em;

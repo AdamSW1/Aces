@@ -152,6 +152,7 @@ export default function BlackjackPage() {
         <section id="blackjack-section">
           <p
             id="blackjack-result"
+            className="blackJackText"
             style={{ visibility: isTurnOver ? "visible" : "hidden" }}
           >
             {resultMessage}
