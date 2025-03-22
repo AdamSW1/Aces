@@ -493,11 +493,24 @@ async function updateWinning(req, res, next) {
  * @param {*} next 
  * @returns the updated user object
  */
-async function updateUser(req, res,  next) {
-  const { email, name, age, favGames, inventory, losses, balance, status } = req.body;
+async function updateUser(req, res, next) {
+  const { 
+    email,
+    name,
+    age,
+    favGames,
+    inventory,
+    losses,
+    balance,
+    status,
+    role,
+    timeoutTime,
+    timeoutCount,
+    timeoutDate 
+  } = req.body;
 
   if (!email) {
-    const error =  new Error('Email is required to identify the user');
+    const error = new Error('Email is required to identify the user');
     error.status = 400;
     return next(error);
   }
@@ -510,6 +523,10 @@ async function updateUser(req, res,  next) {
   if (losses !== undefined) updates.losses = losses;
   if (balance !== undefined) updates.balance = balance;
   if (status !== undefined) updates.status = status;
+  if (role !== undefined) updates.role = role;
+  if (timeoutTime !== undefined) updates.timeoutTime = timeoutTime;
+  if (timeoutCount !== undefined) updates.timeoutCount = timeoutCount;
+  if (timeoutDate !== undefined) updates.timeoutDate = timeoutDate;
 
 
   try {

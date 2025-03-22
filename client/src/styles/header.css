@@ -6,21 +6,75 @@
   background: var(--bg-colour-with-gradient);
   box-shadow: 0px 4px 10px rgba(255, 215, 0, 0.2);
   border-bottom: 3px solid gold;
+  position: relative;
 }
 
-#logo-image, #lootbox-image, #balance-section button {
+#logo-image,
+#lootbox-image,
+#balance-section button {
   height: 70px;
   transition: transform 0.3s ease, filter 0.3s ease;
   filter: drop-shadow(0px 0px 5px rgba(255, 215, 0, 0.5));
 }
 
-#logo-image:hover, #lootbox-image:hover, #balance-section button:hover  {
+#logo-image:hover,
+#lootbox-image:hover,
+#balance-section button:hover,
+#admin-dash-btn:hover {
   transform: scale(1.15);
   filter: drop-shadow(0px 0px 10px rgba(255, 215, 0, 0.8));
 }
 
 #balance-section button {
-  margin-top: 1em;
+  margin-top: 16px;
   height: 50%;
   cursor: pointer;
+}
+
+#admin-dash-btn {
+  color: var(--highlight-colour-text);
+  text-shadow: 0px 0px 8px var(--text-shadow-colour);
+  margin: 0.5em;
+}
+
+@media (max-width: 768px) {
+  #header {
+    padding: 13px 24px;
+  }
+
+  #logo-image, #lootbox-image {
+    height: 50px;
+  }
+
+  #balance-section {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+
+  #balance-section button {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  #header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  #logo-image, #lootbox-image {
+    height: 40px;
+  }
+
+  #balance-section p {
+    font-size: 15px;
+  }
+
+  #balance-section button {
+    font-size: 13px;
+    padding: 6px 13px;
+  }
 }
