@@ -67,7 +67,7 @@ export default function SettingTab() {
           <MenuItem value="English" sx={{ color: "black" }}>
             English
           </MenuItem>
-          <MenuItem value="French" sx={{ color: "black" }}>
+          <MenuItem value="French"  sx={{ color: "black" }}>
             French
           </MenuItem>
         </Select>
