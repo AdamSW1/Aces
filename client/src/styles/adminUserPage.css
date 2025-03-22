@@ -67,6 +67,10 @@
     border: 2px solid var(--highlight-colour-text);
 }
 
+.user-table tbody tr {
+    border-bottom: 1px solid var(--border-user-table);
+}
+
 .user-table tbody tr:hover {
     background-color: var(--highlighted-section-colour);
     cursor: pointer;

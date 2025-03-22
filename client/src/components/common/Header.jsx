@@ -36,7 +36,7 @@ export default function Header(){
             </div>
         </Link>
       }
-      <ToggleTheme></ToggleTheme>
+      <ToggleTheme/>
     </header>
   );
 }

@@ -7,11 +7,24 @@ import {
   Box,
   OutlinedInput,
 } from "@mui/material";
+import themeUtil from "../utils/theme_utils.mjs";
 
 export default function SettingTab() {
   const [language, setLanguage] = useState("English");
   const [contrast, setContrast] = useState("Light");
-  const [theme, setTheme] = useState("Dark");
+
+  const storedTheme = localStorage.getItem('theme') || 'dark';
+  const [theme, setTheme] = useState(storedTheme);
+
+  useEffect(() => {
+    themeUtil(theme);
+    localStorage.setItem('theme', theme);
+    window.dispatchEvent(new Event("themeChange"));
+  }, [theme]);  
+
+  const toggleTheme = (theme) => {
+    setTheme(theme);
+  };
 
   const [textColor, setTextColor] = useState("white"); 
   const [inverseTextColor, setInverseTextColor] = useState("black");
@@ -147,17 +160,17 @@ export default function SettingTab() {
       >
         <Select
           value={theme}
-          onChange={(e) => setTheme(e.target.value)}
+          onChange={(e) => toggleTheme(e.target.value)}
           label="Theme"
           sx={{
             color: textColor,
             backgroundColor: bgColor,
           }}
         >
-          <MenuItem value="Light" sx={{ color: "black" }}>
+          <MenuItem value="light" sx={{ color: "black" }}>
             Light
           </MenuItem>
-          <MenuItem value="Dark" sx={{ color: "black" }}>
+          <MenuItem value="dark" sx={{ color: "black" }}>
             Dark
           </MenuItem>
         </Select>
