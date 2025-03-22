@@ -27,6 +27,7 @@
   --dark-roulette-background:#1c2023;
   --dark-text-colour:white;
   --dark-roulette-num: #c41e3a;
+  --dark-normal-text-colour: white;
 
   --light-bg-colour-standard: #f0f0f0;
   --light-bg-colour-login:#644f4f;
@@ -42,6 +43,7 @@
   --light-333: #333;
   --light-text-colour:black;
   --light-roulette-background:#1c2023;
+  --light-normal-text-colour: black;
   --light-roulette-num: #6d565a;
 }
 

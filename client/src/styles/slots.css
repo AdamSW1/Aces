@@ -50,7 +50,7 @@
 
 .chooseBet {
   width: 30%;
-  background-color: rgb(255, 183, 2);
+  background-color: var(--highlight-colour-text);
   color: black;
   font-weight: bold;
   border-radius: 5px; 
@@ -58,7 +58,7 @@
 }
 
 .chooseBet:hover {
-  background-color: rgb(255, 111, 0);
+  background-color: var(--hover-colour-login);
 }
 
 @media (max-width: 768px) {
@@ -89,5 +89,8 @@
   h2 {
     font-size: 1.5rem;
   }
+}
 
+h3, p {
+  color: var(--normal-text-colour);
 }

@@ -23,6 +23,7 @@ export default function ToggleTheme() {
       root.style.setProperty('--text-colour', 'var(--light-text-colour)');
       root.style.setProperty('--roulette-background', 'var(--light-roulette-background)');
       root.style.setProperty('--roulette-num', 'var(--light-roulette-num)');
+      root.style.setProperty('--normal-text-colour', 'var(--light-normal-text-colour)');
     } else {
       root.style.setProperty('--bg-colour-standard', 'var(--dark-bg-colour-standard)');
       root.style.setProperty('--bg-colour-login', 'var(--dark-bg-colour-login)');
@@ -38,6 +39,7 @@ export default function ToggleTheme() {
       root.style.setProperty('--roulette-background', 'var(--dark-roulette-background)');
       root.style.setProperty('--text-colour', 'var(--dark-text-colour)');
       root.style.setProperty('--roulette-num', 'var(--dark-roulette-num)');
+      root.style.setProperty('--normal-text-colour', 'var(--dark-normal-text-colour)');
     }
 
     localStorage.setItem('theme', theme);
