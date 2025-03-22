@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   FormControl,
   Select,
@@ -12,6 +12,28 @@ export default function SettingTab() {
   const [language, setLanguage] = useState("English");
   const [contrast, setContrast] = useState("Light");
   const [theme, setTheme] = useState("Dark");
+
+  const [textColor, setTextColor] = useState("white"); 
+  const [inverseTextColor, setInverseTextColor] = useState("black");
+  const [bgColor, setBgColor] = useState("#333");
+    
+  useEffect(() => {
+    const updateColor = () => {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const textColor = rootStyle.getPropertyValue("--text-colour").trim();
+      const invertTextColor = rootStyle.getPropertyValue('--inverse-text-colour').trim();
+      const bgColor = rootStyle.getPropertyValue('--333').trim();
+      setTextColor(textColor);
+      setInverseTextColor(invertTextColor);
+      setBgColor(bgColor);
+    };
+    window.addEventListener("themeChange", updateColor);
+    updateColor();
+    return () => {
+      window.removeEventListener("themeChange", updateColor);
+    };
+  }, []);
+
   return (
     <Box
       sx={{
@@ -21,11 +43,11 @@ export default function SettingTab() {
         alignItems: "flex-start",
         width: "100%",
         height: "100%",
-        backgroundColor: "black",
+        backgroundColor: inverseTextColor,
         borderRadius: "8px",
       }}
     >
-      <Typography variant="h4" gutterBottom color="white">
+      <Typography variant="h4" gutterBottom color={textColor}>
         ⚙️ Settings ⚙️
       </Typography>
 
@@ -33,7 +55,7 @@ export default function SettingTab() {
       <Typography
         variant="h6"
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
-        color="white"
+        color={textColor}
       >
         Language
       </Typography>
@@ -50,14 +72,14 @@ export default function SettingTab() {
           onChange={(e) => setLanguage(e.target.value)}
           label="Language"
           sx={{
-            color: "white",
-            backgroundColor: "#333",
+            color: textColor,
+            backgroundColor: bgColor,
           }}
           input={
             <OutlinedInput
               sx={{
-                color: "white",
-                backgroundColor: "#333",
+                color: textColor,
+                backgroundColor: bgColor,
                 fontSize: "0.875rem",
                 height: "40px",
               }}
@@ -77,7 +99,7 @@ export default function SettingTab() {
       <Typography
         variant="h6"
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
-        color="white"
+        color={textColor}
       >
         Contrast
       </Typography>
@@ -93,8 +115,8 @@ export default function SettingTab() {
           onChange={(e) => setContrast(e.target.value)}
           label="Contrast"
           sx={{
-            color: "white",
-            backgroundColor: "#333",
+            color: textColor,
+            backgroundColor: bgColor,
           }}
         >
           <MenuItem value="Light" sx={{ color: "black" }}>
@@ -112,7 +134,7 @@ export default function SettingTab() {
       <Typography
         variant="h6"
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
-        color="white"
+        color={textColor}
       >
         Theme
       </Typography>
@@ -128,8 +150,8 @@ export default function SettingTab() {
           onChange={(e) => setTheme(e.target.value)}
           label="Theme"
           sx={{
-            color: "white",
-            backgroundColor: "#333",
+            color: textColor,
+            backgroundColor: bgColor,
           }}
         >
           <MenuItem value="Light" sx={{ color: "black" }}>

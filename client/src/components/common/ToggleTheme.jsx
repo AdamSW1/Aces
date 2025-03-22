@@ -51,6 +51,7 @@ export default function ToggleTheme() {
     }
 
     localStorage.setItem('theme', theme);
+    window.dispatchEvent(new Event("themeChange"));
   }, [theme]);
 
   const toggleTheme = () => {

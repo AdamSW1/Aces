@@ -10,7 +10,7 @@ import {
   DialogActions,
   Button,
 } from "@mui/material";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const featuredItems = [
   {
@@ -35,6 +35,24 @@ const featuredItems = [
 import { useAuth } from "../../hooks/useAuth";
 
 export default function ProfileTab() {
+  const [highlightColor, setHighlightColor] = useState("yellow"); 
+  const [textColor, setTextColor] = useState("white"); 
+  
+  useEffect(() => {
+    const updateColor = () => {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const themeColor = rootStyle.getPropertyValue("--highlight-colour-text").trim();
+      const textColor = rootStyle.getPropertyValue("--text-colour").trim();
+      setHighlightColor(themeColor);
+      setTextColor(textColor);
+    };
+    window.addEventListener("themeChange", updateColor);
+    updateColor();
+    return () => {
+      window.removeEventListener("themeChange", updateColor);
+    };
+  }, []);
+
   const [selectedItem, setSelectedItem] = useState(null);
   const { username, balance, picture } = useAuth();
   const handleItemClick = (item) => {
@@ -75,14 +93,14 @@ export default function ProfileTab() {
             sx={{
               width: 100,
               height: 100,
-              color: "yellow",
+              color: highlightColor,
               transition: "transform 0.3s ease",
               "&:hover": {
                 transform: "scale(1.1)",
               },
             }}
           />
-          <Typography color="white" variant="h2" sx={{ ml: 3 }}>
+          <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
             {username}
           </Typography>
           <Typography
@@ -131,7 +149,7 @@ export default function ProfileTab() {
                     },
                   }}
                 />
-                <Typography color="yellow" variant="h4" sx={{ mt: 1 }}>
+                <Typography color={highlightColor} variant="h4" sx={{ mt: 1 }}>
                   <Box display="flex" flexDirection="column">
                     <div>{item.title}</div>
                     <div>{item.value + "$"}</div>
@@ -201,7 +219,7 @@ export default function ProfileTab() {
                         },
                       }}
                     />
-                    <Typography color="white" variant="h5" sx={{ mt: 0.5 }}>
+                    <Typography color={textColor} variant="h5" sx={{ mt: 0.5 }}>
                       {itemData.title}
                     </Typography>
                   </Box>
