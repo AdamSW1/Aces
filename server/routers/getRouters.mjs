@@ -162,9 +162,9 @@ routerGet.get('/game/id/:id', isAuthenticated, getGameById);
 
 /**
  * @swagger
- * /items/{name}:
+ * /items:
  *   get:
- *     summary: Get items by name
+ *     summary: Get qll items
  *     parameters:
  *       - in: path
  *         name: name
