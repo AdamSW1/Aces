@@ -268,7 +268,7 @@ export default function ProfileTab() {
                 src={
                   selectedItem.itemData?.images[0] ||
                   "../../../public/assets/itemPlaceHolder.webp"
-                  //If not image exists
+                  //If no image exists
                 }
                 alt={selectedItem.itemData?.name || "Item"}
                 sx={{
