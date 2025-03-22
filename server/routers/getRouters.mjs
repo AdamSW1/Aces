@@ -9,6 +9,7 @@ import {getUserByName, getUsers,
 import {getLobbies, getRooms, getHand, getChips, 
   getCalled,
   getPlayerFold} from '../controllers/chatroomController.mjs';
+import { checkRole } from '../utils/roleMiddleware.mjs';
 const routerGet = express.Router();
 
 /**
@@ -26,7 +27,7 @@ const routerGet = express.Router();
  *       200:
  *         description: User data retrieved successfully
  */
-routerGet.get('/user/:username', isAuthenticated, getUserByName);
+routerGet.get('/user/:username', isAuthenticated, checkRole(['owner', 'admin']), getUserByName);
 
 /**
  * @swagger
@@ -37,7 +38,7 @@ routerGet.get('/user/:username', isAuthenticated, getUserByName);
  *       200:
  *         description: List of users retrieved successfully
  */
-routerGet.get('/users', isAuthenticated, getUsers);
+routerGet.get('/users', isAuthenticated, checkRole(['owner', 'admin']), getUsers);
 
 /**
  * @swagger
