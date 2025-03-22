@@ -9,6 +9,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import swaggerJSDoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
+import mongoose from 'mongoose';
 
 const swaggerOptions = {
   swaggerDefinition: {
@@ -70,6 +71,15 @@ app.use(session({
 app.use('/api', routerGet);
 app.use('/api', routerPost);
 app.use('/api', routerPut);
+
+app.get('/api/health', (req, res) => {
+  res.set('Cache-Controle', 'max-age=300');
+  const data = {};
+  data.healthy = true;
+  data.dbStatus = mongoose.STATES[mongoose.connection.readyState];
+  data.date = Date();
+  return res.status(200).json(data);
+});
 
 app.use(express.static(path.join(__dirname, '../client/dist/')));
 
