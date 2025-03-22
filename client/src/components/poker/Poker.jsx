@@ -228,7 +228,7 @@ export default function Poker() {
           </div>
         </div>
         <h3 className="pokerHeader">Current Turn: {players.length > 0 && players[currentPlayerIndex].username}</h3>
-        <h3>{text}</h3>
+        <h3 className="pokerHeader">{text}</h3>
         <div className="player-hand">
           <h2>Your Hand</h2>
           <div>

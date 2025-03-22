@@ -14,6 +14,7 @@ export default function BlackjackBetSection(props) {
       value={props.bet}
       disabled={props.disabled}
       onChange={(e) => props.setBet(e.target.value)}
+      className="option"
     ></input>
     <p id="blackjack-error"> {props.errorMessage} </p>
   </div>

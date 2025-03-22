@@ -93,6 +93,7 @@ const ChatBox = ({room, user}) => {
           onKeyDown={(e)=>{
             e.key === 'Enter' ? sendMessage() : null;
           }}
+          className='option'
           placeholder="Type a message"
         />
         <Button onClick={sendMessage} colorScheme="teal">
