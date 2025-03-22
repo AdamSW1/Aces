@@ -3,7 +3,7 @@ import {getUserByName, getUsers,
   getGames, getItems, getWinnings, 
   isAuthenticated, 
   checkSession, getGameByName, 
-  getItemsByName, getItemsByType, getGameById,
+  getItemsByName, getItemsByType, getItemsById, getGameById,
   getLossesLeaderboard,
   getGameLeaderboard} from '../controllers/controllers.mjs';
 import {getLobbies, getRooms, getHand, getChips, 
@@ -101,6 +101,32 @@ routerGet.get('/games', isAuthenticated, getGames);
  *         description: Unauthorized, authentication required
  */
 routerGet.get('/items/name/:name', isAuthenticated, getItemsByName);
+
+
+/**
+ * @swagger
+ * /items/id/{id}:
+ *   get:
+ *     summary: Get items by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The ID of the item to search for.
+ *     responses:
+ *       200:
+ *         description: Item retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ *       404:
+ *         description: Item not found
+ *       500:
+ *         description: Server error while fetching item
+ */
+routerGet.get('/items/id/:id', isAuthenticated, getItemsById);
+
 
 /**
  * @swagger

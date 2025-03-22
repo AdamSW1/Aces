@@ -10,41 +10,73 @@ import {
   DialogActions,
   Button,
 } from "@mui/material";
-import { useState } from "react";
 
-const featuredItems = [
-  {
-    src: "../../../public/assets/itemPlaceHolder.webp",
-    alt: "Item 1",
-    title: "Angel Wings",
-    value: 100000,
-  },
-  {
-    src: "../../../public/assets/itemPlaceholder2.webp",
-    alt: "Item 2",
-    title: "Sword",
-    value: 100000,
-  },
-  {
-    src: "../../../public/assets/itemPlaceholder3.webp",
-    alt: "Item 3",
-    title: "Hat",
-    value: 100000,
-  },
-];
+import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
+
 
 export default function ProfileTab() {
   const [selectedItem, setSelectedItem] = useState(null);
+  const [inventory, setInventory] = useState([]);
   const { username, balance, picture } = useAuth();
+
+  // Handle item click for dialog display
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };
 
+  // Close dialog and clear selected item
   const handleCloseDialog = () => {
     setSelectedItem(null);
   };
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(`/api/user/${username}`);
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const result = await response.json();
+
+        const userInventory = result.userData[0]?.inventory || [];
+
+        // Fetch each item by ID from the inventory
+        const itemDetailsPromises = userInventory.map(async (itemId) => {
+          try {
+            const itemResponse = await fetch(`/api/items/id/${itemId}`);
+            if (!itemResponse.ok) {
+              throw new Error(`Failed to fetch item: ${itemId}`);
+            }
+            const itemResult = await itemResponse.json();
+            return itemResult;
+          } catch (error) {
+            console.error("Error fetching item details:", error);
+            return null;
+          }
+        });
+
+        const fetchedItemDetails = await Promise.all(itemDetailsPromises);
+
+        const validItems = fetchedItemDetails.filter((item) => item !== null);
+        setInventory(validItems);
+      } catch (error) {
+        console.error("Could not fetch user data: ", error);
+      }
+    };
+
+    fetchData();
+  }, [username]);
+
+  // Get the top 3 expensive items from inventory
+  const featuredItems = inventory
+    .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0)) 
+    .slice(0, 3);
+
+  // Filter out the top 3 items from the inventory for the bottom section
+  const remainingItems = inventory.filter(
+    (item) => !featuredItems.some((featured) => featured === item)
+  );
   return (
     <Box>
       <Card
@@ -119,29 +151,24 @@ export default function ProfileTab() {
                 onClick={() => handleItemClick(item)}
               >
                 <Avatar
-                  src={item.src}
-                  alt={item.alt}
+                  src={
+                    item.itemData?.images[0] ||
+                    "../../../public/assets/itemPlaceHolder.webp"
+                  }
+                  alt={item.itemData?.name || "Featured Item"}
                   sx={{
-                    width: 150,
-                    height: 150,
+                    width: 250,
+                    height: 250,
                     borderRadius: "8px",
                     transition: "transform 0.3s ease",
-                    "&:hover": {
-                      transform: "scale(1.1)",
-                    },
+                    boxShadow: "0 0 20px rgb(140, 166, 57)",
                   }}
                 />
-                <Typography color="yellow" variant="h4" sx={{ mt: 1 }}>
-                  <Box display="flex" flexDirection="column">
-                    <div>{item.title}</div>
-                    <div>{item.value + "$"}</div>
-                  </Box>
-                </Typography>
               </Box>
             ))}
           </Box>
 
-          {/* Scrollable Itemslist */}
+          {/* Scrollable Items List from User Inventory excluding the top 3 */}
           <Box
             sx={{
               ml: 4,
@@ -169,44 +196,47 @@ export default function ProfileTab() {
               flexWrap="wrap"
               gap={10}
             >
-              {[...Array(20)].map((_, index) => {
-                const itemData = {
-                  src: "../../../public/assets/itemPlaceHolder.webp",
-                  alt: `Collection Item ${index + 1}`,
-                  title: `Item ${index + 1}`,
-                  value: Math.floor(Math.random() * 100000),
-                };
+              {remainingItems.length > 0 ? (
+                remainingItems.map((item, index) => {
+                  const itemData = item.itemData;
+                  const itemImage = itemData?.images[0];
+                  const itemName = itemData?.name || `Item ${index + 1}`;
 
-                return (
-                  <Box
-                    key={index}
-                    display="flex"
-                    flexDirection="column"
-                    alignItems="center"
-                    sx={{ cursor: "pointer" }}
-                    onClick={() => handleItemClick(itemData)}
-                  >
-                    <Avatar
-                      src={itemData.src}
-                      alt={itemData.alt}
-                      sx={{
-                        width: 200,
-                        height: 200,
-                        border: "solid white 1px",
-                        borderRadius: "4px",
-                        opacity: 0.7,
-                        transition: "opacity 0.3s ease",
-                        "&:hover": {
-                          opacity: 1,
-                        },
-                      }}
-                    />
-                    <Typography color="white" variant="h5" sx={{ mt: 0.5 }}>
-                      {itemData.title}
-                    </Typography>
-                  </Box>
-                );
-              })}
+                  return (
+                    <Box
+                      key={index}
+                      display="flex"
+                      flexDirection="column"
+                      alignItems="center"
+                      sx={{ cursor: "pointer" }}
+                      onClick={() => handleItemClick(item)}
+                    >
+                      <Avatar
+                        src={
+                          itemImage ||
+                          "../../../public/assets/itemPlaceHolder.webp"
+                        } //  if no image exists
+                        alt={itemName}
+                        sx={{
+                          width: 200,
+                          height: 200,
+                          border: "solid white 1px",
+                          borderRadius: "4px",
+                          opacity: 0.7,
+                          transition: "opacity 0.3s ease",
+                          "&:hover": {
+                            opacity: 1,
+                          },
+                        }}
+                      />
+                    </Box>
+                  );
+                })
+              ) : (
+                <Typography color="white">
+                  No items in your inventory.
+                </Typography>
+              )}
             </Box>
           </Box>
         </CardContent>
@@ -224,35 +254,38 @@ export default function ProfileTab() {
             textAlign: "center",
             color: "white",
             p: 3,
+            borderRadius: "12px",
           },
         }}
       >
         {selectedItem && (
           <>
-            <DialogTitle>{selectedItem.title}</DialogTitle>
+            <DialogTitle sx={{ fontSize: "1.5rem", fontWeight: "bold" }}>
+              {selectedItem.itemData?.name}
+            </DialogTitle>
             <DialogContent>
               <Avatar
-                src={selectedItem.src}
-                alt={selectedItem.alt}
+                src={
+                  selectedItem.itemData?.images[0] ||
+                  "../../../public/assets/itemPlaceHolder.webp"
+                  //If no image exists
+                }
+                alt={selectedItem.itemData?.name || "Item"}
                 sx={{
                   width: 200,
                   height: 200,
                   mx: "auto",
                   mb: 2,
+                  borderRadius: "4px",
+                  border: "2px solid white",
+               
                 }}
               />
-              <Typography variant="h6">Value: ${selectedItem.value}</Typography>
+              <Typography variant="h6">
+                Value: ${selectedItem.itemData?.price}
+              </Typography>
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
-              <Button
-                variant="contained"
-                color="primary"
-                onClick={() => {
-                  alert("Feature clicked!");
-                }}
-              >
-                Feature
-              </Button>
               <Button
                 variant="contained"
                 color="secondary"
@@ -260,6 +293,7 @@ export default function ProfileTab() {
                   //Some backend logic to sell the item add the money into user in db and remove the item from the UI
                   alert("Sell clicked!");
                 }}
+                sx={{ width: "45%" }}
               >
                 Sell
               </Button>

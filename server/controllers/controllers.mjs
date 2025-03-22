@@ -187,6 +187,33 @@ async function getItemsByName(req, res, next) {
   }
 }
 
+
+/**
+ * Get item object by ID
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * Returns an item object
+ */
+async function getItemsById(req, res, next) {
+  const itemId = req.params.id; 
+  try {
+    const itemData = await Item.findById(itemId);
+    
+    if (!itemData) {
+      const error = new Error('Item not found');
+      error.status = 404;
+      return next(error);
+    }
+    res.json({ itemData });
+  } catch (e) {
+    console.error(`Error while fetching item: `, e.message);
+    const error = new Error('Server error while fetching item');
+    error.status = 500;
+    next(error);
+  }
+}
+
 /**
  * get all items with a certain type
  * @param {*} req 
@@ -534,4 +561,5 @@ async function updateUser(req, res, next) {
 
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
   login, isAuthenticated, checkSession, getLossesLeaderboard, getGameLeaderboard,
-  updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById};
+  updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById, 
+  getItemsById};
