@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-
+import moonIcon from "../../assets/moon.png";
+import sunIcon from '../../assets/sun.png';
+import '../../styles/toggleTheme.css';
 export default function ToggleTheme() {
-  // Get initial theme from localStorage (default to dark mode)
   const storedTheme = localStorage.getItem('theme') || 'dark';
   const [theme, setTheme] = useState(storedTheme);
 
@@ -59,8 +60,6 @@ export default function ToggleTheme() {
   };
 
   return (
-    <button onClick={toggleTheme}>
-      Toggle to {theme === 'light' ? 'Dark' : 'Light'} Mode
-    </button>
+    <img src={theme === 'light' ? moonIcon : sunIcon} alt={theme === 'light' ? "moon" : "sun"} className="modeIcon" onClick={toggleTheme}/>
   );
 }
