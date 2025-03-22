@@ -51,7 +51,7 @@
 .chooseBet {
   width: 30%;
   background-color: var(--highlight-colour-text);
-  color: black;
+  color: var(--inverse-text-colour);
   font-weight: bold;
   border-radius: 5px; 
   cursor: pointer;
