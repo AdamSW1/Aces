@@ -24,11 +24,16 @@
     table-layout: fixed;
 }
 
+.option {
+    color: var(--text-colour);
+    background-color: var(--inverse-text-colour);
+}
+
 .user-table th {
     padding: 10px 15px;
     text-align: center;
     background-color: var(--highlight-colour-text);
-    color: #333;
+    color: var(--333);
     font-weight: 600;
     cursor: pointer;
     overflow: hidden;
