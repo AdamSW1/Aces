@@ -10,40 +10,86 @@ import {
   DialogActions,
   Button,
 } from "@mui/material";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useAuth } from "../../hooks/useAuth";
 
 const featuredItems = [
   {
-    src: "../../../public/assets/itemPlaceHolder.webp",
+    src: "../../../public/assets/itemPlaceHolder.webp", // Placeholder image
     alt: "Item 1",
     title: "Angel Wings",
     value: 100000,
   },
   {
-    src: "../../../public/assets/itemPlaceholder2.webp",
+    src: "../../../public/assets/itemPlaceholder2.webp", // Placeholder image
     alt: "Item 2",
     title: "Sword",
     value: 100000,
   },
   {
-    src: "../../../public/assets/itemPlaceholder3.webp",
+    src: "../../../public/assets/itemPlaceholder3.webp", // Placeholder image
     alt: "Item 3",
     title: "Hat",
     value: 100000,
   },
 ];
-import { useAuth } from "../../hooks/useAuth";
 
 export default function ProfileTab() {
   const [selectedItem, setSelectedItem] = useState(null);
+  const [inventory, setInventory] = useState([]);
   const { username, balance, picture } = useAuth();
+
+  // Handle item click for dialog display
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };
 
+  // Close dialog and clear selected item
   const handleCloseDialog = () => {
     setSelectedItem(null);
   };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        // Fetch the user's profile data, including their inventory
+        const response = await fetch(`/api/user/${username}`);
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+        const result = await response.json();
+
+        const userInventory = result.userData[0]?.inventory || [];
+
+        // Fetch each item by ID from the inventory 
+        const itemDetailsPromises = userInventory.map(async (itemId) => {
+          try {
+            const itemResponse = await fetch(`/api/items/id/${itemId}`);
+            if (!itemResponse.ok) {
+              throw new Error(`Failed to fetch item: ${itemId}`);
+            }
+            const itemResult = await itemResponse.json();
+            return itemResult; 
+          } catch (error) {
+            console.error("Error fetching item details:", error);
+            return null;
+          }
+        });
+
+        // Wait for all item details to be fetched
+        const fetchedItemDetails = await Promise.all(itemDetailsPromises);
+
+        // Filter out any null values from the array
+        const validItems = fetchedItemDetails.filter(item => item !== null);
+
+        setInventory(validItems); 
+      } catch (error) {
+        console.error("Could not fetch user data: ", error);
+      }
+    };
+
+    fetchData();
+  }, [username]); // Dependency array with username
 
   return (
     <Box>
@@ -85,11 +131,7 @@ export default function ProfileTab() {
           <Typography color="white" variant="h2" sx={{ ml: 3 }}>
             {username}
           </Typography>
-          <Typography
-            color="green"
-            variant="h3"
-            sx={{ ml: "auto", mr: 4, pr: 16 }}
-          >
+          <Typography color="green" variant="h3" sx={{ ml: "auto", mr: 4, pr: 16 }}>
             {balance}$
           </Typography>
         </Box>
@@ -141,7 +183,7 @@ export default function ProfileTab() {
             ))}
           </Box>
 
-          {/* Scrollable Itemslist */}
+          {/* Scrollable Items List from User Inventory */}
           <Box
             sx={{
               ml: 4,
@@ -169,26 +211,19 @@ export default function ProfileTab() {
               flexWrap="wrap"
               gap={10}
             >
-              {[...Array(20)].map((_, index) => {
-                const itemData = {
-                  src: "../../../public/assets/itemPlaceHolder.webp",
-                  alt: `Collection Item ${index + 1}`,
-                  title: `Item ${index + 1}`,
-                  value: Math.floor(Math.random() * 100000),
-                };
-
-                return (
+              {inventory.length > 0 ? (
+                inventory.map((item, index) => (
                   <Box
                     key={index}
                     display="flex"
                     flexDirection="column"
                     alignItems="center"
                     sx={{ cursor: "pointer" }}
-                    onClick={() => handleItemClick(itemData)}
+                    onClick={() => handleItemClick(item)}
                   >
                     <Avatar
-                      src={itemData.src}
-                      alt={itemData.alt}
+                      src={item.images} 
+                      alt={item.name}
                       sx={{
                         width: 200,
                         height: 200,
@@ -202,11 +237,13 @@ export default function ProfileTab() {
                       }}
                     />
                     <Typography color="white" variant="h5" sx={{ mt: 0.5 }}>
-                      {itemData.title}
+                      {item.name || `Item ${index + 1}`}
                     </Typography>
                   </Box>
-                );
-              })}
+                ))
+              ) : (
+                <Typography color="white">No items in your inventory.</Typography>
+              )}
             </Box>
           </Box>
         </CardContent>
@@ -257,7 +294,7 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
-                  //Some backend logic to sell the item add the money into user in db and remove the item from the UI
+                  // Backend logic for selling the item and updating the inventory
                   alert("Sell clicked!");
                 }}
               >
