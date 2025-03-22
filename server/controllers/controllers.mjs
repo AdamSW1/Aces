@@ -315,7 +315,7 @@ async function getGameLeaderboard(req, res, next){
  */
 async function getWinnings(req, res, next) {
   const game = req.params.gameName;
-  const user = req.params.userName;
+  const user = req.params.username;
   try {
     const gameData = await Game.find({name: game});
     const userData = await User.find({name: user});
@@ -361,7 +361,7 @@ async function login(req, res, next) {
     return res.sendStatus(401);
   }
 
-  const { name, email, picture } = ticket.getPayload();
+  const { name, email, picture, role } = ticket.getPayload();
 
   try {
     const user = await User.findOneAndUpdate(
@@ -369,7 +369,8 @@ async function login(req, res, next) {
       {
         $setOnInsert: { name: name },
         email: email,
-        pfp: picture
+        pfp: picture,
+        role: role
       },
       { upsert: true, returnDocument: 'after' }
     );
