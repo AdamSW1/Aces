@@ -10,7 +10,7 @@
   width: 30px;
   height: 30px;
   background-color: var(--highlight-colour-text);
-  color: black;
+  color: var(--inverse-text-colour);
   border-radius: 50%;
   text-align: center;
   line-height: 30px;

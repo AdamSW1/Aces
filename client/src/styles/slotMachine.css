@@ -18,7 +18,7 @@
   margin: 0 10px;
   padding: 10px;
   background-color: var(--highlight-colour-text);
-  color: black;
+  color: var(--inverse-text-colour);
   border-radius: 5px; 
   font-weight: bold;
 }
