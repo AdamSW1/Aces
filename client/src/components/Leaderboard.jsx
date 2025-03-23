@@ -49,34 +49,39 @@ export default function Leaderboard(props) {
     }
   }
 
-  if (isToggled){
+  if (isToggled) {
     return (
-      <table>
-        <thead>
-          <tr id="table-headers">
-            <td> Username </td>
-            <td> {props.secondColumn} </td>
-          </tr>
-        </thead>
-        <tbody>
-          {fetchedData.leaderboardData?.map((data, index) => {
-            return (
-              <tr
-                key={isMainPage ? data._id : data.winnings._id}
-                className={`leaderboard-entry ${getPodiumClassName(index)}`}
-              >
-                <td>{isMainPage ? data.name : data.username}</td>
-                <td>{isMainPage ? new Intl.NumberFormat().format(data.losses) : new Intl.NumberFormat().format(data.winnings.winning)}$</td>
-              </tr>
-            );
-          })}
-        </tbody>
+      <>
+        <table>
+          <thead>
+            <tr id="table-headers">
+              <td> Username </td>
+              <td> {props.secondColumn} </td>
+            </tr>
+          </thead>
+          <tbody>
+            {fetchedData.leaderboardData?.map((data, index) => {
+              return (
+                <tr
+                  key={isMainPage ? data._id : data.winnings._id}
+                  className={`leaderboard-entry ${getPodiumClassName(index)}`}
+                >
+                  <td>{isMainPage ? data.name : data.username}</td>
+                  <td>
+                    {isMainPage
+                      ? new Intl.NumberFormat().format(data.losses)
+                      : new Intl.NumberFormat().format(data.winnings.winning)}
+                    $
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
         <button onClick={() => setIsToggled(false)}> Toggle </button>
-      </table>
+      </>
     );
   } else {
-    return (
-      <button onClick={() => setIsToggled(true)}> Toggle </button>
-    );
+    return <button onClick={() => setIsToggled(true)}> Toggle </button>;
   }
 }
