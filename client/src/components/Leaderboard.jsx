@@ -78,10 +78,10 @@ export default function Leaderboard(props) {
             })}
           </tbody>
         </table>
-        <button onClick={() => setIsToggled(false)}> Toggle </button>
+        <button id="toggle-leaderboard" onClick={() => setIsToggled(false)}> Toggle </button>
       </>
     );
   } else {
-    return <button onClick={() => setIsToggled(true)}> Toggle </button>;
+    return <button id="toggle-leaderboard" onClick={() => setIsToggled(true)}> Toggle </button>;
   }
 }
