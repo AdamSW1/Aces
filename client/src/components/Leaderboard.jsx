@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect, Suspense, lazy } from "react";
 import fetchInfo from "./utils/request_utils";
+
+const LeaderboardContent = lazy(() => import('./LeaderboardContent'));
 
 // Leaderboard to be used on the main menu and game screens. Will take a prop with data
 export default function Leaderboard(props) {
@@ -30,54 +32,16 @@ export default function Leaderboard(props) {
     }
   }, [props.gameName]);
 
-  /**
-   * Takes an index and checks if the provided leaderboard entry is on the podium.
-   * @param {number} index - The location in the array
-   * @returns - a class name or empty string if not on the podium
-   */
-  function getPodiumClassName(index) {
-    if (index > 2) {
-      return "";
-    }
-
-    if (index === 0) {
-      return "gold";
-    } else if (index === 1) {
-      return "silver";
-    } else if (index === 2) {
-      return "bronze";
-    }
-  }
-
   if (isToggled) {
     return (
       <>
-        <table>
-          <thead>
-            <tr id="table-headers">
-              <td> Username </td>
-              <td> {props.secondColumn} </td>
-            </tr>
-          </thead>
-          <tbody>
-            {fetchedData.leaderboardData?.map((data, index) => {
-              return (
-                <tr
-                  key={isMainPage ? data._id : data.winnings._id}
-                  className={`leaderboard-entry ${getPodiumClassName(index)}`}
-                >
-                  <td>{isMainPage ? data.name : data.username}</td>
-                  <td>
-                    {isMainPage
-                      ? new Intl.NumberFormat().format(data.losses)
-                      : new Intl.NumberFormat().format(data.winnings.winning)}
-                    $
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <Suspense fallback={<p id="loading"> Loading Leaderboard... </p>}>
+        <LeaderboardContent
+            secondColumn={props.secondColumn}
+            isMainPage={isMainPage}
+            fetchedData={fetchedData}
+        ></LeaderboardContent>
+        </Suspense>
         <button id="toggle-leaderboard" onClick={() => setIsToggled(false)}> Toggle Leaderboard </button>
       </>
     );
