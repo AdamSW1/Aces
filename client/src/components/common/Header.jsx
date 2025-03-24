@@ -19,7 +19,6 @@ export default function Header(){
           visibility:
             username ? "visible" : "hidden",
         }}>
-        
       </div>
       <Link to={"/lootboxes"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
