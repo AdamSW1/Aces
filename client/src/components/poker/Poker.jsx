@@ -227,8 +227,8 @@ export default function Poker() {
             ))}
           </div>
         </div>
-        <h3>Current Turn: {players.length > 0 && players[currentPlayerIndex].username}</h3>
-        <h3>{text}</h3>
+        <h3 className="pokerHeader">Current Turn: {players.length > 0 && players[currentPlayerIndex].username}</h3>
+        <h3 className="pokerHeader">{text}</h3>
         <div className="player-hand">
           <h2>Your Hand</h2>
           <div>
@@ -239,7 +239,7 @@ export default function Poker() {
               />
             ))}
           </div>
-          <h3>{username} Chips: ${playerChips}</h3>
+          <h3 className="pokerHeader">{username} Chips: ${playerChips}</h3>
         </div>
       </div>
 

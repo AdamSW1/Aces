@@ -25,13 +25,15 @@ describe('API Route Tests', () => {
         pfp: 'picture Link',
         balance: 100,
         favGames: null,
-        inventory: null
+        inventory: null,
+        role: 'admin'
       }]);      
 
       sinon.stub(User, 'findOneAndUpdate').resolves({
         name: 'Danny',
         email: 'Dan@gmail.com',
-        pfp: 'unavailable'
+        pfp: 'unavailable',
+        role: 'admin'
       });
     });
 
@@ -66,7 +68,8 @@ describe('API Route Tests', () => {
         pfp: 'picture Link',
         balance: 100,
         favGames: null,
-        inventory: null
+        inventory: null,
+        role: 'admin'
       }]);
     });
     it('should respond with status code 200', async () => {
@@ -270,13 +273,15 @@ describe('API Route Tests', () => {
         pfp: 'picture Link',
         balance: 100,
         favGames: null,
-        inventory: null
+        inventory: null,
+        role: 'admin'
       }]);
 
       sinon.stub(User, 'findOneAndUpdate').resolves({
         name: 'Danny',
         email: 'Dan@gmail.com',
-        pfp: 'unavailable'
+        pfp: 'unavailable',
+        role: 'admin'
       });
     });
 
@@ -288,7 +293,8 @@ describe('API Route Tests', () => {
           return {
             email: 'Dan@gmail.com',
             name: 'Danny',
-            picture: 'unavailable'
+            picture: 'unavailable',
+            role: 'admin'
           };
         }
       });
@@ -311,7 +317,8 @@ describe('API Route Tests', () => {
         pfp: 'picture Link',
         balance: 100,
         favGames: null,
-        inventory: null
+        inventory: null,
+        role: 'admin'
       }]);
     });
     it('should respond with status code 200', async () => {
@@ -508,7 +515,7 @@ describe('API Route Tests', () => {
     });
   });
 
-  describe('Get /api/winnings/:userName/:gameName', () => {
+  describe('Get /api/winnings/:username/:gameName', () => {
     let testGameId; 
     let testUserId;
     before(() => {
@@ -527,7 +534,8 @@ describe('API Route Tests', () => {
       sinon.stub(User, 'findOneAndUpdate').resolves({
         name: 'Danny',
         email: 'Dan@gmail.com',
-        pfp: 'unavailable'
+        pfp: 'unavailable',
+        role: 'admin'
       });
     });
 
@@ -539,7 +547,8 @@ describe('API Route Tests', () => {
           return {
             email: 'Dan@gmail.com',
             name: 'Danny',
-            picture: 'unavailable'
+            picture: 'unavailable',
+            role: 'admin'
           };
         }
       });

@@ -13,6 +13,10 @@
   overflow: hidden;
 }
 
+.pokerHeader {
+  color:white;
+}
+
 .hands {
   position: relative;
   height: 80%;
@@ -128,4 +132,49 @@
   border-color: lightgray;
   color: darkgray;
   cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .poker-table {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .card {
+    width: 80px;
+    height: 110px;
+    font-size: 1.2rem;
+  }
+
+  .poker-actions {
+    flex-direction: row;
+  }
+
+  .poker-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .poker-table {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .card {
+    width: 60px;
+    height: 90px;
+    font-size: 1rem;
+  }
+
+  .poker-actions input {
+    width: 80px;
+    font-size: 14px;
+  }
+
+  .poker-actions button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
 }

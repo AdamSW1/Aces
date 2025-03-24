@@ -1,14 +1,19 @@
 import express from 'express';
-import {getUserByName, getUsers, 
-  getGames, getItems, getWinnings, 
-  isAuthenticated, 
-  checkSession, getGameByName, 
-  getItemsByName, getItemsByType, getGameById,
+import {
+  getUserByName, getUsers,
+  getGames, getItems, getWinnings,
+  isAuthenticated,
+  checkSession, getGameByName,
+  getItemsByName, getItemsByType, getItemsById, getGameById,
   getLossesLeaderboard,
-  getGameLeaderboard} from '../controllers/controllers.mjs';
-import {getLobbies, getRooms, getHand, getChips, 
+  getGameLeaderboard
+} from '../controllers/controllers.mjs';
+import {
+  getLobbies, getRooms, getHand, getChips,
   getCalled,
-  getPlayerFold} from '../controllers/chatroomController.mjs';
+  getPlayerFold
+} from '../controllers/chatroomController.mjs';
+import { checkRoleOrSelf } from '../utils/roleMiddleware.mjs';
 const routerGet = express.Router();
 
 /**
@@ -26,7 +31,10 @@ const routerGet = express.Router();
  *       200:
  *         description: User data retrieved successfully
  */
-routerGet.get('/user/:username', isAuthenticated, getUserByName);
+routerGet.get('/user/:username',
+  isAuthenticated,
+  checkRoleOrSelf(['owner', 'admin']),
+  getUserByName);
 
 /**
  * @swagger
@@ -37,7 +45,7 @@ routerGet.get('/user/:username', isAuthenticated, getUserByName);
  *       200:
  *         description: List of users retrieved successfully
  */
-routerGet.get('/users', isAuthenticated, getUsers);
+routerGet.get('/users', isAuthenticated, checkRoleOrSelf(['owner', 'admin']), getUsers);
 
 /**
  * @swagger
@@ -101,6 +109,32 @@ routerGet.get('/games', isAuthenticated, getGames);
  */
 routerGet.get('/items/name/:name', isAuthenticated, getItemsByName);
 
+
+/**
+ * @swagger
+ * /items/id/{id}:
+ *   get:
+ *     summary: Get items by ID
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The ID of the item to search for.
+ *     responses:
+ *       200:
+ *         description: Item retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ *       404:
+ *         description: Item not found
+ *       500:
+ *         description: Server error while fetching item
+ */
+routerGet.get('/items/id/:id', isAuthenticated, getItemsById);
+
+
 /**
  * @swagger
  * /items/type/{type}:
@@ -162,9 +196,9 @@ routerGet.get('/game/id/:id', isAuthenticated, getGameById);
 
 /**
  * @swagger
- * /items/{name}:
+ * /items:
  *   get:
- *     summary: Get items by name
+ *     summary: Get qll items
  *     parameters:
  *       - in: path
  *         name: name
@@ -201,7 +235,10 @@ routerGet.get('/items', isAuthenticated, getItems);
  *       401:
  *         description: Unauthorized, authentication required
  */
-routerGet.get('/winnings/:userName/:gameName', isAuthenticated, getWinnings);
+routerGet.get('/winnings/:username/:gameName',
+  isAuthenticated,
+  checkRoleOrSelf(['owner', 'admin']),
+  getWinnings);
 
 /**
  * @swagger

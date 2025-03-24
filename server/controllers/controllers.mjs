@@ -187,6 +187,33 @@ async function getItemsByName(req, res, next) {
   }
 }
 
+
+/**
+ * Get item object by ID
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * Returns an item object
+ */
+async function getItemsById(req, res, next) {
+  const itemId = req.params.id; 
+  try {
+    const itemData = await Item.findById(itemId);
+    
+    if (!itemData) {
+      const error = new Error('Item not found');
+      error.status = 404;
+      return next(error);
+    }
+    res.json({ itemData });
+  } catch (e) {
+    console.error(`Error while fetching item: `, e.message);
+    const error = new Error('Server error while fetching item');
+    error.status = 500;
+    next(error);
+  }
+}
+
 /**
  * get all items with a certain type
  * @param {*} req 
@@ -288,7 +315,7 @@ async function getGameLeaderboard(req, res, next){
  */
 async function getWinnings(req, res, next) {
   const game = req.params.gameName;
-  const user = req.params.userName;
+  const user = req.params.username;
   try {
     const gameData = await Game.find({name: game});
     const userData = await User.find({name: user});
@@ -334,7 +361,7 @@ async function login(req, res, next) {
     return res.sendStatus(401);
   }
 
-  const { name, email, picture } = ticket.getPayload();
+  const { name, email, picture, role } = ticket.getPayload();
 
   try {
     const user = await User.findOneAndUpdate(
@@ -342,7 +369,8 @@ async function login(req, res, next) {
       {
         $setOnInsert: { name: name },
         email: email,
-        pfp: picture
+        pfp: picture,
+        role: role
       },
       { upsert: true, returnDocument: 'after' }
     );
@@ -466,11 +494,24 @@ async function updateWinning(req, res, next) {
  * @param {*} next 
  * @returns the updated user object
  */
-async function updateUser(req, res,  next) {
-  const { email, name, age, favGames, inventory, losses, balance, status } = req.body;
+async function updateUser(req, res, next) {
+  const { 
+    email,
+    name,
+    age,
+    favGames,
+    inventory,
+    losses,
+    balance,
+    status,
+    role,
+    timeoutTime,
+    timeoutCount,
+    timeoutDate 
+  } = req.body;
 
   if (!email) {
-    const error =  new Error('Email is required to identify the user');
+    const error = new Error('Email is required to identify the user');
     error.status = 400;
     return next(error);
   }
@@ -483,6 +524,10 @@ async function updateUser(req, res,  next) {
   if (losses !== undefined) updates.losses = losses;
   if (balance !== undefined) updates.balance = balance;
   if (status !== undefined) updates.status = status;
+  if (role !== undefined) updates.role = role;
+  if (timeoutTime !== undefined) updates.timeoutTime = timeoutTime;
+  if (timeoutCount !== undefined) updates.timeoutCount = timeoutCount;
+  if (timeoutDate !== undefined) updates.timeoutDate = timeoutDate;
 
 
   try {
@@ -517,4 +562,5 @@ async function updateUser(req, res,  next) {
 
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
   login, isAuthenticated, checkSession, getLossesLeaderboard, getGameLeaderboard,
-  updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById};
+  updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById, 
+  getItemsById};

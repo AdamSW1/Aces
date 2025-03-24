@@ -73,7 +73,7 @@ async function updateLosses(losses, email, refreshSession) {
   }
 }
 
-async function updateInventory(email, prize, username){
+async function updateInventory(email, prize, username, refreshSession){
   try{
     const user = await fetch(`/api/user/${username}`);
     const userObj = await user.json();

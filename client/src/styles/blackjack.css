@@ -1,3 +1,8 @@
+#blackjack-flex {
+  display: flex;
+  justify-content: space-around;
+}
+
 #blackjack-main {
   min-height: 75vh;
   flex-direction: column;
@@ -35,7 +40,7 @@ main h1 {
 }
 
 #chat-section {
-  border: 2px solid lightgrey;
+  border: 2px solid var(--chat-border);
   margin-top: 10px;
   margin-bottom: 10px;
   padding: 5px;
@@ -87,6 +92,10 @@ main h1 {
   justify-content: center;
 }
 
+.blackJackText{
+  color: white;
+}
+
 #bet-section label {
   margin-left: 1em;
   margin-right: 1em;
@@ -96,4 +105,44 @@ main h1 {
 #blackjack-error {
   color: red;
   padding-left: 2em;
+}
+
+@media (max-width: 768px) {
+  #blackjack-main {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  #blackjack-leaderboard-and-chat {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  #leaderboard {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  #blackjack-section {
+    width: 80%;
+  }
+
+  button {
+    font-size: small;
+  }
+
+  #bet-section {
+    font-size: small;
+  }
+
+  .css-0 {
+    width: 100%;
+  }
 }

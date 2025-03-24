@@ -19,19 +19,22 @@
 .user-table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid #e0e0e0;
     border-radius: 8px;
     overflow: hidden;
     table-layout: fixed;
+}
+
+.option {
+    color: var(--text-colour);
+    background-color: var(--inverse-text-colour);
 }
 
 .user-table th {
     padding: 10px 15px;
     text-align: center;
     background-color: var(--highlight-colour-text);
-    color: #333;
+    color: var(--333);
     font-weight: 600;
-    border-bottom: 1px solid #e0e0e0;
     cursor: pointer;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -65,7 +68,7 @@
 }
 
 .user-table tbody tr {
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--border-user-table);
 }
 
 .user-table tbody tr:hover {
@@ -111,7 +114,7 @@
     color: rgb(0, 150, 60);
 }
 
-.status-badge.banned {
+.status-badge.timedout {
     background-color: rgba(255, 77, 79, 0.15);
     color: rgb(200, 30, 30);
 }
@@ -185,7 +188,7 @@
 #selected-user-section {
     flex: 1;
     color: var(--highlight-colour-text);
-    background: linear-gradient(70deg, #111 0%, #222 100%);
+    background: var(--bg-colour-with-gradient)
 }
 
 #user-info-section {
@@ -214,4 +217,29 @@
     align-items: flex-start;
     padding-left: 2em;
     gap: 1em;
+}
+
+.edit-button {
+    cursor: pointer;
+    background-color: var(--highlight-colour-text);
+    color: var(--bg-colour-standard);
+    padding: 0.5em;
+    border-radius: 1em;
+    margin: 1em;
+}
+
+.edit-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+}
+
+.status-badge select {
+    cursor: pointer;
+    background-color: unset;
+}
+
+.status-badge option {
+    cursor: pointer;
+    background-color: var(--bg-colour-standard);
 }
