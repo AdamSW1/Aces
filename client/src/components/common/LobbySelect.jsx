@@ -23,7 +23,6 @@ export default function LobbySelect({game, setShowLobbyList}){
     getRooms();
 
     socket.emit('getLobbyPlayers', game);
-
     socket.on('receivePlayerCount', (lobbiesWithPlayers) => {
 
       const updatedLobbies = lobbies.map(lobby => {
@@ -33,6 +32,17 @@ export default function LobbySelect({game, setShowLobbyList}){
       setLobbies(updatedLobbies);
     });
 
+    const onUnload = () => {
+      socket.off('receivePlayerCount');
+    };
+    
+    window.onbeforeunload = function() {
+      return onUnload();
+    };
+
+    return() => {
+      onUnload();
+    };
   }, [game, lobbies]);
 
 
