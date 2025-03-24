@@ -34,6 +34,7 @@
     padding: 20px;
     box-sizing: border-box;
     overflow-y: auto;
+    scale: 90%;
 }
 
 #money-menu-cont {
