@@ -85,11 +85,6 @@ app.use(express.static(path.join(__dirname, '../client/dist/')));
 
 app.use(express.static(path.join(__dirname, '../public')));
 
-// Handle 404 errors and serve the custom 404 page
-app.use((req, res) => {
-  res.status(404).sendFile(path.join(__dirname, '../client/dist', '404.html'));
-});
-
 function html(req, res, next) {
   if(req.accepts('text/html')) {
     return next();
@@ -100,6 +95,11 @@ function html(req, res, next) {
 
 app.get('*', html, function(req, res) {
   res.sendFile('index.html', {root: '../client/dist'});
+});
+
+// Handle 404 errors and serve the custom 404 page
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, '../client/dist', '404.html'));
 });
 
 
