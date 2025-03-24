@@ -6,10 +6,15 @@ import {
   Typography,
   Box,
   OutlinedInput,
+  Button
 } from "@mui/material";
 import themeUtil from "../utils/theme_utils.mjs";
+import { addBalance } from '../utils/betting_utils.mjs';
+import { useAuth } from "../../hooks/useAuth";
 
 export default function SettingTab() {
+  const { email, balance, refreshSession } = useAuth();
+  
   const [language, setLanguage] = useState("English");
   const [contrast, setContrast] = useState("Light");
 
@@ -156,6 +161,7 @@ export default function SettingTab() {
         sx={{
           alignSelf: "flex-start",
           maxWidth: "400px",
+          marginBottom: "0.5rem"
         }}
       >
         <Select
@@ -175,6 +181,28 @@ export default function SettingTab() {
           </MenuItem>
         </Select>
       </FormControl>
+      <Typography 
+        variant="h6"
+        sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
+        color={textColor}>
+        Add Balance
+      </Typography>
+      <Button
+          onClick={() => {
+            addBalance(email, balance, 1000, refreshSession);
+          }}
+          variant="outlined"
+          fullWidth
+          sx={{
+          alignSelf: "flex-start",
+          maxWidth: "400px",
+          height: "50px",
+          backgroundColor: bgColor,
+          color: `${textColor}`,
+          }}  
+        > 
+        Add 1000 
+      </Button>
     </Box>
   );
 }
