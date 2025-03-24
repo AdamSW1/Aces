@@ -14,8 +14,9 @@ import SettingTab from "./SettingTab";
 import StatsTab from "./StatsTab";
 import AdminPage from '../adminUI/AdminPage.jsx';
 import { useState, useEffect } from "react";
-//import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "../../hooks/useAuth";
 export default function Profile() {
+  const { role } = useAuth();
   const [highlightColor, setHighlightColor] = useState("yellow"); 
   const [selectedTab, setSelectedTab] = useState(0);
   useEffect(() => {
@@ -47,7 +48,9 @@ export default function Profile() {
             <Tab label="Profile" sx={{ fontSize: "2rem", color: highlightColor }} />
             <Tab label="Settings" sx={{ fontSize: "2rem", color: highlightColor }} />
             <Tab label="Stats" sx={{ fontSize: "2rem", color: highlightColor }} />
-            <Tab label="Admin" sx={{ fontSize: "2rem", color: highlightColor }} />
+            { role === 'admin' || role === 'owner' &&
+              <Tab label="Admin" sx={{ fontSize: "2rem", color: highlightColor }} /> 
+            }
           </Tabs>
         </Box>
         {selectedTab === 0 && <ProfileTab />}{" "}
@@ -57,7 +60,7 @@ export default function Profile() {
         {selectedTab === 2 && <div><StatsTab/></div>}{" "}
         {/* Placeholder for Stats */}
         {selectedTab === 3 && <div><AdminPage/></div>}{" "}
-        {/* Placeholder for Stats */}
+        {/* Placeholder for admin page */}
       </Box>
     </>
   );
