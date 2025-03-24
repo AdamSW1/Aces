@@ -227,7 +227,6 @@ async function getItemsById(req, res, next) {
   // Check cache
   const cachedData = cache.get(cacheKey);
   if (cachedData) {
-    console.log('Item retrieved from cache: ' + itemId);
     return res.json(cachedData);
   }
   try {
