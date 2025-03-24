@@ -73,7 +73,7 @@ async function updateLosses(losses, email, refreshSession) {
   }
 }
 
-async function updateInventory(email, prize, username, refreshSession){
+async function addToInventory(email, prize, username, refreshSession){
   try{
     const user = await fetch(`/api/user/${username}`);
     const userObj = await user.json();
@@ -99,4 +99,30 @@ async function updateInventory(email, prize, username, refreshSession){
   }
 }
 
-export {updateLosses, updateWinning, updateInventory}
+async function removeFromInventory(email, prize, username, refreshSession){
+  try{
+    const user = await fetch(`/api/user/${username}`);
+    const userObj = await user.json();
+    if (!userObj){
+      console.error(user.status);
+    }
+    let inventory = userObj.userData[0].inventory;
+    inventory.pop(prize);
+    const res = await fetch("/api/user/update", {
+      method: "PUT",
+      body: JSON.stringify({ email, inventory }),
+      headers: { "Content-Type": "application/json" },
+    });
+    if (!res){
+      console.error(res.status);
+    }
+    refreshSession();
+    const obj = await res.json();
+    return obj
+  }catch(error){
+    console.error('Error Fetching Data:', error);
+    return null;
+  }
+
+}
+export {updateLosses, updateWinning, addToInventory, removeFromInventory}
