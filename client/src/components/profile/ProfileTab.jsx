@@ -14,7 +14,7 @@ import {
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
-import { addBalance } from "../utils/betting_utils.mjs";
+import { addBalance, updateBalance } from "../utils/betting_utils.mjs";
 import { updateInventory } from "../utils/update_utils.mjs";
 export default function ProfileTab() {
   const [highlightColor, setHighlightColor] = useState("yellow");
@@ -311,10 +311,10 @@ export default function ProfileTab() {
                   console.log(updatedInventory);
                   setInventory(updatedInventory);
 
-                  addBalance(
+                  updateBalance(
                     email,
                     balance,
-                    selectedItem.itemData.price * 0.8,
+                    (selectedItem.itemData.price * 0.8)*-1,
                     refreshSession
                   );
 
