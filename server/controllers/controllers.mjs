@@ -176,7 +176,7 @@ async function getItems(req, res, next) {
     }
 
     // Cache the result
-    cache.put(cacheKey, items, CACHE_TTL);
+    cache.put(cacheKey, {items}, CACHE_TTL);
 
     res.json({items}); 
   }catch (e) {
