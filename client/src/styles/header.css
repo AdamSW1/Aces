@@ -7,6 +7,7 @@
   box-shadow: 0px 4px 10px var(--box-shadow-colour);
   border-bottom: 3px solid var(--highlight-colour-text);
   position: relative;
+  max-height: 15vh;
 }
 
 #logo-image,
@@ -40,6 +41,7 @@
 @media (max-width: 768px) {
   #header {
     padding: 13px 24px;
+    max-height: fit-content;
   }
 
   #logo-image, #lootbox-image {

@@ -3,7 +3,7 @@ footer {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 3em;
+  height: 5vh;
   background: var(--bg-colour-with-gradient);
   padding: 0.5rem;
   color: var(--highlight-colour-text);
