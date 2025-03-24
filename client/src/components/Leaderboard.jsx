@@ -1,7 +1,7 @@
 import { useState, useEffect, Suspense, lazy } from "react";
 import fetchInfo from "./utils/request_utils";
 
-const LeaderboardContent = lazy(() => import('./LeaderboardContent'));
+const LeaderboardContent = lazy(() => import("./LeaderboardContent"));
 
 // Leaderboard to be used on the main menu and game screens. Will take a prop with data
 export default function Leaderboard(props) {
@@ -36,16 +36,30 @@ export default function Leaderboard(props) {
     return (
       <>
         <Suspense fallback={<p id="loading"> Loading Leaderboard... </p>}>
-        <LeaderboardContent
+          <LeaderboardContent
             secondColumn={props.secondColumn}
             isMainPage={isMainPage}
             fetchedData={fetchedData}
-        ></LeaderboardContent>
+          ></LeaderboardContent>
         </Suspense>
-        <button id="toggle-leaderboard" onClick={() => setIsToggled(false)}> Toggle Leaderboard </button>
+        <button
+          id="toggle-leaderboard"
+          type="button"
+          onClick={() => setIsToggled(false)}
+        >
+          Toggle Leaderboard
+        </button>
       </>
     );
   } else {
-    return <button id="toggle-leaderboard" onClick={() => setIsToggled(true)}> Toggle Leaderboard </button>;
+    return (
+      <button
+        id="toggle-leaderboard"
+        type="button"
+        onClick={() => setIsToggled(true)}
+      >
+        Toggle Leaderboard
+      </button>
+    );
   }
 }

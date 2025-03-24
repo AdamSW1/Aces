@@ -99,6 +99,25 @@
   margin-bottom: 1rem;
 }
 
+#toggle-leaderboard {
+  background-color: var(--bg-colour-standard);
+  color: var(--highlight-colour-text);
+  padding: 10px 20px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border: 2px solid  var(--highlight-colour-text);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0px 4px 8px var(--box-shadow-colour);
+  margin-top: 0.5em;
+}
+
+#toggle-leaderboard:hover {
+  transform: translateY(-2px);
+  background-color: var(--333);
+}
+
 table {
   width: 100%;
   border: 1px solid var(--highlight-colour-text);
