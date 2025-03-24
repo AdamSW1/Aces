@@ -3,14 +3,14 @@ import { Box, Input, Button, HStack, VStack, Text, Avatar } from '@chakra-ui/rea
 
 import PropTypes from 'prop-types';
 
-import { io } from 'socket.io-client';
-
-const socket = io();
+import { getSocket } from '../utils/socketService_utils';
 
 const ChatBox = ({room, user}) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [userId, setUserId] = useState(null);
+  const socket = getSocket();
+
 
   useEffect(() => {
     console.log('enter room ' + room);

@@ -1,13 +1,12 @@
 import {useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
 import '../../styles/lobbySelect.css';
-
-import { io } from 'socket.io-client';
-const socket = io();
+import { getSocket, disconnectSocket } from '../utils/socketService_utils';
 
 export default function LobbySelect({game, setShowLobbyList}){
   const [lobbies, setLobbies] = useState([]);
   const navigate = useNavigate();
+  const socket = getSocket();
 
   useEffect(() =>{
     const getRooms = async () => {
@@ -34,6 +33,7 @@ export default function LobbySelect({game, setShowLobbyList}){
 
     const onUnload = () => {
       socket.off('receivePlayerCount');
+      disconnectSocket();
     };
     
     window.onbeforeunload = function() {
