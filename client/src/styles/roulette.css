@@ -30,8 +30,7 @@
     justify-content: space-evenly;
     gap: 2rem;
     box-sizing: border-box;
-    
-    scale: 90%;
+    scale: 100%;
 }
 
 #money-menu-cont {
