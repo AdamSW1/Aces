@@ -121,6 +121,14 @@ async function getUsers(req, res, next){
  * returns an object of an array of games objects 
  */
 async function getGames(req, res, next) {
+  const cacheKey = `all-games`;
+  
+  // Check cache
+  const cachedData = cache.get(cacheKey);
+  if (cachedData) {
+    return res.json(cachedData);
+  }
+
   try {
     const games = await Game.find();
 
@@ -129,6 +137,9 @@ async function getGames(req, res, next) {
       error.status = 404;
       next(error);
     }
+    
+    // Cache the result
+    cache.put(cacheKey, {games}, CACHE_TTL);
 
     res.json({games}); 
   }catch (e) {
