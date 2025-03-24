@@ -201,3 +201,21 @@
 - Danny: profile and setting components were started
 - Rida: Worked on fixing bugs in poker
 - Adam: Added a win/loss message to solitaire and made the chatbox toggleable
+
+## 03/24/2025, 2:20pm
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny 
+
+<ins>Work done</ins>
+-
+- Noah: finsihed loot boxes, attempted server coverage, light / dark mode
+- Mitchell: made the leaderboard for games, made it toggleable, made main page fit on one screen,  
+- Danny: profile page, 
+- Rida: Mobile css for most pages and fixed some bugs
+- Adam: Finished my champion feature: an admin ui for managing users and protecting api endpoints from regular users
