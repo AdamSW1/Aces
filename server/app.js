@@ -91,7 +91,7 @@ app.use((req, res) => {
 });
 
 function html(req, res, next) {
-  if(res.accepts('text/html')) {
+  if(req.accepts('text/html')) {
     return next();
   }
 
