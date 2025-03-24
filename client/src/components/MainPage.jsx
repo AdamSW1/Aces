@@ -72,7 +72,7 @@ export default function MainPage({ authed }) {
     const gamesWithoutLobbies = ["Solitaire", "Slots", "Roulette"];
     setSelectedGame(gameName);
     if (gamesWithoutLobbies.includes(gameName)) {
-      navigate(`/${gameName}`);
+      navigate(`/${gameName.toLowerCase()}`);
       return;
     }
     setShowLobbyList(!showLobbyList);
