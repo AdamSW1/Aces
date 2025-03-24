@@ -152,7 +152,6 @@ async function getItems(req, res, next) {
   // Check cache
   const cachedData = cache.get(cacheKey);
   if (cachedData) {
-    console.log(`Cache hit for all items`);
     return res.json(cachedData);
   }
 
