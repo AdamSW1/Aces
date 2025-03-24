@@ -298,29 +298,33 @@ export default function ProfileTab() {
               </Typography>
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
+       
               <Button
                 variant="contained"
                 color="secondary"
                 onClick={() => {
                   // Remove item from inventory array
+                  console.log(inventory);
                   const updatedInventory = inventory.filter(
                     (item) => item.itemData._id !== selectedItem.itemData._id
                   );
+                  console.log(updatedInventory);
                   setInventory(updatedInventory);
 
                   addBalance(
                     email,
                     balance,
-                    selectedItem.itemData.price,
+                    selectedItem.itemData.price * 0.8,
                     refreshSession
                   );
 
                   updateInventory(updatedInventory, email, refreshSession);
                   setSelectedItem(null);
+                  console.log("sold " + selectedItem.itemData.price);
                 }}
                 sx={{ width: "45%" }}
               >
-                Sell
+              {`Sell to Us for 80% value! ($${(selectedItem.itemData.price * 0.8).toFixed(2)})`}
               </Button>
             </DialogActions>
           </>
