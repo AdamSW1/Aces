@@ -1,3 +1,8 @@
+#blackjack-flex {
+  display: flex;
+  justify-content: space-around;
+}
+
 #blackjack-main {
   min-height: 75vh;
   flex-direction: column;
