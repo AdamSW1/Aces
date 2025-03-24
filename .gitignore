@@ -6,3 +6,4 @@ markdown_tools/
 .env*
 .ssh
 .bash_history
+coverage
