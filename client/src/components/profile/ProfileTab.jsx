@@ -15,7 +15,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
 import { addBalance } from "../utils/betting_utils.mjs";
-
+import { updateInventory } from "../utils/update_utils.mjs";
 export default function ProfileTab() {
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [textColor, setTextColor] = useState("white");
@@ -302,14 +302,21 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
+                  // Remove item from inventory array
+                  const updatedInventory = inventory.filter(
+                    (item) => item.itemData._id !== selectedItem.itemData._id
+                  );
+                  setInventory(updatedInventory);
+
                   addBalance(
                     email,
                     balance,
                     selectedItem.itemData.price,
                     refreshSession
                   );
-                  console.log("sold " + selectedItem.itemData.price);
-                  
+
+                  updateInventory(updatedInventory, email, refreshSession);
+                  setSelectedItem(null);
                 }}
                 sx={{ width: "45%" }}
               >
