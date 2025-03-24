@@ -26,12 +26,12 @@
   box-shadow: 0px 0px 8px var(--box-shadow-colour);
 }
 
-#close-lobby-select:hover{
+#close-lobby-select:hover {
   background-color: var(--highlight-colour-text);
-  color: var(--bg-colour-standard)
+  color: var(--bg-colour-standard);
 }
 
-#lobby-list{
+#lobby-list {
   list-style: none;
   padding: 0;
   display: flex;
@@ -51,6 +51,13 @@
   box-shadow: 0px 0px 10px var(--box-shadow-colour);
 }
 
-.lobby:hover{
+.lobby:hover {
   background-color: var(--333);
+}
+
+@media (max-width: 768px) {
+  .lobby-select {
+    position: relative;
+    padding-top: 6rem;
+  }
 }
