@@ -14,19 +14,21 @@ import {
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
-
+import { addBalance } from "../utils/betting_utils.mjs";
 
 export default function ProfileTab() {
-  const [highlightColor, setHighlightColor] = useState("yellow"); 
-  const [textColor, setTextColor] = useState("white"); 
+  const [highlightColor, setHighlightColor] = useState("yellow");
+  const [textColor, setTextColor] = useState("white");
   const [selectedItem, setSelectedItem] = useState(null);
   const [inventory, setInventory] = useState([]);
-  const { username, balance, picture } = useAuth();
+  const { username, balance, picture, refreshSession, email } = useAuth();
 
   useEffect(() => {
     const updateColor = () => {
       const rootStyle = getComputedStyle(document.documentElement);
-      const themeColor = rootStyle.getPropertyValue("--highlight-colour-text").trim();
+      const themeColor = rootStyle
+        .getPropertyValue("--highlight-colour-text")
+        .trim();
       const textColor = rootStyle.getPropertyValue("--text-colour").trim();
       setHighlightColor(themeColor);
       setTextColor(textColor);
@@ -77,7 +79,7 @@ export default function ProfileTab() {
 
   // Get the top 3 expensive items from inventory
   const featuredItems = inventory
-    .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0)) 
+    .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0))
     .slice(0, 3);
   // Filter out the top 3 items from the inventory for the bottom section
   const remainingItems = inventory.filter(
@@ -289,7 +291,6 @@ export default function ProfileTab() {
                   mb: 2,
                   borderRadius: "4px",
                   border: "2px solid white",
-               
                 }}
               />
               <Typography variant="h6">
@@ -301,8 +302,14 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
-                  //Some backend logic to sell the item add the money into user in db and remove the item from the UI
-                  alert("Sell clicked!");
+                  addBalance(
+                    email,
+                    balance,
+                    selectedItem.itemData.price,
+                    refreshSession
+                  );
+                  console.log("sold " + selectedItem.itemData.price);
+                  
                 }}
                 sx={{ width: "45%" }}
               >
