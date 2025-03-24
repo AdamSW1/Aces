@@ -1,6 +1,8 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { AuthProvider } from "./hooks/useAuth.jsx";
 import { RootLayout } from "./components/RootLayout";
+import { disconnectSocket } from "./components/utils/socketService_utils.js";
+import { useEffect } from "react";
+
 import "./App.css";
 import { SolitaireGameScreen } from "./components/solitaire/solitaireGameScreen.jsx";
 import { RouletteGameScreen } from "./components/roulette/roulette.jsx";
@@ -15,6 +17,14 @@ import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
 import Profile from "./components/profile/Profile.jsx";
 function App() {
+
+  useEffect(() => {
+    // Cleanup function that runs when the app unmounts
+    return () => {
+      disconnectSocket();
+    };
+  }, []);
+
   const router = createBrowserRouter([
     {
       path: "/",
@@ -111,9 +121,9 @@ function App() {
   ]);
 
   return (
-    <AuthProvider>
-      <RouterProvider router={router} />
-    </AuthProvider>
+
+    <RouterProvider router={router} />
+    
   );
 }
 
