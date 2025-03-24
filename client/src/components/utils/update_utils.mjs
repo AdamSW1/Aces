@@ -73,6 +73,33 @@ async function updateLosses(losses, email, refreshSession) {
   }
 }
 
+
+/**
+ * Updates a users inventory field
+ * @param {*} inventory remove inventory
+ * @param {*} email current user email
+ * @param {*} refreshSession refreshes the session
+ * @returns User object
+ */
+async function updateInventory(inventory, email, refreshSession) {
+  try{
+    const res = await fetch("/api/user/update", {
+      method: "PUT",
+      body: JSON.stringify({ email, inventory }),
+      headers: { "Content-Type": "application/json" },
+    });
+    if (!res){
+      console.error(res.status);
+    }
+    refreshSession();
+    const obj = await res.json();
+    return obj
+  }catch(error){
+    console.error('Error Fetching Data:', error);
+    return null;
+  }
+}
+
 async function addToInventory(email, prize, username, refreshSession){
   try{
     const user = await fetch(`/api/user/${username}`);
@@ -99,30 +126,4 @@ async function addToInventory(email, prize, username, refreshSession){
   }
 }
 
-async function removeFromInventory(email, prize, username, refreshSession){
-  try{
-    const user = await fetch(`/api/user/${username}`);
-    const userObj = await user.json();
-    if (!userObj){
-      console.error(user.status);
-    }
-    let inventory = userObj.userData[0].inventory;
-    inventory.pop(prize);
-    const res = await fetch("/api/user/update", {
-      method: "PUT",
-      body: JSON.stringify({ email, inventory }),
-      headers: { "Content-Type": "application/json" },
-    });
-    if (!res){
-      console.error(res.status);
-    }
-    refreshSession();
-    const obj = await res.json();
-    return obj
-  }catch(error){
-    console.error('Error Fetching Data:', error);
-    return null;
-  }
-
-}
-export {updateLosses, updateWinning, addToInventory, removeFromInventory}
+export {updateLosses, updateWinning, addToInventory, updateInventory}

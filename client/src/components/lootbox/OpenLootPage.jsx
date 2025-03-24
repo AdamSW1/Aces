@@ -82,6 +82,7 @@ export default function OpenLoot() {
       updateBalance(email, balance, ((prize*.80)*-1).toFixed(2), refreshSession);
     }else if(action==="add"){
       addToInventory(email, name, username, refreshSession);
+      
     }
   };
 
