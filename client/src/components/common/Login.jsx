@@ -5,7 +5,7 @@ import '../../styles/login.css';
 
 export default function Login() {
 
-  const { login, username, logout, picture } = useAuth();
+  const { login, username, logout, picture, balance } = useAuth();
   const navigate = useNavigate();
 
   const handleError = error => {
@@ -22,6 +22,7 @@ export default function Login() {
           <img src={picture}/>
           <button onClick={logout}>Logout</button>
           <button onClick={() => navigate("/profile")}>Profile</button>
+          <p>Balance: {balance}$</p>
         </>
          }
     </div>
