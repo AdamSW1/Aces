@@ -39,12 +39,5 @@
     "sinon": "^19.0.2",
     "supertest": "^7.0.0",
     "supertest-session": "^5.0.1"
-  },
-  "nyc": {
-    "reporter": [
-      "text",
-      "html"
-    ],
-    "all": true
   }
 }
