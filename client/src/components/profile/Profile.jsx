@@ -53,14 +53,10 @@ export default function Profile() {
             }
           </Tabs>
         </Box>
-        {selectedTab === 0 && <ProfileTab />}{" "}
-        {/* Show ProfileTab when "Profile" is selected */}
-        {selectedTab === 1 && <div><SettingTab/></div>}{" "}
-        {/* Placeholder for Settings */}
-        {selectedTab === 2 && <div><StatsTab/></div>}{" "}
-        {/* Placeholder for Stats */}
-        {selectedTab === 3 && <div><AdminPage/></div>}{" "}
-        {/* Placeholder for admin page */}
+        {selectedTab === 0 && <ProfileTab />}
+        {selectedTab === 1 && <div><SettingTab/></div>}
+        {selectedTab === 2 && <div><StatsTab/></div>}
+        {selectedTab === 3 && <div><AdminPage/></div>}
       </Box>
     </>
   );
