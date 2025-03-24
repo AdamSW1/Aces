@@ -2,7 +2,6 @@ import '../../styles/header.css';
 import Login from './Login';
 import { Link } from "react-router-dom";
 import { useAuth } from '../../hooks/useAuth';
-import { addBalance } from '../utils/betting_utils.mjs';
 import ToggleTheme from './ToggleTheme';
 
 export default function Header(){
@@ -18,12 +17,6 @@ export default function Header(){
           visibility:
             username ? "visible" : "hidden",
         }}>
-        <p>Balance: {balance}</p>
-        <button
-          onClick={() => {
-            addBalance(email, balance, 1000, refreshSession);
-          }}
-        > Add 1000 </button>
       </div>
       <Link to={"/lootboxes"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
