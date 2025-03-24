@@ -222,6 +222,14 @@ async function getItemsByName(req, res, next) {
  */
 async function getItemsById(req, res, next) {
   const itemId = req.params.id; 
+  const cacheKey = `item-${itemId}`;
+
+  // Check cache
+  const cachedData = cache.get(cacheKey);
+  if (cachedData) {
+    console.log('Item retrieved from cache: ' + itemId);
+    return res.json(cachedData);
+  }
   try {
     const itemData = await Item.findById(itemId);
     
@@ -230,6 +238,10 @@ async function getItemsById(req, res, next) {
       error.status = 404;
       return next(error);
     }
+
+    // Cache the result
+    cache.put(cacheKey, {itemData}, CACHE_TTL);
+
     res.json({ itemData });
   } catch (e) {
     console.error(`Error while fetching item: `, e.message);
