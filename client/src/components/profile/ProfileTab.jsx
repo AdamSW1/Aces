@@ -14,7 +14,7 @@ import {
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
-import { addBalance, updateBalance } from "../utils/betting_utils.mjs";
+import { updateBalance } from "../utils/betting_utils.mjs";
 import { updateInventory } from "../utils/update_utils.mjs";
 export default function ProfileTab() {
   const [highlightColor, setHighlightColor] = useState("yellow");
