@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }) => {
             const response = await fetch("/api/checkSession");
             if (response) {
                const data = await response.json();
-               if(data != null) {
+               if(data.user != undefined) {
                   setAuthed(true);
                   setUsername(data.user.name);
                   setPicture(data.user.pfp);
