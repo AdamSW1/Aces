@@ -4,8 +4,11 @@ import Item from '../models/Item.mjs';
 import Winning from '../models/Winning.mjs';
 import {OAuth2Client} from 'google-auth-library';
 import dotenv from 'dotenv';
+import cache from 'memory-cache';
 dotenv.config();
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+// 1 week time to live for caching
+const CACHE_TTL = 300000; 
 
 /**
  * gets a specific user from db depending on a name input
@@ -144,6 +147,15 @@ async function getGames(req, res, next) {
  * returns an object of an array of items objects 
  */
 async function getItems(req, res, next) {
+  const cacheKey = `all-items`;
+
+  // Check cache
+  const cachedData = cache.get(cacheKey);
+  if (cachedData) {
+    console.log(`Cache hit for all items`);
+    return res.json(cachedData);
+  }
+
   try {
     const items = await Item.find();
 
@@ -152,6 +164,9 @@ async function getItems(req, res, next) {
       error.status = 404;
       next(error);
     }
+
+    // Cache the result
+    cache.put(cacheKey, items, CACHE_TTL);
 
     res.json({items}); 
   }catch (e) {
