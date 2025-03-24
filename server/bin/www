@@ -19,13 +19,13 @@ function start(){
 async function startMongoose(){
   try {
     if (dbUrl){
-      setup(server)
       await mongoose.connect(dbUrl, 
         //the dbname is required!
-          {dbName: 'Aces'}
+        {dbName: 'Aces'}
         
-        );
-        console.log("connected to mongoosedb");
+      );
+      console.log("connected to mongoosedb");
+      setup(server)
     }
   } catch (e){
     console.error('could not connect');
