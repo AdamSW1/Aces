@@ -90,6 +90,19 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '../client/dist', '404.html'));
 });
 
+function html(req, res, next) {
+  if(res.accepts('text/html')) {
+    return next();
+  }
+
+  return next('route');
+}
+
+app.get('*', html, function(req, res) {
+  res.sendFile('index.html', {root: '../client/dist'});
+});
+
+
 // eslint-disable-next-line no-unused-vars
 app.use((error, req, res, next) => {
   return res.status(error.status).json({ message: error.message });
