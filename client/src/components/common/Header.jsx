@@ -5,11 +5,12 @@ import { useAuth } from '../../hooks/useAuth';
 import ToggleTheme from './ToggleTheme';
 
 export default function Header(){
-  const { email, balance, username, refreshSession, role } = useAuth();
+  const { username } = useAuth();
 
   return(
     <header id="header">
       <Login/>
+      
       <Link to={"/"} >
         <img id="logo-image" src="./assets/logo-temp.png"/>
       </Link>
@@ -17,18 +18,11 @@ export default function Header(){
           visibility:
             username ? "visible" : "hidden",
         }}>
+        
       </div>
       <Link to={"/lootboxes"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
       </Link>
-
-      { role === 'admin' || role === 'owner' &&
-        <Link to={"/admin"}>
-            <div id="admin-dash-btn">
-              Admin Dashboard
-            </div>
-        </Link>
-      }
       <ToggleTheme/>
     </header>
   );
