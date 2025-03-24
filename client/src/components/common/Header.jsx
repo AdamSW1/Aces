@@ -5,7 +5,7 @@ import { useAuth } from '../../hooks/useAuth';
 import ToggleTheme from './ToggleTheme';
 
 export default function Header(){
-  const { username, role } = useAuth();
+  const { username } = useAuth();
 
   return(
     <header id="header">
@@ -23,14 +23,6 @@ export default function Header(){
       <Link to={"/lootboxes"}>
         <img id="lootbox-image" src="./assets/lootbox.svg"/>
       </Link>
-
-      { role === 'admin' || role === 'owner' &&
-        <Link to={"/admin"}>
-            <div id="admin-dash-btn">
-              Admin Dashboard
-            </div>
-        </Link>
-      }
       <ToggleTheme/>
     </header>
   );
