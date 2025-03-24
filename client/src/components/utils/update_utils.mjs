@@ -30,7 +30,7 @@ async function updateWinning(winning, username, gamename, refreshSession) {
     }
     const res = await fetch("/api/winning/update", {
       method: "PUT",
-      body: JSON.stringify({ userId: userId, gameId: gameId, winning: newWinning }),
+      body: JSON.stringify({ userId: userId, gameId: gameId, winning: newWinning.toFixed(2)}),
       headers: { "Content-Type": "application/json" },
     });
 
