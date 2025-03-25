@@ -165,14 +165,24 @@ export default function ProfileTab() {
                   }
                   alt={item.itemData?.name || "Featured Item"}
                   sx={{
-                    width: 250,
-                    height: 250,
+                    width: 200,
+                    height: 200,
                     borderRadius: "8px",
                     transition: "transform 0.3s ease",
                     boxShadow: "0 0 20px rgb(140, 166, 57)",
                   }}
                 />
-                <Typography color={highlightColor} variant="h4" sx={{ mt: 1 }}>
+                    <Typography 
+                  color={highlightColor} 
+                  variant="h6" 
+                  sx={{ 
+                    mt: 1,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                    maxWidth: '250px'  
+                  }}
+                >
                   <Box display="flex" flexDirection="column">
                     <div>{item.itemData.name}</div>
                     <div>{item.itemData.price + "$"}</div>
