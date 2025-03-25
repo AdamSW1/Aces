@@ -4,5 +4,26 @@
     "settingsTab": "Paramètres",
     "statsTab": "Statistiques",
     "adminTab": "Administrateur"
+  },
+  "settings": {
+    "title": "⚙️ Paramètres ⚙️",
+    "language": "Langue",
+    "contrast": "Contraste",
+    "theme": "Thème",
+    "addBalance": "Ajouter du solde",
+    "addBalanceButton": "Ajouter 1000"
+  },
+  "languages": {
+    "en": "Anglais",
+    "fr": "Français"
+  },
+  "contrastOptions": {
+    "default": "Défaut",
+    "high": "Contraste élevé",
+    "low": "Contraste faible"
+  },
+  "themeOptions": {
+    "light": "Clair",
+    "dark": "Sombre"
   }
 }

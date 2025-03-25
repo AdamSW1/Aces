@@ -108,10 +108,10 @@ export default function SettingTab() {
           }
         >
           <MenuItem value="en" sx={{ color: "black" }}>
-            English
+            {t("languages.en")}
           </MenuItem>
           <MenuItem value="fr" sx={{ color: "black" }}>
-            French
+            {t("languages.fr")}
           </MenuItem>
         </Select>
       </FormControl>
@@ -122,7 +122,7 @@ export default function SettingTab() {
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
-        Contrast
+        {t("settings.contrast")}
       </Typography>
       <FormControl
         fullWidth
@@ -141,13 +141,13 @@ export default function SettingTab() {
           }}
         >
           <MenuItem value="Light" sx={{ color: "black" }}>
-            Default
+            {t("contrastOptions.default")}
           </MenuItem>
           <MenuItem value="Dark" sx={{ color: "black" }}>
-            High Contrast
+            {t("contrastOptions.high")}
           </MenuItem>
           <MenuItem value="Dark" sx={{ color: "black" }}>
-            Low Contrast
+            {t("contrastOptions.low")}
           </MenuItem>
         </Select>
       </FormControl>
@@ -157,7 +157,7 @@ export default function SettingTab() {
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
-        Theme
+        {t("settings.theme")}
       </Typography>
       <FormControl
         fullWidth
@@ -170,17 +170,17 @@ export default function SettingTab() {
         <Select
           value={theme}
           onChange={(e) => toggleTheme(e.target.value)}
-          label="Theme"
+          label={t("settings.theme")}
           sx={{
             color: textColor,
             backgroundColor: bgColor,
           }}
         >
           <MenuItem value="light" sx={{ color: "black" }}>
-            Light
+            {t("themeOptions.light")}
           </MenuItem>
           <MenuItem value="dark" sx={{ color: "black" }}>
-            Dark
+            {t("themeOptions.dark")}
           </MenuItem>
         </Select>
       </FormControl>
@@ -189,7 +189,7 @@ export default function SettingTab() {
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
-        Add Balance
+        {t("settings.addBalance")}
       </Typography>
       <Button
         onClick={() => {
@@ -205,7 +205,7 @@ export default function SettingTab() {
           color: `${textColor}`,
         }}
       >
-        Add 1000
+        {t("settings.addBalanceButton")}
       </Button>
     </Box>
   );

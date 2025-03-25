@@ -4,5 +4,26 @@
     "settingsTab": "Settings",
     "statsTab": "Stats",
     "adminTab": "Admin"
+  },
+  "settings": {
+    "title": "⚙️ Settings ⚙️",
+    "language": "Language",
+    "contrast": "Contrast",
+    "theme": "Theme",
+    "addBalance": "Add Balance",
+    "addBalanceButton": "Add 1000"
+  },
+  "languages": {
+    "en": "English",
+    "fr": "French"
+  },
+  "contrastOptions": {
+    "default": "Default",
+    "high": "High Contrast",
+    "low": "Low Contrast"
+  },
+  "themeOptions": {
+    "light": "Light",
+    "dark": "Dark"
   }
 }
