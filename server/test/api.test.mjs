@@ -396,6 +396,71 @@ describe('API Route Tests', () => {
     });
   });
 
+  describe('Get /api/items/id/:id', () => {
+    let testItemId;
+    before(() => {
+      testItemId = new mongoose.Types.ObjectId();
+      sinon.stub(Item, 'find').resolves([{
+        _id: testItemId,
+        name: 'watch',
+        type: 'watches',
+        price: 100,
+        images: null
+      }]);
+
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await serv.get(`/api/items/id/${testItemId}`).
+        set('Cookie', cookies);
+      expect(response.body.itemData).to.deep.equal([{
+        _id: testItemId.toString(),
+        name: 'watch',
+        type: 'watches',
+        price: 100,
+        images: null
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get(`/api/items/id/${testItemId}`).
+        set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get(`/api/items/id/${testItemId}`).
+        set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
   describe('Get /api/items/type/:type', () => {
     before(() => {
       sinon.stub(Item, 'find').resolves([{
