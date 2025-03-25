@@ -69,7 +69,7 @@ export default function SettingTab() {
       }}
     >
       <Typography variant="h4" gutterBottom color={textColor}>
-        ⚙️ Settings ⚙️
+        {t("settings.title")}
       </Typography>
 
       {/* Language Selection */}
@@ -78,7 +78,7 @@ export default function SettingTab() {
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
-        Language
+        {t("settings.language")}
       </Typography>
       <FormControl
         fullWidth
