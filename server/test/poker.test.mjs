@@ -54,4 +54,22 @@ describe('evaluateHand function tests', () => {
     expect(result.rank).to.equal(7);
     expect(result.name).to.equal('Four of a Kind');
   });
+
+  it('should return Full House when given the correct cards', () => {
+    const holeCards = [
+      { description: 'Three', suit: 'Spades' },
+      { description: 'Three', suit: 'Diamonds' }
+    ];
+    const communityCards = [
+      { description: 'Three', suit: 'Hearts' },
+      { description: 'Seven', suit: 'Clubs' },
+      { description: 'Seven', suit: 'Spades' }
+    ];
+    
+    const result = evaluateHand(holeCards, communityCards);
+    
+    expect(result.rank).to.equal(6);
+    expect(result.name).to.equal('Full House');
+  });
+
   });
