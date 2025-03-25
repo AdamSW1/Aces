@@ -43,7 +43,7 @@ export default function MainPage({ authed }) {
   async function getUserByName(){
     const response = await fetch(`/api/user/${username}`);
     const data = await response.json();
-    return data.userData;
+    return data.userData[0];
   }
 
   // Checking if the user has been timed out
@@ -63,8 +63,8 @@ export default function MainPage({ authed }) {
         setShowTimeoutPopup(false);
         setIsTimedOut(false);
         (async () =>{
-          // Update the users status to 'complete' in the database
           const user = await getUserByName();
+          // Update the users status to 'complete' in the database
           setUpdatedUser({ ...user, status: 'complete' });
           const response = await fetch('/api/user/update', {
             method: 'PUT',
@@ -83,7 +83,8 @@ export default function MainPage({ authed }) {
       setShowTimeoutPopup(false);
       setIsTimedOut(false);
     }
-  }, [status, timeoutDate, timeoutTime, time]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, timeoutDate, timeoutTime, updatedUser]);
 
   function handleClick(gameName) {
 
