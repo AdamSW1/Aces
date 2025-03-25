@@ -1,0 +1,8 @@
+{
+  "profile": {
+    "profileTab": "Profile",
+    "settingsTab": "Settings",
+    "statsTab": "Stats",
+    "adminTab": "Admin"
+  }
+}
