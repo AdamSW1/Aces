@@ -27,6 +27,13 @@ function getCombinations(arr, size) {
   return result;
 }
 
+/**
+ * Calculates the best hand a player has (player hand + community cards)
+ * @param {Array} holeCards The hand of the user (2 cards)
+ * @param {Array} communityCards  Global cards usually 5
+ * @returns Best poker hand (ex. Three of a kind)
+ *          With a rank (ex. 3)
+ */
 function evaluateHand(holeCards, communityCards) {
   const allCards = [...holeCards, ...communityCards];
   const allCombinations = Array.from(getCombinations(allCards, 5));
@@ -42,12 +49,22 @@ function evaluateHand(holeCards, communityCards) {
   return bestHand;
 }
 
-
+/**
+ * Calculate the highest valued card in a player's hand
+ * @param {Array} holeCards The user's hands
+ * @returns Best High card value
+ */
 function evaluateHighCard(holeCards) {
   const values = holeCards.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
   return values[0];
 }
 
+
+/**
+ * Finds the rank of the given hand
+ * @param {Array} hand Combined hand player + community (5 cards max)
+ * @returns a rank of a hand (Three of a Kind rank: 3)
+ */
 function getHandRank(hand) {
   const values = hand.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
   const suits = hand.map((card) => card.suit);
