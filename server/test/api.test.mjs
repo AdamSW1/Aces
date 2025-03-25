@@ -7,6 +7,7 @@ import Winning from '../models/Winning.mjs';
 import Game from '../models/Game.mjs';
 import mongoose from 'mongoose';
 import server from '../app.js';
+import cache from 'memory-cache';
 import { OAuth2Client } from 'google-auth-library';
 
 const expect = chai.expect;
@@ -90,6 +91,8 @@ describe('API Route Tests', () => {
 
   describe('Get /api/games', () => {
     before(() => {
+      // eslint-disable-next-line no-unused-vars
+      const cachePutStub = sinon.stub(cache, 'put').returns();
       sinon.stub(Game, 'find').resolves([{
         name: 'Blackjack'
       },
@@ -454,6 +457,8 @@ describe('API Route Tests', () => {
 
   describe('Get /api/items', () => {
     before(() => {
+      // eslint-disable-next-line no-unused-vars
+      const cachePutStub = sinon.stub(cache, 'put').returns();
       sinon.stub(Item, 'find').resolves([{
         name: 'Watch',
         type: 'watches',
