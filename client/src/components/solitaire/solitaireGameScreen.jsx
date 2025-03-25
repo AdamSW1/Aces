@@ -7,6 +7,7 @@ import Shuffle from "shuffle";
 import GameInfo from "../common/GameInfo";
 import "../../styles/gameScreen.css";
 import "../../styles/solitaire.css";
+import CustomBetSection from "../common/CustomBet";
 
 
 import { updateLosses, updateWinning } from '../utils/update_utils.mjs';
@@ -194,7 +195,7 @@ export function SolitaireGameScreen() {
   const [cards, setCards] = useState(() => createInitialLayout(deck));
   const [moves, setMoves] = useState(0);
   const [score, setScore] = useState(-52);
-
+  const [errorMessage, setErrorMessage] = useState("");
   const [bet, setBet] = useState(20);
   const [betConfirmed, setBetConfirmed] = useState(false);
   const [payout, setPayout] = useState(0);
@@ -230,8 +231,13 @@ export function SolitaireGameScreen() {
   }
 
   function startGame() {
-    setBetConfirmed(!betConfirmed);
-    updateBalance(email, balance, bet, refreshSession);
+    if (bet < 0){
+      setErrorMessage("Please enter a bet greater than 0");
+    }else{
+      setBetConfirmed(!betConfirmed);
+      updateBalance(email, balance, bet, refreshSession);
+      setErrorMessage("");
+    }
   }
 
   useEffect(() => {
@@ -481,16 +487,22 @@ export function SolitaireGameScreen() {
             <button className="chooseBet" onClick={() => setBet(100)}>
               100$
             </button>
+            <CustomBetSection bet={bet} setBet={setBet} disabled={false} errorMessage={errorMessage}/>
             <button className="chooseBet confirmation" onClick={startGame}>
               Confirm
             </button>
+            
           </div>
         </section>
       }
       <h2 id="current-payout">
         You bet: {bet}$
         <br/>
-        Current Payout: {(bet + payout).toFixed(2)}$
+        { payout > 0 ? 
+          `Current Payout: ${(Number(bet) + Number(payout))}$` :
+          `Current Payout: ${(payout)}$`
+        }
+        
       </h2>
       <button id="end-game-btn" onClick={() => { endGame(); }}>
         End Game
