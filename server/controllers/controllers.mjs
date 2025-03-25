@@ -578,7 +578,8 @@ async function updateUser(req, res, next) {
       error.status = 404;
       return next(error);
     }
-    if(req.session.user.username === 'name'){
+
+    if(req.session && req.session.user.name === name){
       req.session.user = user;
       req.session.save(err => {
         if (err) {
