@@ -59,6 +59,12 @@ function evaluateHighCard(holeCards) {
   return values[0];
 }
 
+
+/**
+ * Finds the rank of the given hand
+ * @param {Array} hand Combined hand player + community (5 cards max)
+ * @returns a rank of a hand (Three of a Kind rank: 3)
+ */
 function getHandRank(hand) {
   const values = hand.map((card) => CARD_VALUES[card.description]).sort((a, b) => b - a);
   const suits = hand.map((card) => card.suit);
