@@ -4,8 +4,11 @@ import Item from '../models/Item.mjs';
 import Winning from '../models/Winning.mjs';
 import {OAuth2Client} from 'google-auth-library';
 import dotenv from 'dotenv';
+import cache from 'memory-cache';
 dotenv.config();
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+// 1 week time to live for caching
+const CACHE_TTL = 300000; 
 
 /**
  * gets a specific user from db depending on a name input
@@ -118,6 +121,14 @@ async function getUsers(req, res, next){
  * returns an object of an array of games objects 
  */
 async function getGames(req, res, next) {
+  const cacheKey = `all-games`;
+  
+  // Check cache
+  const cachedData = cache.get(cacheKey);
+  if (cachedData) {
+    return res.json(cachedData);
+  }
+
   try {
     const games = await Game.find();
 
@@ -126,6 +137,9 @@ async function getGames(req, res, next) {
       error.status = 404;
       next(error);
     }
+    
+    // Cache the result
+    cache.put(cacheKey, {games}, CACHE_TTL);
 
     res.json({games}); 
   }catch (e) {
@@ -144,6 +158,14 @@ async function getGames(req, res, next) {
  * returns an object of an array of items objects 
  */
 async function getItems(req, res, next) {
+  const cacheKey = `all-items`;
+
+  // Check cache
+  const cachedData = cache.get(cacheKey);
+  if (cachedData) {
+    return res.json(cachedData);
+  }
+
   try {
     const items = await Item.find();
 
@@ -152,6 +174,9 @@ async function getItems(req, res, next) {
       error.status = 404;
       next(error);
     }
+
+    // Cache the result
+    cache.put(cacheKey, {items}, CACHE_TTL);
 
     res.json({items}); 
   }catch (e) {
@@ -197,6 +222,13 @@ async function getItemsByName(req, res, next) {
  */
 async function getItemsById(req, res, next) {
   const itemId = req.params.id; 
+  const cacheKey = `item-${itemId}`;
+
+  // Check cache
+  const cachedData = cache.get(cacheKey);
+  if (cachedData) {
+    return res.json(cachedData);
+  }
   try {
     const itemData = await Item.findById(itemId);
     
@@ -205,6 +237,10 @@ async function getItemsById(req, res, next) {
       error.status = 404;
       return next(error);
     }
+
+    // Cache the result
+    cache.put(cacheKey, {itemData}, CACHE_TTL);
+
     res.json({ itemData });
   } catch (e) {
     console.error(`Error while fetching item: `, e.message);
