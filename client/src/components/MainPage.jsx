@@ -20,6 +20,15 @@ export default function MainPage({ authed }) {
 
   const { username, status, timeoutTime, timeoutDate } = useAuth() ?? {};
 
+  const [time, setTime] = useState(Date.now());
+
+  useEffect(() => {
+    const interval = setInterval(() => setTime(Date.now()), 60000);
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
+
   useEffect(() => {
     if (username !== "") {
       (async () => {
@@ -83,7 +92,7 @@ export default function MainPage({ authed }) {
       setShowTimeoutPopup(false);
       setIsTimedOut(false);
     }
-  }, [status, timeoutDate, timeoutTime]);
+  }, [status, timeoutDate, timeoutTime, time]);
 
   function handleClick(gameName) {
 
