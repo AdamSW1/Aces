@@ -320,7 +320,7 @@ export function RouletteGameScreen() {
           perpendicularText={true}
           textDistance={80}
           pointerProps={{
-            src: "../../../public/assets/roulette-pointer.png",
+            src: "/assets/roulette-pointer.webp",
             className: "",
           }}
         />
