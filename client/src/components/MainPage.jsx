@@ -15,6 +15,7 @@ export default function MainPage({ authed }) {
   const [selectedGame, setSelectedGame] = useState(null);
   const [showTimeoutPopup, setShowTimeoutPopup] = useState(false);
   const [isTimedOut, setIsTimedOut] = useState(false);
+  const [updatedUser, setUpdatedUser] = useState(null);
   const navigate = useNavigate();
 
   const { username, status, timeoutTime, timeoutDate } = useAuth() ?? {};
@@ -61,6 +62,22 @@ export default function MainPage({ authed }) {
       } else {
         setShowTimeoutPopup(false);
         setIsTimedOut(false);
+        (async () =>{
+          // Update the users status to 'complete' in the database
+          const user = await getUserByName();
+          setUpdatedUser({ ...user, status: 'complete' });
+          const response = await fetch('/api/user/update', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(updatedUser),
+          });
+          if(!response.ok){
+            console.error("error updating user");
+          }
+        })();
+
       }
     } else {
       setShowTimeoutPopup(false);
