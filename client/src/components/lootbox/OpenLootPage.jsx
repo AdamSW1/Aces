@@ -1,11 +1,11 @@
 import "../../styles/lootboxes.css";
 import BackButton from "../common/BackButton";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
-import RoulettePro from 'react-roulette-pro';
-import 'react-roulette-pro/dist/index.css';
-import defaultBox from '../../assets/defaultLootBox.webp';
+import RoulettePro from "react-roulette-pro";
+import "react-roulette-pro/dist/index.css";
+import defaultBox from "../../assets/defaultLootBox.webp";
 import GameInfo from "../common/GameInfo";
 import { updateLosses, addToInventory } from "../utils/update_utils.mjs";
 import { updateBalance } from "../utils/betting_utils.mjs";
@@ -16,73 +16,119 @@ import { updateBalance } from "../utils/betting_utils.mjs";
  */
 export default function OpenLoot() {
   const { id, type } = useParams();
-  const { watchesBox, shoesBox, refreshSession, losses, email, balance, username } = useAuth() ?? {};
+  const {
+    watchesBox,
+    shoesBox,
+    refreshSession,
+    losses,
+    email,
+    balance,
+    username,
+  } = useAuth() ?? {};
   const [start, setStart] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(null);
+  const [prizeList, setPrizeList] = useState([]);
+  const [boxToShow, setBoxToShow] = useState(null);
   const [isDisplayed, setIsDisplayed] = useState(false);
-  const watchBox = watchesBox.find(box => box.id === Number(id));
-  const shoeBox = shoesBox.find(box => box.id === Number(id));
-  let boxToShow; 
-  if (type==="watches"){
-    boxToShow = watchBox;
-  }else{
-    boxToShow = shoeBox;
+  const [isRunning, setIsRunning] = useState(false);
+  const watchBox = watchesBox.find((box) => box.id === Number(id));
+  const shoeBox = shoesBox.find((box) => box.id === Number(id));
+  let boxTypeToShow;
+  if (type === "watches") {
+    boxTypeToShow = watchBox;
+  } else {
+    boxTypeToShow = shoeBox;
   }
-  const formattedItems = boxToShow.items.map(item => ({
-    ...item,
-    image: item.images?.[0] || defaultBox,
-    text: `$${item.price}`
-  }));
+  const lootBoxRules = (
+    <div>
+      <h1 className="infoTabLoot">LootBoxes information</h1>
+      <br />
+      This page offers multiple lootboxes ranging many prices.
+      <br />
+      <br />
+      This box contains {boxTypeToShow.items.length} {type} varying in value.
+      <br />
+      <br />
+      The value of this box is ${boxTypeToShow.price}, which is the average
+      value of all items in this box.
+      <br />
+      <br />
+      Every time you click the start button, {boxTypeToShow.price} will be
+      deducted from your account.
+      <br />
+      <br />
+      Once you have won an item, you can either sell it back to us for 80% of
+      the value, or add it to your inventory!
+    </div>
+  );
 
-  const reproductionArray = (array = [], length = 0) => [
-    ...Array(length)
-      .fill('_')
-      .map(() => array[Math.floor(Math.random() * array.length)]),
-  ];
+  useEffect(() => {
+    setBoxToShow(boxTypeToShow);
+    const formattedItems = boxTypeToShow.items.map((item) => ({
+      ...item,
+      image: item.images?.[0] || defaultBox,
+      text: `$${item.price}`,
+    }));
 
-  const reproducedPrizeList = [
-    ...formattedItems,
-    ...reproductionArray(formattedItems, formattedItems.length * 3),
-    ...formattedItems,
-    ...reproductionArray(formattedItems, formattedItems.length),
-  ];
+    const reproductionArray = (array = [], length = 0) => [
+      ...Array(length)
+        .fill("_")
+        .map(() => array[Math.floor(Math.random() * array.length)]),
+    ];
 
-  const generateId = () =>
-    `${Date.now().toString(36)}-${Math.random().toString(36).substring(2)}`;
+    const reproducedPrizeList = [
+      ...formattedItems,
+      ...reproductionArray(formattedItems, formattedItems.length * 3),
+      ...formattedItems,
+      ...reproductionArray(formattedItems, formattedItems.length),
+    ];
 
-    const prizeList = reproducedPrizeList.map((prize) => ({
-    ...prize,
-    id: typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : generateId(),
-  }));
+    const generateId = () =>
+      `${Date.now().toString(36)}-${Math.random().toString(36).substring(2)}`;
+
+    const list = reproducedPrizeList.map((prize) => ({
+      ...prize,
+      id:
+        typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : generateId(),
+    }));
+
+    setPrizeList(list);
+  }, [boxTypeToShow, id, shoesBox, type, watchesBox]);
 
   const handleStart = () => {
     updateBalance(email, balance, boxToShow.price, refreshSession);
-    const randomIndex = Math.floor(Math.random() * prizeList.length); 
-
+    const randomIndex = Math.floor(Math.random() * prizeList.length);
     setPrizeIndex(randomIndex);
-    setStart(false); 
+    setStart(false);
+    setIsRunning(true);
     setTimeout(() => {
-      setStart(true); 
+      setStart(true);
     }, 100);
-    
   };
 
   /**
    * this method handles click of buttons on the screen, can either show/hide the popup, sell the item, or add to inventory
-   * @param {Number} prize value of item 
+   * @param {Number} prize value of item
    * @param {String} action what to do with item
    * @param {String} name of the item
    */
   const handleClick = (prize, action, name) => {
     setIsDisplayed(!isDisplayed);
-    if (prize < boxToShow.price){
-      updateLosses((losses + (boxToShow.price-prize)), email, refreshSession);
+    setIsRunning(false);
+    if (prize < boxToShow.price) {
+      updateLosses(losses + (boxToShow.price - prize), email, refreshSession);
     }
-    if (action==="sell"){
-      updateBalance(email, balance, ((prize*.80)*-1).toFixed(2), refreshSession);
-    }else if(action==="add"){
+    if (action === "sell") {
+      updateBalance(
+        email,
+        balance,
+        (prize * 0.8 * -1).toFixed(2),
+        refreshSession
+      );
+    } else if (action === "add") {
       addToInventory(email, name, username, refreshSession);
-      
     }
   };
 
@@ -91,72 +137,68 @@ export default function OpenLoot() {
    * @returns a popup with an image, name, price and two buttons with actions
    */
   function ShowPrize() {
-    const safePrizeIndex = prizeIndex % formattedItems.length; 
-    const prize = formattedItems[safePrizeIndex];
+    const prize = prizeList[prizeIndex];
+    setIsRunning(false);
     return (
       <>
-        <img src={prize.image} alt="prize image" className="popupImage"/>
+        <img src={prize.image} alt="prize image" className="popupImage" />
         <h3>{prize.name}</h3>
         <br></br>
         <h3>Worth: ${prize.price}</h3>
         <div id="lootButtons">
-          <button className="lootButton" onClick={()=>handleClick(prize.price, "sell", prize._id)}>Sell to Us for 80% value! ({(prize.price*.80).toFixed(2)})</button>
-          <button className="lootButton" onClick={()=>handleClick(prize.price, "add", prize._id)}>Add to Inventory!</button>
+          <button
+            className="lootButton"
+            onClick={() => handleClick(prize.price, "sell", prize._id)}
+          >
+            Sell to Us for 80% value! ({(prize.price * 0.8).toFixed(2)})
+          </button>
+          <button
+            className="lootButton"
+            onClick={() => handleClick(prize.price, "add", prize._id)}
+          >
+            Add to Inventory!
+          </button>
         </div>
       </>
     );
   }
 
-  /**
-   * displays the rules for opening a lootbox
-   */
-  const lootBoxRules = (
-    <div>
-      <h1 className="infoTabLoot">LootBoxes information</h1>
-      <br />
-      This page offers multiple lootboxes ranging many prices.
-      <br /><br />
-      This box contains {boxToShow.items.length} {type} varying in value. 
-      <br /><br />
-      The value of this box is ${boxToShow.price}, which is the average value of all items in this box.
-      <br /><br />
-      Every time you click the start button, {boxToShow.price} will be deducted from your account.
-      <br/><br />
-      Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!
-    </div>
-  );
-  return (
-    <div id="lootBoxesInd"> 
-      <section className="topLoot">
-              <div className="back">
-                <BackButton route="/lootboxes"/>
-              </div>
-              <h1 className="titleLoot">Open Your Lootbox!</h1>
-              
-              <div className="infoLoot">
-                <GameInfo rules={lootBoxRules }/>
-              </div>
-      </section>
-      <p id="displayPriceBox">${boxToShow.price} Per Spin!</p>
-      <div className="lootBoxDiv">
-        <RoulettePro
-          prizes={prizeList}
-          prizeIndex={prizeIndex}
-          start={start}
-          onPrizeDefined={handleClick}
-          defaultDesignOptions={{ prizesWithText: true }}
-          options={{stopInCenter: true}}
-        />
-      </div>
-      <div className="startBoxSpin">
-        <button className="lootButton" onClick={handleStart}>Start</button>
-      </div>
+  if (boxToShow != null) {
+    return (
+      <div id="lootBoxesInd">
+        <section className="topLoot">
+          <div className="back">
+            <BackButton route="/lootboxes" />
+          </div>
+          <h1 className="titleLoot">Open Your Lootbox!</h1>
 
-      {isDisplayed &&
-        <section id="rules">
-          <ShowPrize/>
+          <div className="infoLoot">
+            <GameInfo rules={lootBoxRules} />
+          </div>
         </section>
-      }
-    </div>
-  );
+        <p id="displayPriceBox">${boxToShow.price} Per Spin!</p>
+        <div className="lootBoxDiv">
+          <RoulettePro
+            prizes={prizeList}
+            prizeIndex={prizeIndex}
+            start={start}
+            onPrizeDefined={handleClick}
+            defaultDesignOptions={{ prizesWithText: true }}
+            options={{ stopInCenter: true }}
+          />
+        </div>
+        <div className="startBoxSpin">
+          <button className="lootButton" onClick={() => handleStart()} disabled={isRunning}>
+            Start
+          </button>
+        </div>
+
+        {isDisplayed && (
+          <section id="rules">
+            <ShowPrize />
+          </section>
+        )}
+      </div>
+    );
+  }
 }

@@ -72,7 +72,7 @@ export default function MainPage({ authed }) {
     const gamesWithoutLobbies = ["Solitaire", "Slots", "Roulette"];
     setSelectedGame(gameName);
     if (gamesWithoutLobbies.includes(gameName)) {
-      navigate(`/${gameName}`);
+      navigate(`/${gameName.toLowerCase()}`);
       return;
     }
     setShowLobbyList(!showLobbyList);
@@ -114,7 +114,7 @@ export default function MainPage({ authed }) {
               >
                 <div className="game">
                   <img
-                    src={`/assets/${game.name.toLowerCase()}-logo.png`}
+                    src={`/assets/${game.name.toLowerCase()}-logo.webp`}
                     alt={`${game.name} logo`}
                   />
                   <h2> {game.name} </h2>

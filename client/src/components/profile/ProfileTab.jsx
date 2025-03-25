@@ -165,14 +165,24 @@ export default function ProfileTab() {
                   }
                   alt={item.itemData?.name || "Featured Item"}
                   sx={{
-                    width: 250,
-                    height: 250,
+                    width: 200,
+                    height: 200,
                     borderRadius: "8px",
                     transition: "transform 0.3s ease",
                     boxShadow: "0 0 20px rgb(140, 166, 57)",
                   }}
                 />
-                <Typography color={highlightColor} variant="h4" sx={{ mt: 1 }}>
+                    <Typography 
+                  color={highlightColor} 
+                  variant="h6" 
+                  sx={{ 
+                    mt: 1,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                    maxWidth: '250px'  
+                  }}
+                >
                   <Box display="flex" flexDirection="column">
                     <div>{item.itemData.name}</div>
                     <div>{item.itemData.price + "$"}</div>
@@ -210,7 +220,7 @@ export default function ProfileTab() {
               flexWrap="wrap"
               gap={10}
             >
-              {remainingItems.length > 0 ? (
+              {remainingItems.length > 0 || featuredItems.length > 0 ? (
                 remainingItems.map((item, index) => {
                   const itemData = item.itemData;
                   const itemImage = itemData?.images[0];
@@ -298,7 +308,6 @@ export default function ProfileTab() {
               </Typography>
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
-       
               <Button
                 variant="contained"
                 color="secondary"
@@ -314,7 +323,7 @@ export default function ProfileTab() {
                   updateBalance(
                     email,
                     balance,
-                    (selectedItem.itemData.price * 0.8)*-1,
+                    selectedItem.itemData.price * 0.8 * -1,
                     refreshSession
                   );
 
@@ -324,7 +333,9 @@ export default function ProfileTab() {
                 }}
                 sx={{ width: "45%" }}
               >
-              {`Sell to Us for 80% value! ($${(selectedItem.itemData.price * 0.8).toFixed(2)})`}
+                {`Sell to Us for 80% value! ($${(
+                  selectedItem.itemData.price * 0.8
+                ).toFixed(2)})`}
               </Button>
             </DialogActions>
           </>
