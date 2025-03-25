@@ -20,7 +20,6 @@ export default function OpenLoot() {
   const [start, setStart] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(null);
   const [prizeList, setPrizeList] = useState([]);
-  const [formattedItems, setFormattedItems] = useState([]);
   const [boxToShow, setBoxToShow] = useState(null);
   const [lootBoxRules, setLootBoxRules] = useState();
   const [isDisplayed, setIsDisplayed] = useState(false);
@@ -51,12 +50,12 @@ export default function OpenLoot() {
       </div>
     ));
 
-    const formatted = boxTypeToShow.items.map(item => ({
+    const formattedItems = boxTypeToShow.items.map(item => ({
       ...item,
       image: item.images?.[0] || defaultBox,
       text: `$${item.price}`
     }));
-    setFormattedItems(formatted);
+
     const reproductionArray = (array = [], length = 0) => [
       ...Array(length)
         .fill('_')
@@ -64,10 +63,10 @@ export default function OpenLoot() {
     ];
   
     const reproducedPrizeList = [
-      ...formatted,
-      ...reproductionArray(formatted, formatted.length * 3),
-      ...formatted,
-      ...reproductionArray(formatted, formatted.length),
+      ...formattedItems,
+      ...reproductionArray(formattedItems, formattedItems.length * 3),
+      ...formattedItems,
+      ...reproductionArray(formattedItems, formattedItems.length),
     ];
   
     const generateId = () =>
@@ -79,7 +78,7 @@ export default function OpenLoot() {
     }));
 
     setPrizeList(list);
-  }, [formattedItems, id, shoesBox, type, watchesBox]);
+  }, [id, shoesBox, type, watchesBox]);
 
   const handleStart = () => {
     updateBalance(email, balance, boxToShow.price, refreshSession);
