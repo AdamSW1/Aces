@@ -12,7 +12,7 @@ export default function Header(){
       <Login/>
       
       <Link to={"/"} >
-        <img id="logo-image" src="./assets/logo-temp.png"/>
+        <img id="logo-image" src="./assets/logo-temp.webp"/>
       </Link>
       <div id="balance-section" style={{
           visibility:
