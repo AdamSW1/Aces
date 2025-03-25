@@ -30,6 +30,7 @@ export default function OpenLoot() {
   const [prizeList, setPrizeList] = useState([]);
   const [boxToShow, setBoxToShow] = useState(null);
   const [isDisplayed, setIsDisplayed] = useState(false);
+  const [isRunning, setIsRunning] = useState(false);
   const watchBox = watchesBox.find((box) => box.id === Number(id));
   const shoeBox = shoesBox.find((box) => box.id === Number(id));
   let boxTypeToShow;
@@ -101,6 +102,7 @@ export default function OpenLoot() {
     const randomIndex = Math.floor(Math.random() * prizeList.length);
     setPrizeIndex(randomIndex);
     setStart(false);
+    setIsRunning(true);
     setTimeout(() => {
       setStart(true);
     }, 100);
@@ -114,6 +116,7 @@ export default function OpenLoot() {
    */
   const handleClick = (prize, action, name) => {
     setIsDisplayed(!isDisplayed);
+    setIsRunning(false);
     if (prize < boxToShow.price) {
       updateLosses(losses + (boxToShow.price - prize), email, refreshSession);
     }
@@ -135,6 +138,7 @@ export default function OpenLoot() {
    */
   function ShowPrize() {
     const prize = prizeList[prizeIndex];
+    setIsRunning(false);
     return (
       <>
         <img src={prize.image} alt="prize image" className="popupImage" />
@@ -184,7 +188,7 @@ export default function OpenLoot() {
           />
         </div>
         <div className="startBoxSpin">
-          <button className="lootButton" onClick={() => handleStart()}>
+          <button className="lootButton" onClick={() => handleStart()} disabled={isRunning}>
             Start
           </button>
         </div>
