@@ -9,7 +9,7 @@ import { useAuth } from "../../hooks/useAuth";
 import BackButton from "../common/BackButton.jsx";
 
 export default function Profile() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { role } = useAuth();
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [selectedTab, setSelectedTab] = useState(0);

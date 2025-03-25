@@ -11,12 +11,15 @@ import {
   Button,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next"; // Importing for translation
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
 import { updateBalance } from "../utils/betting_utils.mjs";
 import { updateInventory } from "../utils/update_utils.mjs";
+
 export default function ProfileTab() {
+  const { t } = useTranslation(); // Get the translation function
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [textColor, setTextColor] = useState("white");
   const [selectedItem, setSelectedItem] = useState(null);
@@ -40,12 +43,10 @@ export default function ProfileTab() {
     };
   }, []);
 
-  // Handle item click for dialog display
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };
 
-  // Close dialog and clear selected item
   const handleCloseDialog = () => {
     setSelectedItem(null);
   };
@@ -56,7 +57,6 @@ export default function ProfileTab() {
         const response = await fetchInfo(`/api/user/${username}`);
         const userInventory = response.userData[0]?.inventory || [];
 
-        // Fetch each item by ID from the inventory
         const itemDetailsPromises = userInventory.map(async (itemId) => {
           try {
             const itemResponse = await fetchInfo(`/api/items/id/${itemId}`);
@@ -77,14 +77,14 @@ export default function ProfileTab() {
     fetchData();
   }, [username]);
 
-  // Get the top 3 expensive items from inventory
   const featuredItems = inventory
     .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0))
     .slice(0, 3);
-  // Filter out the top 3 items from the inventory for the bottom section
+
   const remainingItems = inventory.filter(
     (item) => !featuredItems.some((featured) => featured === item)
   );
+
   return (
     <Box>
       <Card
@@ -97,7 +97,6 @@ export default function ProfileTab() {
           p: 2,
         }}
       >
-        {/* Profile Image and Name */}
         <Box
           display="flex"
           alignItems="center"
@@ -135,7 +134,6 @@ export default function ProfileTab() {
         </Box>
 
         <CardContent>
-          {/* Featured Showcase Items */}
           <Box
             sx={{
               ml: 4,
@@ -172,7 +170,7 @@ export default function ProfileTab() {
                     boxShadow: "0 0 20px rgb(140, 166, 57)",
                   }}
                 />
-                    <Typography 
+                <Typography 
                   color={highlightColor} 
                   variant="h6" 
                   sx={{ 
@@ -192,7 +190,6 @@ export default function ProfileTab() {
             ))}
           </Box>
 
-          {/* Scrollable Items List from User Inventory excluding the top 3 */}
           <Box
             sx={{
               ml: 4,
@@ -238,7 +235,7 @@ export default function ProfileTab() {
                         src={
                           itemImage ||
                           "../../../public/assets/itemPlaceHolder.webp"
-                        } //  if no image exists
+                        }
                         alt={itemName}
                         sx={{
                           width: 200,
@@ -257,7 +254,7 @@ export default function ProfileTab() {
                 })
               ) : (
                 <Typography color={textColor}>
-                  No items in your inventory.
+                  {t("profiletab.no_items_in_inventory")}
                 </Typography>
               )}
             </Box>
@@ -265,7 +262,6 @@ export default function ProfileTab() {
         </CardContent>
       </Card>
 
-      {/* Dialog for Item Details */}
       <Dialog
         open={!!selectedItem}
         onClose={handleCloseDialog}
@@ -291,7 +287,6 @@ export default function ProfileTab() {
                 src={
                   selectedItem.itemData?.images[0] ||
                   "../../../public/assets/itemPlaceHolder.webp"
-                  //If no image exists
                 }
                 alt={selectedItem.itemData?.name || "Item"}
                 sx={{
@@ -304,7 +299,7 @@ export default function ProfileTab() {
                 }}
               />
               <Typography variant="h6">
-                Value: ${selectedItem.itemData?.price}
+                {t("profiletab.item_value")} ${selectedItem.itemData?.price}
               </Typography>
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
@@ -312,12 +307,9 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
-                  // Remove item from inventory array
-                  console.log(inventory);
                   const updatedInventory = inventory.filter(
                     (item) => item.itemData._id !== selectedItem.itemData._id
                   );
-                  console.log(updatedInventory);
                   setInventory(updatedInventory);
 
                   updateBalance(
@@ -329,11 +321,10 @@ export default function ProfileTab() {
 
                   updateInventory(updatedInventory, email, refreshSession);
                   setSelectedItem(null);
-                  console.log("sold " + selectedItem.itemData.price);
                 }}
                 sx={{ width: "45%" }}
               >
-                {`Sell to Us for 80% value! ($${(
+                {`${t("profiletab.sell_to_us_for_80_percent")} ($${(
                   selectedItem.itemData.price * 0.8
                 ).toFixed(2)})`}
               </Button>

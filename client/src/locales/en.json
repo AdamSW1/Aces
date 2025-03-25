@@ -69,5 +69,10 @@
     "error": "Failed to fetch users",
     "apply_timeout": "Apply Timeout",
     "timeout_duration": "Timeout Duration (hours)"
+  },
+  "profiletab" : {
+  "no_items_in_inventory": "No items in your inventory.",
+  "item_value": "Value: $",
+  "sell_to_us_for_80_percent": "Sell to Us for 80% value!"
   }
 }
