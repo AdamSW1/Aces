@@ -38,6 +38,13 @@ export default function MainPage({ authed }) {
     }
   }, [status]);
 
+
+  async function getUserByName(){
+    const response = await fetch(`/api/user/${username}`);
+    const data = await response.json();
+    return data.userData;
+  }
+
   // Checking if the user has been timed out
   useEffect(() => {
     if (status === 'timedOut' && timeoutDate && timeoutTime) {
