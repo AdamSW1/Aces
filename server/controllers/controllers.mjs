@@ -578,15 +578,18 @@ async function updateUser(req, res, next) {
       error.status = 404;
       return next(error);
     }
-    req.session.user = user;
-    req.session.save(err => {
-      if (err) {
-        const error =  new Error('Failed to update session');
-        error.status = 500;
-        return next(error);
-      }
-      res.json({ user: user });
-    });
+
+    if(req.session && req.session.user.name === name){
+      req.session.user = user;
+      req.session.save(err => {
+        if (err) {
+          const error =  new Error('Failed to update session');
+          error.status = 500;
+          return next(error);
+        }
+        res.json({ user: user });
+      });
+    }
   } catch (errorM) {
     console.error('Error updating user:', errorM.message);
     const error =  new Error('Server error while updating user');

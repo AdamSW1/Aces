@@ -15,6 +15,7 @@ export default function MainPage({ authed }) {
   const [selectedGame, setSelectedGame] = useState(null);
   const [showTimeoutPopup, setShowTimeoutPopup] = useState(false);
   const [isTimedOut, setIsTimedOut] = useState(false);
+  const [updatedUser, setUpdatedUser] = useState(null);
   const navigate = useNavigate();
 
   const { username, status, timeoutTime, timeoutDate } = useAuth() ?? {};
@@ -38,6 +39,13 @@ export default function MainPage({ authed }) {
     }
   }, [status]);
 
+
+  async function getUserByName(){
+    const response = await fetch(`/api/user/${username}`);
+    const data = await response.json();
+    return data.userData[0];
+  }
+
   // Checking if the user has been timed out
   useEffect(() => {
     if (status === 'timedOut' && timeoutDate && timeoutTime) {
@@ -54,12 +62,29 @@ export default function MainPage({ authed }) {
       } else {
         setShowTimeoutPopup(false);
         setIsTimedOut(false);
+        (async () =>{
+          const user = await getUserByName();
+          // Update the users status to 'complete' in the database
+          setUpdatedUser({ ...user, status: 'complete' });
+          const response = await fetch('/api/user/update', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(updatedUser),
+          });
+          if(!response.ok){
+            console.error("error updating user");
+          }
+        })();
+
       }
     } else {
       setShowTimeoutPopup(false);
       setIsTimedOut(false);
     }
-  }, [status, timeoutDate, timeoutTime]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, timeoutDate, timeoutTime, updatedUser]);
 
   function handleClick(gameName) {
 
