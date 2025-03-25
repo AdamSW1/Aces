@@ -1,0 +1,8 @@
+.customBetText {
+  color: var(--text-colour);
+}
+
+#customBetError {
+  color: red;
+  padding-left: 2em;
+}
