@@ -219,3 +219,21 @@
 - Danny: profile page, 
 - Rida: Mobile css for most pages and fixed some bugs
 - Adam: Finished my champion feature: an admin ui for managing users and protecting api endpoints from regular users
+
+## 3/25/2025, 10:13am
+
+<ins>Members</ins>  
+-
+- Adam  
+- Noah  
+- Rida  
+- Mitchell  
+- Danny (late)
+
+<ins>Work done</ins>
+- 
+- Noah: decluttered the header by moving some icons to the profile page
+- Rida: fixed the 404 error when a page refreshes
+- Adam: Fixed a bug in websockets where users were connecting twice when the page loaded, fixed an issue with the lobby styling on mobile
+- Mitchell: Fixed the lootboxes not showing the right item on a roll, server caching
+- Danny: fixed css for roulette, implemented selling inventory items
