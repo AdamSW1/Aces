@@ -1,4 +1,4 @@
-.poker-table {
+.poker {
   background-color: #0f5132;
   width: 80%;
   height: 80vh;
@@ -6,11 +6,37 @@
   padding: 20px;
   border-radius: 15px;
   box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
-  text-align: center;
   color: white;
   font-family: "Arial", sans-serif;
-  position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.poker-side {
+  width: 10%;
+  height: auto;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.poker-table {
+  flex-grow: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+
+.player-cards {
+  display: flex;
 }
 
 .pokerHeader {
