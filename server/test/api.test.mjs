@@ -677,7 +677,7 @@ describe('API Route Tests', () => {
     it('should update user successfully', async () => {
       const reqBody = {
         email: 'Noah@gmail.com',
-        name: 'Noah',
+        name: 'Danny',
         age: 30,
         losses: 200,
       };
@@ -685,7 +685,7 @@ describe('API Route Tests', () => {
       const mockUser = {
         _id: testUserId.toString(),
         email: 'Noah@gmail.com',
-        name: 'Noah',
+        name: 'Danny',
         age:'30',
         losses: 200,
       };
