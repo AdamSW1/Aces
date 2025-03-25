@@ -84,10 +84,6 @@ export default function OpenLoot() {
   const handleStart = () => {
     updateBalance(email, balance, boxToShow.price, refreshSession);
     const randomIndex = Math.floor(Math.random() * prizeList.length); 
-    console.log("The index is: " + randomIndex);
-    console.log("Should land on: " + prizeList[randomIndex].name);
-    console.log(prizeList);
-    console.log(formattedItems);
     setPrizeIndex(randomIndex);
     setStart(false); 
     setTimeout(() => {
@@ -120,11 +116,6 @@ export default function OpenLoot() {
    * @returns a popup with an image, name, price and two buttons with actions
    */
   function ShowPrize() {
-    const safePrizeIndex = prizeIndex % formattedItems.length; 
-    console.log("The index is: " + prizeIndex);
-    console.log("Safe index: " + safePrizeIndex);
-    console.log(prizeList);
-    console.log(formattedItems);
     const prize = prizeList[prizeIndex];
     return (
       <>
