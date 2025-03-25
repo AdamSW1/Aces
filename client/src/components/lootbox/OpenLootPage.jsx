@@ -1,6 +1,6 @@
 import "../../styles/lootboxes.css";
 import BackButton from "../common/BackButton";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import RoulettePro from 'react-roulette-pro';
@@ -19,46 +19,75 @@ export default function OpenLoot() {
   const { watchesBox, shoesBox, refreshSession, losses, email, balance, username } = useAuth() ?? {};
   const [start, setStart] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(null);
+  const [prizeList, setPrizeList] = useState([]);
+  const [formattedItems, setFormattedItems] = useState([]);
+  const [boxToShow, setBoxToShow] = useState(null);
+  const [lootBoxRules, setLootBoxRules] = useState();
   const [isDisplayed, setIsDisplayed] = useState(false);
-  const watchBox = watchesBox.find(box => box.id === Number(id));
-  const shoeBox = shoesBox.find(box => box.id === Number(id));
-  let boxToShow; 
-  if (type==="watches"){
-    boxToShow = watchBox;
-  }else{
-    boxToShow = shoeBox;
-  }
-  const formattedItems = boxToShow.items.map(item => ({
-    ...item,
-    image: item.images?.[0] || defaultBox,
-    text: `$${item.price}`
-  }));
 
-  const reproductionArray = (array = [], length = 0) => [
-    ...Array(length)
-      .fill('_')
-      .map(() => array[Math.floor(Math.random() * array.length)]),
-  ];
+  useEffect(() => {
+    const watchBox = watchesBox.find(box => box.id === Number(id));
+    const shoeBox = shoesBox.find(box => box.id === Number(id));
+    let boxTypeToShow;
+    if (type==="watches"){
+      boxTypeToShow = watchBox;
+    }else{
+      boxTypeToShow = shoeBox;
+    }
+    setBoxToShow(boxTypeToShow);
+    setLootBoxRules((
+      <div>
+        <h1 className="infoTabLoot">LootBoxes information</h1>
+        <br />
+        This page offers multiple lootboxes ranging many prices.
+        <br /><br />
+        This box contains {boxTypeToShow.items.length} {type} varying in value. 
+        <br /><br />
+        The value of this box is ${boxTypeToShow.price}, which is the average value of all items in this box.
+        <br /><br />
+        Every time you click the start button, {boxTypeToShow.price} will be deducted from your account.
+        <br/><br />
+        Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!
+      </div>
+    ));
 
-  const reproducedPrizeList = [
-    ...formattedItems,
-    ...reproductionArray(formattedItems, formattedItems.length * 3),
-    ...formattedItems,
-    ...reproductionArray(formattedItems, formattedItems.length),
-  ];
+    const formatted = boxTypeToShow.items.map(item => ({
+      ...item,
+      image: item.images?.[0] || defaultBox,
+      text: `$${item.price}`
+    }));
+    setFormattedItems(formatted);
+    const reproductionArray = (array = [], length = 0) => [
+      ...Array(length)
+        .fill('_')
+        .map(() => array[Math.floor(Math.random() * array.length)]),
+    ];
+  
+    const reproducedPrizeList = [
+      ...formatted,
+      ...reproductionArray(formatted, formatted.length * 3),
+      ...formatted,
+      ...reproductionArray(formatted, formatted.length),
+    ];
+  
+    const generateId = () =>
+      `${Date.now().toString(36)}-${Math.random().toString(36).substring(2)}`;
+  
+      const list = reproducedPrizeList.map((prize) => ({
+      ...prize,
+      id: typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : generateId(),
+    }));
 
-  const generateId = () =>
-    `${Date.now().toString(36)}-${Math.random().toString(36).substring(2)}`;
-
-    const prizeList = reproducedPrizeList.map((prize) => ({
-    ...prize,
-    id: typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : generateId(),
-  }));
+    setPrizeList(list);
+  }, [formattedItems, id, shoesBox, type, watchesBox]);
 
   const handleStart = () => {
     updateBalance(email, balance, boxToShow.price, refreshSession);
     const randomIndex = Math.floor(Math.random() * prizeList.length); 
-
+    console.log("The index is: " + randomIndex);
+    console.log("Should land on: " + prizeList[randomIndex].name);
+    console.log(prizeList);
+    console.log(formattedItems);
     setPrizeIndex(randomIndex);
     setStart(false); 
     setTimeout(() => {
@@ -92,7 +121,11 @@ export default function OpenLoot() {
    */
   function ShowPrize() {
     const safePrizeIndex = prizeIndex % formattedItems.length; 
-    const prize = formattedItems[safePrizeIndex];
+    console.log("The index is: " + prizeIndex);
+    console.log("Safe index: " + safePrizeIndex);
+    console.log(prizeList);
+    console.log(formattedItems);
+    const prize = prizeList[prizeIndex];
     return (
       <>
         <img src={prize.image} alt="prize image" className="popupImage"/>
@@ -107,24 +140,7 @@ export default function OpenLoot() {
     );
   }
 
-  /**
-   * displays the rules for opening a lootbox
-   */
-  const lootBoxRules = (
-    <div>
-      <h1 className="infoTabLoot">LootBoxes information</h1>
-      <br />
-      This page offers multiple lootboxes ranging many prices.
-      <br /><br />
-      This box contains {boxToShow.items.length} {type} varying in value. 
-      <br /><br />
-      The value of this box is ${boxToShow.price}, which is the average value of all items in this box.
-      <br /><br />
-      Every time you click the start button, {boxToShow.price} will be deducted from your account.
-      <br/><br />
-      Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!
-    </div>
-  );
+  if (boxToShow != null){
   return (
     <div id="lootBoxesInd"> 
       <section className="topLoot">
@@ -149,7 +165,7 @@ export default function OpenLoot() {
         />
       </div>
       <div className="startBoxSpin">
-        <button className="lootButton" onClick={handleStart}>Start</button>
+        <button className="lootButton" onClick={() => handleStart()}>Start</button>
       </div>
 
       {isDisplayed &&
@@ -159,4 +175,5 @@ export default function OpenLoot() {
       }
     </div>
   );
+}
 }
