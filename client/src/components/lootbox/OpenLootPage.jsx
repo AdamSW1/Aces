@@ -29,42 +29,40 @@ export default function OpenLoot() {
   const [prizeIndex, setPrizeIndex] = useState(null);
   const [prizeList, setPrizeList] = useState([]);
   const [boxToShow, setBoxToShow] = useState(null);
-  const [lootBoxRules, setLootBoxRules] = useState();
   const [isDisplayed, setIsDisplayed] = useState(false);
+  const watchBox = watchesBox.find((box) => box.id === Number(id));
+  const shoeBox = shoesBox.find((box) => box.id === Number(id));
+  let boxTypeToShow;
+  if (type === "watches") {
+    boxTypeToShow = watchBox;
+  } else {
+    boxTypeToShow = shoeBox;
+  }
+  const lootBoxRules = (
+    <div>
+      <h1 className="infoTabLoot">LootBoxes information</h1>
+      <br />
+      This page offers multiple lootboxes ranging many prices.
+      <br />
+      <br />
+      This box contains {boxTypeToShow.items.length} {type} varying in value.
+      <br />
+      <br />
+      The value of this box is ${boxTypeToShow.price}, which is the average
+      value of all items in this box.
+      <br />
+      <br />
+      Every time you click the start button, {boxTypeToShow.price} will be
+      deducted from your account.
+      <br />
+      <br />
+      Once you have won an item, you can either sell it back to us for 80% of
+      the value, or add it to your inventory!
+    </div>
+  );
 
   useEffect(() => {
-    const watchBox = watchesBox.find((box) => box.id === Number(id));
-    const shoeBox = shoesBox.find((box) => box.id === Number(id));
-    let boxTypeToShow;
-    if (type === "watches") {
-      boxTypeToShow = watchBox;
-    } else {
-      boxTypeToShow = shoeBox;
-    }
     setBoxToShow(boxTypeToShow);
-    setLootBoxRules(
-      <div>
-        <h1 className="infoTabLoot">LootBoxes information</h1>
-        <br />
-        This page offers multiple lootboxes ranging many prices.
-        <br />
-        <br />
-        This box contains {boxTypeToShow.items.length} {type} varying in value.
-        <br />
-        <br />
-        The value of this box is ${boxTypeToShow.price}, which is the average
-        value of all items in this box.
-        <br />
-        <br />
-        Every time you click the start button, {boxTypeToShow.price} will be
-        deducted from your account.
-        <br />
-        <br />
-        Once you have won an item, you can either sell it back to us for 80% of
-        the value, or add it to your inventory!
-      </div>
-    );
-
     const formattedItems = boxTypeToShow.items.map((item) => ({
       ...item,
       image: item.images?.[0] || defaultBox,
@@ -96,7 +94,7 @@ export default function OpenLoot() {
     }));
 
     setPrizeList(list);
-  }, [id, shoesBox, type, watchesBox]);
+  }, [boxTypeToShow, id, shoesBox, type, watchesBox]);
 
   const handleStart = () => {
     updateBalance(email, balance, boxToShow.price, refreshSession);
