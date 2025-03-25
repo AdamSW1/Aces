@@ -27,6 +27,12 @@ function getCombinations(arr, size) {
   return result;
 }
 
+/**
+ * @param {Array} holeCards The hand of the user (2 cards)
+ * @param {Array} communityCards  Global cards usually 5
+ * @returns Best poker hand (ex. Three of a kind)
+ *          With a rank (ex. 3)
+ */
 function evaluateHand(holeCards, communityCards) {
   const allCards = [...holeCards, ...communityCards];
   const allCombinations = Array.from(getCombinations(allCards, 5));
