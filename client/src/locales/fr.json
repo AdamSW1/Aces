@@ -32,6 +32,9 @@
     "saveButton": "Enregistrer",
     "cancelButton": "Annuler",
     "status": "Statut",
+    "statusBadge": {
+      "strongStatus": "Statut"
+    },
     "statusOptions": {
       "timedOut": "Expulsé",
       "complete": "Complet"
@@ -58,6 +61,11 @@
   "userList": {
     "username": "Nom d'utilisateur",
     "status": "Statut",
+    "currentStatus": {
+      "timedOut": "Expiré",
+      "complete": "Complet",
+      "incomplete": "Incomplet"
+    },
     "email": "Email",
     "balance": "Solde",
     "timeouts": "Délai d'expiration",
@@ -68,7 +76,9 @@
     "loading": "Chargement des utilisateurs...",
     "error": "Échec de la récupération des utilisateurs",
     "apply_timeout": "Appliquer le délai d'expiration",
-    "timeout_duration": "Durée du délai d'expiration (en heures)"
+    "timeout_duration": "Durée du délai d'expiration (en heures)",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante"
   },
   "profiletab":{
     "no_items_in_inventory": "Aucun article dans votre inventaire.",

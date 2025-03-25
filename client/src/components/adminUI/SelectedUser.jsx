@@ -105,7 +105,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                             <>
                                 <strong>{t("selectedUser.statusBadge.strongStatus")}</strong>
                                 <select name="status" value={updatedUser.status} onChange={handleStatusChange} className="option">
-                                    <option value="timedOut">{t("selectedUser.statusOptions.timedOut")}</option>
+                                    <option value="timedOut">{t("selectedUser.statusOptions.timedOut")} gfsgd</option>
                                     <option value="complete">{t("selectedUser.statusOptions.complete")}</option>
                                 </select>
                             </>
@@ -142,7 +142,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                         </div>
                         <div id="user-info">
                             <div>
-                                <strong>{t("selectedUser.userInfo.email")}:</strong> {user.email}
+                                <strong>{user.email}</strong> 
                             </div>
 
                             <div>

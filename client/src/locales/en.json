@@ -32,6 +32,9 @@
     "saveButton": "Save",
     "cancelButton": "Cancel",
     "status": "Status",
+    "statusBadge": {
+      "strongStatus": "Status"
+    },
     "statusOptions": {
       "timedOut": "Timed Out",
       "complete": "Complete"
@@ -58,6 +61,11 @@
   "userList": {
     "username": "Username",
     "status": "Status",
+    "currentStatus": {
+    "timedOut": "Timed Out",
+    "complete": "Complete",
+    "incomplete": "Incomplete"
+  },
     "email": "Email",
     "balance": "Balance",
     "timeouts": "Timeouts",
@@ -68,7 +76,10 @@
     "loading": "Loading users...",
     "error": "Failed to fetch users",
     "apply_timeout": "Apply Timeout",
-    "timeout_duration": "Timeout Duration (hours)"
+    "timeout_duration": "Timeout Duration (hours)",
+    "previousPage":"Previous page",
+    "nextPage":"Next page"
+
   },
   "profiletab" : {
   "no_items_in_inventory": "No items in your inventory.",
