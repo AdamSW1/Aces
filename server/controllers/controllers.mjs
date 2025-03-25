@@ -230,7 +230,6 @@ async function getItemsById(req, res, next) {
     return res.json(cachedData);
   }
   try {
-    console.log(itemId);
     const itemData = await Item.find({_id: itemId});
     
     if (!itemData) {
