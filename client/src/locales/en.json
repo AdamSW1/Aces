@@ -25,5 +25,49 @@
   "themeOptions": {
     "light": "Light",
     "dark": "Dark"
+  },
+  "selectedUser": {
+    "header": "User Information",
+    "editButton": "Edit User",
+    "saveButton": "Save",
+    "cancelButton": "Cancel",
+    "status": "Status",
+    "statusOptions": {
+      "timedOut": "Timed Out",
+      "complete": "Complete"
+    },
+    "timeoutPrompt": {
+      "label": "Timeout Duration (hours):",
+      "applyButton": "Apply Timeout"
+    },
+    "userInfo": {
+      "email": "Email",
+      "role": "Role",
+      "roleOptions": {
+        "client": "Client",
+        "admin": "Admin",
+        "owner": "Owner"
+      },
+      "balance": "Balance",
+      "losses": "Losses",
+      "timesTimedOut": "Times Timed Out",
+      "timedOutSince": "Timed out since"
+    },
+    "noUserSelected": "No user selected"
+  },
+  "userList": {
+    "username": "Username",
+    "status": "Status",
+    "email": "Email",
+    "balance": "Balance",
+    "timeouts": "Timeouts",
+    "edit_user": "Edit User",
+    "save": "Save",
+    "cancel": "Cancel",
+    "no_user_selected": "No user selected",
+    "loading": "Loading users...",
+    "error": "Failed to fetch users",
+    "apply_timeout": "Apply Timeout",
+    "timeout_duration": "Timeout Duration (hours)"
   }
 }

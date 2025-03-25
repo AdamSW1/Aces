@@ -25,5 +25,49 @@
   "themeOptions": {
     "light": "Clair",
     "dark": "Sombre"
+  },
+"selectedUser": {
+    "header": "Informations de l'utilisateur",
+    "editButton": "Modifier l'utilisateur",
+    "saveButton": "Enregistrer",
+    "cancelButton": "Annuler",
+    "status": "Statut",
+    "statusOptions": {
+      "timedOut": "Expulsé",
+      "complete": "Complet"
+    },
+    "timeoutPrompt": {
+      "label": "Durée de l'expulsion (heures) :",
+      "applyButton": "Appliquer l'expulsion"
+    },
+    "userInfo": {
+      "email": "Email",
+      "role": "Rôle",
+      "roleOptions": {
+        "client": "Client",
+        "admin": "Administrateur",
+        "owner": "Propriétaire"
+      },
+      "balance": "Solde",
+      "losses": "Pertes",
+      "timesTimedOut": "Nombre d'expulsions",
+      "timedOutSince": "Expulsé depuis"
+    },
+    "noUserSelected": "Aucun utilisateur sélectionné"
+  },
+  "userList": {
+    "username": "Nom d'utilisateur",
+    "status": "Statut",
+    "email": "Email",
+    "balance": "Solde",
+    "timeouts": "Délai d'expiration",
+    "edit_user": "Modifier l'utilisateur",
+    "save": "Sauvegarder",
+    "cancel": "Annuler",
+    "no_user_selected": "Aucun utilisateur sélectionné",
+    "loading": "Chargement des utilisateurs...",
+    "error": "Échec de la récupération des utilisateurs",
+    "apply_timeout": "Appliquer le délai d'expiration",
+    "timeout_duration": "Durée du délai d'expiration (en heures)"
   }
 }
