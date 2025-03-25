@@ -397,8 +397,11 @@ describe('API Route Tests', () => {
   });
 
   describe('Get /api/items/id/:id', () => {
+    let testItemId;
     before(() => {
+      testItemId = new mongoose.Types.ObjectId();
       sinon.stub(Item, 'find').resolves([{
+        _id: testItemId,
         name: 'watch',
         type: 'watches',
         price: 100,
@@ -433,9 +436,10 @@ describe('API Route Tests', () => {
     });
 
     it('should respond with a json array', async () => {
-      const response = await serv.get('/api/items/name/watch').set('Cookie', cookies);
-      
+      const response = await serv.get(`/api/items/id/${testItemId}`).
+        set('Cookie', cookies);
       expect(response.body.itemData).to.deep.equal([{
+        _id: testItemId.toString(),
         name: 'watch',
         type: 'watches',
         price: 100,
@@ -443,11 +447,13 @@ describe('API Route Tests', () => {
       }]);
     });
     it('should respond with status code 200', async () => {
-      const response = await serv.get('/api/items/name/watch').set('Cookie', cookies);
+      const response = await serv.get(`/api/items/id/${testItemId}`).
+        set('Cookie', cookies);
       expect(response.statusCode).to.equal(200);
     });
     it('should respond with a application/type json', async () => {
-      const response = await serv.get('/api/items/name/watch').set('Cookie', cookies);
+      const response = await serv.get(`/api/items/id/${testItemId}`).
+        set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
     after(()=>{
