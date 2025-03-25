@@ -89,4 +89,20 @@ describe('evaluateHand function tests', () => {
     expect(result.name).to.equal('Flush');
   });
 
+  it('should return High Card when no better hand is available', () => {
+    const holeCards = [
+      { description: 'Two', suit: 'Spades' },
+      { description: 'Six', suit: 'Diamonds' }
+    ];
+    const communityCards = [
+      { description: 'Nine', suit: 'Clubs' },
+      { description: 'Queen', suit: 'Hearts' },
+      { description: 'King', suit: 'Diamonds' }
+    ];
+    
+    const result = evaluateHand(holeCards, communityCards);
+    
+    expect(result.rank).to.equal(0);
+    expect(result.name).to.include('High Card');
+  });
   });
