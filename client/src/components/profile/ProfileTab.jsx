@@ -210,7 +210,7 @@ export default function ProfileTab() {
               flexWrap="wrap"
               gap={10}
             >
-              {remainingItems.length > 0 ? (
+              {remainingItems.length > 0 || featuredItems.length > 0 ? (
                 remainingItems.map((item, index) => {
                   const itemData = item.itemData;
                   const itemImage = itemData?.images[0];
@@ -298,7 +298,6 @@ export default function ProfileTab() {
               </Typography>
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
-       
               <Button
                 variant="contained"
                 color="secondary"
@@ -314,7 +313,7 @@ export default function ProfileTab() {
                   updateBalance(
                     email,
                     balance,
-                    (selectedItem.itemData.price * 0.8)*-1,
+                    selectedItem.itemData.price * 0.8 * -1,
                     refreshSession
                   );
 
@@ -324,7 +323,9 @@ export default function ProfileTab() {
                 }}
                 sx={{ width: "45%" }}
               >
-              {`Sell to Us for 80% value! ($${(selectedItem.itemData.price * 0.8).toFixed(2)})`}
+                {`Sell to Us for 80% value! ($${(
+                  selectedItem.itemData.price * 0.8
+                ).toFixed(2)})`}
               </Button>
             </DialogActions>
           </>
