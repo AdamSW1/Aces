@@ -4,10 +4,11 @@ import BackButton from "../common/BackButton";
 import "../../styles/poker.css";
 import "../../hooks/useAuth";
 import { useAuth } from "../../hooks/useAuth";
-import {updateBalance} from "../utils/betting_utils.mjs";
+import { updateBalance } from "../utils/betting_utils.mjs";
 import { useNavigate, useLocation } from "react-router-dom";
 import { io } from 'socket.io-client';
 import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
+import GameInfo from "../common/GameInfo";
 
 export default function Poker() {
   const [communityCards, setCommunityCards] = useState([]);
@@ -24,9 +25,9 @@ export default function Poker() {
   const [roundEnded, setRoundHasEnded] = useState(false);
   const [fold, setFold] = useState(false);
   const [players, setPlayers] = useState([]);
-  
-  const {username, email, balance, refreshSession, losses} = useAuth();
-  
+
+  const { username, email, balance, refreshSession, losses } = useAuth();
+
   const location = useLocation();
   const navigate = useNavigate();
   const socket = io();
@@ -47,9 +48,9 @@ export default function Poker() {
       hasPlayed: false,
       hasFolded: false,
     };
-  
+
     socket.emit("joinPoker", room, gameName, lobbyNumber, user);
-  
+
     const eventHandlers = {
       pokerOtherPlayers: (lobby) => setPlayers(lobby.players),
       updatePokerDeck: setCommunityCards,
@@ -113,24 +114,24 @@ export default function Poker() {
         }
       },
     };
-  
+
     Object.entries(eventHandlers).forEach(([event, handler]) => socket.on(event, handler));
-  
+
     const onUnload = () => {
       socket.emit("leaveRoom", room, gameName, lobbyNumber, user);
       Object.keys(eventHandlers).forEach((event) => socket.off(event));
     };
-  
+
     window.addEventListener("beforeunload", onUnload);
     return () => {
       onUnload();
       window.removeEventListener("beforeunload", onUnload);
     };
   }, []);
-  
+
 
   async function handlePay() {
-    if( balance < 1000) {
+    if (balance < 1000) {
       setText("Not enought money to play");
       return;
     }
@@ -141,7 +142,7 @@ export default function Poker() {
       setHasPayed(true);
       setPlayerChips(1000);
       socket.emit('playerPaid', room, gameName, lobbyNumber, username);
-    // eslint-disable-next-line no-unused-vars
+      // eslint-disable-next-line no-unused-vars
     } catch (e) {
       setText("Payment failed");
     }
@@ -182,11 +183,11 @@ export default function Poker() {
       return;
     }
     const raiseAmount = betAmount;
-    if (raiseAmount <= currentBet ) {
+    if (raiseAmount <= currentBet) {
       setText("You have to bet more than the current bet.");
       return;
     };
-    if(raiseAmount > playerChips) {
+    if (raiseAmount > playerChips) {
       setText("You dont have enough chips to bet this amount.");
       return;
     }
@@ -206,85 +207,118 @@ export default function Poker() {
   function nextTurn(text) {
     socket.emit('pokerNextTurn', room, lobbyNumber, currentPlayerIndex, text);
   }
-  
+
   const isYourTurn = players.length > 0 && players[currentPlayerIndex]?.username === username;
-  
+
+  const pokerRules = (
+    <div>
+      <strong>Objective:</strong> The goal of poker is to win chips by having the best hand or by making other players fold.
+      <br /><br />
+      <strong>Hand Rankings (Highest to Lowest):</strong>
+      <ul>
+        <li><strong>Royal Flush:</strong> A, K, Q, J, 10 of the same suit.</li>
+        <li><strong>Straight Flush:</strong> Five consecutive cards of the same suit.</li>
+        <li><strong>Four of a Kind:</strong> Four cards of the same rank.</li>
+        <li><strong>Full House:</strong> Three of a kind + a pair.</li>
+        <li><strong>Flush:</strong> Five cards of the same suit (not in order).</li>
+        <li><strong>Straight:</strong> Five consecutive cards (any suits).</li>
+        <li><strong>Three of a Kind:</strong> Three cards of the same rank.</li>
+        <li><strong>Two Pair:</strong> Two different pairs.</li>
+        <li><strong>One Pair:</strong> Two cards of the same rank.</li>
+        <li><strong>High Card:</strong> The highest card in hand if no other combinations.</li>
+      </ul>
+      <br />
+      <strong>Basic Rules:</strong>
+      <ul>
+        <li>Each player is dealt a hand of cards.</li>
+        <li>Players take turns betting, calling, raising, or folding.</li>
+        <li>The best five-card hand at showdown wins the pot.</li>
+        <li>If all but one player folds, the remaining player wins the pot.</li>
+      </ul>
+    </div>
+  );
+
 
   return (
-    <div className="poker-table">
-      <BackButton route="/"/>
-      <h2>Pot: ${pot}</h2>
+    <div className="poker">
+      <aside className="poker-side">
+        <BackButton route="/" />
+        <GameInfo rules={pokerRules} />
+      </aside>
 
-      <div className="hands">
-        <div className="community-cards">
-          <h2>Community Cards</h2>
-          <div>
-            {communityCards.map((card) => (
-              <GameCard
-                text={`${card.description}${card.suit}`}
-                key={`${card.description}-${card.suit}`}
-              />
-            ))}
+      <div className="poker-table">
+        <h2>Pot: ${pot}</h2>
+        <div className="hands">
+          <div className="community-cards">
+            <h2>Community Cards</h2>
+            <div>
+              {communityCards.map((card) => (
+                <GameCard
+                  text={`${card.description}${card.suit}`}
+                  key={`${card.description}-${card.suit}`}
+                />
+              ))}
+            </div>
+          </div>
+          <h3 className="pokerHeader">Current Turn: {players.length > 0 && players[currentPlayerIndex].username}</h3>
+          <h3 className="pokerHeader">{text}</h3>
+          <div className="player-hand">
+            <h2>Your Hand</h2>
+            <div className="player-cards">
+              {playerCards.map((card) => (
+                <GameCard
+                  text={`${card.description}${card.suit}`}
+                  key={`${card.description}-${card.suit}`}
+                />
+              ))}
+            </div>
+            <h3 className="pokerHeader">{username} Chips: ${playerChips}</h3>
           </div>
         </div>
-        <h3 className="pokerHeader">Current Turn: {players.length > 0 && players[currentPlayerIndex].username}</h3>
-        <h3 className="pokerHeader">{text}</h3>
-        <div className="player-hand">
-          <h2>Your Hand</h2>
-          <div>
-            {playerCards.map((card) => (
-              <GameCard
-                text={`${card.description}${card.suit}`}
-                key={`${card.description}-${card.suit}`}
+
+        {!hasPayed ? (
+          <button className="poker-button" onClick={handlePay}>
+            Pay $1000 to Play
+          </button>
+        ) : !start ? (
+          <button className="poker-button" onClick={startGame}>
+            Start Game
+          </button>
+        ) : (
+          <>
+            <div className="poker-actions">
+              <input
+                type="number"
+                min="0"
+                max={playerChips}
+                value={betAmount}
+                onChange={(e) => setBetAmount(Number(e.target.value))}
+                placeholder="Bet Amount"
               />
-            ))}
-          </div>
-          <h3 className="pokerHeader">{username} Chips: ${playerChips}</h3>
-        </div>
+              {!playerHasCalled ? (
+                <button onClick={handleCall} disabled={!isYourTurn || fold}>
+                  Call
+                </button>
+              ) : (
+                <button onClick={handleCheck} disabled={!isYourTurn || fold}>
+                  Check
+                </button>
+              )}
+              <button onClick={handleRaise} disabled={!isYourTurn || fold}>
+                Raise
+              </button>
+              <button onClick={handleFold} disabled={!isYourTurn || fold}>
+                Fold
+              </button>
+            </div>
+          </>
+        )}
+        {roundEnded && (
+          <button className="poker-button" onClick={handleReward}>
+            Cash out
+          </button>
+        )}
       </div>
-
-      {!hasPayed ? (
-        <button className="poker-button" onClick={handlePay}>
-          Pay $1000 to Play
-        </button>
-      ) : !start ? (
-        <button className="poker-button" onClick={startGame}>
-          Start Game
-        </button>
-      ) : (
-        <>
-          <div className="poker-actions">
-            <input
-              type="number"
-              min="0"
-              max={playerChips}
-              value={betAmount}
-              onChange={(e) => setBetAmount(Number(e.target.value))}
-              placeholder="Bet Amount"
-            />
-            {!playerHasCalled ? (
-              <button onClick={handleCall} disabled={!isYourTurn || fold}>
-                Call
-              </button>
-            ) : (
-              <button onClick={handleCheck} disabled={!isYourTurn || fold}>
-                Check
-              </button>
-            )}
-            <button onClick={handleRaise} disabled={!isYourTurn || fold}>
-              Raise
-            </button>
-            <button onClick={handleFold} disabled={!isYourTurn || fold}>
-              Fold
-            </button>
-          </div>
-        </>
-      )}
-      {roundEnded && (
-        <button className="poker-button" onClick={handleReward}>
-          Cash out
-        </button>
-      )}
     </div>
   );
 }
