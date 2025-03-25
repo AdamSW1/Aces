@@ -9,7 +9,7 @@ import { determineWinner, hit, resetBoard } from "../utils/blackjack_utils.mjs";
 import { updateBalance } from "../utils/betting_utils.mjs";
 import { useAuth } from "../../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
-import BlackjackBetSection from "./BlackjackBetSection";
+import CustomBetSection from "../common/CustomBet";
 import Chat from '../chat/Chat';
 import BlackjackButtons from "./BlackjackButtons";
 import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
@@ -182,7 +182,7 @@ export default function BlackjackPage() {
             doubleDown={doubleDown}
           />
 
-          <BlackjackBetSection
+          <CustomBetSection
             bet={bet}
             setBet={setBet}
             disabled={!isTurnOver}
