@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import ReactPaginate from "react-paginate";
 import SelectedUser from "./SelectedUser";
 import '../../styles/adminUserPage.css';
+import { useTranslation } from "react-i18next";
 
 export default function UserList() {
+    const { t } = useTranslation();
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -26,14 +28,14 @@ export default function UserList() {
                 setUsers(data.userData);
                 setError(null);
             } catch (err) {
-                setError('Failed to fetch users: ' + (err.response?.data?.message || err.message));
+                setError(t('userList.errorFetchingUsers', { message: err.message }));
                 console.error('Error fetching users:', err);
             } finally {
                 setLoading(false);
             }
         };
         fetchUsers();
-    }, []);
+    }, [t]);
 
     // function for when a user is updated in the SelectedUser component
     const handleUserUpdate = (updatedUser) => {
@@ -71,7 +73,7 @@ export default function UserList() {
     const currentUsers = sortedUsers.slice(itemOffset, endOffset);
     const pageCount = Math.ceil(sortedUsers.length / itemsPerPage);
 
-    if (loading) return <div>Loading users...</div>;
+    if (loading) return <div>{t('userList.loadingUsers')}</div>;
     if (error) return <div className="error">{error}</div>;
 
     const handlePageClick = (event) => {
@@ -89,7 +91,6 @@ export default function UserList() {
         setCurrentPage(0);
     };
 
-
     const getSortIndicator = (field) => {
         if (sortField !== field) return null;
         return sortDirection === 'asc' ? ' ↑' : ' ↓';
@@ -106,31 +107,31 @@ export default function UserList() {
                                     className="full-name-column"
                                     onClick={() => handleSort('name')}
                                 >
-                                    Username {getSortIndicator('name')}
+                                    {t('userList.username')} {getSortIndicator('name')}
                                 </th>
                                 <th
                                     className="status-column"
                                     onClick={() => handleSort('status')}
                                 >
-                                    Status {getSortIndicator('status')}
+                                    {t('userList.status')} {getSortIndicator('status')}
                                 </th>
                                 <th
                                     className="email-column"
                                     onClick={() => handleSort('email')}
                                 >
-                                    Email {getSortIndicator('email')}
+                                    {t('userList.email')} {getSortIndicator('email')}
                                 </th>
                                 <th
                                     className="balance-column"
                                     onClick={() => handleSort('balance')}
                                 >
-                                    Balance {getSortIndicator('balance')}
+                                    {t('userList.balance')} {getSortIndicator('balance')}
                                 </th>
                                 <th
                                     className="timeOuts-column"
                                     onClick={() => handleSort('timeoutCount')}
                                 >
-                                    Timeouts {getSortIndicator('timeoutCount')}
+                                    {t('userList.timeouts')} {getSortIndicator('timeoutCount')}
                                 </th>
                             </tr>
                         </thead>
@@ -164,11 +165,11 @@ export default function UserList() {
 
                 <ReactPaginate
                     breakLabel="..."
-                    nextLabel="Next >"
+                    nextLabel={t('userList.nextPage')}
                     onPageChange={handlePageClick}
                     pageRangeDisplayed={3}
                     pageCount={pageCount}
-                    previousLabel="< Previous"
+                    previousLabel={t('userList.previousPage')}
                     renderOnZeroPageCount={null}
                     containerClassName="pagination"
                     pageLinkClassName="page-num"
