@@ -1,8 +1,9 @@
-import request from 'supertest';
-import sinon from 'sinon';
 import * as chai from 'chai';
+import { evaluateHand } from '../utils/poker_utils.mjs';
 
 const expect = chai.expect;
+
+
 describe('evaluateHand function tests', () => {
   it('should return a Royal Flush when given the correct cards', () => {
     const holeCards = [
@@ -89,6 +90,23 @@ describe('evaluateHand function tests', () => {
     expect(result.name).to.equal('Flush');
   });
 
+  it('should return Pair when given the correct cards', () => {
+    const holeCards = [
+      { description: 'Two', suit: 'Spades' },
+      { description: 'Six', suit: 'Diamonds' }
+    ];
+    const communityCards = [
+      { description: 'Two', suit: 'Clubs' },
+      { description: 'Queen', suit: 'Hearts' },
+      { description: 'King', suit: 'Diamonds' }
+    ];
+    
+    const result = evaluateHand(holeCards, communityCards);
+    
+    expect(result.rank).to.equal(1);
+    expect(result.name).to.include('Pair');
+  });
+
   it('should return High Card when no better hand is available', () => {
     const holeCards = [
       { description: 'Two', suit: 'Spades' },
@@ -105,4 +123,4 @@ describe('evaluateHand function tests', () => {
     expect(result.rank).to.equal(0);
     expect(result.name).to.include('High Card');
   });
-  });
+});
