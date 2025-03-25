@@ -90,6 +90,23 @@ describe('evaluateHand function tests', () => {
     expect(result.name).to.equal('Flush');
   });
 
+  it('should return Two Pair when given the correct cards', () => {
+    const holeCards = [
+      { description: 'Two', suit: 'Spades' },
+      { description: 'Six', suit: 'Diamonds' }
+    ];
+    const communityCards = [
+      { description: 'Two', suit: 'Clubs' },
+      { description: 'Six', suit: 'Hearts' },
+      { description: 'King', suit: 'Diamonds' }
+    ];
+    
+    const result = evaluateHand(holeCards, communityCards);
+    
+    expect(result.rank).to.equal(2);
+    expect(result.name).to.include('Two Pair');
+  });
+
   it('should return Pair when given the correct cards', () => {
     const holeCards = [
       { description: 'Two', suit: 'Spades' },
