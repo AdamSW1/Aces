@@ -20,15 +20,6 @@ export default function MainPage({ authed }) {
 
   const { username, status, timeoutTime, timeoutDate } = useAuth() ?? {};
 
-  const [time, setTime] = useState(Date.now());
-
-  useEffect(() => {
-    const interval = setInterval(() => setTime(Date.now()), 60000);
-    return () => {
-      clearInterval(interval);
-    };
-  }, []);
-
   useEffect(() => {
     if (username !== "") {
       (async () => {
