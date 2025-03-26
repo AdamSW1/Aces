@@ -198,5 +198,8 @@
       "playerWins": "Player wins!",
       "dealerWins": "Dealer wins!"
     }
+  },
+  "chat": {
+    "title": "Real-Time Chat"
   }
 }

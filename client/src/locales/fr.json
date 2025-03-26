@@ -196,7 +196,13 @@
       "dealerBusts": "Le croupier dépasse 21 !",
       "playerWins": "Le joueur gagne !",
       "dealerWins": "Le croupier gagne !"
-    }
+    },
+    "chat": {
+    "title": "Chat en temps réel"
+  }
+  },
+  "chat": {
+    "title": "Chat en temps réel"
   }
 
   
