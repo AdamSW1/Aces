@@ -170,5 +170,15 @@
       "rule3": "The best five-card hand at showdown wins the pot.",
       "rule4": "If all but one player folds, the remaining player wins the pot."
     
+  }, "roulette": {
+    "title": "Ace's Casino Roulette",
+    "nextSpinIn": "Next spin in: ",
+    "seconds": "seconds",
+    "betAmount": "Bet Amount",
+    "winnings": "Winnings",
+    "readyToBet": "Ready to Bet",
+    "timerText": "Timer",
+    "chat": "Chat",
+    "leaderboard": "Leaderboard"
   }
 }

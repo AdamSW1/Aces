@@ -168,6 +168,17 @@
     "rule2": "Les joueurs prennent des tours pour parier, suivre, relancer ou se coucher.",
     "rule3": "La meilleure main de cinq cartes au moment du showdown remporte le pot.",
     "rule4": "Si tous les joueurs sauf un se couchent, le joueur restant remporte le pot."
+  },
+  "roulette": {
+    "title": "Roulette du Casino d'Ace",
+    "nextSpinIn": "Prochain tour dans : ",
+    "seconds": "secondes",
+    "betAmount": "Montant du pari",
+    "winnings": "Gains",
+    "readyToBet": "Prêt à parier",
+    "timerText": "Minuteur",
+    "chat": "Chat",
+    "leaderboard": "Classement"
   }
 
   
