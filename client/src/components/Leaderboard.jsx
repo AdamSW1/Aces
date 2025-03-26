@@ -1,10 +1,11 @@
 import { useState, useEffect, Suspense, lazy } from "react";
 import fetchInfo from "./utils/request_utils";
+import { useTranslation } from "react-i18next";
 
 const LeaderboardContent = lazy(() => import("./LeaderboardContent"));
 
-// Leaderboard to be used on the main menu and game screens. Will take a prop with data
 export default function Leaderboard(props) {
+  const { t } = useTranslation();
   const [fetchedData, setFetchedData] = useState([]);
   const [isMainPage, setIsMainPage] = useState();
   const [isToggled, setIsToggled] = useState(false);
@@ -12,7 +13,6 @@ export default function Leaderboard(props) {
   useEffect(() => {
     if (props.gameName) {
       (async () => {
-        // If the game is the home page, fetch the biggest losers.
         if (props.gameName === "home") {
           setIsMainPage(true);
           const biggestLosers = await fetchInfo("/api/leaderboard");
@@ -35,19 +35,19 @@ export default function Leaderboard(props) {
   if (isToggled) {
     return (
       <>
-        <Suspense fallback={<p id="loading"> Loading Leaderboard... </p>}>
+        <Suspense fallback={<p id="loading">{t("leaderboard.loading")}</p>}>
           <LeaderboardContent
             secondColumn={props.secondColumn}
             isMainPage={isMainPage}
             fetchedData={fetchedData}
-          ></LeaderboardContent>
+          />
         </Suspense>
         <button
           id="toggle-leaderboard"
           type="button"
           onClick={() => setIsToggled(false)}
         >
-          Toggle Leaderboard
+          {t("leaderboard.toggle")}
         </button>
       </>
     );
@@ -58,7 +58,7 @@ export default function Leaderboard(props) {
         type="button"
         onClick={() => setIsToggled(true)}
       >
-        Toggle Leaderboard
+        {t("leaderboard.toggle")}
       </button>
     );
   }
