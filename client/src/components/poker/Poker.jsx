@@ -9,6 +9,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { io } from 'socket.io-client';
 import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
 import GameInfo from "../common/GameInfo";
+import { useTranslation } from 'react-i18next';
 
 export default function Poker() {
   const [communityCards, setCommunityCards] = useState([]);
@@ -36,6 +37,7 @@ export default function Poker() {
   const roomInfo = room.split('-');
   const gameName = roomInfo[0];
   const lobbyNumber = roomInfo[1];
+  const { t } = useTranslation();
 
   useEffect(() => {
     let user = {
@@ -210,36 +212,38 @@ export default function Poker() {
 
   const isYourTurn = players.length > 0 && players[currentPlayerIndex]?.username === username;
 
-  const pokerRules = (
-    <div>
-      <strong>Objective:</strong> The goal of poker is to win chips by having the best hand or by making other players fold.
-      <br /><br />
-      <strong>Hand Rankings (Highest to Lowest):</strong>
-      <ul>
-        <li><strong>Royal Flush:</strong> A, K, Q, J, 10 of the same suit.</li>
-        <li><strong>Straight Flush:</strong> Five consecutive cards of the same suit.</li>
-        <li><strong>Four of a Kind:</strong> Four cards of the same rank.</li>
-        <li><strong>Full House:</strong> Three of a kind + a pair.</li>
-        <li><strong>Flush:</strong> Five cards of the same suit (not in order).</li>
-        <li><strong>Straight:</strong> Five consecutive cards (any suits).</li>
-        <li><strong>Three of a Kind:</strong> Three cards of the same rank.</li>
-        <li><strong>Two Pair:</strong> Two different pairs.</li>
-        <li><strong>One Pair:</strong> Two cards of the same rank.</li>
-        <li><strong>High Card:</strong> The highest card in hand if no other combinations.</li>
-      </ul>
-      <br />
-      <strong>Basic Rules:</strong>
-      <ul>
-        <li>Each player is dealt a hand of cards.</li>
-        <li>Players take turns betting, calling, raising, or folding.</li>
-        <li>The best five-card hand at showdown wins the pot.</li>
-        <li>If all but one player folds, the remaining player wins the pot.</li>
-      </ul>
-    </div>
-  );
+  const pokerRules = () => {
+    return (
+      <div>
+        <strong>{t('poker.objective')}</strong>
+        <br /><br />
+        <strong>{t('poker.handRankings')}</strong>
+        <ul>
+          <li><strong>{t('poker.royalFlush')}</strong></li>
+          <li><strong>{t('poker.straightFlush')}</strong></li>
+          <li><strong>{t('poker.fourOfAKind')}</strong></li>
+          <li><strong>{t('poker.fullHouse')}</strong></li>
+          <li><strong>{t('poker.flush')}</strong></li>
+          <li><strong>{t('poker.straight')}</strong></li>
+          <li><strong>{t('poker.threeOfAKind')}</strong></li>
+          <li><strong>{t('poker.twoPair')}</strong></li>
+          <li><strong>{t('poker.onePair')}</strong></li>
+          <li><strong>{t('poker.highCard')}</strong></li>
+        </ul>
+        <br />
+        <strong>{t('poker.basicRules')}</strong>
+        <ul>
+          <li>{t('poker.rule1')}</li>
+          <li>{t('poker.rule2')}</li>
+          <li>{t('poker.rule3')}</li>
+          <li>{t('poker.rule4')}</li>
+        </ul>
+      </div>
+    );
+  };
 
 
-  return (
+    return (
     <div className="poker">
       <aside className="poker-side">
         <BackButton route="/" />
@@ -247,10 +251,10 @@ export default function Poker() {
       </aside>
 
       <div className="poker-table">
-        <h2>Pot: ${pot}</h2>
+        <h2>{t('poker.pot', { pot })}</h2>
         <div className="hands">
           <div className="community-cards">
-            <h2>Community Cards</h2>
+            <h2>{t('poker.communityCards')}</h2>
             <div>
               {communityCards.map((card) => (
                 <GameCard
@@ -260,10 +264,10 @@ export default function Poker() {
               ))}
             </div>
           </div>
-          <h3 className="pokerHeader">Current Turn: {players.length > 0 && players[currentPlayerIndex].username}</h3>
+          <h3 className="pokerHeader">{t('poker.currentTurn', { player: players[currentPlayerIndex]?.username })}</h3>
           <h3 className="pokerHeader">{text}</h3>
           <div className="player-hand">
-            <h2>Your Hand</h2>
+            <h2>{t('poker.yourHand')}</h2>
             <div className="player-cards">
               {playerCards.map((card) => (
                 <GameCard
@@ -272,17 +276,17 @@ export default function Poker() {
                 />
               ))}
             </div>
-            <h3 className="pokerHeader">{username} Chips: ${playerChips}</h3>
+            <h3 className="pokerHeader">{t('poker.chips', { player: username, chips: playerChips })}</h3>
           </div>
         </div>
 
         {!hasPayed ? (
           <button className="poker-button" onClick={handlePay}>
-            Pay $1000 to Play
+            {t('poker.payToPlay')}
           </button>
         ) : !start ? (
           <button className="poker-button" onClick={startGame}>
-            Start Game
+            {t('poker.startGame')}
           </button>
         ) : (
           <>
@@ -297,28 +301,29 @@ export default function Poker() {
               />
               {!playerHasCalled ? (
                 <button onClick={handleCall} disabled={!isYourTurn || fold}>
-                  Call
+                  {t('poker.call')}
                 </button>
               ) : (
                 <button onClick={handleCheck} disabled={!isYourTurn || fold}>
-                  Check
+                  {t('poker.check')}
                 </button>
               )}
               <button onClick={handleRaise} disabled={!isYourTurn || fold}>
-                Raise
+                {t('poker.raise')}
               </button>
               <button onClick={handleFold} disabled={!isYourTurn || fold}>
-                Fold
+                {t('poker.fold')}
               </button>
             </div>
           </>
         )}
         {roundEnded && (
           <button className="poker-button" onClick={handleReward}>
-            Cash out
+            {t('poker.cashOut')}
           </button>
         )}
       </div>
     </div>
   );
 }
+
