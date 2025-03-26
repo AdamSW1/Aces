@@ -91,5 +91,21 @@
     "logoutButton": "Logout",
     "profileButton": "Profile",
     "balance": "Balance: {{balance}}$"
-  }
+  },
+    "lobbySelect": {
+      "close": "Close",
+      "lobby": "Lobby",
+      "players": "players",
+      "noRooms": "No rooms available"
+    },
+    "lootBoxes": {
+      "title": "LootBoxes!",
+      "infoTabLoot": "LootBoxes Information",
+      "description": "This page offers multiple lootboxes ranging in many prices.",
+      "itemCount": "Each box contains 20 items varying in value and type.",
+      "valueInfo": "The value of the items in a specific box depends on the value of the box itself.",
+      "backButton": "Back",
+      "watchesBox": "Watches Box",
+      "shoesBox": "Shoes Box"
+    }
 }
