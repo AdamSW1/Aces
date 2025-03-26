@@ -90,6 +90,22 @@
     "logoutButton": "Déconnexion",
     "profileButton": "Profil",
     "balance": "Solde : {{balance}}$"
+  },
+  "lobbySelect": {
+    "close": "Fermer",
+    "lobby": "Salle",
+    "players": "joueurs",
+    "noRooms": "Aucune salle disponible"
+  },
+  "lootBoxes": {
+    "title": "Boîtes à butin!",
+    "infoTabLoot": "Informations sur les boîtes à butin",
+    "description": "Cette page propose plusieurs boîtes à butin à des prix variés.",
+    "itemCount": "Chaque boîte contient 20 objets de valeur et de type variés.",
+    "valueInfo": "La valeur des objets dans une boîte spécifique dépend de la valeur de la boîte elle-même.",
+    "backButton": "Retour",
+    "watchesBox": "Boîte de montres",
+    "shoesBox": "Boîte de chaussures"
   }
   
 }
