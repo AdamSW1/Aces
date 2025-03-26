@@ -180,5 +180,23 @@
     "timerText": "Timer",
     "chat": "Chat",
     "leaderboard": "Leaderboard"
+  },
+    "blackjack": {
+    "welcome": "Welcome to Blackjack!",
+    "betAmount": "Bet Amount:",
+    "startGame": "Start Game",
+    "hit": "Hit",
+    "stand": "Stand",
+    "doubleDown": "Double Down",
+    "cardsTitle": "{{name}}'s Cards",
+    "total": "{{name}} Total: {{total}}",
+    "result": {
+      "playerBusts": "Player busts!",
+      "tie": "Player and Dealer tied!",
+      "blackjack": "Player blackjack!",
+      "dealerBusts": "Dealer busts!",
+      "playerWins": "Player wins!",
+      "dealerWins": "Dealer wins!"
+    }
   }
 }

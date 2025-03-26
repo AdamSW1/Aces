@@ -179,6 +179,24 @@
     "timerText": "Minuteur",
     "chat": "Chat",
     "leaderboard": "Classement"
+  },
+  "blackjack": {
+    "welcome": "Bienvenue au Blackjack!",
+    "betAmount": "Montant du pari :",
+    "startGame": "Démarrer la partie",
+    "hit": "Tirer une carte",
+    "stand": "Rester",
+    "doubleDown": "Doubler",
+     "cardsTitle": "Cartes de {{name}}",
+    "total": "Total de {{name}} : {{total}}",
+    "result": {
+      "playerBusts": "Le joueur dépasse 21 !",
+      "tie": "Le joueur et le croupier sont à égalité !",
+      "blackjack": "Blackjack pour le joueur !",
+      "dealerBusts": "Le croupier dépasse 21 !",
+      "playerWins": "Le joueur gagne !",
+      "dealerWins": "Le croupier gagne !"
+    }
   }
 
   

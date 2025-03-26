@@ -1,4 +1,4 @@
-// Utils file for Blackjack functions required to make the game work.
+import { useTranslation } from 'react-i18next';
 
 /**
  * Removes a card from the deck and places it in the player's hand.
@@ -86,23 +86,24 @@ export function calculateTotal(cards) {
  * @returns 
  */
 export function determineWinner(playerTotal, dealerTotal, setResultMessage) {
+  const { t } = useTranslation();
   let multiplier = 0;
   if (playerTotal > 21) {
-    setResultMessage("Player busts!");
+    setResultMessage(t('blackjack.result.playerBusts'));
   } else if (playerTotal === dealerTotal && dealerTotal <= 21) {
-    setResultMessage("Player and Dealer tied!");
+    setResultMessage(t('blackjack.result.tie'));
     multiplier = 1;
   } else if (playerTotal === 21) {
-    setResultMessage("Player blackjack!");
+    setResultMessage(t('blackjack.result.blackjack'));
     multiplier = 2.5;
   } else if (dealerTotal > 21) {
-    setResultMessage("Dealer busts!");
+    setResultMessage(t('blackjack.result.dealerBusts'));
     multiplier = 2;
   } else if (playerTotal > dealerTotal) {
-    setResultMessage("Player wins!");
+    setResultMessage(t('blackjack.result.playerWins'));
     multiplier = 2;
   } else {
-    setResultMessage("Dealer wins!");
+    setResultMessage(t('blackjack.result.dealerWins'));
   }
 
   return multiplier;
