@@ -130,6 +130,45 @@
   "notFound": {
     "title": "404 - Page non trouvée",
     "message": "La page que vous recherchez n'existe pas."
+  },
+  "poker": {
+    "pot": "Pot: ${{pot}}",
+    "communityCards": "Cartes Communes",
+    "currentTurn": "Tour actuel : {{player}}",
+    "yourHand": "Votre main",
+    "chips": "Jetons : ${{chips}}",
+    "payButton": "Payez 1000 $ pour jouer",
+    "startButton": "Commencer la partie",
+    "betAmountPlaceholder": "Montant de la mise",
+    "call": "Suivre",
+    "check": "Vérifier",
+    "raise": "Relancer",
+    "fold": "Se coucher",
+    "cashOut": "Retirer",
+    "payToPlay": "Payer pour jouer",
+    "notEnoughMoney": "Pas assez d'argent pour jouer",
+    "paymentFailed": "Échec du paiement",
+    "allPlayersPaid": "Tous les joueurs doivent payer 1000 avant de commencer",
+    "betMore": "Vous devez parier plus que la mise actuelle.",
+    "notEnoughChips": "Vous n'avez pas assez de jetons pour parier cette somme.",
+    "objective": "Objectif : L'objectif du poker est de gagner des jetons en ayant la meilleure main ou en obligeant les autres joueurs à se coucher.",
+    "handRankings": "Classement des mains (de la plus haute à la plus basse) :",
+    "royalFlush": "Quinte Royale : A, K, Q, J, 10 de la même couleur.",
+    "straightFlush": "Quinte Flush : Cinq cartes consécutives de la même couleur.",
+    "fourOfAKind": "Carré : Quatre cartes de même valeur.",
+    "fullHouse": "Full : Un brelan et une paire.",
+    "flush": "Couleur : Cinq cartes de la même couleur (pas dans l'ordre).",
+    "straight": "Quinte : Cinq cartes consécutives (toutes couleurs confondues).",
+    "threeOfAKind": "Brelan : Trois cartes de même valeur.",
+    "twoPair": "Deux Paires : Deux paires différentes.",
+    "onePair": "Une Paire : Deux cartes de même valeur.",
+    "highCard": "Carte Haute : La carte la plus haute de la main si aucune autre combinaison.",
+    "basicRules": "Règles de base :",
+    "rule1": "Chaque joueur reçoit une main de cartes.",
+    "rule2": "Les joueurs prennent des tours pour parier, suivre, relancer ou se coucher.",
+    "rule3": "La meilleure main de cinq cartes au moment du showdown remporte le pot.",
+    "rule4": "Si tous les joueurs sauf un se couchent, le joueur restant remporte le pot."
   }
+
   
 }
