@@ -106,6 +106,30 @@
     "backButton": "Retour",
     "watchesBox": "Boîte de montres",
     "shoesBox": "Boîte de chaussures"
+  },
+  "leaderboard": {
+    "loading": "Chargement du classement...",
+    "toggle": "Basculer le classement",
+    "username": "Nom d'utilisateur",
+    "gold": "Or",
+    "silver": "Argent",
+    "bronze": "Bronze",
+    "moneyLost": "Argent perdu",
+    "moneyWon": "Argent gagné" 
+  },
+  "mainPage": {
+    "loginMessage": "Vous devez être connecté pour jouer à un jeu!",
+    "games": "Jeux",
+    "leaderboard": "Classement",
+    "accountSuspended": "Compte temporairement suspendu",
+    "accountSuspendedMessage": "Votre compte est actuellement en pause.",
+    "timeRemaining": "Temps restant: ",
+    "timeoutMessage": "Vous pourrez rejouer une fois la période de timeout terminée.",
+    "close": "Fermer"
+  },
+  "notFound": {
+    "title": "404 - Page non trouvée",
+    "message": "La page que vous recherchez n'existe pas."
   }
   
 }

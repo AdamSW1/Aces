@@ -107,5 +107,29 @@
       "backButton": "Back",
       "watchesBox": "Watches Box",
       "shoesBox": "Shoes Box"
-    }
+    },
+    "leaderboard": {
+      "loading": "Loading Leaderboard...",
+      "toggle": "Toggle Leaderboard",
+      "username": "Username",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze",
+      "moneyLost": "Money Lost",
+      "moneyWon": "Money Won"
+    },
+    "mainPage": {
+    "loginMessage": "Must be logged in to play a game!",
+    "games": "Games",
+    "leaderboard": "Leaderboard",
+    "accountSuspended": "Account Temporarily Suspended",
+    "accountSuspendedMessage": "Your account is currently timed out.",
+    "timeRemaining": "Time remaining: ",
+    "timeoutMessage": "You will be able to play again after the timeout period ends.",
+    "close": "Close"
+  },
+  "notFound": {
+    "title": "404 - Page Not Found",
+    "message": "The page you're looking for doesn't exist."
+  }
 }
