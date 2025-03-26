@@ -85,5 +85,11 @@
   "no_items_in_inventory": "No items in your inventory.",
   "item_value": "Value: $",
   "sell_to_us_for_80_percent": "Sell to Us for 80% value!"
+  },
+  "login": {
+    "loginButton": "Login with Google",
+    "logoutButton": "Logout",
+    "profileButton": "Profile",
+    "balance": "Balance: {{balance}}$"
   }
 }

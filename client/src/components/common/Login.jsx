@@ -1,30 +1,34 @@
-import { GoogleLogin } from '@react-oauth/google';
+import { GoogleLogin } from "@react-oauth/google";
 import { useAuth } from "../../hooks/useAuth";
-import { useNavigate  } from 'react-router-dom';
-import '../../styles/login.css';
-
+import { useNavigate } from "react-router-dom";
+import "../../styles/login.css";
+import { useTranslation } from "react-i18next";
 export default function Login() {
-
+  const { t } = useTranslation();
   const { login, username, logout, picture, balance } = useAuth();
   const navigate = useNavigate();
 
-  const handleError = error => {
+  const handleError = (error) => {
     console.error(error);
   };
 
   return (
-    <div className='login'>
-       {!username && <GoogleLogin
-        onSuccess={login}
-        onError={handleError} /> }
-        {username && 
+    <div className="login">
+      {!username && (
+        <GoogleLogin onSuccess={login} onError={handleError}>
+          {t("login.loginButton")}
+        </GoogleLogin>
+      )}
+      {username && (
         <>
-          <img src={picture}/>
-          <button onClick={logout}>Logout</button>
-          <button onClick={() => navigate("/profile")}>Profile</button>
-          <p>Balance: {balance}$</p>
+          <img src={picture} alt="Profile" />
+          <button onClick={logout}>{t("login.logoutButton")}</button>
+          <button onClick={() => navigate("/profile")}>
+            {t("login.profileButton")}
+          </button>
+          <p>{t("login.balance", { balance })}</p>
         </>
-         }
+      )}
     </div>
   );
 }

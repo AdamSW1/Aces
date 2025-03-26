@@ -84,6 +84,12 @@
     "no_items_in_inventory": "Aucun article dans votre inventaire.",
     "item_value": "Valeur : €",
     "sell_to_us_for_80_percent": "Vendez-le à nous pour 80% de la valeur !"
+  },
+  "login": {
+    "loginButton": "Se connecter avec Google",
+    "logoutButton": "Déconnexion",
+    "profileButton": "Profil",
+    "balance": "Solde : {{balance}}$"
   }
   
 }
