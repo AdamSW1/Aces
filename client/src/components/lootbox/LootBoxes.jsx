@@ -4,16 +4,20 @@ import GameInfo from "../common/GameInfo";
 import BackButton from "../common/BackButton";
 import LootBox from "./lootBox";
 import { useAuth } from "../../hooks/useAuth";
-import cheaperBox from '../../assets/lessExpenBox.webp';
-import expensiveBox from '../../assets/moreExpenBox.avif';
+import cheaperBox from "../../assets/lessExpenBox.webp";
+import expensiveBox from "../../assets/moreExpenBox.avif";
+import { useTranslation } from "react-i18next";
 
 /**
  * Displays all the lootboxes
  * @returns a grid of the lootboxes
  */
 export default function LootBoxes() {
-  const {fetchItems, makeBoxes, watchesBox, shoesBox, watches, shoes } = useAuth() ?? {};
-  useEffect(()=>{
+  const { t } = useTranslation();
+  const { fetchItems, makeBoxes, watchesBox, shoesBox, watches, shoes } =
+    useAuth() ?? {};
+
+  useEffect(() => {
     fetchItems();
   }, []);
 
@@ -22,15 +26,18 @@ export default function LootBoxes() {
       makeBoxes();
     }
   }, [watches, shoes]);
+
   const lootBoxRules = (
     <div>
-      <h1 className="infoTabLoot">LootBoxes information</h1>
+      <h1 className="infoTabLoot">{t("lootBoxes.infoTabLoot")}</h1>
       <br />
-      This page offers multiple lootboxes ranging many prices.
-      <br /><br />
-      Each box contains 20 items varying in value and type. 
-      <br /><br />
-      The value of the items in a specific box depend on the value of the box itself.
+      {t("lootBoxes.description")}
+      <br />
+      <br />
+      {t("lootBoxes.itemCount")}
+      <br />
+      <br />
+      {t("lootBoxes.valueInfo")}
     </div>
   );
 
@@ -38,20 +45,34 @@ export default function LootBoxes() {
     <div id="lootBoxes">
       <section className="topLoot">
         <div className="back">
-          <BackButton route="/"/>
+          <BackButton route="/" label={t("lootBoxes.backButton")} />
         </div>
-        <h1 className="titleLoot">LootBoxes!</h1>
+        <h1 className="titleLoot">{t("lootBoxes.title")}</h1>
         <div className="infoLoot">
-          <GameInfo rules={lootBoxRules }/>
+          <GameInfo rules={lootBoxRules} />
         </div>
       </section>
       <div className="boxes">
         {watchesBox.map((box, id) => (
-          <LootBox key={id} type={box.type} id={id} image={cheaperBox} price={box.price} name={box.name}/>
+          <LootBox
+            key={id}
+            type={box.type}
+            id={id}
+            image={cheaperBox}
+            price={box.price}
+            name={t("lootBoxes.watchesBox")}
+          />
         ))}
 
         {shoesBox.map((box, id) => (
-          <LootBox key={id} type={box.type} id={id} image={expensiveBox} price={box.price} name={box.name}/>
+          <LootBox
+            key={id}
+            type={box.type}
+            id={id}
+            image={expensiveBox}
+            price={box.price}
+            name={t("lootBoxes.shoesBox")}
+          />
         ))}
       </div>
     </div>

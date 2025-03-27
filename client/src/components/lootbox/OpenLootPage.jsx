@@ -9,12 +9,14 @@ import defaultBox from "../../assets/defaultLootBox.webp";
 import GameInfo from "../common/GameInfo";
 import { updateLosses, addToInventory } from "../utils/update_utils.mjs";
 import { updateBalance } from "../utils/betting_utils.mjs";
+import { useTranslation } from "react-i18next";
 
 /**
  * Displays the screen of opening a lootbox and handles all logic
- * @returns lootbox opening ui
+ * @returns lootbox opening UI
  */
 export default function OpenLoot() {
+  const { t } = useTranslation();
   const { id, type } = useParams();
   const {
     watchesBox,
@@ -31,34 +33,34 @@ export default function OpenLoot() {
   const [boxToShow, setBoxToShow] = useState(null);
   const [isDisplayed, setIsDisplayed] = useState(false);
   const [isRunning, setIsRunning] = useState(false);
+  
   const watchBox = watchesBox.find((box) => box.id === Number(id));
   const shoeBox = shoesBox.find((box) => box.id === Number(id));
+  
   let boxTypeToShow;
   if (type === "watches") {
     boxTypeToShow = watchBox;
   } else {
     boxTypeToShow = shoeBox;
   }
+
   const lootBoxRules = (
     <div>
-      <h1 className="infoTabLoot">LootBoxes information</h1>
+      <h1 className="infoTabLoot">{t("openlootpage.lootboxInformation")}</h1>
       <br />
-      This page offers multiple lootboxes ranging many prices.
-      <br />
-      <br />
-      This box contains {boxTypeToShow.items.length} {type} varying in value.
+      {t("openlootpage.lootboxDescription")}
       <br />
       <br />
-      The value of this box is ${boxTypeToShow.price}, which is the average
-      value of all items in this box.
+      {t("openlootpage.lootboxItems", { count: boxTypeToShow.items.length, type })}
       <br />
       <br />
-      Every time you click the start button, {boxTypeToShow.price} will be
-      deducted from your account.
+      {t("openlootpage.lootboxValue", { price: boxTypeToShow.price })}
       <br />
       <br />
-      Once you have won an item, you can either sell it back to us for 80% of
-      the value, or add it to your inventory!
+      {t("openlootpage.lootboxDeduction", { price: boxTypeToShow.price })}
+      <br />
+      <br />
+      {t("openlootpage.lootboxOutcome")}
     </div>
   );
 
@@ -143,20 +145,20 @@ export default function OpenLoot() {
       <>
         <img src={prize.image} alt="prize image" className="popupImage" />
         <h3>{prize.name}</h3>
-        <br></br>
-        <h3>Worth: ${prize.price}</h3>
+        <br />
+        <h3>{t("openlootpage.lootboxValue", { price: prize.price })}</h3>
         <div id="lootButtons">
           <button
             className="lootButton"
             onClick={() => handleClick(prize.price, "sell", prize._id)}
           >
-            Sell to Us for 80% value! ({(prize.price * 0.8).toFixed(2)})
+            {t("openlootpage.sellButton", { value: (prize.price * 0.8).toFixed(2) })}
           </button>
           <button
             className="lootButton"
             onClick={() => handleClick(prize.price, "add", prize._id)}
           >
-            Add to Inventory!
+            {t("openlootpage.addButton")}
           </button>
         </div>
       </>
@@ -170,13 +172,13 @@ export default function OpenLoot() {
           <div className="back">
             <BackButton route="/lootboxes" />
           </div>
-          <h1 className="titleLoot">Open Your Lootbox!</h1>
+          <h1 className="titleLoot">{t("openlootpage.lootBoxTitle")}</h1>
 
           <div className="infoLoot">
             <GameInfo rules={lootBoxRules} />
           </div>
         </section>
-        <p id="displayPriceBox">${boxToShow.price} Per Spin!</p>
+        <p id="displayPriceBox">{t("openlootpage.pricePerSpin", { boxPrice: boxToShow.price })}</p>
         <div className="lootBoxDiv">
           <RoulettePro
             prizes={prizeList}
@@ -189,7 +191,7 @@ export default function OpenLoot() {
         </div>
         <div className="startBoxSpin">
           <button className="lootButton" onClick={() => handleStart()} disabled={isRunning}>
-            Start
+            {t("openlootpage.startButton")}
           </button>
         </div>
 

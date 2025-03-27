@@ -7,6 +7,7 @@ import Shuffle from "shuffle";
 import GameInfo from "../common/GameInfo";
 import "../../styles/gameScreen.css";
 import "../../styles/solitaire.css";
+import { useTranslation } from 'react-i18next';
 import CustomBetSection from "../common/CustomBet";
 
 
@@ -200,6 +201,7 @@ export function SolitaireGameScreen() {
   const [betConfirmed, setBetConfirmed] = useState(false);
   const [payout, setPayout] = useState(0);
   const [gameEnded, setGameEnded] = useState(false);
+  const { t } = useTranslation();
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
@@ -415,36 +417,27 @@ export function SolitaireGameScreen() {
 
   const solitaireRules = (
     <div>
-      <strong>Objective:</strong> Move all cards to the{" "}
-      <em>four foundation piles</em>, stacking them in{" "}
-      <strong>ascending order (A → K)</strong>.
+      <strong>{t('solitaire.objective')}</strong>
       <br />
       <br />
-      <strong>Setup:</strong>
+      <strong>{t('solitaire.setup.tableau')}</strong>
       <ul>
-
-        <li>7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.</li>
-        <li>Stock: Remaining cards for drawing.</li>
-        <li>Foundation piles: Start empty.</li>
+        <li>{t('solitaire.setup.stock')}</li>
+        <li>{t('solitaire.setup.foundation')}</li>
       </ul>
       <br />
-      <strong>Gameplay:</strong>
+      <strong>{t('solitaire.gameplay.descending')}</strong>
       <ul>
-
-        <li>Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black) </strong>.</li>
-        <li>Move Aces to the foundation to start building suits.</li>
-        <li>Draw cards from the stockpile 1 at a time.</li>
-        <li>Empty tableau spaces can start with a king</li>
+        <li>{t('solitaire.gameplay.aces')}</li>
+        <li>{t('solitaire.gameplay.draw')}</li>
+        <li>{t('solitaire.gameplay.emptySpace')}</li>
       </ul>
       <br />
-
-      <strong>Winning:</strong>
+      <strong>{t('solitaire.winning.score')}</strong>
       <br />
-      Your score starts at -52, every card added to a foundation pile adds 5 points.
+      {t('solitaire.winning.profit')}
       <br />
-      When your score is above 0 you make profit
-      <br />
-      Move as many cards to the foundation as possible
+      {t('solitaire.winning.moveCards')}
     </div>
   );
 
@@ -457,8 +450,8 @@ export function SolitaireGameScreen() {
           <div className="prize-chart">
             <div>
               {payout <= 0 ?
-              "You lost"
-              : `You won ${payout}$`
+              t('solitaire.gameEnd.lost')
+              : t('solitaire.gameEnd.won', { payout })
               }
             </div>
             <button 
@@ -466,8 +459,8 @@ export function SolitaireGameScreen() {
             onClick={() => {
               setGameEnded(false);
               setBetConfirmed(false);
-            }
-            }>Continue</button>
+            }}
+            >{t('solitaire.continue')}</button>
           </div>
         </section>
       }
@@ -475,44 +468,43 @@ export function SolitaireGameScreen() {
         !betConfirmed &&
         <section className="solitaire-popup">
           <div className="prize-chart" id="solitaire-bet">
-            <h3>Choose Bet</h3>
-            <p className="bet">Default Bet: $20</p>
-            <p className="bet">Current Bet: ${bet}</p>
+            <h3>{t('solitaire.chooseBet')}</h3>
+            <p className="bet">{t('solitaire.defaultBet')}</p>
+            <p className="bet">{t('solitaire.currentBet', { bet })}</p>
             <button className="chooseBet" onClick={() => setBet(20)}>
-              20$
+              {t('solitaire.betButtons.20')}
             </button>
             <button className="chooseBet" onClick={() => setBet(50)}>
-              50$
+              {t('solitaire.betButtons.50')}
             </button>
             <button className="chooseBet" onClick={() => setBet(100)}>
-              100$
+              {t('solitaire.betButtons.100')}
             </button>
             <CustomBetSection bet={bet} setBet={setBet} disabled={false} errorMessage={errorMessage}/>
             <button className="chooseBet confirmation" onClick={startGame}>
-              Confirm
+              {t('solitaire.chooseBet')}
             </button>
             
           </div>
         </section>
       }
       <h2 id="current-payout">
-        You bet: {bet}$
-        <br/>
-        { payout > 0 ? 
-          `Current Payout: ${(Number(bet) + Number(payout))}$` :
-          `Current Payout: ${(payout)}$`
-        }
-        
+        {t('solitaire.chooseBet')}: {bet}$
+        <br />
+       {payout > 0 ? 
+        t('solitaire.currentBet', { bet: bet + payout }) : 
+        t('solitaire.currentBet', { bet: payout })
+      }
       </h2>
       <button id="end-game-btn" onClick={() => { endGame(); }}>
-        End Game
+        {t('solitaire.endGameBtn')}
       </button>
       <div id="game-header">
         <GameInfo rules={solitaireRules} />
-        <h2 id="move-counter">Moves: {moves}</h2>
-        <h2 id="score-counter">Score: {score}</h2>
+        <h2 id="move-counter">{t('solitaire.gameInfo.moves', { moves })}</h2>
+        <h2 id="score-counter">{t('solitaire.gameInfo.score', { score })}</h2>
       </div>
       <div className="game-board">{renderGameLayout(cards)}</div>
     </div>
   );
-}
+};

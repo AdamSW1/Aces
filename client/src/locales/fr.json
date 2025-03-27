@@ -1,0 +1,302 @@
+{
+  "profile": {
+    "profileTab": "Profil",
+    "settingsTab": "Paramètres",
+    "statsTab": "Statistiques",
+    "adminTab": "Administrateur"
+  },
+  "settings": {
+    "title": "⚙️ Paramètres ⚙️",
+    "language": "Langue",
+    "contrast": "Contraste",
+    "theme": "Thème",
+    "addBalance": "Ajouter du solde",
+    "addBalanceButton": "Ajouter 1000"
+  },
+  "languages": {
+    "en": "Anglais",
+    "fr": "Français"
+  },
+  "contrastOptions": {
+    "default": "Défaut",
+    "high": "Contraste élevé",
+    "low": "Contraste faible"
+  },
+  "themeOptions": {
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+"selectedUser": {
+    "header": "Informations de l'utilisateur",
+    "editButton": "Modifier l'utilisateur",
+    "saveButton": "Enregistrer",
+    "cancelButton": "Annuler",
+    "status": "Statut",
+    "statusBadge": {
+      "strongStatus": "Statut"
+    },
+    "statusOptions": {
+      "timedOut": "Expulsé",
+      "complete": "Complet"
+    },
+    "timeoutPrompt": {
+      "label": "Durée de l'expulsion (heures) :",
+      "applyButton": "Appliquer l'expulsion"
+    },
+    "userInfo": {
+      "email": "Email",
+      "role": "Rôle",
+      "roleOptions": {
+        "client": "Client",
+        "admin": "Administrateur",
+        "owner": "Propriétaire"
+      },
+      "balance": "Solde",
+      "losses": "Pertes",
+      "timesTimedOut": "Nombre d'expulsions",
+      "timedOutSince": "Expulsé depuis"
+    },
+    "noUserSelected": "Aucun utilisateur sélectionné"
+  },
+  "userList": {
+    "username": "Nom d'utilisateur",
+    "status": "Statut",
+    "currentStatus": {
+      "timedOut": "Expiré",
+      "complete": "Complet",
+      "incomplete": "Incomplet"
+    },
+    "email": "Email",
+    "balance": "Solde",
+    "timeouts": "Délai d'expiration",
+    "edit_user": "Modifier l'utilisateur",
+    "save": "Sauvegarder",
+    "cancel": "Annuler",
+    "no_user_selected": "Aucun utilisateur sélectionné",
+    "loading": "Chargement des utilisateurs...",
+    "error": "Échec de la récupération des utilisateurs",
+    "apply_timeout": "Appliquer le délai d'expiration",
+    "timeout_duration": "Durée du délai d'expiration (en heures)",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante"
+  },
+  "profiletab":{
+    "no_items_in_inventory": "Aucun article dans votre inventaire.",
+    "item_value": "Valeur : €",
+    "sell_to_us_for_80_percent": "Vendez-le à nous pour 80% de la valeur !"
+  },
+  "login": {
+    "loginButton": "Se connecter avec Google",
+    "logoutButton": "Déconnexion",
+    "profileButton": "Profil",
+    "balance": "Solde : {{balance}}$"
+  },
+  "lobbySelect": {
+    "close": "Fermer",
+    "lobby": "Salle",
+    "players": "joueurs",
+    "noRooms": "Aucune salle disponible"
+  },
+  "lootBoxes": {
+    "infoTitle": "Informations sur les LootBoxes",
+    "infoText": "Cette page propose plusieurs lootboxes à différents prix.\nCette boîte contient {itemsLength} {type} de valeur variable.\nLa valeur de cette boîte est de ${price}, ce qui correspond à la valeur moyenne de tous les articles dans cette boîte.\nChaque fois que vous cliquez sur le bouton de départ, ${price} sera déduit de votre compte.\nUne fois que vous avez gagné un article, vous pouvez soit le vendre à nous pour 80 % de sa valeur, soit l'ajouter à votre inventaire !",
+    "title": "Boîtes à butin!",
+    "infoTabLoot": "Informations sur les boîtes à butin",
+    "description": "Cette page propose plusieurs boîtes à butin à des prix variés.",
+    "itemCount": "Chaque boîte contient 20 objets de valeur et de type variés.",
+    "valueInfo": "La valeur des objets dans une boîte spécifique dépend de la valeur de la boîte elle-même.",
+    "backButton": "Retour",
+    "watchesBox": "Boîte de montres",
+    "shoesBox": "Boîte de chaussures"
+  },
+  "openlootpage": {
+    "lootboxInformation": "Informations sur la Lootbox",
+    "lootboxDescription": "Cette lootbox contient une variété d'objets. Ouvrez-la pour découvrir ce que vous pourriez gagner.",
+    "lootboxItems": "{{count}} objets disponibles dans cette lootbox de type {{type}}.",
+    "lootboxValue": "Chaque spin coûte ${{price}}.",
+    "lootboxDeduction": "Le montant sera déduit de votre solde une fois que vous commencerez le spin.",
+    "lootboxOutcome": "Une fois le spin terminé, vous recevrez un objet en fonction du résultat.",
+    "lootBoxTitle": "Ouvrez votre Lootbox",
+    "pricePerSpin": "Prix par spin : ${{boxPrice}}",
+    "startButton": "Commencer le Spin",
+    "sellButton": "Vendre pour ${{value}}",
+    "addButton": "Ajouter à l'inventaire",
+    "lootBoxInfo": {
+      "title": "Informations sur les LootBoxes",
+      "description": "Cette page propose plusieurs lootboxes allant de prix variés.",
+      "boxItems": "Cette box contient {itemCount} {type} d'une valeur variable.",
+      "boxPrice": "La valeur de cette box est de ${boxPrice}, ce qui correspond à la valeur moyenne de tous les objets dans cette box.",
+      "deduction": "Chaque fois que vous cliquez sur le bouton de démarrage, ${{boxPrice}} sera déduit de votre compte.",
+      "itemSell": "Une fois que vous avez gagné un objet, vous pouvez soit le vendre à 80 % de sa valeur, soit l'ajouter à votre inventaire !"
+    }
+  },
+  "leaderboard": {
+    "loading": "Chargement du classement...",
+    "toggle": "Basculer le classement",
+    "username": "Nom d'utilisateur",
+    "gold": "Or",
+    "silver": "Argent",
+    "bronze": "Bronze",
+    "moneyLost": "Argent perdu",
+    "moneyWon": "Argent gagné" 
+  },
+  "mainPage": {
+    "loginMessage": "Vous devez être connecté pour jouer à un jeu!",
+    "games": "Jeux",
+    "leaderboard": "Classement",
+    "accountSuspended": "Compte temporairement suspendu",
+    "accountSuspendedMessage": "Votre compte est actuellement en pause.",
+    "timeRemaining": "Temps restant: ",
+    "timeoutMessage": "Vous pourrez rejouer une fois la période de timeout terminée.",
+    "close": "Fermer"
+  },
+  "notFound": {
+    "title": "404 - Page non trouvée",
+    "message": "La page que vous recherchez n'existe pas."
+  },
+  "poker": {
+    "pot": "Pot: ${{pot}}",
+    "communityCards": "Cartes Communes",
+    "currentTurn": "Tour actuel : {{player}}",
+    "yourHand": "Votre main",
+    "chips": "Jetons : ${{chips}}",
+    "payButton": "Payez 1000 $ pour jouer",
+    "startButton": "Commencer la partie",
+    "betAmountPlaceholder": "Montant de la mise",
+    "call": "Suivre",
+    "check": "Vérifier",
+    "raise": "Relancer",
+    "fold": "Se coucher",
+    "cashOut": "Retirer",
+    "payToPlay": "Payer pour jouer",
+    "notEnoughMoney": "Pas assez d'argent pour jouer",
+    "paymentFailed": "Échec du paiement",
+    "allPlayersPaid": "Tous les joueurs doivent payer 1000 avant de commencer",
+    "betMore": "Vous devez parier plus que la mise actuelle.",
+    "notEnoughChips": "Vous n'avez pas assez de jetons pour parier cette somme.",
+    "objective": "Objectif : L'objectif du poker est de gagner des jetons en ayant la meilleure main ou en obligeant les autres joueurs à se coucher.",
+    "handRankings": "Classement des mains (de la plus haute à la plus basse) :",
+    "royalFlush": "Quinte Royale : A, K, Q, J, 10 de la même couleur.",
+    "straightFlush": "Quinte Flush : Cinq cartes consécutives de la même couleur.",
+    "fourOfAKind": "Carré : Quatre cartes de même valeur.",
+    "fullHouse": "Full : Un brelan et une paire.",
+    "flush": "Couleur : Cinq cartes de la même couleur (pas dans l'ordre).",
+    "straight": "Quinte : Cinq cartes consécutives (toutes couleurs confondues).",
+    "threeOfAKind": "Brelan : Trois cartes de même valeur.",
+    "twoPair": "Deux Paires : Deux paires différentes.",
+    "onePair": "Une Paire : Deux cartes de même valeur.",
+    "highCard": "Carte Haute : La carte la plus haute de la main si aucune autre combinaison.",
+    "basicRules": "Règles de base :",
+    "rule1": "Chaque joueur reçoit une main de cartes.",
+    "rule2": "Les joueurs prennent des tours pour parier, suivre, relancer ou se coucher.",
+    "rule3": "La meilleure main de cinq cartes au moment du showdown remporte le pot.",
+    "rule4": "Si tous les joueurs sauf un se couchent, le joueur restant remporte le pot."
+  },
+  "roulette": {
+    "title": "Roulette du Casino d'Ace",
+    "nextSpinIn": "Prochain tour dans : ",
+    "seconds": "secondes",
+    "betAmount": "Montant du pari",
+    "winnings": "Gains",
+    "readyToBet": "Prêt à parier",
+    "timerText": "Minuteur",
+    "chat": "Chat",
+    "leaderboard": "Classement",
+    "errorMessage": "Le montant de la mise dépasse le solde",
+    "startSpinButton": "Démarrer la rotation",
+    "clearBet": "Effacer"
+  },
+  "blackjack": {
+    "welcome": "Bienvenue au Blackjack!",
+    "betAmount": "Montant du pari :",
+    "startGame": "Démarrer la partie",
+    "hit": "Tirer une carte",
+    "stand": "Rester",
+    "doubleDown": "Doubler",
+     "cardsTitle": "Cartes de {{name}}",
+    "total": "Total de {{name}} : {{total}}",
+    "result": {
+      "playerBusts": "Le joueur dépasse 21 !",
+      "tie": "Le joueur et le croupier sont à égalité !",
+      "blackjack": "Blackjack pour le joueur !",
+      "dealerBusts": "Le croupier dépasse 21 !",
+      "playerWins": "Le joueur gagne !",
+      "dealerWins": "Le croupier gagne !"
+    },
+    "chat": {
+    "title": "Chat en temps réel"
+  }
+  },
+  "chat": {
+    "title": "Chat en temps réel"
+  }
+,  "slots": {
+  "title": "Le Singe Fou!",
+  "startButton": "Démarrer",
+  "minBet": "Impossible de parier plus que votre solde!",
+  "winnerMessages": {
+    "monkeyWin": "SINGES DÉJANTÉS!",
+    "maxWin": "🎊🎊🎊  GROS GAIN!!!  🎊🎊🎊",
+    "win": "Vous avez gagné!",
+    "prize": "Votre prix: ${{prize}}!"
+  },
+  "loserMessage": "Vous avez perdu",
+  "objectiveTitle": "Objectif:",
+  "objective": "Appuyez sur le bouton de démarrage pour activer la machine à sous et espérez décrocher le Jackpot!",
+  "prizingChartTitle": "Tableau des gains",
+  "smallWin": "Petit gain : Si 2 icônes identiques se touchent, vous gagnez 0,25x votre mise!",
+  "mediumWin": "Gain moyen : Si 3 icônes identiques sont alignées, vous gagnez 0,6x votre mise!",
+  "bigWin": "Gros gain : Si 6 icônes identiques sont sur le plateau, vous gagnez 5x votre mise!!",
+  "crazyMonkeyWin": "Gain singe fou 🐵: Si 6 icônes de singe sont sur le plateau, vous gagnez 10x votre mise!!!",
+  "prizeChart": "Tableau des gains",
+  "monkeyWin": "6x singes",
+  "anyIconWin": "6x toute icône",
+  "threeInRow": "3x alignés",
+  "twoConnected": "2x connectés",
+  "chooseBet": "Choisir la mise",
+  "defaultBet": "Mise par défaut",
+  "currentBet": "Mise actuelle",
+  "cannotChangeBet": "Impossible de modifier la mise pendant que la machine à sous tourne!",
+  "gifAlt": "Mon GIF"
+},
+"footer": "© établi en 2025 Aces par Adam Winter, Danny Hoang, Rida Chaarani, Noah Gelinas, Mitchell Perusse"
+,
+"solitaire": {
+    "objective": "Déplacez toutes les cartes vers les <em>quatre piles de fondation</em>, en les empilant dans un <strong>ordre croissant (A → K)</strong>.",
+    "setup": {
+      "tableau": "7 piles de tableau : La pile la plus à gauche a 1 carte, la suivante en a 2, jusqu'à 7. Seule la carte du dessus de chaque pile est face visible.",
+      "stock": "Stock : Cartes restantes pour le tirage.",
+      "foundation": "Piles de fondation : Commencez vides."
+    },
+    "gameplay": {
+      "descending": "Déplacez les cartes dans le tableau dans un <strong>ordre décroissant (K → A)</strong>, <strong>en alternant les couleurs (rouge/noir)</strong>.",
+      "aces": "Déplacez les As vers la fondation pour commencer à construire les couleurs.",
+      "draw": "Tirez des cartes du stock une à une.",
+      "emptySpace": "Les espaces vides du tableau peuvent commencer par un roi."
+    },
+    "winning": {
+      "score": "Votre score commence à -52, chaque carte ajoutée à une pile de fondation ajoute 5 points.",
+      "profit": "Lorsque votre score est supérieur à 0, vous faites un profit",
+      "moveCards": "Déplacez autant de cartes vers la fondation que possible."
+    },
+    "gameEnd": {
+      "lost": "Vous avez perdu",
+      "won": "Vous avez gagné {{payout}}$"
+    },
+    "chooseBet": "Choisir un pari",
+    "defaultBet": "Pari par défaut : 20 $",
+    "currentBet": "Pari actuel : ${{bet}}",
+    "continue": "Continuer",
+    "betButtons": {
+      "20": "20$",
+      "50": "50$",
+      "100": "100$"
+    },
+    "gameInfo": {
+      "moves": "Mouvements : {{moves}}",
+      "score": "Score : {{score}}"
+    },
+    "endGameBtn": "Terminer le jeu"
+  }
+  
+}

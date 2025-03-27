@@ -13,7 +13,7 @@ import CustomBetSection from "../common/CustomBet";
 import Chat from '../chat/Chat';
 import BlackjackButtons from "./BlackjackButtons";
 import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
-
+import { useTranslation } from "react-i18next";
 /**
  * Holds all the components necessary to play Blackjack. Includign the logic.
  * @param {any} props containing all data passed to the component
@@ -27,8 +27,9 @@ export default function BlackjackPage() {
   const [isGameOver, setIsGameOver] = useState(false);
   const [playerTotal, setPlayerTotal] = useState();
   const [dealerTotal, setDealerTotal] = useState();
-  const [resultMessage, setResultMessage] = useState("Welcome to Blackjack!");
-  const [bet, setBet] = useState(0);
+  const { t } = useTranslation();
+
+  const [resultMessage, setResultMessage] = useState(t("blackjack.welcome"));  const [bet, setBet] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const [isPaidOut, setIsPaidOut] = useState(false);
   const location = useLocation();

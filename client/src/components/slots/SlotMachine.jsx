@@ -5,6 +5,7 @@ import '../../styles/slotMachine.css';
 import { updateLosses, updateWinning } from '../utils/update_utils.mjs';
 import {updateBalance} from '../utils/betting_utils.mjs';
 import { useAuth } from "../../hooks/useAuth";
+import { useTranslation } from "react-i18next";
 
 import Spinner from './Spinner';
 
@@ -94,7 +95,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
   const [lose, setLose] = useState(false);
   const [prize, setPrize] = useState(0);
   const [hasStarted, setHasStarted] = useState(false);
-
+  const { t } = useTranslation(); 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
   useEffect(() => {
@@ -221,26 +222,25 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
 
   return (
     <>
-      <h1 className='title'>The Crazy Monkey!</h1>
+      <h1 className='title'>{t("slots.title")}</h1>
       <Spinner spin={isRunning} onStop={handleResult} started={hasStarted}/>
       <div className='buttons'>
         { balance > bet ? 
           <button id='startButton' onClick={handleStart} disabled={isRunning}>
-          Start
+            {t("slots.startButton")}
           </button>
           :
-          <p className='minBet'>Cannot bet more than your balance!</p>
+          <p className='minBet'>{t("slots.minBet")}</p>
         }
-        
       </div>
       <div data-testid="prize">
-        {monkeyWin && <div id='winner'>CRAAZYYYYY MONKEYYYSSSS</div>}
-        {maxWin && <div id='winner'>🎊🎊🎊  BIG WIN!!!  🎊🎊🎊</div>}
-        {winner && <div id='winner'>You win!</div>}
-        {(winner || monkeyWin || maxWin) && <div id='winner'>Your prize: ${prize}!</div>}
-        {lose && <div id='loser'>You lose</div>}
+        {monkeyWin && <div id='winner'>{t("slots.winnerMessages.monkeyWin")}</div>}
+        {maxWin && <div id='winner'>{t("slots.winnerMessages.maxWin")}</div>}
+        {winner && <div id='winner'>{t("slots.winnerMessages.win")}</div>}
+        {(winner || monkeyWin || maxWin) && <div id='winner'>{t("slots.winnerMessages.prize", { prize })}</div>}
+        {lose && <div id='loser'>{t("slots.loserMessage")}</div>}
       </div>
     </>
-  );
-};          
+  );   
+};       
 export default SlotMachine;

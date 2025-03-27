@@ -6,41 +6,57 @@ import {
   Typography,
   Box,
   OutlinedInput,
-  Button
+  Button,
 } from "@mui/material";
 import themeUtil from "../utils/theme_utils.mjs";
-import { addBalance } from '../utils/betting_utils.mjs';
+import { addBalance } from "../utils/betting_utils.mjs";
 import { useAuth } from "../../hooks/useAuth";
+import { useTranslation } from "react-i18next";
 
 export default function SettingTab() {
   const { email, balance, refreshSession } = useAuth();
-  
-  const [language, setLanguage] = useState("English");
+  const { t, i18n } = useTranslation();
+
   const [contrast, setContrast] = useState("Light");
 
-  const storedTheme = localStorage.getItem('theme') || 'dark';
+  const storedTheme = localStorage.getItem("theme") || "dark";
   const [theme, setTheme] = useState(storedTheme);
+
+  const storedLanguage = localStorage.getItem("language") || "en";
+  const [language, setLanguage] = useState(storedLanguage);
+
+  
+  useEffect(() => {
+    i18n.changeLanguage(language);  
+    localStorage.setItem("language", language); 
+  }, [language, i18n]);
 
   useEffect(() => {
     themeUtil(theme);
-    localStorage.setItem('theme', theme);
+    localStorage.setItem("theme", theme);
     window.dispatchEvent(new Event("themeChange"));
-  }, [theme]);  
+  }, [theme]);
 
   const toggleTheme = (theme) => {
     setTheme(theme);
   };
 
-  const [textColor, setTextColor] = useState("white"); 
+  const toggleLanguage = (language) =>{
+    setLanguage(language);
+  };
+
+  const [textColor, setTextColor] = useState("white");
   const [inverseTextColor, setInverseTextColor] = useState("black");
   const [bgColor, setBgColor] = useState("#333");
-    
+
   useEffect(() => {
     const updateColor = () => {
       const rootStyle = getComputedStyle(document.documentElement);
       const textColor = rootStyle.getPropertyValue("--text-colour").trim();
-      const invertTextColor = rootStyle.getPropertyValue('--inverse-text-colour').trim();
-      const bgColor = rootStyle.getPropertyValue('--333').trim();
+      const invertTextColor = rootStyle
+        .getPropertyValue("--inverse-text-colour")
+        .trim();
+      const bgColor = rootStyle.getPropertyValue("--333").trim();
       setTextColor(textColor);
       setInverseTextColor(invertTextColor);
       setBgColor(bgColor);
@@ -66,7 +82,7 @@ export default function SettingTab() {
       }}
     >
       <Typography variant="h4" gutterBottom color={textColor}>
-        ⚙️ Settings ⚙️
+        {t("settings.title")}
       </Typography>
 
       {/* Language Selection */}
@@ -75,7 +91,7 @@ export default function SettingTab() {
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
-        Language
+        {t("settings.language")}
       </Typography>
       <FormControl
         fullWidth
@@ -86,8 +102,8 @@ export default function SettingTab() {
         }}
       >
         <Select
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
+          onChange={(e) => toggleLanguage(e.target.value)} 
+          value={language}  
           label="Language"
           sx={{
             color: textColor,
@@ -104,11 +120,11 @@ export default function SettingTab() {
             />
           }
         >
-          <MenuItem value="English" sx={{ color: "black" }}>
-            English
+          <MenuItem value="en" sx={{ color: "black" }}>
+            {t("languages.en")}
           </MenuItem>
-          <MenuItem value="French"  sx={{ color: "black" }}>
-            French
+          <MenuItem value="fr" sx={{ color: "black" }}>
+            {t("languages.fr")}
           </MenuItem>
         </Select>
       </FormControl>
@@ -119,7 +135,7 @@ export default function SettingTab() {
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
-        Contrast
+        {t("settings.contrast")}
       </Typography>
       <FormControl
         fullWidth
@@ -138,70 +154,73 @@ export default function SettingTab() {
           }}
         >
           <MenuItem value="Light" sx={{ color: "black" }}>
-            Default
+            {t("contrastOptions.default")}
           </MenuItem>
           <MenuItem value="Dark" sx={{ color: "black" }}>
-            High Contrast
+            {t("contrastOptions.high")}
           </MenuItem>
-          <MenuItem value="Dark" sx={{ color: "black" }}>
-            Low Contrast
+          <MenuItem value="Low" sx={{ color: "black" }}>
+            {t("contrastOptions.low")}
           </MenuItem>
         </Select>
       </FormControl>
+
       {/* Theme Selection */}
       <Typography
         variant="h6"
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
-        Theme
+        {t("settings.theme")}
       </Typography>
       <FormControl
         fullWidth
         sx={{
           alignSelf: "flex-start",
           maxWidth: "400px",
-          marginBottom: "0.5rem"
+          marginBottom: "0.5rem",
         }}
       >
         <Select
           value={theme}
           onChange={(e) => toggleTheme(e.target.value)}
-          label="Theme"
+          label={t("settings.theme")}
           sx={{
             color: textColor,
             backgroundColor: bgColor,
           }}
         >
           <MenuItem value="light" sx={{ color: "black" }}>
-            Light
+            {t("themeOptions.light")}
           </MenuItem>
           <MenuItem value="dark" sx={{ color: "black" }}>
-            Dark
+            {t("themeOptions.dark")}
           </MenuItem>
         </Select>
       </FormControl>
-      <Typography 
+      
+      <Typography
         variant="h6"
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
-        color={textColor}>
-        Add Balance
+        color={textColor}
+      >
+        {t("settings.addBalance")}
       </Typography>
       <Button
-          onClick={() => {
-            addBalance(email, balance, 1000, refreshSession);
-          }}
-          variant="outlined"
-          fullWidth
-          sx={{
+        onClick={() => {
+          addBalance(email, balance, 1000, refreshSession);
+        }}
+        variant="outlined"
+        fullWidth
+        sx={{
           alignSelf: "flex-start",
           maxWidth: "400px",
           height: "50px",
           backgroundColor: bgColor,
           color: `${textColor}`,
-          }}  
-        > 
-        Add 1000 
+        }}
+      >
+        {t("settings.addBalanceButton")}
       </Button>
     </Box>
   );
