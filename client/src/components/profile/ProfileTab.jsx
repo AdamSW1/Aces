@@ -83,10 +83,13 @@ export default function ProfileTab() {
     setFeaturedItems(inventory
       .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0))
       .slice(0, 3));
+  },[inventory]);
+
+  useEffect(()=>{
     setRemainingItems(inventory.filter(
       (item) => !featuredItems.some((featured) => featured === item)
     ));
-  },[inventory]);
+  }, [featuredItems, inventory]);
   return (
     <Box>
       <Card
