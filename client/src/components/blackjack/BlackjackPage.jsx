@@ -185,6 +185,7 @@ export default function BlackjackPage() {
           />
 
           <CustomBetSection
+            id="blackjack-bet-section"
             bet={bet}
             setBet={setBet}
             disabled={!isTurnOver}

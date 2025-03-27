@@ -103,6 +103,10 @@ main h1 {
   font-size: 100%;
 } 
 
+#blackjack-bet-section {
+  color: white;
+}
+
 @media (max-width: 768px) {
   #blackjack-main {
     flex-direction: column;
