@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import '../../styles/blackjack.css';
 import '../../styles/customBet.css';
 
 /**
@@ -6,8 +7,7 @@ import '../../styles/customBet.css';
  * @param {any} props containing all data passed to the component
  * @returns an input to set the bet for the user
  */
-export default function BlackjackBetSection(props) {
-  const { t } = useTranslation();
+export default function CustomBetSection(props) {
   return (
     <div id="bet-section">
     <label htmlFor="bet-input" className="customBetText"> {t('blackjack.betAmount')} </label>

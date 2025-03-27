@@ -40,12 +40,14 @@ export default function MainPage({ authed }) {
     }
   }, [status]);
 
-  async function getUserByName() {
+
+  async function getUserByName(){
     const response = await fetch(`/api/user/${username}`);
     const data = await response.json();
     return data.userData[0];
   }
 
+  // Checking if the user has been timed out
   useEffect(() => {
     if (status === 'timedOut' && timeoutDate && timeoutTime) {
       const timeoutStartDate = new Date(timeoutDate);
@@ -59,8 +61,9 @@ export default function MainPage({ authed }) {
       } else {
         setShowTimeoutPopup(false);
         setIsTimedOut(false);
-        (async () => {
+        (async () =>{
           const user = await getUserByName();
+          // Update the users status to 'complete' in the database
           setUpdatedUser({ ...user, status: 'complete' });
           const response = await fetch('/api/user/update', {
             method: 'PUT',
@@ -69,15 +72,17 @@ export default function MainPage({ authed }) {
             },
             body: JSON.stringify(updatedUser),
           });
-          if (!response.ok) {
+          if(!response.ok){
             console.error("error updating user");
           }
         })();
+
       }
     } else {
       setShowTimeoutPopup(false);
       setIsTimedOut(false);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, timeoutDate, timeoutTime, updatedUser]);
 
   function handleClick(gameName) {
