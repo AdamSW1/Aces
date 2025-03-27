@@ -118,6 +118,10 @@ main h1 {
     height: auto;
   }
 
+  #blackjack-main h2, #blackjack-main p {
+    font-size: inherit;
+  }
+
   #blackjack-flex {
     flex-direction: column;
     align-items: center;
@@ -126,6 +130,8 @@ main h1 {
   #blackjack-leaderboard-and-chat {
     width: 90%;
     margin: 0 auto;
+    max-height: fit-content;
+    overflow: visible;
   }
 
   #blackjack-section {
@@ -137,10 +143,6 @@ main h1 {
   #leaderboard {
     overflow-x: auto;
     white-space: nowrap;
-  }
-  
-  h1, h2 {
-    font-size: inherit;
   }
 }
 
