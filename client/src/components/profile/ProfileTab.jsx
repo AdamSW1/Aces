@@ -81,7 +81,7 @@ export default function ProfileTab() {
   
   useEffect(()=>{
     setFeaturedItems(inventory
-      .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0))
+      .sort((a, b) => (b.itemData[0]?.price || 0) - (a.itemData[0]?.price || 0))
       .slice(0, 3));
   },[inventory]);
 
