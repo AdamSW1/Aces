@@ -55,6 +55,7 @@ Our admin pages uses:
 - [Wikimedia commons system monitor](https://commons.wikimedia.org/wiki/File:Arcticons-white_simple_system_monitor.svg)
 
 ### Libraries
+We use [react-i19next](https://www.npmjs.com/package/react-i18next) for translations 
 We use [MUI](https://mui.com/?srsltid=AfmBOorueEGSJBs66kwtKvXlq-2yd9MbG3DPosUJpi-HTYcMXCOFpHIX)For UI styling for certain pages
 We use [React Router](https://reactrouter.com) to handle navigation between pages  
 We use [Shuffle](https://github.com/troygoode/node-shuffle/) to handle shuffling the card decks  
