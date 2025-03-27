@@ -9,6 +9,7 @@ import "../../styles/gameScreen.css";
 import "../../styles/solitaire.css";
 import { useTranslation } from 'react-i18next';
 import CustomBetSection from "../common/CustomBet";
+import { useTranslation } from 'react-i18next';
 
 
 import { updateLosses, updateWinning } from '../utils/update_utils.mjs';
@@ -489,13 +490,12 @@ export function SolitaireGameScreen() {
         </section>
       }
       <h2 id="current-payout">
-        You bet: {bet}$
-        <br/>
-        { payout > 0 ? 
-          `Current Payout: ${(Number(bet) + Number(payout))}$` :
-          `Current Payout: ${(payout)}$`
-        }
-        
+        {t('solitaire.chooseBet')}: {bet}$
+        <br />
+       {payout > 0 ? 
+        t('solitaire.currentBet', { bet: bet + payout }) : 
+        t('solitaire.currentBet', { payout })
+      }
       </h2>
       <button id="end-game-btn" onClick={() => { endGame(); }}>
         {t('solitaire.endGameBtn')}
