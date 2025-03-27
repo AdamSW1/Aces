@@ -40,6 +40,11 @@ main h1 {
   padding-left: 50px;
 }
 
+#blackjack-leaderboard-and-chat #leaderboard {
+  width: 100%;
+  margin: 0px;
+}
+
 #chat-section {
   border: 2px solid var(--chat-border);
   margin-top: 10px;
