@@ -109,13 +109,26 @@
     "watchesBox": "Boîte de montres",
     "shoesBox": "Boîte de chaussures"
   },
-  "lootBoxActions": {
-    "sell": "Vendez-nous pour 80 % de la valeur ! (${{value}})",
-    "add": "Ajouter à l'inventaire !"
-  },
-  "openLoot": {
-    "title": "Ouvrez votre Lootbox !",
-    "priceLabel": "${{price}} par tour !"
+  "openlootpage": {
+    "lootboxInformation": "Informations sur la Lootbox",
+    "lootboxDescription": "Cette lootbox contient une variété d'objets. Ouvrez-la pour découvrir ce que vous pourriez gagner.",
+    "lootboxItems": "{{count}} objets disponibles dans cette lootbox de type {{type}}.",
+    "lootboxValue": "Chaque spin coûte ${{price}}.",
+    "lootboxDeduction": "Le montant sera déduit de votre solde une fois que vous commencerez le spin.",
+    "lootboxOutcome": "Une fois le spin terminé, vous recevrez un objet en fonction du résultat.",
+    "lootBoxTitle": "Ouvrez votre Lootbox",
+    "pricePerSpin": "Prix par spin : ${{boxPrice}}",
+    "startButton": "Commencer le Spin",
+    "sellButton": "Vendre pour ${{value}}",
+    "addButton": "Ajouter à l'inventaire",
+    "lootBoxInfo": {
+      "title": "Informations sur les LootBoxes",
+      "description": "Cette page propose plusieurs lootboxes allant de prix variés.",
+      "boxItems": "Cette box contient {itemCount} {type} d'une valeur variable.",
+      "boxPrice": "La valeur de cette box est de ${boxPrice}, ce qui correspond à la valeur moyenne de tous les objets dans cette box.",
+      "deduction": "Chaque fois que vous cliquez sur le bouton de démarrage, ${{boxPrice}} sera déduit de votre compte.",
+      "itemSell": "Une fois que vous avez gagné un objet, vous pouvez soit le vendre à 80 % de sa valeur, soit l'ajouter à votre inventaire !"
+    }
   },
   "leaderboard": {
     "loading": "Chargement du classement...",

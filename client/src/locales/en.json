@@ -207,13 +207,26 @@
   "chat": {
     "title": "Real-Time Chat"
   },
-  "lootBoxActions": {
-    "sell": "Sell to Us for 80% value! (${{value}})",
-    "add": "Add to Inventory!"
-  },
-  "openLoot": {
-    "title": "Open Your Lootbox!",
-    "priceLabel": "${{price}} Per Spin!"
+  "openlootpage": {
+    "lootboxInformation": "Lootbox Information",
+    "lootboxDescription": "This lootbox contains a variety of items. Open it to discover what you could win.",
+    "lootboxItems": "{{count}} items available in this lootbox of type {{type}}.",
+    "lootboxValue": "Each spin costs ${{price}}.",
+    "lootboxDeduction": "The amount will be deducted from your balance once you start the spin.",
+    "lootboxOutcome": "Once the spin finishes, you will receive an item based on the outcome.",
+    "lootBoxTitle": "Open Your Lootbox",
+    "pricePerSpin": "Price per spin: ${{boxPrice}}",
+    "startButton": "Start Spin",
+    "sellButton": "Sell for ${{value}}",
+    "addButton": "Add to Inventory",
+    "lootBoxInfo": {
+      "title": "LootBoxes information",
+      "description": "This page offers multiple lootboxes ranging many prices.",
+      "boxItems": "This box contains {itemCount} {type} varying in value.",
+      "boxPrice": "The value of this box is ${boxPrice}, which is the average value of all items in this box.",
+      "deduction": "Every time you click the start button, ${{boxPrice}} will be deducted from your account.",
+      "itemSell": "Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!"
+    }
   },
   "slots": {
     "title": "The Crazy Monkey!",
