@@ -24,6 +24,8 @@ export default function ProfileTab() {
   const [textColor, setTextColor] = useState("white");
   const [selectedItem, setSelectedItem] = useState(null);
   const [inventory, setInventory] = useState([]);
+  const [featuredItems, setFeaturedItems] = useState([]);
+  const [remainingItems, setRemainingItems] = useState([]);
   const { username, balance, picture, refreshSession, email } = useAuth();
 
   useEffect(() => {
@@ -76,15 +78,15 @@ export default function ProfileTab() {
 
     fetchData();
   }, [username]);
-
-  const featuredItems = inventory
-    .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0))
-    .slice(0, 3);
-
-  const remainingItems = inventory.filter(
-    (item) => !featuredItems.some((featured) => featured === item)
-  );
-
+  
+  useEffect(()=>{
+    setFeaturedItems(inventory
+      .sort((a, b) => (b.itemData?.price || 0) - (a.itemData?.price || 0))
+      .slice(0, 3));
+    setRemainingItems(inventory.filter(
+      (item) => !featuredItems.some((featured) => featured === item)
+    ));
+  },[inventory]);
   return (
     <Box>
       <Card
@@ -158,10 +160,10 @@ export default function ProfileTab() {
               >
                 <Avatar
                   src={
-                    item.itemData?.images[0] ||
+                    item.itemData[0]?.images[0] ||
                     "../../../public/assets/itemPlaceHolder.webp"
                   }
-                  alt={item.itemData?.name || "Featured Item"}
+                  alt={item.itemData[0]?.name || "Featured Item"}
                   sx={{
                     width: 200,
                     height: 200,
@@ -182,8 +184,8 @@ export default function ProfileTab() {
                   }}
                 >
                   <Box display="flex" flexDirection="column">
-                    <div>{item.itemData.name}</div>
-                    <div>{item.itemData.price + "$"}</div>
+                    <div>{item.itemData[0].name}</div>
+                    <div>{item.itemData[0].price + "$"}</div>
                   </Box>
                 </Typography>
               </Box>
@@ -219,7 +221,7 @@ export default function ProfileTab() {
             >
               {remainingItems.length > 0 || featuredItems.length > 0 ? (
                 remainingItems.map((item, index) => {
-                  const itemData = item.itemData;
+                  const itemData = item.itemData[0];
                   const itemImage = itemData?.images[0];
                   const itemName = itemData?.name || `Item ${index + 1}`;
                   return (
@@ -280,15 +282,15 @@ export default function ProfileTab() {
         {selectedItem && (
           <>
             <DialogTitle sx={{ fontSize: "1.5rem", fontWeight: "bold" }}>
-              {selectedItem.itemData?.name}
+              {selectedItem.itemData[0]?.name}
             </DialogTitle>
             <DialogContent>
               <Avatar
                 src={
-                  selectedItem.itemData?.images[0] ||
+                  selectedItem.itemData[0]?.images[0] ||
                   "../../../public/assets/itemPlaceHolder.webp"
                 }
-                alt={selectedItem.itemData?.name || "Item"}
+                alt={selectedItem.itemData[0]?.name || "Item"}
                 sx={{
                   width: 200,
                   height: 200,
@@ -307,15 +309,16 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
+                  // Remove item from inventory array
                   const updatedInventory = inventory.filter(
-                    (item) => item.itemData._id !== selectedItem.itemData._id
+                    (item) => item.itemData[0]._id !== selectedItem.itemData[0]._id
                   );
                   setInventory(updatedInventory);
 
                   updateBalance(
                     email,
                     balance,
-                    selectedItem.itemData.price * 0.8 * -1,
+                    selectedItem.itemData[0].price * 0.8 * -1,
                     refreshSession
                   );
 
