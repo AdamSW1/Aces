@@ -143,12 +143,17 @@ main h1 {
 }
 
 @media (max-width: 480px) {
-  h2 {
-    font-size: 1.5rem;
-  }
-
   #blackjack-section {
     width: 80%;
+  }
+  
+  .gameCard {
+    width: 3em;
+  }
+
+  .card-section {
+    margin-top: 1em;
+    margin-bottom: 1em;
   }
 
   button {
@@ -157,6 +162,7 @@ main h1 {
 
   #bet-section {
     font-size: small;
+    margin: 1em;
   }
 
   .css-0 {
