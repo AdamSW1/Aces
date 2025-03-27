@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "mocha --timeout 10000",
+    "test": "mocha --timeout 10000 --exit",
     "test:c8": "c8 --all --experimental-monocart --reporter=v8 npm run test",
     "dev": "nodemon ./bin/www",
     "prod": "node ./bin/www",
