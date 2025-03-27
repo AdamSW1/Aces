@@ -113,7 +113,7 @@ main h1 {
 }
 
 @media (max-width: 768px) {
-  #blackjack-main {
+  #blackjack-flex {
     flex-direction: column;
     align-items: center;
   }
@@ -121,6 +121,10 @@ main h1 {
   #blackjack-leaderboard-and-chat {
     width: 90%;
     margin: 0 auto;
+  }
+
+  #blackjack-section {
+    margin-left: 0px;
   }
 
   #leaderboard {
