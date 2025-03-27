@@ -241,5 +241,46 @@
     "cannotChangeBet": "Cannot change bet while Slots is spinning!",
     "gifAlt": "My GIF"
     
+  },
+  
+    "footer": "© est. 2025 Aces by Adam Winter, Danny Hoang, Rida Chaarani, Noah Gelinas, Mitchell Perusse"
+  ,
+"solitaire": {
+    "objective": "Move all cards to the <em>four foundation piles</em>, stacking them in <strong>ascending order (A → K)</strong>.",
+    "setup": {
+      "tableau": "7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.",
+      "stock": "Stock: Remaining cards for drawing.",
+      "foundation": "Foundation piles: Start empty."
+    },
+    "gameplay": {
+      "descending": "Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black)</strong>.",
+      "aces": "Move Aces to the foundation to start building suits.",
+      "draw": "Draw cards from the stockpile 1 at a time.",
+      "emptySpace": "Empty tableau spaces can start with a king."
+    },
+    "winning": {
+      "score": "Your score starts at -52, every card added to a foundation pile adds 5 points.",
+      "profit": "When your score is above 0 you make a profit",
+      "moveCards": "Move as many cards to the foundation as possible."
+    },
+    "gameEnd": {
+      "lost": "You lost",
+      "won": "You won {{payout}}$"
+    },
+    "chooseBet": "Choose Bet",
+    "defaultBet": "Default Bet: $20",
+    "currentBet": "Current Bet: ${{bet}}",
+    "continue": "Continue",
+    "betButtons": {
+      "20": "20$",
+      "50": "50$",
+      "100": "100$"
+    },
+    "gameInfo": {
+      "moves": "Moves: {{moves}}",
+      "score": "Score: {{score}}"
+    },
+    "endGameBtn": "End Game"
   }
+
 }
