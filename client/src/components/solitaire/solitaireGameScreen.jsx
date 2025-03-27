@@ -493,7 +493,7 @@ export function SolitaireGameScreen() {
         <br />
        {payout > 0 ? 
         t('solitaire.currentBet', { bet: bet + payout }) : 
-        t('solitaire.currentBet', { payout })
+        t('solitaire.currentBet', { bet: payout })
       }
       </h2>
       <button id="end-game-btn" onClick={() => { endGame(); }}>
