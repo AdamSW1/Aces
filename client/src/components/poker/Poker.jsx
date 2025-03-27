@@ -212,36 +212,33 @@ export default function Poker() {
 
   const isYourTurn = players.length > 0 && players[currentPlayerIndex]?.username === username;
 
-  const pokerRules = () => {
-    return (
-      <div>
-        <strong>{t('poker.objective')}</strong>
-        <br /><br />
-        <strong>{t('poker.handRankings')}</strong>
-        <ul>
-          <li><strong>{t('poker.royalFlush')}</strong></li>
-          <li><strong>{t('poker.straightFlush')}</strong></li>
-          <li><strong>{t('poker.fourOfAKind')}</strong></li>
-          <li><strong>{t('poker.fullHouse')}</strong></li>
-          <li><strong>{t('poker.flush')}</strong></li>
-          <li><strong>{t('poker.straight')}</strong></li>
-          <li><strong>{t('poker.threeOfAKind')}</strong></li>
-          <li><strong>{t('poker.twoPair')}</strong></li>
-          <li><strong>{t('poker.onePair')}</strong></li>
-          <li><strong>{t('poker.highCard')}</strong></li>
-        </ul>
-        <br />
-        <strong>{t('poker.basicRules')}</strong>
-        <ul>
-          <li>{t('poker.rule1')}</li>
-          <li>{t('poker.rule2')}</li>
-          <li>{t('poker.rule3')}</li>
-          <li>{t('poker.rule4')}</li>
-        </ul>
-      </div>
-    );
-  };
-
+  const pokerRules = (
+    <div>
+      <strong>Objective:</strong> The goal of poker is to win chips by having the best hand or by making other players fold.
+      <br /><br />
+      <strong>Hand Rankings (Highest to Lowest):</strong>
+      <ul>
+        <li><strong>Royal Flush:</strong> A, K, Q, J, 10 of the same suit.</li>
+        <li><strong>Straight Flush:</strong> Five consecutive cards of the same suit.</li>
+        <li><strong>Four of a Kind:</strong> Four cards of the same rank.</li>
+        <li><strong>Full House:</strong> Three of a kind + a pair.</li>
+        <li><strong>Flush:</strong> Five cards of the same suit (not in order).</li>
+        <li><strong>Straight:</strong> Five consecutive cards (any suits).</li>
+        <li><strong>Three of a Kind:</strong> Three cards of the same rank.</li>
+        <li><strong>Two Pair:</strong> Two different pairs.</li>
+        <li><strong>One Pair:</strong> Two cards of the same rank.</li>
+        <li><strong>High Card:</strong> The highest card in hand if no other combinations.</li>
+      </ul>
+      <br />
+      <strong>Basic Rules:</strong>
+      <ul>
+        <li>Each player is dealt a hand of cards.</li>
+        <li>Players take turns betting, calling, raising, or folding.</li>
+        <li>The best five-card hand at showdown wins the pot.</li>
+        <li>If all but one player folds, the remaining player wins the pot.</li>
+      </ul>
+    </div>
+  );
 
     return (
     <div className="poker">

@@ -15,7 +15,7 @@ export default function GameInfo({ rules }) {
             X
           </div>
           <div id="rules-text">
-            {rules()}
+            {rules}
           </div>
         </section>
       )}

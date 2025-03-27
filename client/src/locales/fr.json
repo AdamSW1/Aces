@@ -98,6 +98,8 @@
     "noRooms": "Aucune salle disponible"
   },
   "lootBoxes": {
+    "infoTitle": "Informations sur les LootBoxes",
+    "infoText": "Cette page propose plusieurs lootboxes à différents prix.\nCette boîte contient {itemsLength} {type} de valeur variable.\nLa valeur de cette boîte est de ${price}, ce qui correspond à la valeur moyenne de tous les articles dans cette boîte.\nChaque fois que vous cliquez sur le bouton de départ, ${price} sera déduit de votre compte.\nUne fois que vous avez gagné un article, vous pouvez soit le vendre à nous pour 80 % de sa valeur, soit l'ajouter à votre inventaire !",
     "title": "Boîtes à butin!",
     "infoTabLoot": "Informations sur les boîtes à butin",
     "description": "Cette page propose plusieurs boîtes à butin à des prix variés.",
@@ -106,6 +108,14 @@
     "backButton": "Retour",
     "watchesBox": "Boîte de montres",
     "shoesBox": "Boîte de chaussures"
+  },
+  "lootBoxActions": {
+    "sell": "Vendez-nous pour 80 % de la valeur ! (${{value}})",
+    "add": "Ajouter à l'inventaire !"
+  },
+  "openLoot": {
+    "title": "Ouvrez votre Lootbox !",
+    "priceLabel": "${{price}} par tour !"
   },
   "leaderboard": {
     "loading": "Chargement du classement...",

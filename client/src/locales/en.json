@@ -99,6 +99,8 @@
       "noRooms": "No rooms available"
     },
     "lootBoxes": {
+      "infoTitle": "LootBoxes information",
+      "infoText": "This page offers multiple lootboxes ranging many prices.\nThis box contains {itemsLength} {type} varying in value.\nThe value of this box is ${price}, which is the average value of all items in this box.\nEvery time you click the start button, ${price} will be deducted from your account.\nOnce you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!",
       "title": "LootBoxes!",
       "infoTabLoot": "LootBoxes Information",
       "description": "This page offers multiple lootboxes ranging in many prices.",
@@ -201,5 +203,13 @@
   },
   "chat": {
     "title": "Real-Time Chat"
+  },
+  "lootBoxActions": {
+    "sell": "Sell to Us for 80% value! (${{value}})",
+    "add": "Add to Inventory!"
+  },
+  "openLoot": {
+    "title": "Open Your Lootbox!",
+    "priceLabel": "${{price}} Per Spin!"
   }
 }
