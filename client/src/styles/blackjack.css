@@ -112,6 +112,10 @@ main h1 {
 }
 
 @media (max-width: 768px) {
+  #blackjack-main {
+    height: auto;
+  }
+
   #blackjack-flex {
     flex-direction: column;
     align-items: center;
@@ -124,11 +128,17 @@ main h1 {
 
   #blackjack-section {
     margin-left: 0px;
+    margin-bottom: 1em;
+    width: 90%;
   }
 
   #leaderboard {
     overflow-x: auto;
     white-space: nowrap;
+  }
+  
+  h1, h2 {
+    font-size: inherit;
   }
 }
 
