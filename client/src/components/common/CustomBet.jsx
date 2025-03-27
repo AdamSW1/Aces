@@ -8,6 +8,7 @@ import '../../styles/customBet.css';
  * @returns an input to set the bet for the user
  */
 export default function CustomBetSection(props) {
+  const { t } = useTranslation();
   return (
     <div id="bet-section">
     <label htmlFor="bet-input" className="customBetText"> {t('blackjack.betAmount')} </label>

@@ -9,7 +9,6 @@ import "../../styles/gameScreen.css";
 import "../../styles/solitaire.css";
 import { useTranslation } from 'react-i18next';
 import CustomBetSection from "../common/CustomBet";
-import { useTranslation } from 'react-i18next';
 
 
 import { updateLosses, updateWinning } from '../utils/update_utils.mjs';
