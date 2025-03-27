@@ -16,11 +16,20 @@ import { useTranslation } from "react-i18next";
 export default function SettingTab() {
   const { email, balance, refreshSession } = useAuth();
   const { t, i18n } = useTranslation();
-  // const [language, setLanguage] = useState("English");
+
   const [contrast, setContrast] = useState("Light");
 
   const storedTheme = localStorage.getItem("theme") || "dark";
   const [theme, setTheme] = useState(storedTheme);
+
+  const storedLanguage = localStorage.getItem("language") || "en";
+  const [language, setLanguage] = useState(storedLanguage);
+
+  
+  useEffect(() => {
+    i18n.changeLanguage(language);  
+    localStorage.setItem("language", language); 
+  }, [language, i18n]);
 
   useEffect(() => {
     themeUtil(theme);
@@ -30,6 +39,10 @@ export default function SettingTab() {
 
   const toggleTheme = (theme) => {
     setTheme(theme);
+  };
+
+  const toggleLanguage = (language) =>{
+    setLanguage(language);
   };
 
   const [textColor, setTextColor] = useState("white");
@@ -89,8 +102,8 @@ export default function SettingTab() {
         }}
       >
         <Select
-          onChange={(e) => i18n.changeLanguage(e.target.value)}
-          value={i18n.language}
+          onChange={(e) => toggleLanguage(e.target.value)} 
+          value={language}  
           label="Language"
           sx={{
             color: textColor,
@@ -146,11 +159,12 @@ export default function SettingTab() {
           <MenuItem value="Dark" sx={{ color: "black" }}>
             {t("contrastOptions.high")}
           </MenuItem>
-          <MenuItem value="Dark" sx={{ color: "black" }}>
+          <MenuItem value="Low" sx={{ color: "black" }}>
             {t("contrastOptions.low")}
           </MenuItem>
         </Select>
       </FormControl>
+
       {/* Theme Selection */}
       <Typography
         variant="h6"
@@ -184,6 +198,7 @@ export default function SettingTab() {
           </MenuItem>
         </Select>
       </FormControl>
+      
       <Typography
         variant="h6"
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}

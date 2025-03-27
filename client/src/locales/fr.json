@@ -188,7 +188,10 @@
     "readyToBet": "Prêt à parier",
     "timerText": "Minuteur",
     "chat": "Chat",
-    "leaderboard": "Classement"
+    "leaderboard": "Classement",
+    "errorMessage": "Le montant de la mise dépasse le solde",
+    "startSpinButton": "Démarrer la rotation",
+    "clearBet": "Effacer"
   },
   "blackjack": {
     "welcome": "Bienvenue au Blackjack!",

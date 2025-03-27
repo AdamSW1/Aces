@@ -181,7 +181,10 @@
     "readyToBet": "Ready to Bet",
     "timerText": "Timer",
     "chat": "Chat",
-    "leaderboard": "Leaderboard"
+    "leaderboard": "Leaderboard",
+    "startSpinButton": "Start Spin",
+    "clearBet": "Clear",
+    "errorMessage": "Bet amount exceeds balance"
   },
     "blackjack": {
     "welcome": "Welcome to Blackjack!",
