@@ -211,5 +211,35 @@
   "openLoot": {
     "title": "Open Your Lootbox!",
     "priceLabel": "${{price}} Per Spin!"
+  },
+  "slots": {
+    "title": "The Crazy Monkey!",
+    "startButton": "Start",
+    "minBet": "Cannot bet more than your balance!",
+    "winnerMessages": {
+      "monkeyWin": "CRAAZYYYYY MONKEYYYSSSS",
+      "maxWin": "🎊🎊🎊  BIG WIN!!!  🎊🎊🎊",
+      "win": "You win!",
+      "prize": "Your prize: ${{prize}}!"
+    },
+    "loserMessage": "You lose",
+    "objectiveTitle": "Objective:",
+    "objective": "Press the start button to activate the slot machine and hope you hit the Jackpot!",
+    "prizingChartTitle": "Prizing Chart",
+    "smallWin": "Small win: If any 2 of the same icon are touching sides, you win 0.25x your bet!",
+    "mediumWin": "Medium Win: If any 3 of the same icon are in a row, you win 0.6x your bet!",
+    "bigWin": "Big Win: If any 6 of the same icon are on the board, you win 5x your bet!!",
+    "crazyMonkeyWin": "Crazy Monkey Win 🐵: If there are 6 monkey icons on the board, you win 10x your bet!!!",
+    "prizeChart": "Prize Chart",
+    "monkeyWin": "6x monkeys",
+    "anyIconWin": "6x any icon",
+    "threeInRow": "3x in a row",
+    "twoConnected": "2x connected",
+    "chooseBet": "Choose Bet",
+    "defaultBet": "Default Bet",
+    "currentBet": "Current Bet",
+    "cannotChangeBet": "Cannot change bet while Slots is spinning!",
+    "gifAlt": "My GIF"
+    
   }
 }

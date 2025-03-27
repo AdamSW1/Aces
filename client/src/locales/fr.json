@@ -214,6 +214,34 @@
   "chat": {
     "title": "Chat en temps réel"
   }
-
+,  "slots": {
+  "title": "Le Singe Fou!",
+  "startButton": "Démarrer",
+  "minBet": "Impossible de parier plus que votre solde!",
+  "winnerMessages": {
+    "monkeyWin": "SINGES DÉJANTÉS!",
+    "maxWin": "🎊🎊🎊  GROS GAIN!!!  🎊🎊🎊",
+    "win": "Vous avez gagné!",
+    "prize": "Votre prix: ${{prize}}!"
+  },
+  "loserMessage": "Vous avez perdu",
+  "objectiveTitle": "Objectif:",
+  "objective": "Appuyez sur le bouton de démarrage pour activer la machine à sous et espérez décrocher le Jackpot!",
+  "prizingChartTitle": "Tableau des gains",
+  "smallWin": "Petit gain : Si 2 icônes identiques se touchent, vous gagnez 0,25x votre mise!",
+  "mediumWin": "Gain moyen : Si 3 icônes identiques sont alignées, vous gagnez 0,6x votre mise!",
+  "bigWin": "Gros gain : Si 6 icônes identiques sont sur le plateau, vous gagnez 5x votre mise!!",
+  "crazyMonkeyWin": "Gain singe fou 🐵: Si 6 icônes de singe sont sur le plateau, vous gagnez 10x votre mise!!!",
+  "prizeChart": "Tableau des gains",
+  "monkeyWin": "6x singes",
+  "anyIconWin": "6x toute icône",
+  "threeInRow": "3x alignés",
+  "twoConnected": "2x connectés",
+  "chooseBet": "Choisir la mise",
+  "defaultBet": "Mise par défaut",
+  "currentBet": "Mise actuelle",
+  "cannotChangeBet": "Impossible de modifier la mise pendant que la machine à sous tourne!",
+  "gifAlt": "Mon GIF"
+}
   
 }
