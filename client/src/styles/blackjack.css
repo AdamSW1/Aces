@@ -37,6 +37,8 @@ main h1 {
   flex: 1;
   padding-right: 50px;
   padding-left: 50px;
+  max-height: 70vh;
+  overflow-y: auto;
 }
 
 #blackjack-leaderboard-and-chat #leaderboard {
