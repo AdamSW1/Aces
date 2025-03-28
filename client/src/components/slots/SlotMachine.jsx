@@ -164,7 +164,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     const results = [result1, result2, result3];
     let tempPrize = 0;
 
-    if (itemWin=='monkey.avif'){
+    if (itemWin=='monkey.webp'){
       tempPrize += hugeWin;
       setMonkeyWin(true);
       setPrize(tempPrize);
