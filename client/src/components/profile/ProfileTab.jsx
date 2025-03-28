@@ -248,8 +248,8 @@ export default function ProfileTab() {
               {remainingItems.length > 0 || featuredItems.length > 0 ? (
                 remainingItems.map((item, index) => {
                   const itemData = item.itemData[0];
-                  const itemImage = itemData[0]?.images[0];
-                  const itemName = itemData[0]?.name || `Item ${index + 1}`;
+                  const itemImage = itemData?.images[0];
+                  const itemName = itemData?.name || `Item ${index + 1}`;
                   return (
                     <Box
                       key={index}
