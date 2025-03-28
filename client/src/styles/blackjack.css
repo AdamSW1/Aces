@@ -13,6 +13,10 @@
   color: #fdabfd;
 }
 
+#blackjack-main .lucide-log-out:active {
+  color: #f56161;
+}
+
 #blackjack-page {
   display: flex;
   align-items: start;
