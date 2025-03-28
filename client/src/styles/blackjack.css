@@ -9,6 +9,10 @@
   padding: 1rem;
 }
 
+#blackjack-main .lucide-log-out {
+  color: #fdabfd;
+}
+
 #blackjack-page {
   display: flex;
   align-items: start;
