@@ -136,7 +136,7 @@ main h1 {
   }
 
   #blackjack-leaderboard-and-chat {
-    width: 90%;
+    width: 95%;
     margin: 0 auto;
     max-height: fit-content;
     overflow: visible;
@@ -145,7 +145,7 @@ main h1 {
   #blackjack-section {
     margin-left: 0px;
     margin-bottom: 1em;
-    width: 90%;
+    width: 95%;
   }
 
   #leaderboard {
@@ -175,6 +175,10 @@ main h1 {
   #bet-section {
     font-size: small;
     margin: 1em;
+  }
+
+  #blackjack-leaderboard-and-chat #leaderboard button {
+    font-size: inherit;
   }
 
   .css-0 {
