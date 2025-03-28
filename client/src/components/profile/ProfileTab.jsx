@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next"; // Importing for translation
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
-import { updateBalance } from "../utils/betting_utils.mjs";
+import { updateBalance, addBalance } from "../utils/betting_utils.mjs";
 import { updateInventory } from "../utils/update_utils.mjs";
 
 export default function ProfileTab() {
@@ -27,6 +27,8 @@ export default function ProfileTab() {
   const [featuredItems, setFeaturedItems] = useState([]);
   const [remainingItems, setRemainingItems] = useState([]);
   const { username, balance, picture, refreshSession, email } = useAuth();
+  const [bgColor, setBgColor] = useState("#333");
+
 
   useEffect(() => {
     const updateColor = () => {
@@ -37,6 +39,10 @@ export default function ProfileTab() {
       const textColor = rootStyle.getPropertyValue("--text-colour").trim();
       setHighlightColor(themeColor);
       setTextColor(textColor);
+
+      const bgColor = rootStyle.getPropertyValue("--333").trim();
+      setBgColor(bgColor);
+
     };
     window.addEventListener("themeChange", updateColor);
     updateColor();
@@ -78,14 +84,14 @@ export default function ProfileTab() {
 
     fetchData();
   }, [username]);
-  
-  useEffect(()=>{
+
+  useEffect(() => {
     setFeaturedItems(inventory
       .sort((a, b) => (b.itemData[0]?.price || 0) - (a.itemData[0]?.price || 0))
       .slice(0, 3));
-  },[inventory]);
+  }, [inventory]);
 
-  useEffect(()=>{
+  useEffect(() => {
     setRemainingItems(inventory.filter(
       (item) => !featuredItems.some((featured) => featured === item)
     ));
@@ -129,13 +135,30 @@ export default function ProfileTab() {
           <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
             {username}
           </Typography>
+
           <Typography
             color="green"
             variant="h3"
-            sx={{ ml: "auto", mr: 4, pr: 16 }}
+            sx={{ ml: "auto", mr: 1, pr: 4 }}
           >
             {balance}$
           </Typography>
+          <Button
+            onClick={() => {
+              addBalance(email, balance, 1000, refreshSession);
+            }}
+            variant="outlined"
+            fullWidth
+            sx={{
+              maxWidth: "200px",
+              height: "50px",
+              backgroundColor: bgColor,
+              color: `${textColor}`,
+              mr:6
+            }}
+          >
+            {t("settings.addBalanceButton")}
+          </Button>
         </Box>
 
         <CardContent>
@@ -175,15 +198,15 @@ export default function ProfileTab() {
                     boxShadow: "0 0 20px rgb(140, 166, 57)",
                   }}
                 />
-                <Typography 
-                  color={highlightColor} 
-                  variant="h6" 
-                  sx={{ 
+                <Typography
+                  color={highlightColor}
+                  variant="h6"
+                  sx={{
                     mt: 1,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
-                    maxWidth: '250px'  
+                    maxWidth: '250px'
                   }}
                 >
                   <Box display="flex" flexDirection="column">
