@@ -138,13 +138,14 @@ export default function BlackjackPage() {
       const payoutMultiplier = determineWinner(
         playerTotal,
         dealerTotal,
-        setResultMessage
+        setResultMessage,
+        t
       );
 
       payout(payoutMultiplier);
       setIsPaidOut(true);
     }
-  }, [dealerTotal, isGameOver, payout, playerTotal]);
+  }, [dealerTotal, isGameOver, payout, playerTotal, t]);
 
   return (
     <main id="blackjack-main">
