@@ -4,6 +4,16 @@ import { useTranslation } from "react-i18next";
 
 const LeaderboardContent = lazy(() => import("./LeaderboardContent"));
 
+/**
+ * Leaderboard component that fetches and displays leaderboard data
+ * It has a button to toggle the leaderboard on and off
+ * 
+ * @component
+ * @param {Object} props - The properties passed to the component
+ * @param {string} props.gameName - The name of the game for fetching leaderboard data
+ * @param {string} props.secondColumn - The label for the second column in the leaderboard
+ * @returns {JSX.Element} The rendered Leaderboard component
+ */
 export default function Leaderboard(props) {
   const { t } = useTranslation();
   const [fetchedData, setFetchedData] = useState([]);
