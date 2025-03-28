@@ -138,7 +138,8 @@ export default function BlackjackPage() {
       const payoutMultiplier = determineWinner(
         playerTotal,
         dealerTotal,
-        setResultMessage
+        setResultMessage,
+        t
       );
 
       payout(payoutMultiplier);

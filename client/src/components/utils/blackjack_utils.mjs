@@ -85,8 +85,7 @@ export function calculateTotal(cards) {
  * @param setResultMessage sets the message to display after the game
  * @returns 
  */
-export function determineWinner(playerTotal, dealerTotal, setResultMessage) {
-  const { t } = useTranslation();
+export function determineWinner(playerTotal, dealerTotal, setResultMessage, t) {
   let multiplier = 0;
   if (playerTotal > 21) {
     setResultMessage(t('blackjack.result.playerBusts'));
