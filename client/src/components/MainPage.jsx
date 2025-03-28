@@ -8,6 +8,15 @@ import { useNavigate } from "react-router-dom";
 import Setup from "./common/Setup";
 import { useTranslation } from "react-i18next"; // Import i18n hook
 
+/**
+ * Main page component that displays available games, leaderboard,
+ * and handles user authentication, setup, and timeout status
+ * 
+ * @component
+ * @param {Object} props - Component properties
+ * @param {boolean} props.authed - Indicates if the user is authenticated
+ * @returns {JSX.Element} The rendered MainPage component
+ */
 export default function MainPage({ authed }) {
   const { t } = useTranslation();
   const [games, setGames] = useState([]);
@@ -40,15 +49,20 @@ export default function MainPage({ authed }) {
     }
   }, [status]);
 
-
+  /**
+   * Fetches user data by username
+   * 
+   * @returns {Promise<Object>} A promise that resolves to the user data
+   */
   async function getUserByName(){
     const response = await fetch(`/api/user/${username}`);
     const data = await response.json();
     return data.userData[0];
   }
 
-  // Checking if the user has been timed out
   useEffect(() => {
+    // If user is timed out, check if timeout has expired
+    // If expired, update the user's status in the database
     if (status === 'timedOut' && timeoutDate && timeoutTime) {
       const timeoutStartDate = new Date(timeoutDate);
       const currentTime = new Date();
@@ -85,6 +99,11 @@ export default function MainPage({ authed }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, timeoutDate, timeoutTime, updatedUser]);
 
+  /**
+   * Handles game selection clicks
+   * 
+   * @param {string} gameName - The name of the selected game
+   */
   function handleClick(gameName) {
     if (isTimedOut) {
       setShowTimeoutPopup(true);
@@ -100,6 +119,13 @@ export default function MainPage({ authed }) {
     setShowLobbyList(!showLobbyList);
   }
 
+  /**
+   * Formats the remaining timeout duration into hours and minutes
+   * 
+   * @param {string} timeoutDateStr - The starting date of the timeout in string format
+   * @param {number} timeoutHours - The number of hours for the timeout
+   * @returns {string} The formatted time remaining (e.g., "2 hours and 30 minutes")
+   */
   function formatTimeRemaining(timeoutDateStr, timeoutHours) {
     const timeoutStartDate = new Date(timeoutDateStr);
     const timeoutEndDate = new Date(timeoutStartDate);
