@@ -335,7 +335,7 @@ async function getGameLeaderboard(req, res, next){
 
     res.json({leaderboardData});
   } catch (e) {
-    console.error(`Error while fetching winnings: `, e.message);
+    console.error(`Error while fetching ${game} leaderboard: `, e.message);
     const error =  new Error(`Server error while fetching ${game} leaderboard`);
     error.status = 500;
     next(error);
