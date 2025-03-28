@@ -1,16 +1,41 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import "../../styles/setup.css";
 
 export default function Setup() {
   const navigate = useNavigate();
   const { email, refreshSession } = useAuth();
-  
+
   const [name, setName] = useState("");
   const [age, setInputAge] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("incomplete");
+
+  useEffect(() => {
+    const update = async () => {
+      if (status === "complete") {
+        const res = await fetch("/api/user/update", {
+          method: "PUT",
+          body: JSON.stringify({ email, name, age, status }),
+          headers: { "Content-Type": "application/json" },
+        });
+        if (res.ok) {
+          const sessionRes = await fetch("/api/checkSession");
+          if (sessionRes.ok) {
+            await refreshSession();
+          }
+          navigate("/");
+        } else {
+          const errorText = await res.text();
+          console.error("Registration failed:", errorText);
+          alert("Failed to save user details: " + errorText);
+        }
+      }
+    };
+
+    update();
+  }, [status]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,23 +52,6 @@ export default function Setup() {
 
     setStatus("complete");
     setError("");
-
-    const res = await fetch("/api/user/update", {
-      method: "PUT",
-      body: JSON.stringify({ email, name, age, status }),
-      headers: { "Content-Type": "application/json" },
-    });
-    if (res.ok) {
-      const sessionRes = await fetch("/api/checkSession");
-      if (sessionRes.ok) {
-        await refreshSession();
-      }
-      navigate("/");
-    } else {
-      const errorText = await res.text();
-      console.error("Registration failed:", errorText);
-      alert("Failed to save user details: " + errorText);
-    }
   };
 
   function handleAge(e) {
@@ -65,7 +73,7 @@ export default function Setup() {
       setError("");
     }
 
-    setInputAge(inputValue);
+    setInputAge(newAge);
   }
 
   return (

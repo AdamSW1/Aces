@@ -579,7 +579,7 @@ async function updateUser(req, res, next) {
       return next(error);
     }
 
-    if(req.session && req.session.user.name === name){
+    if(req.session && req.session.user.email === email){
       req.session.user = user;
       req.session.save(err => {
         if (err) {
