@@ -248,8 +248,8 @@ export default function ProfileTab() {
               {remainingItems.length > 0 || featuredItems.length > 0 ? (
                 remainingItems.map((item, index) => {
                   const itemData = item.itemData[0];
-                  const itemImage = itemData?.images[0];
-                  const itemName = itemData?.name || `Item ${index + 1}`;
+                  const itemImage = itemData[0]?.images[0];
+                  const itemName = itemData[0]?.name || `Item ${index + 1}`;
                   return (
                     <Box
                       key={index}
@@ -327,7 +327,7 @@ export default function ProfileTab() {
                 }}
               />
               <Typography variant="h6">
-                {t("profiletab.item_value")} ${selectedItem.itemData?.price}
+                {t("profiletab.item_value")}{selectedItem.itemData[0]?.price}
               </Typography>
             </DialogContent>
             <DialogActions sx={{ justifyContent: "center", pb: 2 }}>
@@ -354,7 +354,7 @@ export default function ProfileTab() {
                 sx={{ width: "45%" }}
               >
                 {`${t("profiletab.sell_to_us_for_80_percent")} ($${(
-                  selectedItem.itemData.price * 0.8
+                  selectedItem.itemData[0].price * 0.8
                 ).toFixed(2)})`}
               </Button>
             </DialogActions>
