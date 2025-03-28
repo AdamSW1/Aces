@@ -81,8 +81,11 @@ async function updateLosses(losses, email, refreshSession) {
  * @param {*} refreshSession refreshes the session
  * @returns User object
  */
-async function updateInventory(inventory, email, refreshSession) {
+async function updateInventory(preInventory, email, refreshSession) {
   try{
+    const inventory = preInventory.map((item) => {
+      return item.itemData[0]._id;
+    })
     const res = await fetch("/api/user/update", {
       method: "PUT",
       body: JSON.stringify({ email, inventory }),

@@ -545,7 +545,6 @@ async function updateUser(req, res, next) {
     error.status = 400;
     return next(error);
   }
-
   const updates = {};
   if (name !== undefined) updates.name = name;
   if (age !== undefined) updates.age = age;
