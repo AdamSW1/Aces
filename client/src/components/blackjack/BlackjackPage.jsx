@@ -145,7 +145,7 @@ export default function BlackjackPage() {
       payout(payoutMultiplier);
       setIsPaidOut(true);
     }
-  }, [dealerTotal, isGameOver, payout, playerTotal]);
+  }, [dealerTotal, isGameOver, payout, playerTotal, t]);
 
   return (
     <main id="blackjack-main">
