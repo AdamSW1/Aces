@@ -31,8 +31,9 @@ export default function Leaderboard(props) {
           }
         } else {
           setIsMainPage(false);
+          const gameInfo = await fetchInfo(`/api/game/${props.gameName}`);
           const biggestWinners = await fetchInfo(
-            `/api/leaderboard/${props.gameName}`
+            `/api/leaderboard/${gameInfo.gameData[0]._id}`
           );
           if (biggestWinners != null) {
             setFetchedData(biggestWinners);

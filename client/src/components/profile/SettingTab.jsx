@@ -6,15 +6,11 @@ import {
   Typography,
   Box,
   OutlinedInput,
-  Button,
 } from "@mui/material";
 import themeUtil from "../utils/theme_utils.mjs";
-import { addBalance } from "../utils/betting_utils.mjs";
-import { useAuth } from "../../hooks/useAuth";
 import { useTranslation } from "react-i18next";
 
 export default function SettingTab() {
-  const { email, balance, refreshSession } = useAuth();
   const { t, i18n } = useTranslation();
 
   const [contrast, setContrast] = useState("Light");
@@ -25,10 +21,10 @@ export default function SettingTab() {
   const storedLanguage = localStorage.getItem("language") || "en";
   const [language, setLanguage] = useState(storedLanguage);
 
-  
+
   useEffect(() => {
-    i18n.changeLanguage(language);  
-    localStorage.setItem("language", language); 
+    i18n.changeLanguage(language);
+    localStorage.setItem("language", language);
   }, [language, i18n]);
 
   useEffect(() => {
@@ -41,7 +37,7 @@ export default function SettingTab() {
     setTheme(theme);
   };
 
-  const toggleLanguage = (language) =>{
+  const toggleLanguage = (language) => {
     setLanguage(language);
   };
 
@@ -102,8 +98,8 @@ export default function SettingTab() {
         }}
       >
         <Select
-          onChange={(e) => toggleLanguage(e.target.value)} 
-          value={language}  
+          onChange={(e) => toggleLanguage(e.target.value)}
+          value={language}
           label="Language"
           sx={{
             color: textColor,
@@ -198,30 +194,6 @@ export default function SettingTab() {
           </MenuItem>
         </Select>
       </FormControl>
-      
-      <Typography
-        variant="h6"
-        sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
-        color={textColor}
-      >
-        {t("settings.addBalance")}
-      </Typography>
-      <Button
-        onClick={() => {
-          addBalance(email, balance, 1000, refreshSession);
-        }}
-        variant="outlined"
-        fullWidth
-        sx={{
-          alignSelf: "flex-start",
-          maxWidth: "400px",
-          height: "50px",
-          backgroundColor: bgColor,
-          color: `${textColor}`,
-        }}
-      >
-        {t("settings.addBalanceButton")}
-      </Button>
     </Box>
   );
 }

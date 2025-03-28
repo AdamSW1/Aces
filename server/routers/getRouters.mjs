@@ -76,7 +76,7 @@ routerGet.get('/leaderboard', getLossesLeaderboard);
  *       401:
  *         description: Unauthorized, authentication required
  */
-routerGet.get('/leaderboard/:gameName', isAuthenticated, getGameLeaderboard);
+routerGet.get('/leaderboard/:gameId', isAuthenticated, getGameLeaderboard);
 
 /**
  * @swagger
