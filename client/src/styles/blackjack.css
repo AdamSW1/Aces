@@ -89,8 +89,10 @@ main h1 {
 #blackjack-buttons button {
   width: 25%;
   margin: 0.5em;
-  height: 2em;
+  padding: 0.5em;
   color: revert-layer;
+  border: 1px white solid;
+  border-radius: 10%;
 }
 
 #blackjack-buttons button:hover {
