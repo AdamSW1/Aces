@@ -7,9 +7,10 @@ import RoulettePro from "react-roulette-pro";
 import "react-roulette-pro/dist/index.css";
 import defaultBox from "../../assets/defaultLootBox.webp";
 import GameInfo from "../common/GameInfo";
-import { updateLosses, addToInventory } from "../utils/update_utils.mjs";
+import { updateLosses, addToInventory, updateLootbox } from "../utils/update_utils.mjs";
 import { updateBalance } from "../utils/betting_utils.mjs";
 import { useTranslation } from "react-i18next";
+import fetchInfo from "../utils/request_utils";
 
 /**
  * Displays the screen of opening a lootbox and handles all logic
@@ -26,6 +27,7 @@ export default function OpenLoot() {
     email,
     balance,
     username,
+    userId
   } = useAuth() ?? {};
   const [start, setStart] = useState(false);
   const [prizeIndex, setPrizeIndex] = useState(null);
@@ -33,6 +35,7 @@ export default function OpenLoot() {
   const [boxToShow, setBoxToShow] = useState(null);
   const [isDisplayed, setIsDisplayed] = useState(false);
   const [isRunning, setIsRunning] = useState(false);
+  const [lootbox, setLootbox] = useState([]);
   
   const watchBox = watchesBox.find((box) => box.id === Number(id));
   const shoeBox = shoesBox.find((box) => box.id === Number(id));
@@ -99,11 +102,24 @@ export default function OpenLoot() {
     setPrizeList(list);
   }, [boxTypeToShow, id, shoesBox, type, watchesBox]);
 
+  useEffect(()=> {
+    (async () => {
+      const data = await fetchInfo(`/api/lootbox/${userId}`);
+      if (data != null) {
+        setLootbox(data.lootbox);
+      }
+    })();
+  }, [])
+
   const handleStart = () => {
     updateBalance(email, balance, boxToShow.price, refreshSession);
     const randomIndex = Math.floor(Math.random() * prizeList.length);
     setPrizeIndex(randomIndex);
     setStart(false);
+    setLootbox(prevLootBoxes => prevLootBoxes.map(lootbox => ({
+      ...lootbox, 
+      casesOpened: lootbox.casesOpened + 1
+    })));
     setIsRunning(true);
     setTimeout(() => {
       setStart(true);
@@ -119,8 +135,21 @@ export default function OpenLoot() {
   const handleClick = (prize, action, name) => {
     setIsDisplayed(!isDisplayed);
     setIsRunning(false);
-    if (prize < boxToShow.price) {
-      updateLosses(losses + (boxToShow.price - prize), email, refreshSession);
+    if (prize !== undefined) {
+      if (prize < Number(boxToShow.price)) {
+        updateLosses(losses + (Number(boxToShow.price) - prize), email, refreshSession);
+        setLootbox(prevLootBoxes => prevLootBoxes.map(lootbox => ({
+          ...lootbox, 
+          valueLost: lootbox.valueLost + (Number(boxToShow.price) - prize)
+        })));
+      updateLootbox(lootbox[0].casesOpened, username, lootbox[0].valueLost + (Number(boxToShow.price) - prize), lootbox[0].valueWon, refreshSession);
+      }else{
+        setLootbox(prevLootBoxes => prevLootBoxes.map(lootbox => ({
+          ...lootbox, 
+          valueWon: lootbox.valueWon + prize
+        })));
+      updateLootbox(lootbox[0].casesOpened, username, lootbox[0].valueLost, lootbox[0].valueWon + prize, refreshSession);
+      }
     }
     if (action === "sell") {
       updateBalance(
