@@ -12,6 +12,7 @@ import { OAuth2Client } from 'google-auth-library';
 import Lootbox from '../models/Lootboxes.mjs';
 
 const expect = chai.expect;
+const assert = chai.assert;
 const serv = request(server);
 
 
@@ -780,6 +781,46 @@ describe('API Route Tests', () => {
       const response = await serv.get(`/api/lootbox/${testUserId}`).set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('Get /api/leaderboard', () => {
+    before(() => {
+      // Stub the chain for the leaderboard query
+      sinon.stub(User, 'find').returns({
+        limit: sinon.stub().returnsThis(),
+        sort: sinon.stub().returns([{
+          name: 'Noah',
+          email: 'Noah@gmail.com',
+          age: 18,
+          losses: 1,
+          pfp: 'picture Link',
+          balance: 100,
+          favGames: null,
+          inventory: null,
+          role: 'admin'
+        }, {
+          name: 'Lebron',
+          email: 'thegoat@gmail.com',
+          age: 40,
+          losses: 100000,
+          pfp: 'picture Link',
+          balance: 1000000000,
+          favGames: null,
+          inventory: null,
+          role: 'admin'
+        }])
+      });
+    });
+
+    it('should respond with a json array and status 200', async () => {
+      const response = await serv.get('/api/leaderboard'); 
+      expect(response.status).to.be.equal(200);
+      assert.isArray(response.body.leaderboardData);
+    });
+
     after(()=>{
       sinon.restore();
     });
