@@ -76,6 +76,7 @@ export const AuthProvider = ({ children }) => {
          const data = await res.json();
          setAuthed(true);
          setUsername(data.user.name);
+         setId(data.user._id);
          setAge(data.user.age);
          setPicture(data.picture);
          setEmail(data.user.email);
@@ -107,6 +108,7 @@ export const AuthProvider = ({ children }) => {
          const data = await response.json();
          setAuthed(true);
          setUsername(data.user.name);
+         setId(data.user._id);
          setAge(data.user.age);
          setPicture(data.user.pfp);
          setEmail(data.user.email);

@@ -390,7 +390,7 @@ async function getLootbox(req, res, next) {
     res.json({lootbox});
   } catch (e) {
     console.error(`Error while fetching lootbox: `, e.message);
-    const error =  new Error('Server error while fetching users');
+    const error =  new Error('Server error while fetching lootbox');
     error.status = 500;
     next(error);
   }
