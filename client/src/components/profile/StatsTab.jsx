@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 /**
  * This page is going to be for the stats of the user
- * @returns {React.JSX.Element} - Temp page
+ * @returns {React.JSX.Element} - Stats tab, the tab displaying all of the users stats, winnings, lootbox stats, and losses
  */
 export default function StatsTab() {
   const { t } = useTranslation();
