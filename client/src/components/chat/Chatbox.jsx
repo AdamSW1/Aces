@@ -14,7 +14,6 @@ const ChatBox = ({ room, user }) => {
 
   useEffect(() => {
     console.log('enter room ' + room);
-
     // Generate or get userId from session storage
     let storedUserId = sessionStorage.getItem('userId');
     if (!storedUserId) {

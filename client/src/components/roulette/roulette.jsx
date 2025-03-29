@@ -103,16 +103,14 @@ export function RouletteGameScreen() {
   const selectedRef = useRef([]);
   const betAmountRef = useRef();
   useEffect(() => {
-    console.log("Establishing socket connection");
     socketRef.current = io();
-  
+
     // Cleanup function when the component unmounts
     return () => {
-      console.log("Cleaning up and disconnecting socket");
-  
+
       // Ensure the socket is available and not disconnected yet
       if (socketRef.current) {
-        // Emit 'leaveRouletteRoom' event to the server with the player info
+        // Emit 'leaveRouletteRoom' event to the server when user disconnect this allows users to disconnect from navigating to another route
         socketRef.current.emit(
           "leaveRouletteRoom",
           room,
@@ -120,7 +118,6 @@ export function RouletteGameScreen() {
           lobbyNumber,
           username
         );
-  
         // Clean up event listeners
         socketRef.current.off("startSpin");
         socketRef.current.off("listenRoulettePrizeNumber");
