@@ -36,7 +36,6 @@ function setup(server) {
       });
 
       socket.on('leaveRouletteRoom', (roomId, gameName, lobbyNumber, username) => {
-        
         if (gameName === 'Roulette') {
           const lobby = lobbies.Roulette[0];
           if (lobby) {
@@ -70,6 +69,7 @@ function setup(server) {
 
       socket.on('disconnect', () => {
         console.log('A user disconnected');
+        
       });
 
       socket.on('getLobbyPlayers', (game)=>{
