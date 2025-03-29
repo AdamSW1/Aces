@@ -8,16 +8,20 @@ import fetchInfo from "../utils/request_utils";
  * @returns {React.JSX.Element} - Temp page
  */
 export default function StatsTab() {
-  const [data] = useState("Some default data to display");
   const [winnings, setWinnings] = useState([]);
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [game, setGame] = useState([]);
   const [textColor, setTextColor] = useState("white");
-  const [bgColor, setBgColor] = useState("#333");
   const [inverseTextColor, setInverseTextColor] = useState("black");
   const { losses, username } = useAuth();
 
   useEffect(() => {
+      /**
+       * Updates the text color, inverse text color, and background color based on 
+       * the current CSS custom properties from the document's root style
+       * This function retrieves the values of `--text-colour`, `--inverse-text-colour`, 
+       * and `--333`, and updates the component's state with these values
+      */
       const updateColor = () => {
         const rootStyle = getComputedStyle(document.documentElement);
         const themeColor = rootStyle
@@ -30,9 +34,6 @@ export default function StatsTab() {
         .getPropertyValue("--inverse-text-colour")
         .trim();
         setInverseTextColor(invertTextColor);
-        const bgColor = rootStyle.getPropertyValue("--333").trim();
-        setBgColor(bgColor);
-  
       };
       window.addEventListener("themeChange", updateColor);
       updateColor();
@@ -46,7 +47,7 @@ export default function StatsTab() {
         const data = await fetchInfo(`/api/winnings/${username}`);
         if (!data) return;
         const games = await Promise.all(
-          data.winnings.map(async (win, index) => {
+          data.winnings.map(async (win) => {
             const gameInfo = await fetchInfo(`/api/game/id/${win.gameId}`);
             return {
               gameName: gameInfo.gameData[0].name,
@@ -81,7 +82,7 @@ export default function StatsTab() {
             p: 2,
         }}>
           <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
-            {username}'s Stats
+            {username}&apos;s Stats
           </Typography>
         </Box>
 
@@ -108,7 +109,7 @@ export default function StatsTab() {
                     whiteSpace: "nowrap",
                     maxWidth: "250px",
                   }}>
-                  You've Won:  
+                  You&apos;ve Won:  
                 </Typography>
                 {winnings.map((winning, index)=>(
                   <Box
@@ -158,7 +159,7 @@ export default function StatsTab() {
                     maxWidth: "250px",
                   }}
                 >
-                  You've Lost:
+                  You&apos;ve Lost:
                 </Typography>
 
                 <Typography
@@ -191,5 +192,5 @@ export default function StatsTab() {
         </CardContent>
     </Card>
   </Box>
-  )
+  );
 }
