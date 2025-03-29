@@ -2,6 +2,14 @@ import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { useTranslation } from "react-i18next";
 
+/**
+ * @name SelectedUser
+ * @description Shows all the information for a user and handles editing that user's information
+ * @param {Object} props - Component props 
+ * @param {Object} user - The user to display
+ * @param {Function} onUserUpdate - callback to the parent component when a user is updated
+ * @returns a section with a users information and buttons to edit their information
+ */
 export default function SelectedUser({ user, onUserUpdate }) {
     const { t } = useTranslation();
     const [editMode, setEditMode] = useState(false);
@@ -10,16 +18,35 @@ export default function SelectedUser({ user, onUserUpdate }) {
     const [showTimeoutPrompt, setShowTimeoutPrompt] = useState(false);
     const { username, role } = useAuth() ?? {};
 
+    /** 
+     * @name handleEditClick
+     * @description Handler for when the edit button is clicked  
+     * sets the updatedUser variable and turns on edit mode
+     * @returns {void}
+     */
     const handleEditClick = () => {
         setUpdatedUser({ ...user });
         setEditMode(true);
     };
 
+    /**
+     * @name handleInputChange
+     * @description Handler for when editing a user  
+     * updates the updatedUser variable with the value of the changed field
+     * @param {Event} e - an event object with the name of the edited field and its value
+     * @returns {void}
+     */
     const handleInputChange = (e) => {
         const { name, value } = e.target;
         setUpdatedUser({ ...updatedUser, [name]: value });
     };
 
+    /**
+     * @name handleStatusChange
+     * @description update a user's status and show the prompt for timeout if necessary
+     * @param {Event} e - an event object with the chosen status
+     * @returns {void} 
+     */
     const handleStatusChange = (e) => {
         const newStatus = e.target.value;
 
@@ -32,6 +59,12 @@ export default function SelectedUser({ user, onUserUpdate }) {
         }
     };
 
+    /**
+     * @name applyTimeout
+     * @description Handles all updates related to timing out a user   
+     * (e.g. set timeoutDate to current date, increment timeoutCount)
+     * @returns {void}
+     */
     const applyTimeout = () => {
         const currentDate = new Date().toISOString();
 
@@ -46,12 +79,22 @@ export default function SelectedUser({ user, onUserUpdate }) {
         setShowTimeoutPrompt(false);
     };
 
+    /**
+     * @name handleCancel
+     * @description turn off edit mode and reset any variables when edits are cancelled
+     * @returns {void}
+     */
     const handleCancel = () => {
         setEditMode(false);
         setShowTimeoutPrompt(false);
         setTimeoutDuration("");
     };
 
+    /**
+     * @name handleSave
+     * @description save updated user information to the database  
+     * @returns {void}
+     */
     const handleSave = async () => {
         try {
             const response = await fetch("/api/user/update", {
