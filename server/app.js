@@ -40,17 +40,7 @@ app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, options));
 app.use(express.json());
 app.use(compression());
 
-
-
-const server = http.createServer(app);
-
-
-// // Add browser caching
-// app.use(function (req, res, next) {
-//   res.set('Cache-control', 'public, max-age=1209600');
-//   next();
-// });
-  
+const server = http.createServer(app);  
   
 let secure = true;
 if (app.get('env') === 'development' || app.get('env') === 'test') {
