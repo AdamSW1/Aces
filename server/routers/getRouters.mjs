@@ -1,12 +1,14 @@
 import express from 'express';
 import {
   getUserByName, getUsers,
-  getGames, getItems, getWinnings,
+  getGames, getItems,
   isAuthenticated,
   checkSession, getGameByName,
   getItemsByName, getItemsByType, getItemsById, getGameById,
   getLossesLeaderboard,
-  getGameLeaderboard
+  getGameLeaderboard,
+  getWinningsByGame,
+  getWinningsByUser
 } from '../controllers/controllers.mjs';
 import {
   getLobbies, getRooms, getHand, getChips,
@@ -238,7 +240,29 @@ routerGet.get('/items', isAuthenticated, getItems);
 routerGet.get('/winnings/:username/:gameName',
   isAuthenticated,
   checkRoleOrSelf(['owner', 'admin']),
-  getWinnings);
+  getWinningsByGame);
+
+  /**
+ * @swagger
+ * /winnings/{userName}:
+ *   get:
+ *     summary: Get winnings for a user in all ganes
+ *     parameters:
+ *       - in: path
+ *         name: userName
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Winnings data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGet.get('/winnings/:username',
+  isAuthenticated,
+  checkRoleOrSelf(['owner', 'admin']),
+  getWinningsByUser);
 
 /**
  * @swagger

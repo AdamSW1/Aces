@@ -652,6 +652,73 @@ describe('API Route Tests', () => {
     });
   });
 
+  describe('Get /api/winnings/:username', () => {
+    let testGameId; 
+    let testUserId;
+    before(() => {
+      testGameId = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
+
+      sinon.stub(Game, 'find').resolves([{ _id: testGameId, name: 'Blackjack' }]);
+
+      sinon.stub(User, 'find').resolves([{ _id: testUserId, name: 'Danny' }]);
+
+      sinon.stub(Winning, 'find').resolves([{
+        gameId: testGameId,
+        userId: testUserId,
+        winning: 100
+      }]);
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable',
+        role: 'admin'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable',
+            role: 'admin'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/winnings/Rida').set('Cookie', cookies);
+      
+      expect(response.body.winnings).to.deep.equal([{
+        gameId: testGameId.toString(),
+        userId: testUserId.toString(),
+        winning: 100
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/winnings/Rida').set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/winnings/Rida').set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
   describe('post /api/addUser', () => {
     let newUser;
     before(() => {
