@@ -7,7 +7,7 @@ export default function StatsTab() {
   const [data] = useState("Some default data to display");
   const [winnings, setWinnings] = useState([]);
   const [highlightColor, setHighlightColor] = useState("yellow");
-  const [games, setGames] = useState([]);
+  const [game, setGame] = useState([]);
   const [textColor, setTextColor] = useState("white");
   const [bgColor, setBgColor] = useState("#333");
   const [inverseTextColor, setInverseTextColor] = useState("black");
@@ -37,27 +37,24 @@ export default function StatsTab() {
       };
     }, []);
 
-  useEffect(()=> {
-    (async () => {
-      const data = await fetchInfo(`/api/winnings/${username}`);
-      if (data != null) {
-        setWinnings(data.winnings);
-      }
-    })();
-  }, []);
-  useEffect(()=> {
-    winnings.map((winning) => {
+    useEffect(() => {
       (async () => {
-        const data = await fetchInfo(`/api/game/id/${winning.gameId}`);
-        if (data != null) {
-          setGames((prevGames) =>
-            prevGames.includes(data.gameData[0].name) ? prevGames : [...prevGames, data.gameData[0].name]
-          );
-        }
+        const data = await fetchInfo(`/api/winnings/${username}`);
+        if (!data) return;
+        const games = await Promise.all(
+          data.winnings.map(async (win, index) => {
+            const gameInfo = await fetchInfo(`/api/game/id/${win.gameId}`);
+            return {
+              gameName: gameInfo.gameData[0].name,
+              winnings: win.winning,
+            };
+          })
+        );
+        games.sort((a, b) => b.winnings - a.winnings);
+        setWinnings(games);
+        setGame(games[0]);
       })();
-    })
-  }, [winnings])
-  console.log(winnings);
+    }, []);
   return (
   <Box>
     <Card 
@@ -129,7 +126,7 @@ export default function StatsTab() {
                         maxWidth: "250px",
                       }}
                     >
-                      {games[index]}:
+                      {winning.gameName}:
                     </Typography>
                     <Typography
                       color={highlightColor}
@@ -140,7 +137,7 @@ export default function StatsTab() {
                         whiteSpace: "nowrap",
                       }}
                     >
-                      ${winning.winning}
+                      ${winning.winnings}
                     </Typography>
                   </Box>
                 ))}
@@ -173,6 +170,19 @@ export default function StatsTab() {
                   ${losses}
                 </Typography>
               </Box>
+            </Box>
+            <Box display="flex" flexDirection="column" alignItems="center">
+              <Typography 
+                  color={highlightColor}
+                  variant="h6"
+                  sx={{
+                    mt: 1,
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    maxWidth: "250px",
+                  }}>
+                Statistically your best game is {game.gameName}!
+              </Typography>
             </Box>
         </CardContent>
     </Card>
