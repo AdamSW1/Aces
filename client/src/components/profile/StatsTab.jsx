@@ -14,7 +14,7 @@ export default function StatsTab() {
   const [textColor, setTextColor] = useState("white");
   const [inverseTextColor, setInverseTextColor] = useState("black");
   const [totalWin, setTotalWins] = useState(0);
-  const [lootbox, setLootBox] = useState([]);
+  const [lootbox, setLootBox] = useState(null);
   const { losses, username, userId } = useAuth();
 
   useEffect(() => {
@@ -68,10 +68,11 @@ export default function StatsTab() {
     useEffect(() => {
       (async () => {
         const data = await fetchInfo(`/api/lootbox/${userId}`);
-        if (!data) return;
-        setLootBox(data.lootbox);
+        if (data.lootbox.length > 0) {
+          setLootBox(data.lootbox);
+        }
       })();
-    }, [userId, username]);
+    }, [ userId, username]);
   return (
   <Box>
     <Card 
@@ -169,28 +170,77 @@ export default function StatsTab() {
                 </Typography>
               </Box>
 
-              <Box display="flex" flexDirection="column" alignItems="center" minWidth="33%">
-                <Typography 
-                  color={highlightColor}
-                  variant="h6"
-                  sx={{
-                    mt: 1,
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                    minWidth: "250px",
-                  }}>
-                  Lootbox Stats:  
-                </Typography>
-                {lootbox.map((box, index)=>(
-                  <Box key={index}>
-                    <Box
-                      display="flex"
-                      justifyContent="space-between"
-                      alignItems="center"
-                      width="100%"
-                      minWidth="250px" 
-                      px={2} 
-                    >
+              {lootbox == null ?
+                <Box display="flex" flexDirection="column" alignItems="center" minWidth="33%">
+                  <Typography 
+                    color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      minWidth: "250px",
+                    }}>
+                    No Lootboxes Opened Yet! 
+                  </Typography>
+                </Box> 
+                :
+                <Box display="flex" flexDirection="column" alignItems="center" minWidth="33%">
+                  <Typography 
+                    color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      minWidth: "250px",
+                    }}>
+                    Lootbox Stats:  
+                  </Typography>
+                  {lootbox.map((box, index)=>(
+                    <Box key={index}>
+                      <Box
+                        display="flex"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        width="100%"
+                        minWidth="250px" 
+                        px={2} 
+                      >
+                        <Typography
+                          color={highlightColor}
+                          variant="h6"
+                          sx={{
+                            mt: 1,
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            maxWidth: "250px",
+                            textAlign: "left"
+                          }}
+                        >
+                          Cases Opened:
+                        </Typography>
+                        <Typography
+                          color={highlightColor}
+                          variant="h6"
+                          sx={{
+                            mt: 1,
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            textAlign: "right"
+                          }}
+                        >
+                          {box.casesOpened}
+                        </Typography>
+                      </Box>
+                      <Box
+                        display="flex"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        width="100%"
+                        minWidth="250px" 
+                        px={2} 
+                      >
                       <Typography
                         color={highlightColor}
                         variant="h6"
@@ -202,7 +252,7 @@ export default function StatsTab() {
                           textAlign: "left"
                         }}
                       >
-                        Cases Opened:
+                        Item Value Won:
                       </Typography>
                       <Typography
                         color={highlightColor}
@@ -214,17 +264,18 @@ export default function StatsTab() {
                           textAlign: "right"
                         }}
                       >
-                        {box.casesOpened}
+                        ${box.valueWon}
                       </Typography>
                     </Box>
                     <Box
-                      display="flex"
-                      justifyContent="space-between"
-                      alignItems="center"
-                      width="100%"
-                      minWidth="250px" 
-                      px={2} 
-                    >
+                    
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    width="100%"
+                    minWidth="250px" 
+                    px={2} 
+                  >
                     <Typography
                       color={highlightColor}
                       variant="h6"
@@ -236,7 +287,7 @@ export default function StatsTab() {
                         textAlign: "left"
                       }}
                     >
-                      Item Value Won:
+                      Losses:
                     </Typography>
                     <Typography
                       color={highlightColor}
@@ -248,47 +299,13 @@ export default function StatsTab() {
                         textAlign: "right"
                       }}
                     >
-                      ${box.valueWon}
+                      ${box.valueLost}
                     </Typography>
                   </Box>
-                  <Box
-                  
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  width="100%"
-                  minWidth="250px" 
-                  px={2} 
-                >
-                  <Typography
-                    color={highlightColor}
-                    variant="h6"
-                    sx={{
-                      mt: 1,
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                      maxWidth: "250px",
-                      textAlign: "left"
-                    }}
-                  >
-                    Losses:
-                  </Typography>
-                  <Typography
-                    color={highlightColor}
-                    variant="h6"
-                    sx={{
-                      mt: 1,
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                      textAlign: "right"
-                    }}
-                  >
-                    ${box.valueLost}
-                  </Typography>
                 </Box>
-              </Box>
-                ))}
-              </Box>
+                  ))}
+                </Box>
+              }
 
               <Box display="flex" flexDirection="column" alignItems="center" minWidth='33%'>
                 <Typography
