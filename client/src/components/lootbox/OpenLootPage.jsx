@@ -141,6 +141,7 @@ export default function OpenLoot() {
       ...lootbox, 
       casesOpened: lootbox.casesOpened + 1
     })));
+    updateLootbox(lootbox[0].casesOpened + 1, username, lootbox[0].valueLost, lootbox[0].valueWon, refreshSession);
     setIsRunning(true);
     setTimeout(() => {
       setStart(true);
