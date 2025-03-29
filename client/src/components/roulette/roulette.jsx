@@ -80,7 +80,7 @@ const shootConfetti = () => {
 };
 export function RouletteGameScreen() {
   const { t } = useTranslation();
-  const [betAmount, setBetAmount] = useState(0);
+  const [betAmount, setBetAmount] = useState(5);
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [playGame, setPlayGame] = useState(false);
@@ -121,7 +121,7 @@ export function RouletteGameScreen() {
 
   useEffect(() => {
     if (!socketRef.current || !username || joinGame) return;
-
+  
     let user = {
       username: username,
       balance: balance,
@@ -130,26 +130,44 @@ export function RouletteGameScreen() {
       payout: winnings,
       betAmount: betAmount,
     };
-
-    socketRef.current.emit("joinRoulette", room, gameName, lobbyNumber, user);
+  
+    console.log(user);
+    socketRef.current.emit("joinRoulette", user);
+    console.log("emitting join roulette");
     setJoinGame(true);
-
-    socketRef.current.on("startSpin", (start) => {
-      setPlayGame(start);
-    });
-
-    socketRef.current.on("listenRoulettePrizeNumber", (prizeNumber) => {
-      setPrizeNumber(prizeNumber);
-    });
-
-    socketRef.current.on("spinTime", (spinTime) => {
-      setTimer(spinTime);
-    });
-
-    return () => {
+  
+    // Clean up on unload
+    const onUnload = () => {
+  
+      // Send 'leaveRoom' event to server with player information
+      socketRef.current.emit("leaveRoom", room, gameName, lobbyNumber, user.username);
+  
+      // Clean up event listeners
       socketRef.current.off("startSpin");
       socketRef.current.off("listenRoulettePrizeNumber");
       socketRef.current.off("spinTime");
+
+    };
+  
+    window.addEventListener("beforeunload", onUnload);
+  
+    socketRef.current.on("startSpin", (start) => {
+      console.log("emitting start spin");
+      setPlayGame(start);
+    });
+  
+    socketRef.current.on("listenRoulettePrizeNumber", (prizeNumber) => {
+      setPrizeNumber(prizeNumber);
+    });
+  
+    socketRef.current.on("spinTime", (spinTime) => {
+      setTimer(spinTime);
+    });
+    
+  
+    return () => {
+      onUnload();
+      window.removeEventListener("beforeunload", onUnload);
     };
   }, [username]);
 
@@ -194,7 +212,7 @@ export function RouletteGameScreen() {
         setWinnings(-betAmountRef.current);
       }
       setSelected([]);
-      setBetAmount(0);
+      setBetAmount(5);
       setPayout(0);
       setCanSelect(true);
     }, spinTime);
