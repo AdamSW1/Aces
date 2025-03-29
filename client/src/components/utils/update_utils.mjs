@@ -1,7 +1,7 @@
 import fetchInfo from "./request_utils";
 
 /**
- * updates a users winnings ub a certain game
+ * updates a users winnings in a certain game
  * @param {*} winning the amount they have won
  * @param {*} username username of person
  * @param {*} gamename game they won in 
@@ -31,6 +31,42 @@ async function updateWinning(winning, username, gamename, refreshSession) {
     const res = await fetch("/api/winning/update", {
       method: "PUT",
       body: JSON.stringify({ userId: userId, gameId: gameId, winning: newWinning.toFixed(2)}),
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (!res.ok){
+      console.error(res.status);
+    }
+
+    refreshSession();
+    const obj = await res.json();
+    return obj;
+  }catch(error){
+    console.error('Error Fetching Data:', error);
+    return null;
+  }
+}
+
+/**
+ * updates a users lootbox 
+ * @param {*} casesOpened the amount they have opened
+ * @param {*} username username of person
+ * @param {*} valueLost valueLost in lootboxes
+ * @param {*} valueWon valueWon in lootboxes
+ * @param {*} refreshSession refreshes the session
+ * @returns lootbox object
+ */
+async function updateLootbox(casesOpened, username, valueLost, valueWon, refreshSession) {
+  try {
+    const result1 = await fetch(`/api/user/${username}`);
+    const user = await result1.json();
+    if (!user){
+      console.error(user.status);
+    }
+
+    const res = await fetch("/api/lootbox/update", {
+      method: "PUT",
+      body: JSON.stringify({ userId: user.userData[0]._id, casesOpened: casesOpened, valueLost: Number(valueLost).toFixed(2), valueWon: Number(valueWon).toFixed(2)}),
       headers: { "Content-Type": "application/json" },
     });
 
@@ -129,4 +165,4 @@ async function addToInventory(email, prize, username, refreshSession){
   }
 }
 
-export {updateLosses, updateWinning, addToInventory, updateInventory}
+export {updateLosses, updateWinning, addToInventory, updateInventory, updateLootbox}
