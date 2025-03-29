@@ -1,5 +1,6 @@
 import globals from 'globals';
 import js from '@eslint/js';
+import jsdoc from 'eslint-plugin-jsdoc';
 
 export default [
   // files to ignore entirely
@@ -22,6 +23,9 @@ export default [
         ...globals.mocha,
       },
       sourceType: 'module',
+    },
+    plugins: {
+      jsdoc
     },
     rules: {
     ////////// Possible Errors //////////
@@ -64,7 +68,21 @@ export default [
       'space-infix-ops': 'error',
       'space-unary-ops': 'error',
       'semi': ['error', 'always'],
-      'semi-spacing': 'error'
+      'semi-spacing': 'error',
+      ////////// JSDoc Rules //////////
+      'jsdoc/require-jsdoc': [
+        'error',
+        {
+          publicOnly: true,
+          require: {
+            FunctionDeclaration: true,
+            MethodDefinition: true,
+            ClassDeclaration: true,
+            ArrowFunctionExpression: false,
+            FunctionExpression: false
+          }
+        }
+      ],
     }
   },
 ];

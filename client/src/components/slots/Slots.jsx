@@ -16,6 +16,10 @@ export default function Slots() {
   const [bet, setBet] = useState(20);
   const [isRunning, setIsRunning] = useState(false);
 
+  /**
+   * Sets the amount of money the user bets
+   * @param {Number} amount - Amount of money to bet
+   */
   function handleClick(amount) {
     setBet(amount);
   }

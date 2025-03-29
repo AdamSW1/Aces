@@ -1,8 +1,25 @@
 import { useTranslation } from "react-i18next";
 
+/**
+ * LeaderboardContent component that displays leaderboard data in a table format
+ * 
+ * @component
+ * @param {Object} props - The properties passed to the component
+ * @param {Object} props.fetchedData - The data to display in the leaderboard
+ * @param {Array} props.fetchedData.leaderboardData - The list of leaderboard entries
+ * @param {boolean} props.isMainPage - Indicates whether the leaderboard is for the main page
+ * @param {string} props.secondColumn - The label for the second column in the table
+ * @returns {React.JSX.Element} The rendered leaderboard table
+ */
 export default function LeaderboardContent(props) {
   const { t } = useTranslation();
 
+  /**
+   * Returns a podium class name based on the index
+   * 
+   * @param {number} index - The index of the leaderboard entry
+   * @returns {string} The podium class name ("gold", "silver", "bronze") or an empty string
+   */
   function getPodiumClassName(index) {
     if (index > 2) {
       return "";

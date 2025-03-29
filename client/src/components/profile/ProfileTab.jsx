@@ -11,15 +11,21 @@ import {
   Button,
 } from "@mui/material";
 
-import { useTranslation } from "react-i18next"; // Importing for translation
+import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
 import { updateBalance, addBalance } from "../utils/betting_utils.mjs";
 import { updateInventory } from "../utils/update_utils.mjs";
 
+/**
+ * ProfileTab component displays the user's profile information, inventory,
+ * and the option to add balance. It allows the user to view featured items,
+ * and sell items back for 80% of their value
+ * @returns {React.JSX.Element} - The ProfileTab component
+ */
 export default function ProfileTab() {
-  const { t } = useTranslation(); // Get the translation function
+  const { t } = useTranslation();
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [textColor, setTextColor] = useState("white");
   const [selectedItem, setSelectedItem] = useState(null);
@@ -31,6 +37,9 @@ export default function ProfileTab() {
 
 
   useEffect(() => {
+    /**
+     * Changes the theme of the page depending on CSS properties
+     */
     const updateColor = () => {
       const rootStyle = getComputedStyle(document.documentElement);
       const themeColor = rootStyle
@@ -51,15 +60,27 @@ export default function ProfileTab() {
     };
   }, []);
 
+  /**
+   * Handles and sets the selected item state
+   * @param {String} item - The selected item
+   */
   const handleItemClick = (item) => {
     setSelectedItem(item);
   };
 
+  /**
+   * Makes selected item state null
+   */
   const handleCloseDialog = () => {
     setSelectedItem(null);
   };
 
   useEffect(() => {
+    /**
+     * Fetches the user's inventory and item details from the API
+     * @async
+     * @function fetchData
+     */
     const fetchData = async () => {
       try {
         const response = await fetchInfo(`/api/user/${username}`);
