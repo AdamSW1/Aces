@@ -11,6 +11,11 @@ import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
 import GameInfo from "../common/GameInfo";
 import { useTranslation } from 'react-i18next';
 
+/**
+ * Poker game component 
+ * @component
+ * @returns {React.JSX.Element} - The rendered Poker component
+ */
 export default function Poker() {
   const [communityCards, setCommunityCards] = useState([]);
   const [playerCards, setPlayerCards] = useState([]);
@@ -54,9 +59,18 @@ export default function Poker() {
     socket.emit("joinPoker", room, gameName, lobbyNumber, user);
 
     const eventHandlers = {
+      /**
+       * Handles setting the players state
+       * @param {Object} lobby - Lobby object with all the players
+       */
       pokerOtherPlayers: (lobby) => setPlayers(lobby.players),
       updatePokerDeck: setCommunityCards,
       playerPaidUpdate: setPlayers,
+      /**
+       * @async
+       * Fetches the hand and chips of each user and sets the state
+       * Sets all the values needed to start a poker game into their respective state
+       */
       startPokerGame: async () => {
         try {
           const [handRes, chipsRes] = await Promise.all([
@@ -84,10 +98,19 @@ export default function Poker() {
       newText: setText,
       potUpdate: setPot,
       betUpdate: setCurrentBet,
+
+      /**
+       * Makes the game end
+       * @param {Boolean} end - Should be equal to false 
+       */
       endGame: (end) => {
         setStart(end);
         setRoundHasEnded(true);
       },
+
+      /**
+       * Fetches the updated chips of the user and sets it to the state
+       */
       chipsUpdate: async () => {
         try {
           const res = await fetch(`/api/getChips/${gameName}/${lobbyNumber}/${username}`);
@@ -97,6 +120,10 @@ export default function Poker() {
           console.error("Error fetching chips:", error);
         }
       },
+
+      /**
+       * Checks if the user has called and then sets it to the state
+       */
       hasCalled: async () => {
         try {
           const res = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
@@ -106,6 +133,10 @@ export default function Poker() {
           console.error("Error fetching call status:", error);
         }
       },
+
+      /**
+       * Checks if the user folded and sets the state
+       */
       playerFolded: async () => {
         try {
           const res = await fetch(`/api/getCalled/${gameName}/${lobbyNumber}/${username}`);
@@ -119,6 +150,9 @@ export default function Poker() {
 
     Object.entries(eventHandlers).forEach(([event, handler]) => socket.on(event, handler));
 
+    /**
+     * Removes all the socket events from the sockets
+     */
     const onUnload = () => {
       socket.emit("leaveRoom", room, gameName, lobbyNumber, user);
       Object.keys(eventHandlers).forEach((event) => socket.off(event));
@@ -132,6 +166,11 @@ export default function Poker() {
   }, []);
 
 
+  /**
+   * Handles paying the initial cost to play poker
+   * Also sets all related states
+   * Emits a socket to say that this specific user has payed
+   */
   async function handlePay() {
     if (balance < 1000) {
       setText("Not enought money to play");
@@ -150,12 +189,19 @@ export default function Poker() {
     }
   }
 
+  /**
+   * Gives the user the chips he won when he cashes out
+   */
   async function handleReward() {
     await updateWinning(playerChips, username, 'Poker', refreshSession);
     await updateBalance(email, balance, playerChips * -1, refreshSession);
     navigate("/");
   }
 
+  /**
+   * Function that starts the game
+   * Emits the start game event
+   */
   function startGame() {
     const allPaid = players.every(player => player.hasPaid);
     if (!allPaid) {
@@ -165,6 +211,9 @@ export default function Poker() {
     socket.emit('startPokerGame', room, gameName, lobbyNumber);
   }
 
+  /**
+   * Handles the checking logic (just goes to the next turn)
+   */
   function handleCheck() {
     if (!isYourTurn) {
       return;
@@ -172,6 +221,9 @@ export default function Poker() {
     nextTurn(`${username} checked`);
   }
 
+  /**
+   * Emits an event to say that the specific user has checked 
+   */
   function handleCall() {
     if (!isYourTurn) {
       return;
@@ -180,6 +232,10 @@ export default function Poker() {
     nextTurn(`${username} called`);
   }
 
+  /**
+   * Handles the raise logic of the specific user
+   * Emits an event to increase the pot amount
+   */
   function handleRaise() {
     if (!isYourTurn) {
       return;
@@ -198,6 +254,10 @@ export default function Poker() {
     nextTurn(`${username} raised ${raiseAmount}`);
   }
 
+  /**
+   * Handles the fold logic
+   * Emits an event to say that this specific user has folded
+   */
   function handleFold() {
     if (!isYourTurn) {
       return;
@@ -206,6 +266,12 @@ export default function Poker() {
     nextTurn(`${username} folded`);
   }
 
+  /**
+   * Emits an event that displays what each player does
+   * This event also handles the core logic of Poker
+   * For example if its round 2: 3 cards will show on all screens
+   * @param {String} text - Text to show on all player screens
+   */
   function nextTurn(text) {
     socket.emit('pokerNextTurn', room, lobbyNumber, currentPlayerIndex, text);
   }

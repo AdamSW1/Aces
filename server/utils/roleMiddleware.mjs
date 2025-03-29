@@ -13,7 +13,7 @@ export const checkRoleOrSelf = (requiredRoles) => {
     const isSelfAccess = requestedUsername && username === requestedUsername;
     
     // Allow access if user has required role OR is accessing their own data
-    if (isSelfAccess || (userRole && requiredRoles.includes(userRole))) {
+    if (isSelfAccess || userRole && requiredRoles.includes(userRole)) {
       return next();
     }
     

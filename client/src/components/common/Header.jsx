@@ -5,6 +5,13 @@ import { useAuth } from '../../hooks/useAuth';
 import ToggleTheme from './ToggleTheme';
 import ToggleLanguage from './ToggleLanguage';
 
+/**
+ * A React component that renders a Header containing a logo, a login section, balance section, 
+ * links to different routes
+ * 
+ * @component
+ * @returns {React.JSX.Element} The rendered Header component.
+ */
 export default function Header(){
   const { username } = useAuth();
 

@@ -10,6 +10,12 @@ import {
 import themeUtil from "../utils/theme_utils.mjs";
 import { useTranslation } from "react-i18next";
 
+/**
+ * SettingTab component that allows users to update their app settings: 
+ * theme, language, and contrast options
+ *
+ * @returns {React.JSX.Element} The SettingTab component
+ */
 export default function SettingTab() {
   const { t, i18n } = useTranslation();
 
@@ -33,10 +39,18 @@ export default function SettingTab() {
     window.dispatchEvent(new Event("themeChange"));
   }, [theme]);
 
+  /**
+   * Handles the change of the theme state
+   * @param {String} theme - The new theme
+   */
   const toggleTheme = (theme) => {
     setTheme(theme);
   };
 
+  /**
+   * Handles the change of the language state
+   * @param {String} language - The new language
+   */
   const toggleLanguage = (language) => {
     setLanguage(language);
   };
@@ -46,6 +60,12 @@ export default function SettingTab() {
   const [bgColor, setBgColor] = useState("#333");
 
   useEffect(() => {
+  /**
+   * Updates the text color, inverse text color, and background color based on 
+   * the current CSS custom properties from the document's root style
+   * This function retrieves the values of `--text-colour`, `--inverse-text-colour`, 
+   * and `--333`, and updates the component's state with these values
+   */
     const updateColor = () => {
       const rootStyle = getComputedStyle(document.documentElement);
       const textColor = rootStyle.getPropertyValue("--text-colour").trim();

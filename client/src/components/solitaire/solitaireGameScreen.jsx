@@ -16,7 +16,17 @@ import { updateBalance } from '../utils/betting_utils.mjs';
 import { useAuth } from '../../hooks/useAuth';
 
 
-
+/**
+ * @name createInitialLayout
+ * @description Makes the layout of all the sections of solitaire and their cards
+ * creates an array of components that has:
+ *  - 7 tableau columns
+ *  - 4 foundation piles
+ *  - a stock reserves pile
+ * 
+ * @param {deck} deck - a deck of 52 cards from the shuffle library
+ * @returns {array} an array of objects with a component and a location
+ */
 function createInitialLayout(deck) {
   const cards = [];
 
@@ -85,6 +95,13 @@ function createInitialLayout(deck) {
   return cards;
 }
 
+/**
+ * @name renderGameLayout
+ * @description Renders the complete Solitaire game layout including stock reserves,
+ * stock dealt pile, foundation piles, and tableau piles
+ * @param {Array} cards - Array of card objects with component and location properties
+ * @returns {Array} Array of React components representing the game sections
+ */
 function renderGameLayout(cards) {
   const sections = [];
 
@@ -173,8 +190,14 @@ function renderGameLayout(cards) {
   return sections;
 }
 
-
-// Calculate a payout proportionate to what score the player gets
+/**
+ * @name calculate_payout
+ * @description Calculates the payout based on player's bet and final score
+ * Payout is proportional to the score achieved, with negative scores returning 0
+ * @param {number} bet - The player's bet amount
+ * @param {number} finalScore - The player's final score in the game
+ * @returns {number} The calculated payout amount, rounded to 2 decimal places
+ */
 function calculate_payout(bet, finalScore) {
 
   // maximum score if all 52 cards are added to the foundation
@@ -191,6 +214,12 @@ function calculate_payout(bet, finalScore) {
   return Math.round(payout * 100) / 100;
 }
 
+/**
+ * @name SolitaireGameScreen
+ * @description Main component for the Solitaire game. Manages game state including
+ * cards, moves, score, betting, and game lifecycle.
+ * @returns {React.JSX.Element} The complete Solitaire game UI
+ */
 export function SolitaireGameScreen() {
   let deck = Shuffle.shuffle();
   const [cards, setCards] = useState(() => createInitialLayout(deck));
@@ -205,11 +234,17 @@ export function SolitaireGameScreen() {
 
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
 
-  // if the tab is closed or reloaded update balances
+  /** if the tab is closed or reloaded update balances */
   window.onbeforeunload = function () {
     return endGame();
   };
 
+  /**
+   * @name endGame
+   * @description Handles game end logic, including updating player statistics,
+   * processing payouts/losses, and resetting the game state
+   * @returns {void}
+   */
   function endGame() {
 
     //update losses if nothing is won
@@ -217,7 +252,7 @@ export function SolitaireGameScreen() {
       const newLoss = (losses + (bet - payout));
       updateLosses(newLoss, email, refreshSession);
     }
-    else{
+    else {
       //update balance to match payout
       updateBalance(email, balance, payout * -1, refreshSession);
       updateWinning(payout, username, 'Solitaire', refreshSession);
@@ -232,10 +267,16 @@ export function SolitaireGameScreen() {
     setCards(createInitialLayout(deck));
   }
 
+  /**
+   * @name startGame
+   * @description Initializes the game after bet confirmation, updating player balance
+   * and transitioning to the active game state
+   * @returns {void}
+   */
   function startGame() {
-    if (bet < 0){
+    if (bet < 0) {
       setErrorMessage("Please enter a bet greater than 0");
-    }else{
+    } else {
       setBetConfirmed(!betConfirmed);
       updateBalance(email, balance, bet, refreshSession);
       setErrorMessage("");
@@ -249,6 +290,15 @@ export function SolitaireGameScreen() {
 
   useEffect(() => {
     return monitorForElements({
+      /**
+       * @name onDrop
+       * @description Event handler for card drop operations in the drag-and-drop system
+       * Manages card movement logic, visibility updates, scoring, and tableau management
+       * @param {Object} params - Drop event parameters
+       * @param {Object} params.source - The source card information
+       * @param {Object} params.location - The destination location information
+       * @returns {void}
+       */
       onDrop({ source, location }) {
         const destination = location.current.dropTargets[0];
         if (!destination) {
@@ -311,15 +361,15 @@ export function SolitaireGameScreen() {
             const updatedCards = restOfCards.map((c, i) =>
               i === index
                 ? {
-                    ...c,
-                    component: (
-                      <GameCard
-                        {...c.component.props}
-                        visible={true}
-                        key={`card-${c.component.props.text}`}
-                      />
-                    ),
-                  }
+                  ...c,
+                  component: (
+                    <GameCard
+                      {...c.component.props}
+                      visible={true}
+                      key={`card-${c.component.props.text}`}
+                    />
+                  ),
+                }
                 : c
             );
 
@@ -382,15 +432,15 @@ export function SolitaireGameScreen() {
         const updatedRemainingCards = remainingCards.map((c, i) =>
           i === lastCardInSourceIndex
             ? {
-                ...c,
-                component: (
-                  <GameCard
-                    {...c.component.props}
-                    visible={true}
-                    key={`card-${c.component.props.text}`}
-                  />
-                ),
-              }
+              ...c,
+              component: (
+                <GameCard
+                  {...c.component.props}
+                  visible={true}
+                  key={`card-${c.component.props.text}`}
+                />
+              ),
+            }
             : c
         );
 
@@ -443,23 +493,23 @@ export function SolitaireGameScreen() {
 
   return (
     <div id="game-page">
-      <BackButton route="/"/>
+      <BackButton route="/" />
       {
-        gameEnded && 
+        gameEnded &&
         <section id="solitaire-game-end" className="solitaire-popup">
           <div className="prize-chart">
             <div>
               {payout <= 0 ?
-              t('solitaire.gameEnd.lost')
-              : t('solitaire.gameEnd.won', { payout })
+                t('solitaire.gameEnd.lost')
+                : t('solitaire.gameEnd.won', { payout })
               }
             </div>
-            <button 
-            className="chooseBet confirmation"
-            onClick={() => {
-              setGameEnded(false);
-              setBetConfirmed(false);
-            }}
+            <button
+              className="chooseBet confirmation"
+              onClick={() => {
+                setGameEnded(false);
+                setBetConfirmed(false);
+              }}
             >{t('solitaire.continue')}</button>
           </div>
         </section>
@@ -480,11 +530,11 @@ export function SolitaireGameScreen() {
             <button className="chooseBet" onClick={() => setBet(100)}>
               {t('solitaire.betButtons.100')}
             </button>
-            <CustomBetSection bet={bet} setBet={setBet} disabled={false} errorMessage={errorMessage}/>
+            <CustomBetSection bet={bet} setBet={setBet} disabled={false} errorMessage={errorMessage} />
             <button className="chooseBet confirmation" onClick={startGame}>
               {t('solitaire.chooseBet')}
             </button>
-            
+
           </div>
         </section>
       }

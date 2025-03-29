@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
 
+/**
+ * This page is going to be for the stats of the user
+ * @returns {React.JSX.Element} - Temp page
+ */
 export default function StatsTab() {
   const [data] = useState("Some default data to display");
   const [winnings, setWinnings] = useState([]);

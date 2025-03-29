@@ -8,6 +8,12 @@ import AdminPage from "../adminUI/AdminPage.jsx";
 import { useAuth } from "../../hooks/useAuth";
 import BackButton from "../common/BackButton.jsx";
 
+/**
+ * Profile component displays the user profile page with tabs for Profile, Settings, Stats, 
+ * and Admin (if the user is an admin)
+ * 
+ * @returns {React.JSX.Element} the Profile page
+ */
 export default function Profile() {
   const { t } = useTranslation();
   const { role } = useAuth();
@@ -15,6 +21,10 @@ export default function Profile() {
   const [selectedTab, setSelectedTab] = useState(0);
 
   useEffect(() => {
+  /**
+   * Updates the highlight color by reading the value of {--highlight-colour-text}
+   * Updates the colour of the sight to light or dark mode
+   */
     const updateColor = () => {
       const rootStyle = getComputedStyle(document.documentElement);
       const themeColor = rootStyle
@@ -29,6 +39,10 @@ export default function Profile() {
     };
   }, []);
 
+  /**
+   * Handles the change of tabs and updates the selected tab state
+   * @param {Number} newValue - The index of the newly selected tab
+   */
   const handleTabChange = (event, newValue) => {
     setSelectedTab(newValue);
   };
