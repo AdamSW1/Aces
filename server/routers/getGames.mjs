@@ -8,4 +8,53 @@ import {
 
 const routerGetGames = express.Router();
 
+/**
+ * @swagger
+ * /games:
+ *   get:
+ *     summary: Get all games
+ *     responses:
+ *       200:
+ *         description: List of games retrieved successfully
+ */
+routerGetGames.get('/games', isAuthenticated, getGames);
+
+/**
+ * @swagger
+ * /game/{gamename}:
+ *   get:
+ *     summary: Get game by name
+ *     parameters:
+ *       - in: path
+ *         name: gamename
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Game data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGetGames.get('/game/:gamename', isAuthenticated, getGameByName);
+
+/**
+ * @swagger
+ * /game/id/{id}:
+ *   get:
+ *     summary: Get game by id
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Game data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGetGames.get('/game/id/:id', isAuthenticated, getGameById);
+
 export default routerGetGames;
