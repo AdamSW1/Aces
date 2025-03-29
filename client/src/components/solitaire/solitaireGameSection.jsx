@@ -160,7 +160,7 @@ function canMove(
 
 /**
  * @name SolitaireGameSection
- * @description Component that represents a section on the Solitaire game board (tableau, foundation, or stock)
+ * @description Component that represents a section on the Solitaire game board (tableau, foundation, or stock)  
  * Handles drag and drop functionality and validates moves according to game rules
  * @param {Object} props - Component props
  * @param {ReactNode|ReactNode[]} props.children - Child components (cards) to render in this section
@@ -219,21 +219,21 @@ export default function SolitaireGameSection({ children, location }) {
       },
       /**
        * @name onDragEnter
-       * @description Handler for when a draggable element enters this drop target
+       * @description Handler for when a draggable element enters this drop target  
        * Updates the UI to provide visual feedback
        * @returns {void}
        */
       onDragEnter: () => setIsDraggedOver(true),
       /**
        * @name onDragLeave
-       * @description Handler for when a draggable element leaves this drop target
+       * @description Handler for when a draggable element leaves this drop target  
        * Removes visual feedback from the UI
        * @returns {void}
        */
       onDragLeave: () => setIsDraggedOver(false),
       /**
        * @name onDrop
-       * @description Handler for when a draggable element is dropped on this target
+       * @description Handler for when a draggable element is dropped on this target  
        * Removes drag-over styling
        * @returns {void}
        */
