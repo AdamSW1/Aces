@@ -349,7 +349,7 @@ export default function Poker() {
           </button>
         ) : !start ? (
           <button className="poker-button" onClick={startGame}>
-            {t('poker.startGame')}
+            {t('poker.startButton')}
           </button>
         ) : (
           <>
