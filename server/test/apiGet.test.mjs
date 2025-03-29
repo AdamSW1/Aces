@@ -837,4 +837,58 @@ describe('API Get Tests', () => {
       sinon.restore();
     });
   });
+
+  describe('Get /api/leaderboard/:gameId', () => {
+    let expectedResults;
+    before(() => {
+      expectedResults = [{
+          "username": "Noah",
+          "winnings": {
+            "winning": 3
+          }
+        },
+        {
+          "username": "Lebron",
+          "winnings": {
+            "winning": 4000000
+          }
+        }];
+
+      // Stub the chain for the leaderboard query
+      sinon.stub(User, 'find').returns({
+        limit: sinon.stub().returnsThis(),
+        sort: sinon.stub().returns(expectedResults)
+      });
+
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    after(()=>{
+      sinon.restore();
+    });
+  });
 });
