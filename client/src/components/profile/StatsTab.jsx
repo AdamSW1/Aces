@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
  */
 export default function StatsTab() {
   const { t } = useTranslation();
-  const [winnings, setWinnings] = useState([]);
+  const [winnings, setWinnings] = useState(null);
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [game, setGame] = useState([]);
   const [textColor, setTextColor] = useState("white");
@@ -49,21 +49,22 @@ export default function StatsTab() {
     useEffect(() => {
       (async () => {
         const data = await fetchInfo(`/api/winnings/${username}`);
-        if (!data) return;
-        const games = await Promise.all(
-          data.winnings.map(async (win) => {
-            const gameInfo = await fetchInfo(`/api/game/id/${win.gameId}`);
-            return {
-              gameName: gameInfo.gameData[0].name,
-              winnings: win.winning,
-            };
-          })
-        );
-        games.sort((a, b) => b.winnings - a.winnings);
-        const wins = games.reduce((sum, game) => sum + game.winnings, 0);
-        setTotalWins(wins);
-        setWinnings(games);
-        setGame(games[0]);
+        if (data.winnings.length > 0) {
+          const games = await Promise.all(
+            data.winnings.map(async (win) => {
+              const gameInfo = await fetchInfo(`/api/game/id/${win.gameId}`);
+              return {
+                gameName: gameInfo.gameData[0].name,
+                winnings: win.winning,
+              };
+            })
+          );
+          games.sort((a, b) => b.winnings - a.winnings);
+          const wins = games.reduce((sum, game) => sum + game.winnings, 0);
+          setTotalWins(wins);
+          setWinnings(games);
+          setGame(games[0]);
+        }
       })();
     }, [username]);
 
@@ -114,80 +115,96 @@ export default function StatsTab() {
               width: "calc(100% - 32px)",
             }}
             mt={2}>
-              <Box display="flex" flexDirection="column" alignItems="center" minWidth="33%">
-                <Typography 
-                  color={highlightColor}
-                  variant="h6"
-                  sx={{
-                    mt: 1,
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                    maxWidth: "250px",
-                  }}>
-                  {t("stats.won")}:  
-                </Typography>
-                {winnings.map((winning, index)=>(
-                  <Box
-                    key={index}
+              {winnings == null ?
+                <Box display="flex" flexDirection="column" alignItems="center" minWidth="33%">
+                  <Typography 
+                    color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      minWidth: "250px",
+                    }}>
+                    {t("stats.nowins")}
+                  </Typography>
+                </Box> 
+                :
+                <Box display="flex" flexDirection="column" alignItems="center" minWidth="33%">
+                  <Typography 
+                    color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      maxWidth: "250px",
+                    }}>
+                    {t("stats.won")}:  
+                  </Typography>
+                  {winnings.map((winning, index)=>(
+                    <Box
+                      key={index}
+                      display="flex"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      width="80%"
+                      minWidth="200px" 
+                      px={2} 
+                    >
+                      <Typography
+                        color={highlightColor}
+                        variant="h6"
+                        sx={{
+                          mt: 1,
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                          maxWidth: "250px",
+                        }}
+                      >
+                        {winning.gameName}:
+                      </Typography>
+                      <Typography
+                        color={highlightColor}
+                        variant="h6"
+                        sx={{
+                          mt: 1,
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        ${winning.winnings}
+                      </Typography>
+                    </Box>
+                  ))}
+                  <Box 
                     display="flex"
                     justifyContent="space-between"
                     alignItems="center"
                     width="80%"
                     minWidth="200px" 
-                    px={2} 
-                  >
-                    <Typography
-                      color={highlightColor}
+                    px={2} >
+                    <Typography color={highlightColor}
                       variant="h6"
                       sx={{
                         mt: 1,
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
-                        maxWidth: "250px",
-                      }}
-                    >
-                      {winning.gameName}:
+                      }}>
+                        {t("stats.totalWin")}:
                     </Typography>
-                    <Typography
-                      color={highlightColor}
+                    <Typography color={highlightColor}
                       variant="h6"
                       sx={{
                         mt: 1,
                         textOverflow: "ellipsis",
                         whiteSpace: "nowrap",
-                      }}
-                    >
-                      ${winning.winnings}
+                      }}>
+                        ${totalWin}
                     </Typography>
                   </Box>
-                ))}
-                <Box 
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  width="80%"
-                  minWidth="200px" 
-                  px={2} >
-                  <Typography color={highlightColor}
-                    variant="h6"
-                    sx={{
-                      mt: 1,
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}>
-                      {t("stats.totalWin")}:
-                  </Typography>
-                  <Typography color={highlightColor}
-                    variant="h6"
-                    sx={{
-                      mt: 1,
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}>
-                      ${totalWin}
-                  </Typography>
                 </Box>
-              </Box>
+                }
 
               {lootbox == null ?
                 <Box display="flex" flexDirection="column" alignItems="center" minWidth="33%">
