@@ -71,7 +71,7 @@ export default function StatsTab() {
       }}>
         <Box
           display="flex"
-          alignItems="center"
+          justifyContent="center"
           width="100%"
           sx={{
             ml: 4,
@@ -80,7 +80,7 @@ export default function StatsTab() {
             p: 2,
         }}>
           <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
-            {username}
+            {username}'s Winnings!
           </Typography>
         </Box>
 
