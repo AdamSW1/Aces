@@ -9,6 +9,7 @@ import mongoose from 'mongoose';
 import server from '../app.js';
 import cache from 'memory-cache';
 import { OAuth2Client } from 'google-auth-library';
+import Lootbox from '../models/Lootboxes.mjs';
 
 const expect = chai.expect;
 const serv = request(server);
@@ -645,6 +646,71 @@ describe('API Route Tests', () => {
     });
     it('should respond with a application/type json', async () => {
       const response = await serv.get('/api/winnings/Rida/Blackjack').set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('Get /api/lootbox/:userId', () => {
+    let testUserId;
+    before(() => {
+      testUserId = new mongoose.Types.ObjectId();
+
+      sinon.stub(User, 'find').resolves([{ _id: testUserId, name: 'Danny' }]);
+
+      sinon.stub(Lootbox, 'find').resolves([{
+        userId: testUserId.toString(),
+        casesOpened: 10,
+        valueLost: 100,
+        valueWon: 30
+      }]);
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable',
+        role: 'admin'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable',
+            role: 'admin'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await serv.get(`/api/lootbox/${testUserId}`).set('Cookie', cookies);
+      
+      expect(response.body.lootbox).to.deep.equal([{
+        userId: testUserId.toString(),
+        casesOpened: 10,
+        valueLost: 100,
+        valueWon: 30
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get(`/api/lootbox/${testUserId}`).set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get(`/api/lootbox/${testUserId}`).set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
     after(()=>{
