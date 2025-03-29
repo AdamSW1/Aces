@@ -2,12 +2,14 @@ import { Box, Card, Typography, CardContent } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
+import { useTranslation } from "react-i18next";
 
 /**
  * This page is going to be for the stats of the user
  * @returns {React.JSX.Element} - Temp page
  */
 export default function StatsTab() {
+  const { t } = useTranslation();
   const [winnings, setWinnings] = useState([]);
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [game, setGame] = useState([]);
@@ -95,7 +97,7 @@ export default function StatsTab() {
             p: 2,
         }}>
           <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
-            {username}&apos;s Stats
+            {username}&apos;s {t ("profile.statsTab")}
           </Typography>
         </Box>
 
@@ -122,7 +124,7 @@ export default function StatsTab() {
                     whiteSpace: "nowrap",
                     maxWidth: "250px",
                   }}>
-                  You&apos;ve Won:  
+                  {t("stats.won")}:  
                 </Typography>
                 {winnings.map((winning, index)=>(
                   <Box
@@ -173,7 +175,7 @@ export default function StatsTab() {
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
                     }}>
-                      Total Winnings:
+                      {t("stats.totalWin")}:
                   </Typography>
                   <Typography color={highlightColor}
                     variant="h6"
@@ -198,7 +200,7 @@ export default function StatsTab() {
                       whiteSpace: "nowrap",
                       minWidth: "250px",
                     }}>
-                    No Lootboxes Opened Yet! 
+                    {t("stats.nobox")}
                   </Typography>
                 </Box> 
                 :
@@ -212,7 +214,7 @@ export default function StatsTab() {
                       whiteSpace: "nowrap",
                       minWidth: "250px",
                     }}>
-                    Lootbox Stats:  
+                    {t("stats.lootbox")} {t("profile.statsTab")}:  
                   </Typography>
                   {lootbox.map((box, index)=>(
                     <Box key={index} width="80%">
@@ -234,7 +236,7 @@ export default function StatsTab() {
                             textAlign: "left"
                           }}
                         >
-                          Cases Opened:
+                          {t("stats.cases")}:
                         </Typography>
                         <Typography
                           color={highlightColor}
@@ -267,7 +269,7 @@ export default function StatsTab() {
                           textAlign: "left"
                         }}
                       >
-                        Item Value Won:
+                        {t("stats.item")}:
                       </Typography>
                       <Typography
                         color={highlightColor}
@@ -301,7 +303,7 @@ export default function StatsTab() {
                         textAlign: "left"
                       }}
                     >
-                      Losses:
+                      {t("stats.losses")}:
                     </Typography>
                     <Typography
                       color={highlightColor}
@@ -332,7 +334,7 @@ export default function StatsTab() {
                     maxWidth: "250px",
                   }}
                 >
-                  You&apos;ve Lost:
+                  {t("stats.lost")}:
                 </Typography>
 
                 <Typography
@@ -359,7 +361,7 @@ export default function StatsTab() {
                     whiteSpace: "nowrap",
                     maxWidth: "250px",
                   }}>
-                Statistically your best game is {game.gameName}!
+                {t("stats.statistics")} {game.gameName}!
               </Typography>
             </Box>
         </CardContent>
