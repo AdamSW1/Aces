@@ -11,12 +11,6 @@ import {
 
 const routerGetItems = express.Router();
 
-// Add browser caching to cache items for two weeks
-routerGetItems.use(function (req, res, next) {
-  res.set('Cache-control', 'public, max-age=1209600');
-  next();
-});
-
 /**
  * @swagger
  * /items/name/{name}:

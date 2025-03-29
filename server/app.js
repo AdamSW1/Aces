@@ -64,6 +64,13 @@ app.use(session({
 app.use('/api', routerGet);
 app.use('/api', routerPost);
 app.use('/api', routerPut);
+
+// Add browser caching to cache games/items for two weeks
+app.use(function (req, res, next) {
+  res.set('Cache-control', 'public, max-age=1209600');
+  next();
+});
+
 app.use('/api', routerGetGames);
 app.use('/api', routerGetItems);
 
