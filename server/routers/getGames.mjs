@@ -8,6 +8,12 @@ import {
 
 const routerGetGames = express.Router();
 
+// Add browser caching to cache games for two weeks
+routerGetGames.use(function (req, res, next) {
+  res.set('Cache-control', 'public, max-age=1209600');
+  next();
+});
+
 /**
  * @swagger
  * /games:
