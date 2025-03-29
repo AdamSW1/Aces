@@ -1,5 +1,6 @@
 import { getShoes, createGames, 
-  createItem, createWinnings, createUsers, getWatches } from './seed.mjs';
+  createItem, createWinnings, createUsers, getWatches, 
+  createLootbox} from './seed.mjs';
 import { start } from '../bin/www';
 try {
   start();
@@ -10,6 +11,7 @@ try {
     createItem(),
     createWinnings(),
     createUsers(),
+    createLootbox()
   ]);
 } catch (e) {
   console.error('could not seed');

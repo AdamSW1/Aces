@@ -2,6 +2,7 @@ import Item from '../models/Item.mjs';
 import Game from '../models/Game.mjs';
 import Winning from '../models/Winning.mjs';
 import User from '../models/User.mjs';
+import Lootbox from '../models/Lootboxes.mjs';
 import fsP from 'fs/promises';
 import fs from 'fs';
 import csv from 'csv-parser';
@@ -148,5 +149,19 @@ async function createUsers() {
   }
 }
 
-export {getShoes, createGames, createWinnings, createUsers, createItem, getWatches}; 
+/**
+ * add one hardcoded lootbox objects to the db
+ */
+async function createLootbox() {
+  const lootbox = [{userId: '67aa7b35f3785b2f21441955' }];
+  try {
+    console.log(lootbox);
+    await Lootbox.insertMany(lootbox);
+    console.log('Users have been inserted to the database!');
+  } catch (error) {
+    console.error('Error inserting Users: ', error);
+  }
+}
+
+export {getShoes, createGames, createWinnings, createUsers, createItem, getWatches, createLootbox}; 
 

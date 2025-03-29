@@ -7,5 +7,5 @@ const LootboxSchema = new Schema({
     valueWon: {type: Number, default: 0}
 });
 
-const lootbox = model('lootbox', LootboxSchema);
-export default lootbox;  
+const Lootbox = model('lootbox', LootboxSchema);
+export default Lootbox;  
