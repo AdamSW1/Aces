@@ -345,11 +345,11 @@ export default function Poker() {
 
         {!hasPayed ? (
           <button className="poker-button" onClick={handlePay}>
-            {t('poker.payToPlay')}
+            {t('poker.payButton')}
           </button>
         ) : !start ? (
           <button className="poker-button" onClick={startGame}>
-            {t('poker.startGame')}
+            {t('poker.startButton')}
           </button>
         ) : (
           <>
