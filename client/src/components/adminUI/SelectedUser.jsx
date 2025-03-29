@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
  * @param {Object} props - Component props 
  * @param {Object} user - The user to display
  * @param {Function} onUserUpdate - callback to the parent component when a user is updated
- * @returns a section with a users information and buttons to edit their information
+ * @returns {React.JSX.Element} a section with a users information and buttons to edit their information
  */
 export default function SelectedUser({ user, onUserUpdate }) {
     const { t } = useTranslation();
