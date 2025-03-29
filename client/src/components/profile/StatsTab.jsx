@@ -13,6 +13,7 @@ export default function StatsTab() {
   const [game, setGame] = useState([]);
   const [textColor, setTextColor] = useState("white");
   const [inverseTextColor, setInverseTextColor] = useState("black");
+  const [totalWin, setTotalWins] = useState(0);
   const { losses, username } = useAuth();
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function StatsTab() {
         window.removeEventListener("themeChange", updateColor);
       };
     }, []);
-
+ 
     useEffect(() => {
       (async () => {
         const data = await fetchInfo(`/api/winnings/${username}`);
@@ -56,10 +57,12 @@ export default function StatsTab() {
           })
         );
         games.sort((a, b) => b.winnings - a.winnings);
+        const wins = games.reduce((sum, game) => sum + game.winnings, 0);
+        setTotalWins(wins);
         setWinnings(games);
         setGame(games[0]);
       })();
-    }, []);
+    }, [username]);
   return (
   <Box>
     <Card 
@@ -146,6 +149,15 @@ export default function StatsTab() {
                     </Typography>
                   </Box>
                 ))}
+                <Typography color={highlightColor}
+                  variant="h6"
+                  sx={{
+                    mt: 1,
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                  }}>
+                    Total Winnings: ${totalWin}
+                </Typography>
               </Box>
 
               <Box display="flex" flexDirection="column" alignItems="center">
