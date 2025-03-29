@@ -16,6 +16,13 @@ import OpenLoot from "./components/lootbox/OpenLootPage.jsx";
 import NotFound from "./components/NotFound";
 import AdminPage from "./components/adminUI/AdminPage.jsx";
 import Profile from "./components/profile/Profile.jsx";
+
+
+/**
+ * Main App component that sets up routing
+ * @component
+ * @returns {React.JSX.Element} The App component
+ */
 function App() {
 
   useEffect(() => {
