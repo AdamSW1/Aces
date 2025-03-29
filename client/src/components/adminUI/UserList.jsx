@@ -4,6 +4,12 @@ import SelectedUser from "./SelectedUser";
 import "../../styles/adminUserPage.css";
 import { useTranslation } from "react-i18next";
 
+/**
+ * @name UserList
+ * @description A component with a paginated list of all the users  
+ * Handles showing the {@link SelectedUser} component when a user is clicked
+ * @returns {React.JSX.Element} a table with all the users paginated to 5 users per page
+ */
 export default function UserList() {
   const { t } = useTranslation();
   const [users, setUsers] = useState([]);
@@ -20,6 +26,10 @@ export default function UserList() {
   const itemsPerPage = 5;
 
   useEffect(() => {
+    /** 
+      * @description Handles getting all the users from the database  
+      * sets the error variable if anything goes wrong
+      */
     const fetchUsers = async () => {
       try {
         setLoading(true);
@@ -37,7 +47,7 @@ export default function UserList() {
     fetchUsers();
   }, [t]);
 
-  // function for when a user is updated in the SelectedUser component
+  /** function for when a user is updated in the SelectedUser component */
   const handleUserUpdate = (updatedUser) => {
     setSelectedUser(updatedUser);
     setUsers((prevUsers) =>
@@ -77,10 +87,18 @@ export default function UserList() {
   if (loading) return <div>{t("userList.loadingUsers")}</div>;
   if (error) return <div className="error">{error}</div>;
 
+  /**
+   * @description handles going to the next page in the pagination
+   * @param {Event} event - the event object with the clicked page
+   */
   const handlePageClick = (event) => {
     setCurrentPage(event.selected);
   };
 
+  /**
+   * Handles sorting the user list by the chosen field, ascending or descending
+   * @param {String} field - The name of the field to sort by
+   */
   const handleSort = (field) => {
     if (field === sortField) {
       setSortDirection(sortDirection === "asc" ? "desc" : "asc");
@@ -92,6 +110,11 @@ export default function UserList() {
     setCurrentPage(0);
   };
 
+  /**
+   * Handles choosing which arrow to show for a sorted field
+   * @param {String} field - the name of the field to check for 
+   * @returns {String} an ↑ for ascending fields or ↓ for descending fields 
+   */
   const getSortIndicator = (field) => {
     if (sortField !== field) return null;
     return sortDirection === "asc" ? " ↑" : " ↓";
