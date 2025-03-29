@@ -786,31 +786,34 @@ describe('API Get Tests', () => {
   });
 
   describe('Get /api/leaderboard', () => {
+    let expectedResults;
     before(() => {
+      expectedResults = [{
+        name: 'Noah',
+        email: 'Noah@gmail.com',
+        age: 18,
+        losses: 1,
+        pfp: 'picture Link',
+        balance: 100,
+        favGames: null,
+        inventory: null,
+        role: 'admin'
+      }, {
+        name: 'Lebron',
+        email: 'thegoat@gmail.com',
+        age: 40,
+        losses: 100000,
+        pfp: 'picture Link',
+        balance: 1000000000,
+        favGames: null,
+        inventory: null,
+        role: 'admin'
+      }]
+
       // Stub the chain for the leaderboard query
       sinon.stub(User, 'find').returns({
         limit: sinon.stub().returnsThis(),
-        sort: sinon.stub().returns([{
-          name: 'Noah',
-          email: 'Noah@gmail.com',
-          age: 18,
-          losses: 1,
-          pfp: 'picture Link',
-          balance: 100,
-          favGames: null,
-          inventory: null,
-          role: 'admin'
-        }, {
-          name: 'Lebron',
-          email: 'thegoat@gmail.com',
-          age: 40,
-          losses: 100000,
-          pfp: 'picture Link',
-          balance: 1000000000,
-          favGames: null,
-          inventory: null,
-          role: 'admin'
-        }])
+        sort: sinon.stub().returns(expectedResults)
       });
     });
 
@@ -818,6 +821,11 @@ describe('API Get Tests', () => {
       const response = await serv.get('/api/leaderboard'); 
       expect(response.status).to.be.equal(200);
       assert.isArray(response.body.leaderboardData);
+    });
+
+    it('should respond with the correct data', async () => {
+      const response = await serv.get('/api/leaderboard'); 
+      expect(response.body.leaderboardData).to.deep.equal(expectedResults)
     });
 
     after(()=>{
