@@ -855,10 +855,20 @@ describe('API Get Tests', () => {
         }];
 
       // Stub the chain for the leaderboard query
-      sinon.stub(User, 'find').returns({
+      sinon.stub(Winning, 'find').returns({
         limit: sinon.stub().returnsThis(),
-        sort: sinon.stub().returns(expectedResults)
+        sort: sinon.stub().returns([{ 
+          "winning": 3
+        }, { 
+          "winning": 4000000
+        }])
       });
+
+      sinon.stub(User, 'find').resolves([{
+        name: 'Noah',
+      }, { 
+        name: 'Lebron'
+      }]);
 
       sinon.stub(User, 'findOneAndUpdate').resolves({
         name: 'Danny',
@@ -885,6 +895,13 @@ describe('API Get Tests', () => {
       expect(response.body.user.name).to.equal('Danny');
       expect(response.body.user.email).to.equal('Dan@gmail.com');
       cookies = response.headers['set-cookie'];
+    });
+
+    it('should respond with a json array and status 200', async () => {
+      const response = await serv.get('/api/leaderboard/Blackjack').
+        set('Cookie', cookies);; 
+      expect(response.status).to.be.equal(200);
+      assert.isArray(response.body.leaderboardData);
     });
 
     after(()=>{
