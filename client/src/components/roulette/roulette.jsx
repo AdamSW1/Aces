@@ -14,6 +14,9 @@ import confetti from "canvas-confetti";
 import "../../styles/roulette.css";
 import { useTranslation } from "react-i18next";
 
+/**
+ * Shoots confetti when a player wins
+ */
 const shootConfetti = () => {
   var duration = 5 * 1000;
   var animationEnd = Date.now() + duration;
@@ -30,6 +33,12 @@ const shootConfetti = () => {
     scalar,
   };
 
+  /**
+   * Returns a random number between a given range
+   * @param {Number} min - Minimum value (inclusive)
+   * @param {Number} max - Maximum value (exclusive)
+   * @returns {Number} A random number between the given range
+   */
   function randomInRange(min, max) {
     return Math.random() * (max - min) + min;
   }
@@ -54,6 +63,9 @@ const shootConfetti = () => {
     });
   }, 250);
 
+  /**
+   * Function that handles the confetti shooting
+   */
   function shoot() {
     confetti({
       ...defaults,
@@ -79,6 +91,11 @@ const shootConfetti = () => {
   setTimeout(shoot, 200);
 };
 
+/**
+ * Renders the Roulette game screen component
+ * Manages user bets, wheel spinning, and real-time multiplayer via sockets
+ * @returns {React.JSX.Element} The component with all the Roulette based components
+ */
 export function RouletteGameScreen() {
   const { t } = useTranslation();
   const [betAmount, setBetAmount] = useState(0);
@@ -150,7 +167,9 @@ export function RouletteGameScreen() {
     socketRef.current.emit("joinRoulette", user);
     setJoinGame(true);
 
-    // Clean up on unload
+    /**
+     * Clean up on unload
+     */
     const onUnload = () => {
       // Send 'leaveRoom' event to server with player information
       socketRef.current.emit(
@@ -188,6 +207,10 @@ export function RouletteGameScreen() {
     };
   }, [username]);
 
+  /**
+   * Initiates the roulette wheel spin when the user is ready
+   * Emits a socket event to start the spin for all connected users
+   */
   const handleStartSpin = () => {
     if (selected.length == 0 && betAmount > 0) {
       return;
@@ -214,6 +237,9 @@ export function RouletteGameScreen() {
     }
   }, [playGame, mustSpin, timer]);
 
+  /**
+   * Spins the roulette wheel
+   */
   function spinWheel() {
     updateBalance(email, balance, betAmountRef.current, refreshSession);
     setMustSpin(true);
@@ -260,12 +286,23 @@ export function RouletteGameScreen() {
     }, spinTime);
   }
 
+  /**
+   * Handles the user's selection of a specific number for betting
+   * Updates the payout and sets the selected number for the roulette game
+   *
+   * @param {number} number - The number selected by the user
+   */
   const handleNumberSelect = (number) => {
     if (betAmount === 0) return;
     setPayout(35);
     setSelected([number]);
   };
 
+  /**
+   * Handles the user's selection of a specific category
+   * Sets all numbers related to the category
+   * @param {String} category - Category selected by the user
+   */
   const handleCategorySelect = (category) => {
     const numberRanges = {
       "1 to 18": Array.from({ length: 18 }, (_, i) => i + 1),

@@ -6,6 +6,17 @@ import { chunkArray, distributeItemsEvenly } from "../components/utils/lootboxes
 // Create the context 
 const AuthContext = createContext(null);
 
+
+/**
+ * @component
+ * AuthProvider Component
+ * 
+ * Provides authentication and user-related data to the entire application
+ * It manages user authentication state, session, and fetches user-related data
+ * 
+ * @param {Object} props - Component props
+ * @param {React.ReactNode} props.children - The children components wrapped by the provider
+ */
 export const AuthProvider = ({ children }) => {
 
 	 // Using the useState hook to keep track of the value authed (if a 
@@ -29,6 +40,9 @@ export const AuthProvider = ({ children }) => {
 
 
    useEffect(() => {
+      /**
+      * Fetches session data and updates authentication state
+      */
       const fetchData = async () => {
          try {
             const response = await fetch("/api/checkSession");
@@ -63,6 +77,12 @@ export const AuthProvider = ({ children }) => {
       fetchData();
    }, []);
   
+    /**
+    * Logs in the user using Google authentication
+    * 
+    * @param {Object} googleData - Google authentication data
+    * @param {string} googleData.credential - The Google authentication token
+    */
    const login = async (googleData) => {
       try {
          const res = await fetch("/api/auth", {
@@ -91,6 +111,9 @@ export const AuthProvider = ({ children }) => {
        }
    };
 
+    /**
+    * Logs out the user and resets authentication state
+    */
    const logout = async () => {
       await fetch("/api/logout");
       setAuthed(false);
@@ -98,6 +121,9 @@ export const AuthProvider = ({ children }) => {
       setBalance(0);
    };
 
+    /**
+    * Refreshes the user's session by re-fetching session data
+    */
    const refreshSession = async () => {
       try {
         const response = await fetch("/api/checkSession");
@@ -121,6 +147,10 @@ export const AuthProvider = ({ children }) => {
       }
    };
 
+    /**
+    * Fetches items and adds them to their respective array
+    * based on the category of the item
+    */
    const fetchItems = async () => {
       const data = await fetchInfo("/api/items/");
       if (!data) return;
@@ -181,5 +211,9 @@ export const AuthProvider = ({ children }) => {
    );
 };
 
-// Finally creating the custom hook 
+/**
+ * Creates the custom hook
+ * 
+ * @returns {Object} Authentication context value
+ */
 export const useAuth = () => useContext(AuthContext);

@@ -12,6 +12,10 @@ import  rouletteData  from './rouletteData.mjs';
 
 let io = null;
 
+/**
+ * Creates a socket server
+ * @param {Object} - The server object (app.js)
+ */
 function setup(server) {
   if (!io) {
     io = new Server(server);

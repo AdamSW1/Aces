@@ -19,11 +19,22 @@ const images = [num7, banana, monkey, pineapple, coconut, bird];
  * @returns 
  */
 const Spinner = ({ spin, onStop, started }) => {
+  /**
+   * Generates a 3x3 grid of random images for the spinner
+   *
+   * @returns {string[][]} A 2D array (3x3) with a random image on each element
+   */
   const generateWheels = () => [
     Array(3).fill(null).map(randomImage),
     Array(3).fill(null).map(randomImage),
     Array(3).fill(null).map(randomImage),
   ];
+
+  /**
+   * Selects a random image from the {images} array
+   *
+   * @returns {string} A randomly chosen image URL or file path from the {images} array
+   */
   const randomImage = () => images[Math.floor(Math.random() * images.length)];
   const [wheels, setWheels] = useState(generateWheels());
  

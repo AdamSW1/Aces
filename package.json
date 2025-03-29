@@ -8,7 +8,9 @@
     "start": "cd server && npm run prod",
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
     "lintcli": "cd client && npm run lint .",
-    "lintser": "cd server && npm run lint ."
+    "lintser": "cd server && npm run lint .",
+    "lintcli:fix": "cd client && npm run lint:fix",
+    "lintser:fix": "cd server && npm run lint:fix"
   },
   "author": "",
   "license": "ISC"
