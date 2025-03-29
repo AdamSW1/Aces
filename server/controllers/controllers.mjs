@@ -564,12 +564,12 @@ async function updateLootbox(req, res, next) {
   if (valueWon !== undefined) updates.valueWon = valueWon;
 
   try {
-    const updatedWinning = await Winning.findOneAndUpdate(
+    const updatedLootbox = await Lootbox.findOneAndUpdate(
       { userId: userId },
       { $set: updates},
       { new: true, upsert: true }
     );
-    res.json({ winning: updatedWinning });
+    res.json({ lootbox: updatedLootbox });
   } catch (errorM) {
     console.error('Error updating lootbox:', errorM.message);
     const error =  new Error('Server error while updating lootbox');

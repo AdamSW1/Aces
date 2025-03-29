@@ -959,6 +959,96 @@ describe('API Route Tests', () => {
       sinon.restore();
     });
   });
+
+  describe('PUT /lootbox/update', () => {
+    let lootboxStub; 
+    let testLootboxId;
+    let testUserId;
+    beforeEach(() => {
+      lootboxStub = sinon.stub(Lootbox, 'findOneAndUpdate');
+      testLootboxId = new mongoose.Types.ObjectId();
+      testUserId = new mongoose.Types.ObjectId();
+
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    it('should update lootbox successfully', async () => {
+      const reqBody = {
+        userId: testUserId.toString(),
+        casesOpened: 10,
+        valueLost: 100,
+        valueWon: 30
+      };
+
+      const mockLootbox = {
+        _id: testLootboxId.toString(),
+        userId: testUserId.toString(),
+        casesOpened: 10,
+        valueLost: 100,
+        valueWon: 30
+      };
+
+      lootboxStub.resolves(mockLootbox);
+
+      const res = await serv.put('/api/lootbox/update').send(reqBody).set('Cookie', cookies);
+
+      expect(res.status).to.equal(200);
+      expect(res.body).to.deep.equal({ lootbox: mockLootbox });
+    });
+
+    it('should return 400 if gameId or userId is missing', async () => {
+      const res = await serv.put('/api/lootbox/update').send({  }).set('Cookie', cookies);
+
+      expect(res.status).to.equal(400);
+      expect(res.body).to.deep.equal({ 
+        message: 'userId is required to identify the lootbox' 
+      });
+    });
+
+    it('should return 500 if there is a database error', async () => {
+      const reqBody = {
+        userId: testUserId.toString(),
+        casesOpened: 10,
+        valueLost: 100,
+        valueWon: 30
+      };
+
+      lootboxStub.rejects(new Error('Database error'));
+
+      const res = await serv.put('/api/lootbox/update').send(reqBody).set('Cookie', cookies);
+
+      expect(res.status).to.equal(500);
+      expect(res.body).to.deep.equal({ message: 'Server error while updating lootbox' });
+    });
+
+    afterEach(() => {
+      sinon.restore();
+    });
+  });
 });
 
 
