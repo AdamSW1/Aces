@@ -131,7 +131,7 @@ export default function StatsTab() {
                     justifyContent="space-between"
                     alignItems="center"
                     width="100%"
-                    maxWidth="200px" 
+                    minWidth="200px" 
                     px={2} 
                   >
                     <Typography
@@ -159,15 +159,32 @@ export default function StatsTab() {
                     </Typography>
                   </Box>
                 ))}
-                <Typography color={highlightColor}
-                  variant="h6"
-                  sx={{
-                    mt: 1,
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                  }}>
-                    Total Winnings: ${totalWin}
-                </Typography>
+                <Box 
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  width="100%"
+                  minWidth="200px" 
+                  px={2} >
+                  <Typography color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}>
+                      Total Winnings:
+                  </Typography>
+                  <Typography color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}>
+                      ${totalWin}
+                  </Typography>
+                </Box>
               </Box>
 
               {lootbox == null ?
@@ -198,13 +215,12 @@ export default function StatsTab() {
                     Lootbox Stats:  
                   </Typography>
                   {lootbox.map((box, index)=>(
-                    <Box key={index}>
+                    <Box key={index} width="100%">
                       <Box
                         display="flex"
                         justifyContent="space-between"
                         alignItems="center"
                         width="100%"
-                        minWidth="250px" 
                         px={2} 
                       >
                         <Typography
@@ -238,7 +254,6 @@ export default function StatsTab() {
                         justifyContent="space-between"
                         alignItems="center"
                         width="100%"
-                        minWidth="250px" 
                         px={2} 
                       >
                       <Typography
@@ -273,7 +288,6 @@ export default function StatsTab() {
                     justifyContent="space-between"
                     alignItems="center"
                     width="100%"
-                    minWidth="250px" 
                     px={2} 
                   >
                     <Typography
