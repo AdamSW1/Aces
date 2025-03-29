@@ -11,8 +11,8 @@ import Chat from "../chat/Chat";
 import Leaderboard from "../Leaderboard";
 import { io } from "socket.io-client";
 import confetti from "canvas-confetti";
-import '../../styles/roulette.css';
-import { useTranslation } from 'react-i18next';
+import "../../styles/roulette.css";
+import { useTranslation } from "react-i18next";
 
 const shootConfetti = () => {
   var duration = 5 * 1000;
@@ -78,6 +78,7 @@ const shootConfetti = () => {
   setTimeout(shoot, 100);
   setTimeout(shoot, 200);
 };
+
 export function RouletteGameScreen() {
   const { t } = useTranslation();
   const [betAmount, setBetAmount] = useState(0);
@@ -91,7 +92,6 @@ export function RouletteGameScreen() {
   const [payout, setPayout] = useState([]);
   const [joinGame, setJoinGame] = useState(false);
   const { username, refreshSession, losses, email, balance } = useAuth() ?? {};
-
   const spinTime = 13000;
 
   const socketRef = useRef();
@@ -102,12 +102,28 @@ export function RouletteGameScreen() {
 
   const selectedRef = useRef([]);
   const betAmountRef = useRef();
-
   useEffect(() => {
     socketRef.current = io();
 
+    // Cleanup function when the component unmounts
     return () => {
+
+      // Ensure the socket is available and not disconnected yet
       if (socketRef.current) {
+        // Emit 'leaveRouletteRoom' event to the server when user disconnect this allows users to disconnect from navigating to another route
+        socketRef.current.emit(
+          "leaveRouletteRoom",
+          room,
+          gameName,
+          lobbyNumber,
+          username
+        );
+        // Clean up event listeners
+        socketRef.current.off("startSpin");
+        socketRef.current.off("listenRoulettePrizeNumber");
+        socketRef.current.off("spinTime");
+  
+        // Disconnect the socket after emitting the event and cleaning up
         socketRef.current.disconnect();
       }
     };
@@ -131,8 +147,28 @@ export function RouletteGameScreen() {
       betAmount: betAmount,
     };
 
-    socketRef.current.emit("joinRoulette", room, gameName, lobbyNumber, user);
+    socketRef.current.emit("joinRoulette", user);
     setJoinGame(true);
+
+    // Clean up on unload
+    const onUnload = () => {
+      // Send 'leaveRoom' event to server with player information
+      socketRef.current.emit(
+        "leaveRouletteRoom",
+        room,
+        gameName,
+        lobbyNumber,
+        user.username
+      );
+
+      // Clean up event listeners
+      socketRef.current.off("startSpin");
+      socketRef.current.off("listenRoulettePrizeNumber");
+      socketRef.current.off("spinTime");
+    };
+
+    window.addEventListener("beforeunload", onUnload);
+    // window.addEventListener("unload", onUnload);
 
     socketRef.current.on("startSpin", (start) => {
       setPlayGame(start);
@@ -147,13 +183,18 @@ export function RouletteGameScreen() {
     });
 
     return () => {
-      socketRef.current.off("startSpin");
-      socketRef.current.off("listenRoulettePrizeNumber");
-      socketRef.current.off("spinTime");
+      onUnload();
+      window.removeEventListener("beforeunload", onUnload);
     };
   }, [username]);
 
   const handleStartSpin = () => {
+    if (selected.length == 0 && betAmount > 0) {
+      return;
+    }
+    if (mustSpin) {
+      return;
+    }
     socketRef.current.emit("startRouletteSpin", username, true, 1);
   };
 
@@ -174,6 +215,7 @@ export function RouletteGameScreen() {
   }, [playGame, mustSpin, timer]);
 
   function spinWheel() {
+    updateBalance(email, balance, betAmountRef.current, refreshSession);
     setMustSpin(true);
     setCanSelect(false);
 
@@ -183,13 +225,31 @@ export function RouletteGameScreen() {
       const winningNum = parseInt(rouletteData[prizeNumber]?.option);
       if (selectedRef.current.includes(winningNum)) {
         setWinnings(payout * betAmountRef.current);
-        addBalance(email, balance, payout * betAmountRef.current, refreshSession);
-        updateWinning(payout * betAmountRef.current, username, "Roulette", refreshSession);
-        socketRef.current.emit("isWinner", username, payout * betAmountRef.current, betAmountRef.current);
+        addBalance(
+          email,
+          balance,
+          payout * betAmountRef.current,
+          refreshSession
+        );
+        updateWinning(
+          payout * betAmountRef.current,
+          username,
+          "Roulette",
+          refreshSession
+        );
+        socketRef.current.emit(
+          "isWinner",
+          username,
+          payout * betAmountRef.current,
+          betAmountRef.current
+        );
         shootConfetti();
       }
-      if (betAmountRef.current && selectedRef.current.length >= 1 && !selectedRef.current.includes(winningNum)) {
-        updateBalance(email, balance, betAmountRef.current, refreshSession);
+      if (
+        betAmountRef.current &&
+        selectedRef.current.length >= 1 &&
+        !selectedRef.current.includes(winningNum)
+      ) {
         updateLosses(losses + betAmountRef.current, email, refreshSession);
         setWinnings(-betAmountRef.current);
       }
@@ -224,12 +284,18 @@ export function RouletteGameScreen() {
       newSelectedNumbers = numberRanges[category];
     } else if (category === "RED" || category === "BLACK") {
       newSelectedNumbers = rouletteData
-        .filter((element) => element.style.backgroundColor.toLowerCase() === category.toLowerCase())
+        .filter(
+          (element) =>
+            element.style.backgroundColor.toLowerCase() ===
+            category.toLowerCase()
+        )
         .map((element) => parseInt(element.option));
     }
     if (["1st 12", "2nd 12", "3rd 12"].includes(category)) {
       setPayout(3);
-    } else if (["RED", "BLACK", "EVEN", "ODD", "1 to 18", "19 to 36"].includes(category)) {
+    } else if (
+      ["RED", "BLACK", "EVEN", "ODD", "1 to 18", "19 to 36"].includes(category)
+    ) {
       setPayout(2);
     }
 
@@ -248,9 +314,10 @@ export function RouletteGameScreen() {
         balance={balance}
       />
       <section id="wheel-cont">
-        <h1 className="roulette-title">{t('roulette.title')}</h1>
+        <h1 className="roulette-title">{t("roulette.title")}</h1>
         <p className="timer-text">
-          {t('roulette.nextSpinIn')} <span className="timer-number">{timer}</span> {t('roulette.seconds')}
+          {t("roulette.nextSpinIn")}{" "}
+          <span className="timer-number">{timer}</span> {t("roulette.seconds")}
         </p>
         <Wheel
           mustStartSpinning={mustSpin}
@@ -285,15 +352,14 @@ export function RouletteGameScreen() {
       <section>
         <div>
           <Leaderboard
-            secondColumn={t('roulette.moneyWon')}
+            secondColumn={t("roulette.moneyWon")}
             gameName="Roulette"
           />
         </div>
         <div>
-        <Chat lobbyName={`Roulette-${1}`} user={username} />
+          <Chat lobbyName={`Roulette-1`} user={username} />
         </div>
       </section>
-
     </div>
   );
 }
