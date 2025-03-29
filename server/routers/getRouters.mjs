@@ -37,7 +37,7 @@ routerGet.get('/user/:username',
   checkRoleOrSelf(['owner', 'admin']),
   getUserByName);
 
-  /**
+/**
  * @swagger
  * /lootbox/{userId}:
  *   get:

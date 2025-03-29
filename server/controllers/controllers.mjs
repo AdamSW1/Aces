@@ -379,7 +379,7 @@ async function getWinnings(req, res, next) {
  * returns an object of an array of lootbox objects 
  */
 async function getLootbox(req, res, next) {
-  const Id = req.params.userId
+  const Id = req.params.userId;
   try {
     const lootbox = await Lootbox.find({userId: Id});
     if (!lootbox) {

@@ -1,6 +1,7 @@
 import express from 'express';
 
-import {updateUser, updateWinning, isAuthenticated, updateLootbox} from '../controllers/controllers.mjs';
+import {updateUser, updateWinning, 
+  isAuthenticated, updateLootbox} from '../controllers/controllers.mjs';
 
 const routerPut = express.Router();
 
