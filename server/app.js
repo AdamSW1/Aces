@@ -62,13 +62,13 @@ app.use(session({
 }));
 
 app.use('/api', routerGet);
-app.use('/api', routerGetGames);
-app.use('/api', routerGetItems);
 app.use('/api', routerPost);
 app.use('/api', routerPut);
+app.use('/api', routerGetGames);
+app.use('/api', routerGetItems);
 
 app.get('/api/health', (req, res) => {
-  res.set('Cache-Controle', 'max-age=300');
+  res.set('Cache-Control', 'max-age=300');
   const data = {};
   data.healthy = true;
   data.dbStatus = mongoose.STATES[mongoose.connection.readyState];
