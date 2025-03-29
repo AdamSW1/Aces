@@ -29,37 +29,47 @@ function setup(server) {
       });
 
       socket.on('leaveRoom', (roomId, gameName, lobbyNumber, username) => {
-      // When a user leaves, also remove them from roulette data if applicable
-        if (gameName === 'Roulette') {
-          const lobby = lobbies.Roulette[0];
-          if (lobby) {
-            lobby.playersData = lobby.playersData.filter(p => p.username !== username);
-          
-            // Check if all remaining players are ready
-            const allPlayersReady = lobby.playersData.length > 0 && 
-            lobby.playersData.every(player => player.isReady);
-
-            if (allPlayersReady) {
-            // Start the game if all remaining players are ready
-              lobby.gameInProgress = true;
-              startRouletteGame(io, lobby);
-            } 
-
-            // Notify room of player leaving
-            io.to('Roulette-1').emit('receiveMessage', {
-              userId: 'server',
-              text: `${username} left the roulette game!`
-            });
-          }
-        }
         updateLobby(gameName, lobbyNumber, username, 'removePlayer');
         const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
         io.to(roomId).emit('pokerOtherPlayers', lobby);
         socket.leave(roomId);
       });
 
+      socket.on('leaveRouletteRoom', (roomId, gameName, lobbyNumber, username) => {
+        if (gameName === 'Roulette') {
+          const lobby = lobbies.Roulette[0];
+          if (lobby) {
+            // Remove the player from the roulette game data
+            lobby.playersData = lobby.playersData.filter(p => p.username !== username);
+            
+            // Check if all remaining players are ready
+            const allPlayersReady = lobby.playersData.length > 0 && 
+              lobby.playersData.every(player => player.isReady);
+      
+            // If all players are ready, start the game
+            if (allPlayersReady) {
+              lobby.gameInProgress = true;
+              startRouletteGame(io, lobby); 
+            }
+      
+            // Notify all players in the room that a player has left
+            io.to('Roulette-1').emit('receiveMessage', {
+              userId: 'server',
+              text: `${username} left the roulette game!`
+            });
+          }
+        }
+      
+        // Update the lobby data and notify other players
+        updateLobby(gameName, lobbyNumber, username, 'removePlayer');
+        // Leave the room
+        socket.leave(roomId);
+      });
+
+
       socket.on('disconnect', () => {
         console.log('A user disconnected');
+        
       });
 
       socket.on('getLobbyPlayers', (game)=>{
@@ -85,7 +95,7 @@ function setup(server) {
      
       });
 
-      socket.on('joinRoulette', (gameId, gameName, lobbyNumber, user) => {
+      socket.on('joinRoulette', ( user) => {
         const lobby = lobbies.Roulette[0];
         if(!user.username){
           return;
@@ -94,7 +104,7 @@ function setup(server) {
         // Remove any existing instance of this user first
         lobby.playersData = lobby.playersData.filter(p => p.username !== user.username);
       
-        socket.join('1');
+        socket.join('RouletteGame');
         lobby.playersData.push({
           ...user,
           isReady: false
@@ -107,7 +117,6 @@ function setup(server) {
       });
 
       function startRouletteGame(io, lobby) {
-        console.log('All players are ready for roulette, starting the game!');
         io.to('Roulette-1').emit('receiveMessage', {
           userId: 'server', 
           text: `All players are ready, starting the game!`
@@ -116,13 +125,13 @@ function setup(server) {
         lobby.winners = [];
         const prizeNumber = Math.floor(Math.random() * 36);
     
-        io.to('1').emit('startSpin', true);   
-        io.to('1').emit('listenRoulettePrizeNumber', prizeNumber);
+        io.to('RouletteGame').emit('startSpin', true);   
+        io.to('RouletteGame').emit('listenRoulettePrizeNumber', prizeNumber);
         lobby.prizeNumber = parseInt(rouletteData[prizeNumber]?.option);
       
         setTimeout(() => {
-          io.to('1').emit('startSpin', false); 
-          io.to('1').emit('spinTime', 5);
+          io.to('RouletteGame').emit('startSpin', false); 
+          io.to('RouletteGame').emit('spinTime', 5);
           lobby.gameInProgress = false;
           lobby.playersData.forEach(player => {
             player.isReady = false;
@@ -139,7 +148,6 @@ function setup(server) {
         }
 
         if (lobby.gameInProgress) {
-          console.error('Game already in progress in roulette, ignoring ready signal');
           return;
         }
 

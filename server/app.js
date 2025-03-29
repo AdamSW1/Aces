@@ -1,5 +1,7 @@
 import express from 'express';
 import routerGet from './routers/getRouters.mjs';
+import routerGetItems from './routers/getItems.mjs';
+import routerGetGames from './routers/getGames.mjs';
 import routerPost from './routers/postRouters.mjs';
 import routerPut from './routers/putRouters.mjs';
 import http from 'node:http';
@@ -19,7 +21,8 @@ const swaggerOptions = {
       version: '1.0.0',
     },
   },
-  apis: ['./routers/getRouters.mjs', './routers/postRouters.mjs', './routers/putRouters.mjs'], 
+  apis: ['./routers/getGames.mjs', './routers/getItems.mjs', './routers/getRouters.mjs', 
+    './routers/postRouters.mjs', './routers/putRouters.mjs'], 
 };
 
 const options = {
@@ -38,17 +41,7 @@ app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, options));
 app.use(express.json());
 app.use(compression());
 
-
-
-const server = http.createServer(app);
-
-
-// // Add browser caching
-// app.use(function (req, res, next) {
-//   res.set('Cache-control', 'public, max-age=1209600');
-//   next();
-// });
-  
+const server = http.createServer(app);  
   
 let secure = true;
 if (app.get('env') === 'development' || app.get('env') === 'test') {
@@ -72,8 +65,17 @@ app.use('/api', routerGet);
 app.use('/api', routerPost);
 app.use('/api', routerPut);
 
+// Add browser caching to cache games/items for two weeks
+app.use(function (req, res, next) {
+  res.set('Cache-control', 'public, max-age=1209600');
+  next();
+});
+
+app.use('/api', routerGetGames);
+app.use('/api', routerGetItems);
+
 app.get('/api/health', (req, res) => {
-  res.set('Cache-Controle', 'max-age=300');
+  res.set('Cache-Control', 'max-age=300');
   const data = {};
   data.healthy = true;
   data.dbStatus = mongoose.STATES[mongoose.connection.readyState];
