@@ -12,6 +12,7 @@ export const AuthProvider = ({ children }) => {
    // user is logged in)
    const [authed, setAuthed] = useState(false);
    const [username, setUsername] = useState("");
+   const [userId, setId] = useState("");
    const [age, setAge] = useState(0);
    const [picture, setPicture] = useState("");
    const [email, setEmail] = useState("");
@@ -36,6 +37,7 @@ export const AuthProvider = ({ children }) => {
                const data = await response.json();
                if(data.user != undefined) {
                   setAuthed(true);
+                  setId(data.user._id);
                   setUsername(data.user.name);
                   setPicture(data.user.pfp);
                   setEmail(data.user.email);
@@ -175,7 +177,7 @@ export const AuthProvider = ({ children }) => {
    return (
 			// Using the provider so that ANY component in our application can 
 			// use the values that we are sending.
-      <AuthContext.Provider value={{ makeBoxes, fetchItems, watchesBox, shoesBox ,watches, shoes ,authed, setAuthed, login, logout, username, age, picture, email, balance, losses, refreshSession, status, role, timeoutTime, timeoutCount, timeoutDate }}>
+      <AuthContext.Provider value={{ makeBoxes, fetchItems, watchesBox, shoesBox ,watches, shoes ,authed, setAuthed, login, logout, username, userId, age, picture, email, balance, losses, refreshSession, status, role, timeoutTime, timeoutCount, timeoutDate }}>
          {children}
       </AuthContext.Provider>
    );
