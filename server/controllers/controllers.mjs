@@ -544,6 +544,41 @@ async function updateWinning(req, res, next) {
 }
 
 /**
+ * updates a specific lootbox object
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * @returns the newly updated lootbox object
+ */
+async function updateLootbox(req, res, next) {
+  const { userId, casesOpened, valueLost, valueWon } = req.body;
+  if (!userId) {
+    const error =  new Error('userId is required to identify the lootbox');
+    error.status = 400;
+    return next(error);
+  }
+
+  const updates = {};
+  if (casesOpened !== undefined) updates.casesOpened = casesOpened;
+  if (valueLost !== undefined) updates.valueLost = valueLost;
+  if (valueWon !== undefined) updates.valueWon = valueWon;
+
+  try {
+    const updatedWinning = await Winning.findOneAndUpdate(
+      { userId: userId },
+      { $set: updates},
+      { new: true, upsert: true }
+    );
+    res.json({ winning: updatedWinning });
+  } catch (errorM) {
+    console.error('Error updating lootbox:', errorM.message);
+    const error =  new Error('Server error while updating lootbox');
+    error.status = 500;
+    return next(error);
+  }
+}
+
+/**
  * updates a specific user
  * @param {*} req 
  * @param {*} res 
@@ -621,4 +656,4 @@ async function updateUser(req, res, next) {
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
   login, isAuthenticated, checkSession, getLossesLeaderboard, getGameLeaderboard,
   updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById, 
-  getItemsById, getLootbox};
+  getItemsById, getLootbox, updateLootbox};
