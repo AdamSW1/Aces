@@ -11,8 +11,8 @@ import Chat from "../chat/Chat";
 import Leaderboard from "../Leaderboard";
 import { io } from "socket.io-client";
 import confetti from "canvas-confetti";
-import '../../styles/roulette.css';
-import { useTranslation } from 'react-i18next';
+import "../../styles/roulette.css";
+import { useTranslation } from "react-i18next";
 
 const shootConfetti = () => {
   var duration = 5 * 1000;
@@ -80,7 +80,7 @@ const shootConfetti = () => {
 };
 export function RouletteGameScreen() {
   const { t } = useTranslation();
-  const [betAmount, setBetAmount] = useState(5);
+  const [betAmount, setBetAmount] = useState(0);
   const [mustSpin, setMustSpin] = useState(false);
   const [prizeNumber, setPrizeNumber] = useState(0);
   const [playGame, setPlayGame] = useState(false);
@@ -121,7 +121,7 @@ export function RouletteGameScreen() {
 
   useEffect(() => {
     if (!socketRef.current || !username || joinGame) return;
-  
+
     let user = {
       username: username,
       balance: balance,
@@ -130,41 +130,44 @@ export function RouletteGameScreen() {
       payout: winnings,
       betAmount: betAmount,
     };
-  
+
     console.log(user);
     socketRef.current.emit("joinRoulette", user);
     console.log("emitting join roulette");
     setJoinGame(true);
-  
+
     // Clean up on unload
     const onUnload = () => {
-  
       // Send 'leaveRoom' event to server with player information
-      socketRef.current.emit("leaveRouletteRoom", room, gameName, lobbyNumber, user.username);
-  
+      socketRef.current.emit(
+        "leaveRouletteRoom",
+        room,
+        gameName,
+        lobbyNumber,
+        user.username
+      );
+
       // Clean up event listeners
       socketRef.current.off("startSpin");
       socketRef.current.off("listenRoulettePrizeNumber");
       socketRef.current.off("spinTime");
-
     };
-  
+
     window.addEventListener("beforeunload", onUnload);
-  
+
     socketRef.current.on("startSpin", (start) => {
       console.log("emitting start spin");
       setPlayGame(start);
     });
-  
+
     socketRef.current.on("listenRoulettePrizeNumber", (prizeNumber) => {
       setPrizeNumber(prizeNumber);
     });
-  
+
     socketRef.current.on("spinTime", (spinTime) => {
       setTimer(spinTime);
     });
-    
-  
+
     return () => {
       onUnload();
       window.removeEventListener("beforeunload", onUnload);
@@ -192,6 +195,7 @@ export function RouletteGameScreen() {
   }, [playGame, mustSpin, timer]);
 
   function spinWheel() {
+    updateBalance(email, balance, betAmountRef.current, refreshSession);
     setMustSpin(true);
     setCanSelect(false);
 
@@ -201,18 +205,36 @@ export function RouletteGameScreen() {
       const winningNum = parseInt(rouletteData[prizeNumber]?.option);
       if (selectedRef.current.includes(winningNum)) {
         setWinnings(payout * betAmountRef.current);
-        addBalance(email, balance, payout * betAmountRef.current, refreshSession);
-        updateWinning(payout * betAmountRef.current, username, "Roulette", refreshSession);
-        socketRef.current.emit("isWinner", username, payout * betAmountRef.current, betAmountRef.current);
+        addBalance(
+          email,
+          balance,
+          payout * betAmountRef.current,
+          refreshSession
+        );
+        updateWinning(
+          payout * betAmountRef.current,
+          username,
+          "Roulette",
+          refreshSession
+        );
+        socketRef.current.emit(
+          "isWinner",
+          username,
+          payout * betAmountRef.current,
+          betAmountRef.current
+        );
         shootConfetti();
       }
-      if (betAmountRef.current && selectedRef.current.length >= 1 && !selectedRef.current.includes(winningNum)) {
-        updateBalance(email, balance, betAmountRef.current, refreshSession);
+      if (
+        betAmountRef.current &&
+        selectedRef.current.length >= 1 &&
+        !selectedRef.current.includes(winningNum)
+      ) {
         updateLosses(losses + betAmountRef.current, email, refreshSession);
         setWinnings(-betAmountRef.current);
       }
       setSelected([]);
-      setBetAmount(5);
+      setBetAmount(0);
       setPayout(0);
       setCanSelect(true);
     }, spinTime);
@@ -242,12 +264,18 @@ export function RouletteGameScreen() {
       newSelectedNumbers = numberRanges[category];
     } else if (category === "RED" || category === "BLACK") {
       newSelectedNumbers = rouletteData
-        .filter((element) => element.style.backgroundColor.toLowerCase() === category.toLowerCase())
+        .filter(
+          (element) =>
+            element.style.backgroundColor.toLowerCase() ===
+            category.toLowerCase()
+        )
         .map((element) => parseInt(element.option));
     }
     if (["1st 12", "2nd 12", "3rd 12"].includes(category)) {
       setPayout(3);
-    } else if (["RED", "BLACK", "EVEN", "ODD", "1 to 18", "19 to 36"].includes(category)) {
+    } else if (
+      ["RED", "BLACK", "EVEN", "ODD", "1 to 18", "19 to 36"].includes(category)
+    ) {
       setPayout(2);
     }
 
@@ -266,9 +294,10 @@ export function RouletteGameScreen() {
         balance={balance}
       />
       <section id="wheel-cont">
-        <h1 className="roulette-title">{t('roulette.title')}</h1>
+        <h1 className="roulette-title">{t("roulette.title")}</h1>
         <p className="timer-text">
-          {t('roulette.nextSpinIn')} <span className="timer-number">{timer}</span> {t('roulette.seconds')}
+          {t("roulette.nextSpinIn")}{" "}
+          <span className="timer-number">{timer}</span> {t("roulette.seconds")}
         </p>
         <Wheel
           mustStartSpinning={mustSpin}
@@ -303,15 +332,14 @@ export function RouletteGameScreen() {
       <section>
         <div>
           <Leaderboard
-            secondColumn={t('roulette.moneyWon')}
+            secondColumn={t("roulette.moneyWon")}
             gameName="Roulette"
           />
         </div>
         <div>
-        <Chat lobbyName={`Roulette-${1}`} user={username} />
+          <Chat lobbyName={`Roulette-${1}`} user={username} />
         </div>
       </section>
-
     </div>
   );
 }
