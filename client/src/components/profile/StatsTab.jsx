@@ -97,7 +97,7 @@ export default function StatsTab() {
               width: "calc(100% - 32px)",
             }}
             mt={2}>
-              <Box display="flex" flexDirection="column" alignItems="center">
+              <Box display="flex" flexDirection="column" alignItems="center" minWidth="350px">
                 <Typography 
                   color={highlightColor}
                   variant="h6"
