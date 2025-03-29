@@ -5,6 +5,15 @@ import PropTypes from 'prop-types';
 
 import { getSocket } from '../utils/socketService_utils';
 
+/**
+  * @name ChatBox
+  * @description A component that connects to a websocket for talking to other users  
+  * Handles connecting, disconnecting, receiving and emitting messages to the websocket
+  * @param {Object} props - Component props
+  * @param {String} props.lobbyName - The name of the current lobby to display (e.g. Blackjack-1)
+  * @param {Object} props.user - The user object to connect to the lobby
+  * @returns {VStack} a component that lists all sent and has a text input for messages to send
+  */
 const ChatBox = ({room, user}) => {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -35,12 +44,21 @@ const ChatBox = ({room, user}) => {
       setMessages((prevMessages) => [...prevMessages, message]);
     });
 
+    /**
+     * @description handler for disconnecting the socket when a user leaves the room
+     * @param {number} room - the id of the current room 
+     * @param {String} gameName - The name of the game the chatbox is in
+     * @param {number} lobbyNumber - the number of the lobby the chatbox is in
+     * @param {Object} user - the user to remove from the lobby 
+     * @returns {void}
+     */
     const onUnload = (room, gameName, lobbyNumber, user) => {
       socket.off('receiveMessage');
           //leave the room
           socket.emit('leaveRoom', room, gameName, lobbyNumber, user);
     };
     
+    /** call onUnload function if the window is refreshed or closed */
     window.onbeforeunload = function() {
       return onUnload(room, gameName, lobbyNumber, user);
     };
@@ -52,6 +70,7 @@ const ChatBox = ({room, user}) => {
 
   }, [room, user]);
 
+  /** handles sending messages to the websocket*/
   const sendMessage = () => {
     if (input.trim()) {
       const message = {
