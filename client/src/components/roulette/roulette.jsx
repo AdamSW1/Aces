@@ -140,7 +140,7 @@ export function RouletteGameScreen() {
     const onUnload = () => {
   
       // Send 'leaveRoom' event to server with player information
-      socketRef.current.emit("leaveRoom", room, gameName, lobbyNumber, user.username);
+      socketRef.current.emit("leaveRouletteRoom", room, gameName, lobbyNumber, user.username);
   
       // Clean up event listeners
       socketRef.current.off("startSpin");

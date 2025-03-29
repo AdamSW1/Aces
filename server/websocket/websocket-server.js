@@ -29,35 +29,44 @@ function setup(server) {
       });
 
       socket.on('leaveRoom', (roomId, gameName, lobbyNumber, username) => {
-      // When a user leaves, also remove them from roulette data if applicable
-        console.log('gamename' + gameName);
+        updateLobby(gameName, lobbyNumber, username, 'removePlayer');
+        const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
+        io.to(roomId).emit('pokerOtherPlayers', lobby);
+        socket.leave(roomId);
+      });
+
+      socket.on('leaveRouletteRoom', (roomId, gameName, lobbyNumber, username) => {
+        
         if (gameName === 'Roulette') {
           const lobby = lobbies.Roulette[0];
           if (lobby) {
+            // Remove the player from the roulette game data
             lobby.playersData = lobby.playersData.filter(p => p.username !== username);
-          
+            
             // Check if all remaining players are ready
             const allPlayersReady = lobby.playersData.length > 0 && 
-            lobby.playersData.every(player => player.isReady);
-
+              lobby.playersData.every(player => player.isReady);
+      
+            // If all players are ready, start the game
             if (allPlayersReady) {
-            // Start the game if all remaining players are ready
               lobby.gameInProgress = true;
-              startRouletteGame(io, lobby);
-            } 
-
-            // Notify room of player leaving
+              startRouletteGame(io, lobby); 
+            }
+      
+            // Notify all players in the room that a player has left
             io.to('Roulette-1').emit('receiveMessage', {
               userId: 'server',
               text: `${username} left the roulette game!`
             });
           }
         }
+      
+        // Update the lobby data and notify other players
         updateLobby(gameName, lobbyNumber, username, 'removePlayer');
-        const lobby = getLobbyPlayerNames(gameName, lobbyNumber);
-        io.to(roomId).emit('pokerOtherPlayers', lobby);
+        // Leave the room
         socket.leave(roomId);
       });
+
 
       socket.on('disconnect', () => {
         console.log('A user disconnected');
