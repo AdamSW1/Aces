@@ -15,8 +15,7 @@ const expect = chai.expect;
 const assert = chai.assert;
 const serv = request(server);
 
-
-describe('API Route Tests', () => {
+describe('API Get Tests', () => {
 
   describe('Get /api/users', () => {
     before(() => {
@@ -826,5 +825,3 @@ describe('API Route Tests', () => {
     });
   });
 });
-
-
