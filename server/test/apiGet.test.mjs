@@ -828,6 +828,11 @@ describe('API Get Tests', () => {
       expect(response.body.leaderboardData).to.deep.equal(expectedResults)
     });
 
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/leaderboard');
+      expect(response.type).to.equal('application/json');
+    });
+
     after(()=>{
       sinon.restore();
     });
