@@ -1,6 +1,7 @@
 import express from 'express';
 import routerGet from './routers/getRouters.mjs';
 import routerGetItems from './routers/getItems.mjs';
+import routerGetGames from './routers/getGames.mjs';
 import routerPost from './routers/postRouters.mjs';
 import routerPut from './routers/putRouters.mjs';
 import http from 'node:http';
@@ -69,8 +70,9 @@ app.use(session({
   }
 }));
 
-app.use('/api', routerGetItems);
 app.use('/api', routerGet);
+app.use('/api', routerGetGames);
+app.use('/api', routerGetItems);
 app.use('/api', routerPost);
 app.use('/api', routerPut);
 
