@@ -127,7 +127,7 @@ routerGet.get('/winnings/:username/:gameName',
   checkRoleOrSelf(['owner', 'admin']),
   getWinningsByGame);
 
-  /**
+/**
  * @swagger
  * /winnings/{userName}:
  *   get:

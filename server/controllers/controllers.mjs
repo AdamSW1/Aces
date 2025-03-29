@@ -401,7 +401,8 @@ async function getWinningsByUser(req, res, next) {
     next(error);
   }
 }
-/*
+
+/**
  * get user specific lootbox object from the db
  * @param {*} req 
  * @param {*} res 
