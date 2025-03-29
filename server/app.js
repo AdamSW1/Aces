@@ -21,7 +21,8 @@ const swaggerOptions = {
       version: '1.0.0',
     },
   },
-  apis: ['./routers/getRouters.mjs', './routers/postRouters.mjs', './routers/putRouters.mjs'], 
+  apis: ['./routers/getGames.mjs', './routers/getItems.mjs', './routers/getRouters.mjs', 
+    './routers/postRouters.mjs', './routers/putRouters.mjs'], 
 };
 
 const options = {
