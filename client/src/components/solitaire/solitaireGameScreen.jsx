@@ -24,7 +24,7 @@ import { useAuth } from '../../hooks/useAuth';
  *  - 4 foundation piles
  *  - a stock reserves pile
  * 
- * @param {deck} deck a deck of 52 cards from the shuffle library
+ * @param {deck} deck - a deck of 52 cards from the shuffle library
  * @returns {array} an array of objects with a component and a location
  */
 function createInitialLayout(deck) {
