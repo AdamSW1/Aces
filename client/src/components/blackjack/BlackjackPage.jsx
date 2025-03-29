@@ -1,7 +1,7 @@
 import "../../styles/main.css";
 import "../../styles/blackjack.css";
 import Leaderboard from "../Leaderboard";
-import {useLocation} from 'react-router-dom';
+import { useLocation } from "react-router-dom";
 import BackButton from "../common/BackButton";
 import { useState, useEffect, useCallback } from "react";
 import Shuffle from "shuffle";
@@ -10,7 +10,7 @@ import { updateBalance } from "../utils/betting_utils.mjs";
 import { useAuth } from "../../hooks/useAuth";
 import BlackjackCardSection from "./BlackjackCardSection";
 import CustomBetSection from "../common/CustomBet";
-import Chat from '../chat/Chat';
+import Chat from "../chat/Chat";
 import BlackjackButtons from "./BlackjackButtons";
 import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
 import { useTranslation } from "react-i18next";
@@ -42,8 +42,8 @@ export default function BlackjackPage() {
    */
   const payout = useCallback(
     async (multiplier) => {
-      if (!multiplier && !isPaidOut){
-        const newLoss = (losses + parseInt(bet));
+      if (!multiplier && !isPaidOut) {
+        const newLoss = losses + parseInt(bet);
         await updateLosses(newLoss, email, refreshSession);
       }
 
@@ -52,7 +52,12 @@ export default function BlackjackPage() {
         const winnings = payoutAmount - bet;
         try {
           await updateWinning(winnings, username, "Blackjack", refreshSession);
-          await updateBalance(email, balance, payoutAmount * -1, refreshSession);
+          await updateBalance(
+            email,
+            balance,
+            payoutAmount * -1,
+            refreshSession
+          );
         } catch (e) {
           setErrorMessage(e.message);
         }
@@ -93,19 +98,13 @@ export default function BlackjackPage() {
    * Draws a card for the player and updates the deck/hand/total.
    */
   function playerHit() {
-    hit(
-      playerCards,
-      setPlayerCards,
-      deck,
-      setDeck,
-      setPlayerTotal,
-    );
+    hit(playerCards, setPlayerCards, deck, setDeck, setPlayerTotal);
   }
 
   /**
    * Doubles the players bet, draws 1 card, and then stands.
    */
-  async function doubleDown(){
+  async function doubleDown() {
     await updateBalance(email, balance, bet, refreshSession);
     const newBet = bet * 2;
     setBet(newBet);
@@ -149,7 +148,7 @@ export default function BlackjackPage() {
 
   return (
     <main id="blackjack-main">
-      <BackButton route="/"/>
+      <BackButton route="/" />
       <div id="blackjack-flex">
         <section id="blackjack-section">
           <p
@@ -180,11 +179,14 @@ export default function BlackjackPage() {
             playerHit={playerHit}
             isTurnOver={isTurnOver}
             setIsTurnOver={setIsTurnOver}
-            canDoubleDown={balance >= bet && !isTurnOver && playerCards.length === 2}
+            canDoubleDown={
+              balance >= bet && !isTurnOver && playerCards.length === 2
+            }
             doubleDown={doubleDown}
           />
 
           <CustomBetSection
+            id="blackjack-bet-section"
             bet={bet}
             setBet={setBet}
             disabled={!isTurnOver}
@@ -192,10 +194,13 @@ export default function BlackjackPage() {
           />
         </section>
         <section id="blackjack-leaderboard-and-chat">
-          <Leaderboard
-            secondColumn="Money Won"
-            gameName="Blackjack"
-          ></Leaderboard>
+          <div id="leaderboard">
+            <h2> Leaderboard </h2>
+            <Leaderboard
+              secondColumn="Money Won"
+              gameName="Blackjack"
+            ></Leaderboard>
+          </div>
           <section id="chat-section">
             <div id="chat">
               <Chat lobbyName={`Blackjack-${lobby}`} user={username} />
