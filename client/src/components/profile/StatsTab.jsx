@@ -80,7 +80,7 @@ export default function StatsTab() {
             p: 2,
         }}>
           <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
-            {username}'s Winnings!
+            {username}'s Stats
           </Typography>
         </Box>
 
@@ -91,50 +91,89 @@ export default function StatsTab() {
               backgroundColor: inverseTextColor,
               borderRadius: "12px",
               p: 3,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "space-evenly",
-              alignItems: "center",
+              display: "flex", 
+              justifyContent: "space-around", 
+              alignItems: "flex-start",
               width: "calc(100% - 32px)",
             }}
             mt={2}>
-              {winnings.map((winning, index)=>(
-                <Box
-                  key={index}
-                  display="flex"
-                  justifyContent="space-between"
-                  alignItems="center"
-                  width="100%"
-                  maxWidth="200px" 
-                  px={2} 
+              <Box display="flex" flexDirection="column" alignItems="center">
+                <Typography 
+                  color={highlightColor}
+                  variant="h6"
+                  sx={{
+                    mt: 1,
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    maxWidth: "250px",
+                  }}>
+                  You've Won:  
+                </Typography>
+                {winnings.map((winning, index)=>(
+                  <Box
+                    key={index}
+                    display="flex"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    width="100%"
+                    maxWidth="200px" 
+                    px={2} 
+                  >
+                    <Typography
+                      color={highlightColor}
+                      variant="h6"
+                      sx={{
+                        mt: 1,
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                        maxWidth: "250px",
+                      }}
+                    >
+                      {games[index]}:
+                    </Typography>
+                    <Typography
+                      color={highlightColor}
+                      variant="h6"
+                      sx={{
+                        mt: 1,
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      ${winning.winning}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+
+              <Box display="flex" flexDirection="column" alignItems="center">
+                <Typography
+                  color={highlightColor}
+                  variant="h6"
+                  sx={{
+                    mt: 1,
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    maxWidth: "250px",
+                  }}
                 >
-                  <Typography
-                    color={highlightColor}
-                    variant="h6"
-                    sx={{
-                      mt: 1,
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                      maxWidth: "250px",
-                    }}
-                  >
-                    {games[index]}:
-                  </Typography>
-                  <Typography
-                    color={highlightColor}
-                    variant="h6"
-                    sx={{
-                      mt: 1,
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    ${winning.winning}
-                  </Typography>
-                </Box>
-              ))}
-          </Box>
+                  You've Lost:
+                </Typography>
+
+                <Typography
+                  color={highlightColor}
+                  variant="h6"
+                  sx={{
+                    mt: 1,
+                    textOverflow: "ellipsis",
+                    whiteSpace: "nowrap",
+                    maxWidth: "250px",
+                  }}
+                >
+                  ${losses}
+                </Typography>
+              </Box>
+            </Box>
         </CardContent>
     </Card>
   </Box>
