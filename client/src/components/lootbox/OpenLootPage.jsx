@@ -75,6 +75,14 @@ export default function OpenLoot() {
       text: `$${item.price}`,
     }));
 
+  /**
+   * Creates a new array with a specified length
+   * Each element in this array is randomly selected from the input array
+   * 
+   * @param {Array} array - The array from which to randomly pick elements
+   * @param {number} length - The length of the new array to be created
+   * @returns {Array} - A new array with random elements
+   */
     const reproductionArray = (array = [], length = 0) => [
       ...Array(length)
         .fill("_")
@@ -88,8 +96,14 @@ export default function OpenLoot() {
       ...reproductionArray(formattedItems, formattedItems.length),
     ];
 
-    const generateId = () =>
+  /**
+   * Generates an ID based on the current timestamp and a random string
+   * 
+   * @returns {string} - A unique ID
+   */
+    const generateId = () => {
       `${Date.now().toString(36)}-${Math.random().toString(36).substring(2)}`;
+    };
 
     const list = reproducedPrizeList.map((prize) => ({
       ...prize,
@@ -111,6 +125,11 @@ export default function OpenLoot() {
     })();
   }, [])
 
+  /**
+   * Handles the opening of the lootbox
+   * Sets all related states
+   * Updates the user balance
+   */
   const handleStart = () => {
     updateBalance(email, balance, boxToShow.price, refreshSession);
     const randomIndex = Math.floor(Math.random() * prizeList.length);

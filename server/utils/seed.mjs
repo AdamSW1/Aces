@@ -91,6 +91,9 @@ async function getWatches() {
   }
 }
 
+/**
+ * Creates an item and inserts it the db
+ */
 async function createItem() {
   const item = [{name: 'shoe', price: 200, images: ['link']}];
   try {
