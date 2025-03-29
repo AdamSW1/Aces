@@ -1,12 +1,20 @@
 import express from 'express';
 import {
-  getUserByName, getUsers,
-  getGames, getItems, getWinnings,
+  getUserByName, 
+  getUsers,
+  getGames, 
+  getItems, 
+  getWinnings,
   isAuthenticated,
-  checkSession, getGameByName,
-  getItemsByName, getItemsByType, getItemsById, getGameById,
+  checkSession, 
+  getGameByName,
+  getItemsByName, 
+  getItemsByType, 
+  getItemsById, 
+  getGameById,
   getLossesLeaderboard,
-  getGameLeaderboard
+  getGameLeaderboard,
+  getLootbox
 } from '../controllers/controllers.mjs';
 import {
   getLobbies, getRooms, getHand, getChips,
@@ -35,6 +43,26 @@ routerGet.get('/user/:username',
   isAuthenticated,
   checkRoleOrSelf(['owner', 'admin']),
   getUserByName);
+
+  /**
+ * @swagger
+ * /lootbox/{userId}:
+ *   get:
+ *     summary: Get lootbox by userId
+ *     parameters:
+ *       - in: path
+ *         userId: userId
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Lootbox data retrieved successfully
+ */
+routerGet.get('/lootbox/:userId',
+  isAuthenticated,
+  checkRoleOrSelf(['owner', 'admin']),
+  getLootbox);
 
 /**
  * @swagger

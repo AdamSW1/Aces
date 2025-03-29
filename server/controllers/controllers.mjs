@@ -1,6 +1,7 @@
 import User from '../models/User.mjs';
 import Game from '../models/Game.mjs';
 import Item from '../models/Item.mjs';
+import Lootbox from '../models/Lootboxes.mjs';
 import Winning from '../models/Winning.mjs';
 import {OAuth2Client} from 'google-auth-library';
 import dotenv from 'dotenv';
@@ -371,6 +372,31 @@ async function getWinnings(req, res, next) {
 }
 
 /**
+ * get user specific lootbox object from the db
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns an object of an array of lootbox objects 
+ */
+async function getLootbox(req, res, next) {
+  const Id = req.params.userId
+  try {
+    const lootbox = await Lootbox.find({userId: Id});
+    if (!lootbox) {
+      const error =  new Error('lootbox not found');
+      error.status = 404;
+      next(error);
+    }
+    res.json({lootbox});
+  } catch (e) {
+    console.error(`Error while fetching lootbox: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+/**
  * logs in a user
  * @param {*} req 
  * @param {*} res 
@@ -595,4 +621,4 @@ async function updateUser(req, res, next) {
 export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
   login, isAuthenticated, checkSession, getLossesLeaderboard, getGameLeaderboard,
   updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById, 
-  getItemsById};
+  getItemsById, getLootbox};
