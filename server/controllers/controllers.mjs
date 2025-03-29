@@ -343,14 +343,47 @@ async function getGameLeaderboard(req, res, next){
 }
 
 /**
- * get all winnings objects from the db
+ * get all winnings objects for a user in a specific game
  * @param {*} req 
  * @param {*} res 
  * @param {*} next 
  * returns an object of an array of winnings objects 
  */
-async function getWinnings(req, res, next) {
+async function getWinningsByGame(req, res, next) {
   const game = req.params.gameName;
+  const user = req.params.username;
+  try {
+    const gameData = await Game.find({name: game});
+    const userData = await User.find({name: user});
+    if (gameData === 0 || userData === 0){
+      const error =  new Error('Games or Users not found');
+      error.status = 404;
+      next(error);
+    }
+    const winnings = await Winning.find({gameId: gameData[0]._id, 
+      userId: userData[0]._id});
+    if (!winnings) {
+      const error =  new Error('winnings not found');
+      error.status = 404;
+      next(error);
+    }
+    res.json({winnings});
+  } catch (e) {
+    console.error(`Error while fetching winnings: `, e.message);
+    const error =  new Error('Server error while fetching users');
+    error.status = 500;
+    next(error);
+  }
+}
+
+/**
+ * get all winnings objects for a user in a specific game
+ * @param {*} req 
+ * @param {*} res 
+ * @param {*} next 
+ * returns an object of an array of winnings objects 
+ */
+async function getWinningsByUser(req, res, next) {
   const user = req.params.username;
   try {
     const gameData = await Game.find({name: game});
@@ -599,7 +632,7 @@ async function updateUser(req, res, next) {
 }
 
 
-export {getUserByName, getUsers, getGames, getItems, getWinnings, addUserToDatabase, 
+export {getUserByName, getUsers, getGames, getItems, getWinningsByGame, addUserToDatabase, 
   login, isAuthenticated, checkSession, getLossesLeaderboard, getGameLeaderboard,
   updateUser, updateWinning, getGameByName, getItemsByName, getItemsByType, getGameById, 
   getItemsById};
