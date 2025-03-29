@@ -117,7 +117,6 @@ function setup(server) {
       });
 
       function startRouletteGame(io, lobby) {
-        console.log('All players are ready for roulette, starting the game!');
         io.to('Roulette-1').emit('receiveMessage', {
           userId: 'server', 
           text: `All players are ready, starting the game!`
