@@ -496,6 +496,7 @@ function pokerRaise(lobbyNumber, username, betAmount) {
       lobby.pot += betAmount;
     } else {
       player.hasCalled = false;
+      player.hasPlayed = false;
     }
   });
 
