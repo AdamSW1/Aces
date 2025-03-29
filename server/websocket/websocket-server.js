@@ -149,7 +149,6 @@ function setup(server) {
         }
 
         if (lobby.gameInProgress) {
-          console.error('Game already in progress in roulette, ignoring ready signal');
           return;
         }
 
