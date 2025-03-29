@@ -119,11 +119,13 @@ export default function OpenLoot() {
   useEffect(()=> {
     (async () => {
       const data = await fetchInfo(`/api/lootbox/${userId}`);
-      if (data != null) {
+      if (data.lootbox.length > 0) {
         setLootbox(data.lootbox);
+      }else {
+        updateLootbox(1, username, 0, 0, refreshSession);
       }
     })();
-  }, [userId]);
+  }, [refreshSession, userId, username]);
 
   /**
    * Handles the opening of the lootbox
@@ -162,13 +164,13 @@ export default function OpenLoot() {
           valueLost: lootbox.valueLost + (Number(boxToShow.price) - prize)
         })));
       updateLootbox(lootbox[0].casesOpened, username, lootbox[0].valueLost + (Number(boxToShow.price) - prize), lootbox[0].valueWon, refreshSession);
-      }else{
-        setLootbox(prevLootBoxes => prevLootBoxes.map(lootbox => ({
-          ...lootbox, 
-          valueWon: lootbox.valueWon + prize
-        })));
-      updateLootbox(lootbox[0].casesOpened, username, lootbox[0].valueLost, lootbox[0].valueWon + prize, refreshSession);
       }
+      setLootbox(prevLootBoxes => prevLootBoxes.map(lootbox => ({
+        ...lootbox, 
+        valueWon: lootbox.valueWon + prize
+      })));
+      updateLootbox(lootbox[0].casesOpened, username, lootbox[0].valueLost, lootbox[0].valueWon + prize, refreshSession);
+      
     }
     if (action === "sell") {
       updateBalance(
