@@ -14,7 +14,7 @@ import { useTranslation } from "react-i18next";
  * SettingTab component that allows users to update their app settings: 
  * theme, language, and contrast options
  *
- * @returns {JSX.Element} The SettingTab component
+ * @returns {React.JSX.Element} The SettingTab component
  */
 export default function SettingTab() {
   const { t, i18n } = useTranslation();

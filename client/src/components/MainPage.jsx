@@ -15,7 +15,7 @@ import { useTranslation } from "react-i18next"; // Import i18n hook
  * @component
  * @param {Object} props - Component properties
  * @param {boolean} props.authed - Indicates if the user is authenticated
- * @returns {JSX.Element} The rendered MainPage component
+ * @returns {React.JSX.Element} The rendered MainPage component
  */
 export default function MainPage({ authed }) {
   const { t } = useTranslation();

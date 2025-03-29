@@ -7,7 +7,7 @@ import "../i18n";
  * Uses i18n for localization
  *
  * @component
- * @returns {JSX.Element} The rendered NotFound component
+ * @returns {React.JSX.Element} The rendered NotFound component
  */
 export default function NotFound() {
   const { t } = useTranslation();

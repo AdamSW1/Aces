@@ -12,7 +12,7 @@ import BackButton from "../common/BackButton.jsx";
  * Profile component displays the user profile page with tabs for Profile, Settings, Stats, 
  * and Admin (if the user is an admin)
  * 
- * @returns {JSX.Element} the Profile page
+ * @returns {React.JSX.Element} the Profile page
  */
 export default function Profile() {
   const { t } = useTranslation();

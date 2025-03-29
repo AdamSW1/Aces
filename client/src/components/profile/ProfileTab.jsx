@@ -22,7 +22,7 @@ import { updateInventory } from "../utils/update_utils.mjs";
  * ProfileTab component displays the user's profile information, inventory,
  * and the option to add balance. It allows the user to view featured items,
  * and sell items back for 80% of their value
- * @returns {JSX.Element} - The ProfileTab component
+ * @returns {React.JSX.Element} - The ProfileTab component
  */
 export default function ProfileTab() {
   const { t } = useTranslation();

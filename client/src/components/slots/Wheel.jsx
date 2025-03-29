@@ -7,7 +7,7 @@ import PropTypes from 'prop-types';
  *
  * @param {Object} props - The component props
  * @param {string} props.image - The image URL to display in the wheel
- * @returns {JSX.Element} A rendered image component
+ * @returns {React.JSX.Element} A rendered image component
  */
 const Wheel = ({ image }) => <img className='Image' src={image} alt={image} data-testid='wheel' />;
 

@@ -218,7 +218,7 @@ function calculate_payout(bet, finalScore) {
  * @name SolitaireGameScreen
  * @description Main component for the Solitaire game. Manages game state including
  * cards, moves, score, betting, and game lifecycle.
- * @returns {JSX.Element} The complete Solitaire game UI
+ * @returns {React.JSX.Element} The complete Solitaire game UI
  */
 export function SolitaireGameScreen() {
   let deck = Shuffle.shuffle();

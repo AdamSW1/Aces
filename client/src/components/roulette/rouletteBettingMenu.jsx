@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
  * @param {boolean} props.canSelect - Whether the user can place bets
  * @param {Function} props.readyToBet - Function triggered when the spin starts
  * @param {number} props.balance - The user's available balance
- * @returns {JSX.Element} The rendered betting menu
+ * @returns {React.JSX.Element} The rendered betting menu
  */
 function RouletteBettingMenu({
   winnings,

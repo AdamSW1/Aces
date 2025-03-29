@@ -13,7 +13,7 @@ import { useAuth } from "./../hooks/useAuth";
  * @param {boolean} props.authed - Boolean indicating if the user is authenticated
  * @param {string} props.to - The route to navigate to when the user doesn't pass the conditions
  * @param {React.ReactNode} props.children - The child components to render if conditions are met
- * @returns {JSX.Element} The rendered ProtectedRoute component
+ * @returns {React.JSX.Element} The rendered ProtectedRoute component
  */
 export default function ProtectedRoute({ authed, to, children }) {
   const { username, age } = useAuth() ?? {};

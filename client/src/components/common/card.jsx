@@ -13,7 +13,7 @@ import "../../styles/card.css";
  * @param {string} props.suit - The suit of the card (e.g., "Heart", "Spade")
  * @param {boolean} [props.visible=true] - Whether the card is face up (true) or face down (false)
  * @param {boolean} [props.isDraggable=true] - Whether the card can be dragged
- * @returns {JSX.Element} An image element representing the card
+ * @returns {React.JSX.Element} An image element representing the card
  */
 export default function GameCard({ location, text, rank, suit, visible = true, isDraggable = true }) {
   const ref = useRef(null);

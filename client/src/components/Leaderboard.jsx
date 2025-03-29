@@ -12,7 +12,7 @@ const LeaderboardContent = lazy(() => import("./LeaderboardContent"));
  * @param {Object} props - The properties passed to the component
  * @param {string} props.gameName - The name of the game for fetching leaderboard data
  * @param {string} props.secondColumn - The label for the second column in the leaderboard
- * @returns {JSX.Element} The rendered Leaderboard component
+ * @returns {React.JSX.Element} The rendered Leaderboard component
  */
 export default function Leaderboard(props) {
   const { t } = useTranslation();

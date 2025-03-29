@@ -165,7 +165,7 @@ function canMove(
  * @param {Object} props - Component props
  * @param {ReactNode|ReactNode[]} props.children - Child components (cards) to render in this section
  * @param {string} props.location - Identifier for this game section (e.g., "tableau-0", "foundation-1")
- * @returns {JSX.Element} A div representing a game section with drag and drop capabilities
+ * @returns {React.JSX.Element} A div representing a game section with drag and drop capabilities
  */
 export default function SolitaireGameSection({ children, location }) {
   const ref = useRef(null);

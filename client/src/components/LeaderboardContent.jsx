@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
  * @param {Array} props.fetchedData.leaderboardData - The list of leaderboard entries
  * @param {boolean} props.isMainPage - Indicates whether the leaderboard is for the main page
  * @param {string} props.secondColumn - The label for the second column in the table
- * @returns {JSX.Element} The rendered leaderboard table
+ * @returns {React.JSX.Element} The rendered leaderboard table
  */
 export default function LeaderboardContent(props) {
   const { t } = useTranslation();

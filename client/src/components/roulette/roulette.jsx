@@ -94,7 +94,7 @@ const shootConfetti = () => {
 /**
  * Renders the Roulette game screen component
  * Manages user bets, wheel spinning, and real-time multiplayer via sockets
- * @returns {JSX.Element} The component with all the Roulette based components
+ * @returns {React.JSX.Element} The component with all the Roulette based components
  */
 export function RouletteGameScreen() {
   const { t } = useTranslation();
