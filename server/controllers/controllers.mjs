@@ -308,15 +308,9 @@ async function getLossesLeaderboard(req, res, next){
  * returns the top 20 users with the most winnings
  */
 async function getGameLeaderboard(req, res, next){
-  const game = req.params.gameName;
+  const gameId = req.params.gameId;
   try {
-    const gameData = await Game.find({name: game});
-    if (gameData === 0){
-      const error =  new Error(`No game found with name: ${game}`);
-      error.status = 404;
-      next(error);
-    }
-    const winnings = await Winning.find({gameId: gameData[0]._id}).limit(20).sort({'winning': -1});
+    const winnings = await Winning.find({gameId: gameId}).limit(20).sort({'winning': -1});
     if (!winnings) {
       const error =  new Error('Winnings not found');
       error.status = 404;
@@ -335,8 +329,8 @@ async function getGameLeaderboard(req, res, next){
 
     res.json({leaderboardData});
   } catch (e) {
-    console.error(`Error while fetching winnings: `, e.message);
-    const error =  new Error(`Server error while fetching ${game} leaderboard`);
+    console.error(`Error while fetching game leaderboard: `, e.message);
+    const error =  new Error(`Server error while fetching game leaderboard`);
     error.status = 500;
     next(error);
   }
@@ -584,7 +578,6 @@ async function updateUser(req, res, next) {
     error.status = 400;
     return next(error);
   }
-
   const updates = {};
   if (name !== undefined) updates.name = name;
   if (age !== undefined) updates.age = age;

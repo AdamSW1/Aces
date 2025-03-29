@@ -164,18 +164,18 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
     const results = [result1, result2, result3];
     let tempPrize = 0;
 
-    if (itemWin=='monkey.avif'){
+    if (itemWin=='monkey.webp'){
       tempPrize += hugeWin;
       setMonkeyWin(true);
       setPrize(tempPrize);
-      updateWinning(tempPrize, username, 'Slots', refreshSession());
+      updateWinning(tempPrize, username, 'Slots', refreshSession);
       updateBalance(email, balance, tempPrize*-1, refreshSession);
       return;
     }else if (maxWin.length > 0){
       tempPrize += bigWin;
       setMaxWin(true);
       setPrize(tempPrize);
-      updateWinning(tempPrize, username, 'Slots', refreshSession());
+      updateWinning(tempPrize, username, 'Slots', refreshSession);
       updateBalance(email, balance, tempPrize*-1, refreshSession);
       return;
     }
@@ -216,7 +216,7 @@ const SlotMachine = ({bet, isRunning, setIsRunning}) => {
       updateLosses(newLoss, email, refreshSession);
     }
     setPrize(tempPrize);
-    updateWinning(tempPrize, username, 'Slots', refreshSession());
+    updateWinning(tempPrize, username, 'Slots', refreshSession);
     updateBalance(email, balance, tempPrize*-1, refreshSession);
   };
 

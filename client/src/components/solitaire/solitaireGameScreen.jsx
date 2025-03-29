@@ -492,7 +492,7 @@ export function SolitaireGameScreen() {
         {t('solitaire.chooseBet')}: {bet}$
         <br />
        {payout > 0 ? 
-        t('solitaire.currentBet', { bet: bet + payout }) : 
+        t('solitaire.currentBet', { bet: Number(payout) }) : 
         t('solitaire.currentBet', { bet: payout })
       }
       </h2>
