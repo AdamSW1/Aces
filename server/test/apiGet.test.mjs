@@ -842,12 +842,6 @@ describe('API Get Tests', () => {
     let expectedResults;
     before(() => {
       expectedResults = [{
-          "username": "Noah",
-          "winnings": {
-            "winning": 3
-          }
-        },
-        {
           "username": "Lebron",
           "winnings": {
             "winning": 4000000
@@ -858,15 +852,11 @@ describe('API Get Tests', () => {
       sinon.stub(Winning, 'find').returns({
         limit: sinon.stub().returnsThis(),
         sort: sinon.stub().returns([{ 
-          "winning": 3
-        }, { 
           "winning": 4000000
         }])
       });
 
-      sinon.stub(User, 'find').resolves([{
-        name: 'Noah',
-      }, { 
+      sinon.stub(User, 'find').resolves([{ 
         name: 'Lebron'
       }]);
 
@@ -899,9 +889,15 @@ describe('API Get Tests', () => {
 
     it('should respond with a json array and status 200', async () => {
       const response = await serv.get('/api/leaderboard/Blackjack').
-        set('Cookie', cookies);; 
+        set('Cookie', cookies); 
       expect(response.status).to.be.equal(200);
       assert.isArray(response.body.leaderboardData);
+    });
+
+    it('should respond with the correct data', async () => {
+      const response = await serv.get('/api/leaderboard/Blackjack')
+        .set('Cookie', cookies); 
+      expect(response.body.leaderboardData).to.deep.equal(expectedResults)
     });
 
     after(()=>{
