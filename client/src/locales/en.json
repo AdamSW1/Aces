@@ -14,7 +14,8 @@
     "item" : "Item Value Won",
     "losses" : "Losses",
     "statistics" : "Statisically, your best game is",
-    "nobox" : "No Lootboxes Opened Yet!"
+    "nobox" : "No Lootboxes Opened Yet!",
+    "nowins" : "No Winnings Yet!"
   },
   "settings": {
     "title": "⚙️ Settings ⚙️",
