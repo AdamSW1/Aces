@@ -94,7 +94,7 @@ async function updateLosses(losses, email, refreshSession) {
   try{
     const res = await fetch("/api/user/update", {
       method: "PUT",
-      body: JSON.stringify({ email, losses }),
+      body: JSON.stringify({ email, losses:losses.toFixed(2) }),
       headers: { "Content-Type": "application/json" },
     });
     if (!res){

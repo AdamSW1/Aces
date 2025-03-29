@@ -2,11 +2,12 @@ import express from 'express';
 import {
   getUserByName, 
   getUsers,
-  getWinnings,
   isAuthenticated,
   checkSession, 
   getLossesLeaderboard,
   getGameLeaderboard,
+  getWinningsByGame,
+  getWinningsByUser,
   getLootbox
 } from '../controllers/controllers.mjs';
 import {
@@ -124,7 +125,29 @@ routerGet.get('/leaderboard/:gameId', isAuthenticated, getGameLeaderboard);
 routerGet.get('/winnings/:username/:gameName',
   isAuthenticated,
   checkRoleOrSelf(['owner', 'admin']),
-  getWinnings);
+  getWinningsByGame);
+
+/**
+ * @swagger
+ * /winnings/{userName}:
+ *   get:
+ *     summary: Get winnings for a user in all ganes
+ *     parameters:
+ *       - in: path
+ *         name: userName
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Winnings data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGet.get('/winnings/:username',
+  isAuthenticated,
+  checkRoleOrSelf(['owner', 'admin']),
+  getWinningsByUser);
 
 /**
  * @swagger
