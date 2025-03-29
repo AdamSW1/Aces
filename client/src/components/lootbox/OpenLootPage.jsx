@@ -123,7 +123,7 @@ export default function OpenLoot() {
         setLootbox(data.lootbox);
       }
     })();
-  }, []);
+  }, [userId]);
 
   /**
    * Handles the opening of the lootbox
