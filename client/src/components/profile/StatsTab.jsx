@@ -130,7 +130,7 @@ export default function StatsTab() {
                     display="flex"
                     justifyContent="space-between"
                     alignItems="center"
-                    width="100%"
+                    width="80%"
                     minWidth="200px" 
                     px={2} 
                   >
@@ -163,7 +163,7 @@ export default function StatsTab() {
                   display="flex"
                   justifyContent="space-between"
                   alignItems="center"
-                  width="100%"
+                  width="80%"
                   minWidth="200px" 
                   px={2} >
                   <Typography color={highlightColor}
@@ -215,7 +215,7 @@ export default function StatsTab() {
                     Lootbox Stats:  
                   </Typography>
                   {lootbox.map((box, index)=>(
-                    <Box key={index} width="100%">
+                    <Box key={index} width="80%">
                       <Box
                         display="flex"
                         justifyContent="space-between"
