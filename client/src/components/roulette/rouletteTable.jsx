@@ -1,5 +1,15 @@
 import { tableLayout } from "../utils/roulette-data";
 
+/**
+ * Renders the Roulette table with number and category selections
+ *
+ * @param {Object} props - The component props
+ * @param {string[]} props.selected - The selected numbers or categories
+ * @param {Function} props.onNumberSelect - Callback when a number is selected
+ * @param {Function} props.onCategorySelect - Callback when a category is selected
+ * @param {boolean} props.canSelect - Whether selection is allowed
+ * @returns {JSX.Element} The rendered roulette table
+ */
 export default function RouletteTable({
   selected,
   onNumberSelect,
