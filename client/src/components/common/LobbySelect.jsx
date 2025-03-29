@@ -4,6 +4,14 @@ import { useTranslation } from "react-i18next";
 import "../../styles/lobbySelect.css";
 import { getSocket, disconnectSocket } from "../utils/socketService_utils";
 
+/**
+ * @name LobbySelect
+ * @description Component that shows a popup of all the lobbies and their player counts for a game
+ * @param {Object} props - Component props
+ * @param {string} props.game - Name of the game to show the lobbies for
+ * @param {React.SetStateAction} props.setShowLobbyList - Callback for when the lobby list is closed
+ * @returns a section with a close button and a list of lobbies for a game 
+ */
 export default function LobbySelect({ game, setShowLobbyList }) {
   const { t } = useTranslation();
   const [lobbies, setLobbies] = useState([]);
@@ -11,6 +19,7 @@ export default function LobbySelect({ game, setShowLobbyList }) {
   const socket = getSocket();
 
   useEffect(() => {
+    /** gets all the lobbies for the passed game name */
     const getRooms = async () => {
       try {
         const resp = await fetch(`/api/chats/tables/${game}`);
@@ -31,11 +40,13 @@ export default function LobbySelect({ game, setShowLobbyList }) {
       setLobbies(updatedLobbies);
     });
 
+    /** Handler for disconnecting the socket when the window is unloaded */
     const onUnload = () => {
       socket.off("receivePlayerCount");
       disconnectSocket();
     };
 
+    /** call onUnload function if the window is refreshed or closed */
     window.onbeforeunload = function () {
       return onUnload();
     };
@@ -45,6 +56,7 @@ export default function LobbySelect({ game, setShowLobbyList }) {
     };
   }, [game, lobbies]);
 
+  /** navigate to the appropriate game and pass it the chosen lobby */
   function handleLobbyClick(path, lobby) {
     navigate(path, { state: { lobby: lobby } });
   }
