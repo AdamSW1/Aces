@@ -1,18 +1,142 @@
-import { Box } from "@mui/material";
+import { Box, Card, Typography, CardContent } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import fetchInfo from "../utils/request_utils";
 
 export default function StatsTab() {
   const [data] = useState("Some default data to display");
+  const [winnings, setWinnings] = useState([]);
+  const [highlightColor, setHighlightColor] = useState("yellow");
+  const [games, setGames] = useState([]);
+  const [textColor, setTextColor] = useState("white");
+  const [bgColor, setBgColor] = useState("#333");
+  const [inverseTextColor, setInverseTextColor] = useState("black");
   const { losses, username } = useAuth();
+
+  useEffect(() => {
+      const updateColor = () => {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const themeColor = rootStyle
+          .getPropertyValue("--highlight-colour-text")
+          .trim();
+        const textColor = rootStyle.getPropertyValue("--text-colour").trim();
+        setHighlightColor(themeColor);
+        setTextColor(textColor);
+        const invertTextColor = rootStyle
+        .getPropertyValue("--inverse-text-colour")
+        .trim();
+        setInverseTextColor(invertTextColor);
+        const bgColor = rootStyle.getPropertyValue("--333").trim();
+        setBgColor(bgColor);
+  
+      };
+      window.addEventListener("themeChange", updateColor);
+      updateColor();
+      return () => {
+        window.removeEventListener("themeChange", updateColor);
+      };
+    }, []);
+
   useEffect(()=> {
     (async () => {
-      const data = await fetchInfo("/api/winnings/");
+      const data = await fetchInfo(`/api/winnings/${username}`);
       if (data != null) {
-        setGames(data.games);
+        setWinnings(data.winnings);
       }
     })();
-  }, [username]);
-  return <Box>{data}</Box>;
+  }, []);
+  useEffect(()=> {
+    winnings.map((winning) => {
+      (async () => {
+        const data = await fetchInfo(`/api/game/id/${winning.gameId}`);
+        if (data != null) {
+          setGames((prevGames) =>
+            prevGames.includes(data.gameData[0].name) ? prevGames : [...prevGames, data.gameData[0].name]
+          );
+        }
+      })();
+    })
+  }, [winnings])
+  console.log(winnings);
+  return (
+  <Box>
+    <Card 
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        backgroundColor: "transparent",
+        p: 2,
+      }}>
+        <Box
+          display="flex"
+          alignItems="center"
+          width="100%"
+          sx={{
+            ml: 4,
+            backgroundColor: inverseTextColor,
+            borderRadius: "12px",
+            p: 2,
+        }}>
+          <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
+            {username}
+          </Typography>
+        </Box>
+
+        <CardContent>
+          <Box
+            sx={{
+              ml: 4,
+              backgroundColor: inverseTextColor,
+              borderRadius: "12px",
+              p: 3,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "space-evenly",
+              alignItems: "center",
+              width: "calc(100% - 32px)",
+            }}
+            mt={2}>
+              {winnings.map((winning, index)=>(
+                <Box
+                  key={index}
+                  display="flex"
+                  justifyContent="space-between"
+                  alignItems="center"
+                  width="100%"
+                  maxWidth="200px" 
+                  px={2} 
+                >
+                  <Typography
+                    color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      maxWidth: "250px",
+                    }}
+                  >
+                    {games[index]}:
+                  </Typography>
+                  <Typography
+                    color={highlightColor}
+                    variant="h6"
+                    sx={{
+                      mt: 1,
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    ${winning.winning}
+                  </Typography>
+                </Box>
+              ))}
+          </Box>
+        </CardContent>
+    </Card>
+  </Box>
+  )
 }
