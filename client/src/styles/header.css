@@ -80,3 +80,37 @@
     padding: 6px 13px;
   }
 }
+#global-message {
+  position: fixed; 
+  top: 10vh; 
+  left: 50%;
+  font-size: 2em;
+  font-weight: bolder;
+  transform: translateX(-50%);
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0); 
+  width: 100%; 
+  text-align: center;
+  
+ 
+  white-space: nowrap;
+  animation: moveText 15s linear infinite;
+  color: rgb(218, 27, 202); 
+  z-index: 9999;
+}
+
+
+@keyframes moveText {
+  0% {
+    transform: translateX(100%); /* Start from outside the right */
+  }
+  25% {
+    transform: translateX(50); 
+  }
+  50%{
+    transform: translateX(100);
+  }
+  100% {
+    transform: translateX(-200%); /* Text completely moves out of the left side */
+  }
+}
