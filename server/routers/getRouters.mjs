@@ -53,7 +53,7 @@ routerGet.get('/user/:username',
  *       200:
  *         description: Lootbox data retrieved successfully
  */
-routerGet.get('/lootbox/:userId', getLootbox);
+routerGet.get('/lootbox/:userId', isAuthenticated, getLootbox);
 
 /**
  * @swagger
