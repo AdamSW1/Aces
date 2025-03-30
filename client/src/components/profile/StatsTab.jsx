@@ -368,6 +368,7 @@ export default function StatsTab() {
                 </Typography>
               </Box>
             </Box>
+            {winnings && 
             <Box display="flex" flexDirection="column" alignItems="center">
               <Typography 
                   color={highlightColor}
@@ -381,6 +382,7 @@ export default function StatsTab() {
                 {t("stats.statistics")} {game.gameName}!
               </Typography>
             </Box>
+            }
         </CardContent>
     </Card>
   </Box>
