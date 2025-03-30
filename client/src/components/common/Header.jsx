@@ -6,7 +6,6 @@ import ToggleTheme from "./ToggleTheme";
 import ToggleLanguage from "./ToggleLanguage";
 import { io } from "socket.io-client";
 import { useEffect, useState } from "react";
-import { use } from "react";
 /**
  * A React component that renders a Header containing a logo, a login section, balance section,
  * links to different routes`
@@ -19,7 +18,15 @@ export default function Header() {
   const socket = io();
   const [globalMessages, setGlobalMessages] = useState(" emssage");
   const [messageVisible, setMessageVisible] = useState(false);
+
+
+
   useEffect(() => {
+  /**
+   * A use effect to listen on emit messages to display global messages
+   * sets appropriate states for message display
+   * Has a check to prevent spam 
+   */
     const handleGlobalMessage = (receivedMessage) => {
       if (!messageVisible) {
         setGlobalMessages(receivedMessage);
