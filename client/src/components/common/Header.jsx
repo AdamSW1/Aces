@@ -17,39 +17,25 @@ import { use } from "react";
 export default function Header() {
   const { username } = useAuth();
   const socket = io();
-  const [globalMessages, setGlobalMessages] = useState("");
+  const [globalMessages, setGlobalMessages] = useState(" emssage");
   const [messageVisible, setMessageVisible] = useState(false);
   useEffect(() => {
-    socket.on("GlobalMessages", (receivedMessage, messageType) => {
-    
-      if(messageType == "admin"){
-        setGlobalMessages(receivedMessage);
-        setMessageVisible(true);
-  
-       //time out to hide messages 
-        setTimeout(() => {
-          setMessageVisible(false);
-          setGlobalMessages("");
-        }, 15000);
-      }
-      else {
-        setGlobalMessages(receivedMessage);
-        setMessageVisible(true);
+    socket.on("GlobalMessageLoot", (receivedMessage) => {
+      const message = receivedMessage 
+      setGlobalMessages(message);
+      setMessageVisible(true);
 
-        setTimeout(() => {
-          setMessageVisible(false);
-          setGlobalMessages("");
-        }, 15000);
-      }
-      return
+      setTimeout(() => {
+        setMessageVisible(false);
+        setGlobalMessages("");
+      }, 15000);
     });
 
     // Clean up the socket listener when the component unmounts
     return () => {
-      socket.off("GlobalMessages");
+      socket.off("GlobalMessageLoot");
     };
   }, []);
-
   return (
     <header id="header">
       <Login />
@@ -67,13 +53,7 @@ export default function Header() {
         <img id="lootbox-image" src="./assets/lootbox.svg" />
       </Link>
 
-      {messageVisible && (
-        <div
-          id="global-message"
-        >
-          {globalMessages}
-        </div>
-      )}
+      {messageVisible && <div id="global-message">{globalMessages}</div>}
 
       <ToggleTheme />
       <ToggleLanguage />

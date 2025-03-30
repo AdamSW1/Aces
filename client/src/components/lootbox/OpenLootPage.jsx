@@ -203,12 +203,12 @@ export default function OpenLoot() {
   function ShowPrize() {
     const prize = prizeList[prizeIndex];
 
-    const prizeMessage = {
-      message: `${username} won ${prize.name} worth ${prize.price}`,
-      type: "prize", 
-    };
-    socket.emit("GlobalMessages", prizeMessage);   
-    setIsRunning(false);
+    useEffect(() => {
+      const prizeMessage = `${username} won ${prize.name} worth ${prize.price}$`;
+      socket.emit("GlobalMessages", prizeMessage);
+  
+      setIsRunning(false); 
+    }, [prize]); 
     return (
       <>
         <img src={prize.image} alt="prize image" className="popupImage" />
