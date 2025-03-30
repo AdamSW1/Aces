@@ -122,7 +122,7 @@ export default function OpenLoot() {
       if (data.lootbox.length > 0) {
         setLootbox(data.lootbox);
       }else {
-        updateLootbox(1, username, 0, 0, refreshSession);
+        updateLootbox(0, username, 0, 0, refreshSession);
       }
     })();
   }, [refreshSession, userId, username]);
