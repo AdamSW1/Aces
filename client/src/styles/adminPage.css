@@ -4,3 +4,11 @@
   background-color: var(--highlighted-section-colour);
   margin-left: 1em;
 }
+
+@media screen and (max-width: 768px) {
+  #admin-page {
+    flex-direction: column;
+    margin-left: 0;
+    padding: 0.5em;
+  }
+}
