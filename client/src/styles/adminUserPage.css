@@ -249,3 +249,63 @@
   cursor: pointer;
   background-color: var(--bg-colour-standard);
 }
+
+
+@media screen and (max-width: 768px) {
+  #user-page {
+    flex-direction: column;
+  }
+  
+  .user-list-page {
+    width: 100%;
+    flex: none;
+  }
+  
+  #selected-user-section {
+    width: 100%;
+    margin-top: 1em;
+  }
+  
+  .user-table {
+    font-size: 0.9em;
+  }
+  
+  .user-table th,
+  .user-table td {
+    padding: 6px 8px;
+  }
+  
+  .full-name-column {
+    width: 25%;
+  }
+  
+  .email-column {
+    width: 25%;
+  }
+  
+  .status-column,
+  .balance-column,
+  .timeOuts-column {
+    width: 16.66%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .user-table-container {
+    overflow-x: auto;
+    margin: 0.5em;
+    padding: 0.3em;
+  }
+  
+  .user-table {
+    min-width: 480px;
+  }
+  
+  #user-info {
+    padding-left: 1em;
+  }
+  
+  #user-pfp-name img {
+    width: 5em;
+  }
+}
