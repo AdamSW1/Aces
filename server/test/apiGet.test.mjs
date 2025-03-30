@@ -12,10 +12,10 @@ import { OAuth2Client } from 'google-auth-library';
 import Lootbox from '../models/Lootboxes.mjs';
 
 const expect = chai.expect;
+const assert = chai.assert;
 const serv = request(server);
 
-
-describe('API Route Tests', () => {
+describe('API Get Tests', () => {
 
   describe('Get /api/users', () => {
     before(() => {
@@ -85,6 +85,77 @@ describe('API Route Tests', () => {
       expect(response.type).to.equal('application/json');
     });
 
+    after(()=>{
+      sinon.restore();
+    });
+  });
+
+  describe('Get /api/user/username', () => {
+    before(() => {
+      sinon.stub(User, 'find').resolves([{
+        name: 'Rida',
+        email: 'Rida@gmail.com',
+        age: 18,
+        losses: 0,
+        pfp: 'picture Link',
+        balance: 100,
+        favGames: null,
+        inventory: null,
+        role: 'admin'
+      }]);
+
+      sinon.stub(User, 'findOneAndUpdate').resolves({
+        name: 'Danny',
+        email: 'Dan@gmail.com',
+        pfp: 'unavailable',
+        role: 'admin'
+      });
+    });
+
+    let cookies;
+
+    it('should sign in', async function () {
+      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
+        getPayload: function () {
+          return {
+            email: 'Dan@gmail.com',
+            name: 'Danny',
+            picture: 'unavailable',
+            role: 'admin'
+          };
+        }
+      });
+      const response = await serv.post('/api/auth').
+        send({token : 'jj'});
+      expect(response.statusCode).to.equal(200);
+      expect(response.body.user.name).to.equal('Danny');
+      expect(response.body.user.email).to.equal('Dan@gmail.com');
+      cookies = response.headers['set-cookie'];
+    });
+
+    it('should respond with a json array', async () => {
+      const response = await serv.get('/api/user/Rida').
+        set('Cookie', cookies);
+      expect(response.body.userData).to.deep.equal([{
+        name: 'Rida', 
+        email: 'Rida@gmail.com', 
+        age: 18, 
+        losses: 0,
+        pfp: 'picture Link',
+        balance: 100,
+        favGames: null,
+        inventory: null,
+        role: 'admin'
+      }]);
+    });
+    it('should respond with status code 200', async () => {
+      const response = await serv.get('/api/user/Rida').set('Cookie', cookies);
+      expect(response.statusCode).to.equal(200);
+    });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/user/Rida').set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
+    });
     after(()=>{
       sinon.restore();
     });
@@ -260,77 +331,6 @@ describe('API Route Tests', () => {
     it('should respond with a application/type json', async () => {
       const response = await serv.get(`/api/game/id/${testGameId}`).
         set('Cookie', cookies);
-      expect(response.type).to.equal('application/json');
-    });
-    after(()=>{
-      sinon.restore();
-    });
-  });
-
-  describe('Get /api/user/username', () => {
-    before(() => {
-      sinon.stub(User, 'find').resolves([{
-        name: 'Rida',
-        email: 'Rida@gmail.com',
-        age: 18,
-        losses: 0,
-        pfp: 'picture Link',
-        balance: 100,
-        favGames: null,
-        inventory: null,
-        role: 'admin'
-      }]);
-
-      sinon.stub(User, 'findOneAndUpdate').resolves({
-        name: 'Danny',
-        email: 'Dan@gmail.com',
-        pfp: 'unavailable',
-        role: 'admin'
-      });
-    });
-
-    let cookies;
-
-    it('should sign in', async function () {
-      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-        getPayload: function () {
-          return {
-            email: 'Dan@gmail.com',
-            name: 'Danny',
-            picture: 'unavailable',
-            role: 'admin'
-          };
-        }
-      });
-      const response = await serv.post('/api/auth').
-        send({token : 'jj'});
-      expect(response.statusCode).to.equal(200);
-      expect(response.body.user.name).to.equal('Danny');
-      expect(response.body.user.email).to.equal('Dan@gmail.com');
-      cookies = response.headers['set-cookie'];
-    });
-
-    it('should respond with a json array', async () => {
-      const response = await serv.get('/api/user/Rida').
-        set('Cookie', cookies);
-      expect(response.body.userData).to.deep.equal([{
-        name: 'Rida', 
-        email: 'Rida@gmail.com', 
-        age: 18, 
-        losses: 0,
-        pfp: 'picture Link',
-        balance: 100,
-        favGames: null,
-        inventory: null,
-        role: 'admin'
-      }]);
-    });
-    it('should respond with status code 200', async () => {
-      const response = await serv.get('/api/user/Rida').set('Cookie', cookies);
-      expect(response.statusCode).to.equal(200);
-    });
-    it('should respond with a application/type json', async () => {
-      const response = await serv.get('/api/user/Rida').set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
     after(()=>{
@@ -785,169 +785,80 @@ describe('API Route Tests', () => {
     });
   });
 
-  describe('post /api/addUser', () => {
-    let newUser;
+  describe('Get /api/leaderboard', () => {
+    let expectedResults;
     before(() => {
-      newUser = {
-        name: 'Danny',
-        email: 'Dan@gmail.com',
+      expectedResults = [{
+        name: 'Noah',
+        email: 'Noah@gmail.com',
         age: 18,
-        losses: 0,
+        losses: 1,
         pfp: 'picture Link',
         balance: 100,
         favGames: null,
-        inventory:null
-      };
-      sinon.stub(User.prototype, 'save').resolves(new User(newUser));
-      sinon.stub(User, 'findOneAndUpdate').resolves({
-        name: 'Danny',
-        email: 'Dan@gmail.com',
-        pfp: 'unavailable'
+        inventory: null,
+        role: 'admin'
+      }, {
+        name: 'Lebron',
+        email: 'thegoat@gmail.com',
+        age: 40,
+        losses: 100000,
+        pfp: 'picture Link',
+        balance: 1000000000,
+        favGames: null,
+        inventory: null,
+        role: 'admin'
+      }];
+
+      // Stub the chain for the leaderboard query
+      sinon.stub(User, 'find').returns({
+        limit: sinon.stub().returnsThis(),
+        sort: sinon.stub().returns(expectedResults)
       });
     });
 
-    let cookies;
-
-    it('should sign in', async function () {
-      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-        getPayload: function () {
-          return {
-            email: 'Dan@gmail.com',
-            name: 'Danny',
-            picture: 'unavailable'
-          };
-        }
-      });
-      const response = await serv.post('/api/auth').
-        send({token : 'jj'});
-      expect(response.statusCode).to.equal(200);
-      expect(response.body.user.name).to.equal('Danny');
-      expect(response.body.user.email).to.equal('Dan@gmail.com');
-      cookies = response.headers['set-cookie'];
+    it('should respond with a json array and status 200', async () => {
+      const response = await serv.get('/api/leaderboard'); 
+      expect(response.status).to.be.equal(200);
+      assert.isArray(response.body.leaderboardData);
     });
 
-    it('should add a new user and return the created user', async () => {
-      
-      const response = await serv.post('/api/addUser').
-        send(newUser).set('Content-Type', 'application/json').
-        set('Cookie', cookies);
-      expect(response.status).to.equal(200);
-      expect(response.body.userToAdd).to.deep.include(newUser);
+    it('should respond with the correct data', async () => {
+      const response = await serv.get('/api/leaderboard'); 
+      expect(response.body.leaderboardData).to.deep.equal(expectedResults);
     });
+
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/leaderboard');
+      expect(response.type).to.equal('application/json');
+    });
+
     after(()=>{
       sinon.restore();
     });
   });
 
-  describe('PUT /user/update', () => {
-    let userStub; 
-    let testUserId;
-    beforeEach(() => {
-      testUserId = new mongoose.Types.ObjectId();
-
-      userStub = sinon.stub(User, 'findOneAndUpdate').resolves({
-        name: 'Danny',
-        email: 'Dan@gmail.com',
-        pfp: 'unavailable'
-      });
-    });
-
-    let cookies;
-
-    it('should sign in', async function () {
-      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-        getPayload: function () {
-          return {
-            email: 'Dan@gmail.com',
-            name: 'Danny',
-            picture: 'unavailable'
-          };
+  describe('Get /api/leaderboard/:gameId', () => {
+    let expectedResults;
+    before(() => {
+      expectedResults = [{
+        'username': 'Lebron',
+        'winnings': {
+          'winning': 4000000
         }
+      }];
+
+      // Stub the chain for the leaderboard query
+      sinon.stub(Winning, 'find').returns({
+        limit: sinon.stub().returnsThis(),
+        sort: sinon.stub().returns([{ 
+          'winning': 4000000
+        }])
       });
-      const response = await serv.post('/api/auth').
-        send({token : 'jj'});
-      expect(response.statusCode).to.equal(200);
-      expect(response.body.user.name).to.equal('Danny');
-      expect(response.body.user.email).to.equal('Dan@gmail.com');
-      cookies = response.headers['set-cookie'];
-    });
 
-    it('should update user successfully', async () => {
-      const reqBody = {
-        email: 'Dan@gmail.com',
-        name: 'Noah',
-        age: 30,
-        losses: 200,
-      };
-
-      const mockUser = {
-        _id: testUserId.toString(),
-        email: 'Dan@gmail.com',
-        name: 'Noah',
-        age:30,
-        losses: 200,
-      };
-
-      userStub.resolves(mockUser);
-
-      const res = await serv.put('/api/user/update').send(reqBody).set('Cookie', cookies);
-
-      expect(res.status).to.equal(200);
-      expect(res.body).to.deep.equal({ user: mockUser });
-    });
-
-    it('should return 400 if email is missing', async () => {
-      const res = await serv.put('/api/user/update').send({  }).set('Cookie', cookies);
-
-      expect(res.status).to.equal(400);
-      expect(res.body).to.deep.equal({ message: 'Email is required to identify the user' });
-    });
-
-    it('should return 404 if user is not found', async () => {
-      const reqBody = {
-        email: 'Noah@gmail.com',
-        name: 'Noah',
-        age: 30
-      };
-
-      userStub.resolves(null);
-
-      const res = await serv.put('/api/user/update').send(reqBody).set('Cookie', cookies);
-
-      expect(res.status).to.equal(404);
-      expect(res.body).to.deep.equal({ message: 'User not found' });
-    });
-
-    it('should return 500 if there is a database error', async () => {
-      const reqBody = {
-        email: 'Noah@gmail.com',
-        name: 'Noah',
-        age: 30
-      };
-
-      userStub.rejects(new Error('Database error'));
-
-      const res = await serv.put('/api/user/update').send(reqBody).set('Cookie', cookies);
-
-      expect(res.status).to.equal(500);
-      expect(res.body).to.deep.equal({ message: 'Server error while updating user' });
-    });
-
-    afterEach(() => {
-      sinon.restore();
-    });
-  });
-
-  describe('PUT /winning/update', () => {
-    let winningStub; 
-    let testWinningId;
-    let testGameId;
-    let testUserId;
-    beforeEach(() => {
-      winningStub = sinon.stub(Winning, 'findOneAndUpdate');
-      testWinningId = new mongoose.Types.ObjectId();
-      testGameId = new mongoose.Types.ObjectId();
-      testUserId = new mongoose.Types.ObjectId();
+      sinon.stub(User, 'find').resolves([{ 
+        name: 'Lebron'
+      }]);
 
       sinon.stub(User, 'findOneAndUpdate').resolves({
         name: 'Danny',
@@ -976,146 +887,27 @@ describe('API Route Tests', () => {
       cookies = response.headers['set-cookie'];
     });
 
-    it('should update winning successfully', async () => {
-      const reqBody = {
-        gameId: testGameId.toString(),
-        userId: testUserId.toString(),
-        winning: '500'
-      };
-
-      const mockWinning = {
-        _id: testWinningId.toString(),
-        gameId: testGameId.toString(),
-        userId: testUserId.toString(),
-        winning: '500'
-      };
-
-      winningStub.resolves(mockWinning);
-
-      const res = await serv.put('/api/Winning/update').send(reqBody).set('Cookie', cookies);
-
-      expect(res.status).to.equal(200);
-      expect(res.body).to.deep.equal({ winning: mockWinning });
+    it('should respond with a json array and status 200', async () => {
+      const response = await serv.get('/api/leaderboard/Blackjack').
+        set('Cookie', cookies); 
+      expect(response.status).to.be.equal(200);
+      assert.isArray(response.body.leaderboardData);
     });
 
-    it('should return 400 if gameId or userId is missing', async () => {
-      const res = await serv.put('/api/Winning/update').send({  }).set('Cookie', cookies);
-
-      expect(res.status).to.equal(400);
-      expect(res.body).to.deep.equal({ 
-        message: 'name and email are required to identify the winning' 
-      });
+    it('should respond with the correct data', async () => {
+      const response = await serv.get('/api/leaderboard/Blackjack').
+        set('Cookie', cookies); 
+      expect(response.body.leaderboardData).to.deep.equal(expectedResults);
     });
 
-    it('should return 500 if there is a database error', async () => {
-      const reqBody = {
-        gameId: testGameId.toString(),
-        userId: testUserId.toString(),
-        winning: '500'
-      };
-
-      winningStub.rejects(new Error('Database error'));
-
-      const res = await serv.put('/api/Winning/update').send(reqBody).set('Cookie', cookies);
-
-      expect(res.status).to.equal(500);
-      expect(res.body).to.deep.equal({ message: 'Server error while updating winning' });
+    it('should respond with a application/type json', async () => {
+      const response = await serv.get('/api/leaderboard/Blackjack').
+        set('Cookie', cookies);
+      expect(response.type).to.equal('application/json');
     });
 
-    afterEach(() => {
-      sinon.restore();
-    });
-  });
-
-  describe('PUT /lootbox/update', () => {
-    let lootboxStub; 
-    let testLootboxId;
-    let testUserId;
-    beforeEach(() => {
-      lootboxStub = sinon.stub(Lootbox, 'findOneAndUpdate');
-      testLootboxId = new mongoose.Types.ObjectId();
-      testUserId = new mongoose.Types.ObjectId();
-
-      sinon.stub(User, 'findOneAndUpdate').resolves({
-        name: 'Danny',
-        email: 'Dan@gmail.com',
-        pfp: 'unavailable'
-      });
-    });
-
-    let cookies;
-
-    it('should sign in', async function () {
-      sinon.stub(OAuth2Client.prototype, 'verifyIdToken').resolves({
-        getPayload: function () {
-          return {
-            email: 'Dan@gmail.com',
-            name: 'Danny',
-            picture: 'unavailable'
-          };
-        }
-      });
-      const response = await serv.post('/api/auth').
-        send({token : 'jj'});
-      expect(response.statusCode).to.equal(200);
-      expect(response.body.user.name).to.equal('Danny');
-      expect(response.body.user.email).to.equal('Dan@gmail.com');
-      cookies = response.headers['set-cookie'];
-    });
-
-    it('should update lootbox successfully', async () => {
-      const reqBody = {
-        userId: testUserId.toString(),
-        casesOpened: 10,
-        valueLost: 100,
-        valueWon: 30
-      };
-
-      const mockLootbox = {
-        _id: testLootboxId.toString(),
-        userId: testUserId.toString(),
-        casesOpened: 10,
-        valueLost: 100,
-        valueWon: 30
-      };
-
-      lootboxStub.resolves(mockLootbox);
-
-      const res = await serv.put('/api/lootbox/update').send(reqBody).set('Cookie', cookies);
-
-      expect(res.status).to.equal(200);
-      expect(res.body).to.deep.equal({ lootbox: mockLootbox });
-    });
-
-    it('should return 400 if gameId or userId is missing', async () => {
-      const res = await serv.put('/api/lootbox/update').send({  }).set('Cookie', cookies);
-
-      expect(res.status).to.equal(400);
-      expect(res.body).to.deep.equal({ 
-        message: 'userId is required to identify the lootbox' 
-      });
-    });
-
-    it('should return 500 if there is a database error', async () => {
-      const reqBody = {
-        userId: testUserId.toString(),
-        casesOpened: 10,
-        valueLost: 100,
-        valueWon: 30
-      };
-
-      lootboxStub.rejects(new Error('Database error'));
-
-      const res = await serv.put('/api/lootbox/update').send(reqBody).set('Cookie', cookies);
-
-      expect(res.status).to.equal(500);
-      expect(res.body).to.deep.equal({ message: 'Server error while updating lootbox' });
-    });
-
-    afterEach(() => {
+    after(()=>{
       sinon.restore();
     });
   });
 });
-
-
