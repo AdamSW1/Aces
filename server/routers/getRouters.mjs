@@ -53,10 +53,7 @@ routerGet.get('/user/:username',
  *       200:
  *         description: Lootbox data retrieved successfully
  */
-routerGet.get('/lootbox/:userId',
-  isAuthenticated,
-  checkRoleOrSelf(['owner', 'admin']),
-  getLootbox);
+routerGet.get('/lootbox/:userId', isAuthenticated, getLootbox);
 
 /**
  * @swagger
