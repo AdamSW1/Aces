@@ -132,16 +132,25 @@ export default function OpenLoot() {
    * Sets all related states
    * Updates the user balance
    */
-  const handleStart = () => {
+  const handleStart = async () => {
+    let data;
+    if (lootbox.length === 0) {
+      data = await fetchInfo(`/api/lootbox/${userId}`);
+      setLootbox(data.lootbox);
+      updateLootbox(data.lootbox[0].casesOpened + 1 || 1, username, data.lootbox[0].valueLost, data.lootbox[0].valueWon, refreshSession);
+    }else{
+      setLootbox(prevLootBoxes => prevLootBoxes.map(lootbox => ({
+        ...lootbox, 
+        casesOpened: lootbox.casesOpened + 1
+      })));
+      updateLootbox(lootbox[0].casesOpened + 1 || 1, username, lootbox[0].valueLost, lootbox[0].valueWon, refreshSession);
+    }
     updateBalance(email, balance, boxToShow.price, refreshSession);
     const randomIndex = Math.floor(Math.random() * prizeList.length);
     setPrizeIndex(randomIndex);
     setStart(false);
-    setLootbox(prevLootBoxes => prevLootBoxes.map(lootbox => ({
-      ...lootbox, 
-      casesOpened: lootbox.casesOpened + 1
-    })));
-    updateLootbox(lootbox[0].casesOpened + 1, username, lootbox[0].valueLost, lootbox[0].valueWon, refreshSession);
+    
+    
     setIsRunning(true);
     setTimeout(() => {
       setStart(true);
@@ -249,11 +258,13 @@ export default function OpenLoot() {
           />
         </div>
         <div className="startBoxSpin">
-          <button className="lootButton" onClick={() => handleStart()} disabled={isRunning}>
+          <button className="lootButton" onClick={() => handleStart()} disabled={isRunning || balance < boxToShow.price}>
             {t("openlootpage.startButton")}
           </button>
         </div>
-
+        {balance < boxToShow.price &&
+          <p>Not enough money!</p>
+        }
         {isDisplayed && (
           <section id="rules">
             <ShowPrize />

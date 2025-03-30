@@ -9,6 +9,8 @@ import {
   DialogContent,
   DialogActions,
   Button,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
@@ -26,6 +28,8 @@ import { updateInventory } from "../utils/update_utils.mjs";
  */
 export default function ProfileTab() {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [highlightColor, setHighlightColor] = useState("yellow");
   const [textColor, setTextColor] = useState("white");
   const [selectedItem, setSelectedItem] = useState(null);
@@ -34,7 +38,6 @@ export default function ProfileTab() {
   const [remainingItems, setRemainingItems] = useState([]);
   const { username, balance, picture, refreshSession, email } = useAuth();
   const [bgColor, setBgColor] = useState("#333");
-
 
   useEffect(() => {
     /**
@@ -51,7 +54,6 @@ export default function ProfileTab() {
 
       const bgColor = rootStyle.getPropertyValue("--333").trim();
       setBgColor(bgColor);
-
     };
     window.addEventListener("themeChange", updateColor);
     updateColor();
@@ -109,14 +111,15 @@ export default function ProfileTab() {
   useEffect(() => {
     setFeaturedItems(inventory
       .sort((a, b) => (b.itemData[0]?.price || 0) - (a.itemData[0]?.price || 0))
-      .slice(0, 3));
-  }, [inventory]);
+      .slice(0, isMobile ? 1 : 3));
+  }, [inventory, isMobile]);
 
   useEffect(() => {
     setRemainingItems(inventory.filter(
       (item) => !featuredItems.some((featured) => featured === item)
     ));
   }, [featuredItems, inventory]);
+
   return (
     <Box>
       <Card
@@ -126,73 +129,99 @@ export default function ProfileTab() {
           width: "100%",
           height: "100%",
           backgroundColor: "transparent",
-          p: 2,
+          p: isMobile ? 1 : 2,
         }}
       >
         <Box
           display="flex"
+          flexDirection={isMobile ? "column" : "row"}
           alignItems="center"
           width="100%"
           sx={{
-            ml: 4,
+            ml: isMobile ? 0 : 4,
             backgroundColor: "rgba(255, 255, 255, 0.05)",
             borderRadius: "12px",
-            p: 2,
+            p: isMobile ? 1 : 2,
           }}
         >
           <Avatar
             src={picture}
             alt="Profile Image"
             sx={{
-              width: 100,
-              height: 100,
+              width: isMobile ? 70 : 100,
+              height: isMobile ? 70 : 100,
               color: highlightColor,
               transition: "transform 0.3s ease",
               "&:hover": {
                 transform: "scale(1.1)",
               },
+              mb: isMobile ? 1 : 0,
             }}
           />
-          <Typography color={textColor} variant="h2" sx={{ ml: 3 }}>
+          <Typography 
+            color={textColor} 
+            variant={isMobile ? "h4" : "h2"}
+            sx={{ 
+              ml: isMobile ? 0 : 3,
+              textAlign: isMobile ? "center" : "left",
+              mb: isMobile ? 1 : 0 
+            }}
+          >
             {username}
           </Typography>
 
-          <Typography
-            color="green"
-            variant="h3"
-            sx={{ ml: "auto", mr: 1, pr: 4 }}
-          >
-            {balance}$
-          </Typography>
-          <Button
-            onClick={() => {
-              addBalance(email, balance, 1000, refreshSession);
-            }}
-            variant="outlined"
-            fullWidth
-            sx={{
-              maxWidth: "200px",
-              height: "50px",
-              backgroundColor: bgColor,
-              color: `${textColor}`,
-              mr:6
+          <Box 
+            sx={{ 
+              display: "flex", 
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: "center", 
+              ml: isMobile ? 0 : "auto",
+              width: isMobile ? "100%" : "auto"
             }}
           >
-            {t("settings.addBalanceButton")}
-          </Button>
+            <Typography
+              color="green"
+              variant={isMobile ? "h5" : "h3"}
+              sx={{ 
+                mr: isMobile ? 0 : 1,
+                pr: isMobile ? 0 : 4,
+                textAlign: isMobile ? "center" : "right",
+                mb: isMobile ? 1 : 0
+              }}
+            >
+              {balance}$
+            </Typography>
+            <Button
+              onClick={() => {
+                addBalance(email, balance, 1000, refreshSession);
+              }}
+              variant="outlined"
+              fullWidth
+              sx={{
+                maxWidth: isMobile ? "100%" : "200px",
+                height: "50px",
+                backgroundColor: bgColor,
+                color: `${textColor}`,
+                mr: isMobile ? 0 : 6
+              }}
+            >
+              {t("settings.addBalanceButton")}
+            </Button>
+          </Box>
         </Box>
 
-        <CardContent>
+        <CardContent sx={{ p: isMobile ? 1 : 2 }}>
           <Box
             sx={{
-              ml: 4,
+              ml: isMobile ? 0 : 4,
               backgroundColor: "rgba(255, 255, 255, 0.08)",
               borderRadius: "12px",
-              p: 3,
+              p: isMobile ? 2 : 3,
               display: "flex",
+              flexDirection: isMobile ? "column" : "row",
               justifyContent: "space-evenly",
               alignItems: "center",
-              width: "calc(100% - 32px)",
+              width: isMobile ? "100%" : "calc(100% - 32px)",
             }}
             mt={2}
           >
@@ -202,7 +231,10 @@ export default function ProfileTab() {
                 flexDirection="column"
                 alignItems="center"
                 key={index}
-                sx={{ cursor: "pointer" }}
+                sx={{ 
+                  cursor: "pointer",
+                  mb: isMobile && index < featuredItems.length - 1 ? 3 : 0
+                }}
                 onClick={() => handleItemClick(item)}
               >
                 <Avatar
@@ -212,8 +244,8 @@ export default function ProfileTab() {
                   }
                   alt={item.itemData[0]?.name || "Featured Item"}
                   sx={{
-                    width: 200,
-                    height: 200,
+                    width: isMobile ? 150 : 200,
+                    height: isMobile ? 150 : 200,
                     borderRadius: "8px",
                     transition: "transform 0.3s ease",
                     boxShadow: "0 0 20px rgb(140, 166, 57)",
@@ -227,10 +259,11 @@ export default function ProfileTab() {
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
-                    maxWidth: '250px'
+                    maxWidth: isMobile ? '150px' : '250px',
+                    fontSize: isMobile ? '0.9rem' : '1.25rem',
                   }}
                 >
-                  <Box display="flex" flexDirection="column">
+                  <Box display="flex" flexDirection="column" alignItems="center">
                     <div>{item.itemData[0].name}</div>
                     <div>{item.itemData[0].price + "$"}</div>
                   </Box>
@@ -241,13 +274,13 @@ export default function ProfileTab() {
 
           <Box
             sx={{
-              ml: 4,
+              ml: isMobile ? 0 : 4,
               mt: 4,
-              maxHeight: "600px",
+              maxHeight: isMobile ? "400px" : "600px",
               overflowY: "auto",
               backgroundColor: "rgba(0, 0, 0, 0.3)",
               borderRadius: "12px",
-              p: 2,
+              p: isMobile ? 1 : 2,
               "&::-webkit-scrollbar": {
                 width: "8px",
               },
@@ -264,7 +297,7 @@ export default function ProfileTab() {
               display="flex"
               justifyContent="center"
               flexWrap="wrap"
-              gap={10}
+              gap={isMobile ? 2 : 10}
             >
               {remainingItems.length > 0 || featuredItems.length > 0 ? (
                 remainingItems.map((item, index) => {
@@ -287,8 +320,8 @@ export default function ProfileTab() {
                         }
                         alt={itemName}
                         sx={{
-                          width: 200,
-                          height: 200,
+                          width: isMobile ? 120 : 200,
+                          height: isMobile ? 120 : 200,
                           border: "solid white 1px",
                           borderRadius: "4px",
                           opacity: 0.7,
@@ -321,17 +354,23 @@ export default function ProfileTab() {
             backgroundColor: "rgb(56, 56, 56)",
             textAlign: "center",
             color: "white",
-            p: 3,
+            p: isMobile ? 2 : 3,
             borderRadius: "12px",
+            m: isMobile ? 1 : 'auto',
+            width: isMobile ? 'calc(100% - 32px)' : 'auto',
           },
         }}
       >
         {selectedItem && (
           <>
-            <DialogTitle sx={{ fontSize: "1.5rem", fontWeight: "bold" }}>
+            <DialogTitle sx={{ 
+              fontSize: isMobile ? "1.2rem" : "1.5rem", 
+              fontWeight: "bold",
+              p: isMobile ? 1 : 2
+            }}>
               {selectedItem.itemData[0]?.name}
             </DialogTitle>
-            <DialogContent>
+            <DialogContent sx={{ p: isMobile ? 1 : 2 }}>
               <Avatar
                 src={
                   selectedItem.itemData[0]?.images[0] ||
@@ -339,15 +378,15 @@ export default function ProfileTab() {
                 }
                 alt={selectedItem.itemData[0]?.name || "Item"}
                 sx={{
-                  width: 200,
-                  height: 200,
+                  width: isMobile ? 150 : 200,
+                  height: isMobile ? 150 : 200,
                   mx: "auto",
                   mb: 2,
                   borderRadius: "4px",
                   border: "2px solid white",
                 }}
               />
-              <Typography variant="h6">
+              <Typography variant={isMobile ? "body1" : "h6"}>
                 {t("profiletab.item_value")}{selectedItem.itemData[0]?.price}
               </Typography>
             </DialogContent>
@@ -372,11 +411,14 @@ export default function ProfileTab() {
                   updateInventory(updatedInventory, email, refreshSession);
                   setSelectedItem(null);
                 }}
-                sx={{ width: "45%" }}
+                sx={{ width: isMobile ? "80%" : "45%" }}
               >
-                {`${t("profiletab.sell_to_us_for_80_percent")} ($${(
-                  selectedItem.itemData[0].price * 0.8
-                ).toFixed(2)})`}
+                {isMobile 
+                  ? t("profiletab.sell_to_us_for_80_percent")
+                  : `${t("profiletab.sell_to_us_for_80_percent")} ($${(
+                      selectedItem.itemData[0].price * 0.8
+                    ).toFixed(2)})`
+                }
               </Button>
             </DialogActions>
           </>
