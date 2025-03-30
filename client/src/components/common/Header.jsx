@@ -22,7 +22,6 @@ export default function Header() {
   useEffect(() => {
     const handleGlobalMessage = (receivedMessage) => {
       if (!messageVisible) {
-        console.log("Message received:", receivedMessage);
         setGlobalMessages(receivedMessage);
         setMessageVisible(true);
   
