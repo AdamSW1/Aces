@@ -808,7 +808,7 @@ describe('API Get Tests', () => {
         favGames: null,
         inventory: null,
         role: 'admin'
-      }]
+      }];
 
       // Stub the chain for the leaderboard query
       sinon.stub(User, 'find').returns({
@@ -825,7 +825,7 @@ describe('API Get Tests', () => {
 
     it('should respond with the correct data', async () => {
       const response = await serv.get('/api/leaderboard'); 
-      expect(response.body.leaderboardData).to.deep.equal(expectedResults)
+      expect(response.body.leaderboardData).to.deep.equal(expectedResults);
     });
 
     it('should respond with a application/type json', async () => {
@@ -842,17 +842,17 @@ describe('API Get Tests', () => {
     let expectedResults;
     before(() => {
       expectedResults = [{
-          "username": "Lebron",
-          "winnings": {
-            "winning": 4000000
-          }
-        }];
+        'username': 'Lebron',
+        'winnings': {
+          'winning': 4000000
+        }
+      }];
 
       // Stub the chain for the leaderboard query
       sinon.stub(Winning, 'find').returns({
         limit: sinon.stub().returnsThis(),
         sort: sinon.stub().returns([{ 
-          "winning": 4000000
+          'winning': 4000000
         }])
       });
 
@@ -895,14 +895,14 @@ describe('API Get Tests', () => {
     });
 
     it('should respond with the correct data', async () => {
-      const response = await serv.get('/api/leaderboard/Blackjack')
-        .set('Cookie', cookies); 
-      expect(response.body.leaderboardData).to.deep.equal(expectedResults)
+      const response = await serv.get('/api/leaderboard/Blackjack').
+        set('Cookie', cookies); 
+      expect(response.body.leaderboardData).to.deep.equal(expectedResults);
     });
 
     it('should respond with a application/type json', async () => {
-      const response = await serv.get('/api/leaderboard/Blackjack')
-      .set('Cookie', cookies);;
+      const response = await serv.get('/api/leaderboard/Blackjack').
+        set('Cookie', cookies);
       expect(response.type).to.equal('application/json');
     });
 
