@@ -17,8 +17,8 @@ import { use } from "react";
 export default function Header() {
   const { username } = useAuth();
   const socket = io();
-  const [globalMessages, setGlobalMessages] = useState("Honkai: Star Rail's 2nd Year Anniversary Celebration Begins! Share the Anniversary Event to Get Stellar Jades and a Complete Set of Star Rail LIVE 2025 Commemorative Merchandise!");
-  const [messageVisible, setMessageVisible] = useState(true);
+  const [globalMessages, setGlobalMessages] = useState("");
+  const [messageVisible, setMessageVisible] = useState(false);
   useEffect(() => {
     socket.on("GlobalMessages", (receivedMessage) => {
       setGlobalMessages(receivedMessage);
@@ -27,7 +27,8 @@ export default function Header() {
      //time out to hide messages 
       setTimeout(() => {
         setMessageVisible(false);
-      }, 10000);
+        setGlobalMessages("");
+      }, 15000);
     });
 
     // Clean up the socket listener when the component unmounts
