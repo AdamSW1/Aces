@@ -193,7 +193,12 @@ export default function OpenLoot() {
    */
   function ShowPrize() {
     const prize = prizeList[prizeIndex];
-    socket.emit("GlobalMessages",  `${username} won ${prize.name} worth ${prize.price}`, "prize")
+
+    const prizeMessage = {
+      message: `${username} won ${prize.name} worth ${prize.price}`,
+      type: "prize", 
+    };
+    socket.emit("GlobalMessages", prizeMessage);   
     setIsRunning(false);
     return (
       <>

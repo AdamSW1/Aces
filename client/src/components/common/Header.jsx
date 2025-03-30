@@ -17,37 +17,31 @@ import { use } from "react";
 export default function Header() {
   const { username } = useAuth();
   const socket = io();
-  const [globalMessages, setGlobalMessages] = useState("SOmehitn something something");
-  const [messageVisible, setMessageVisible] = useState(true);
-  const [currentMessageType, setCurrentMessageType] = useState("admin");
-  
+  const [globalMessages, setGlobalMessages] = useState("");
+  const [messageVisible, setMessageVisible] = useState(false);
   useEffect(() => {
     socket.on("GlobalMessages", (receivedMessage, messageType) => {
-      if (messageType === "admin") {
-        // If an admin message comes in, override any existing message
+    
+      if(messageType == "admin"){
         setGlobalMessages(receivedMessage);
         setMessageVisible(true);
-        setCurrentMessageType("admin");
-
-        // Timeout to hide the admin message after 15 seconds
+  
+       //time out to hide messages 
         setTimeout(() => {
           setMessageVisible(false);
           setGlobalMessages("");
-          setCurrentMessageType("");
         }, 15000);
-      } else if (messageType === "prize" && currentMessageType !== "admin") {
-        // If a prize message comes in, only show it if no admin message is currently visible
+      }
+      else {
         setGlobalMessages(receivedMessage);
         setMessageVisible(true);
-        setCurrentMessageType("prize");
 
-        // Timeout to hide the prize message after 5 seconds
         setTimeout(() => {
           setMessageVisible(false);
           setGlobalMessages("");
-          setCurrentMessageType("");
-        }, 5000);
+        }, 15000);
       }
+      return
     });
 
     // Clean up the socket listener when the component unmounts
