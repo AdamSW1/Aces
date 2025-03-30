@@ -253,4 +253,9 @@ table {
   .game img {
     width: 70%;
   }
+
+  #leaderboard {
+    margin-top: 5vh;
+    margin-bottom: 5vh;
+  }
 }
