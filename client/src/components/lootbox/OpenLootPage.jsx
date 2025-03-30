@@ -141,7 +141,7 @@ export default function OpenLoot() {
       ...lootbox, 
       casesOpened: lootbox.casesOpened + 1
     })));
-    updateLootbox(lootbox[0].casesOpened + 1, username, lootbox[0].valueLost, lootbox[0].valueWon, refreshSession);
+    updateLootbox(lootbox[0].casesOpened + 1 || 1, username, lootbox[0].valueLost, lootbox[0].valueWon, refreshSession);
     setIsRunning(true);
     setTimeout(() => {
       setStart(true);
@@ -243,11 +243,13 @@ export default function OpenLoot() {
           />
         </div>
         <div className="startBoxSpin">
-          <button className="lootButton" onClick={() => handleStart()} disabled={isRunning}>
+          <button className="lootButton" onClick={() => handleStart()} disabled={isRunning || balance < boxToShow.price}>
             {t("openlootpage.startButton")}
           </button>
         </div>
-
+        {balance < boxToShow.price &&
+          <p>Not enough money!</p>
+        }
         {isDisplayed && (
           <section id="rules">
             <ShowPrize />
