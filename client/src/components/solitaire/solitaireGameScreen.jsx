@@ -248,7 +248,7 @@ export function SolitaireGameScreen() {
   function endGame() {
 
     //update losses if nothing is won
-    if (payout < 0) {
+    if (payout <= 0) {
       const newLoss = (losses + (bet - payout));
       updateLosses(newLoss, email, refreshSession);
     }

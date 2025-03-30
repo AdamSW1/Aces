@@ -5,6 +5,18 @@
     "statsTab": "Statistiques",
     "adminTab": "Administrateur"
   },
+  "stats": {
+    "lost": "Tu as Perdu",
+    "lootbox": "Boîtes à butin",
+    "won": "Vous avez gagné",
+    "totalWin": "Gains totaux",
+    "cases": "Boîtes ouvertes",
+    "item": "Valeur de l'objet gagné",
+    "losses": "Pertes",
+    "statistics": "Statistiquement, votre meilleur jeu est",
+    "nobox": "Aucune boîte de butin ouverte pour le moment !",
+    "nowins" : "Aucun gain pour l'instant!"
+  },
   "settings": {
     "title": "⚙️ Paramètres ⚙️",
     "language": "Langue",

@@ -5,6 +5,18 @@
     "statsTab": "Stats",
     "adminTab": "Admin"
   },
+  "stats": {
+    "lost": "You've Lost",
+    "lootbox": "Lootbox",
+    "won": "You've Won",
+    "totalWin" : "Total Winnings",
+    "cases" : "Cases Opened",
+    "item" : "Item Value Won",
+    "losses" : "Losses",
+    "statistics" : "Statisically, your best game is",
+    "nobox" : "No Lootboxes Opened Yet!",
+    "nowins" : "No Winnings Yet!"
+  },
   "settings": {
     "title": "⚙️ Settings ⚙️",
     "language": "Language",

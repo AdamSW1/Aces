@@ -1,11 +1,14 @@
 import express from 'express';
 import {
-  getUserByName, getUsers,
-  getWinnings,
+  getUserByName, 
+  getUsers,
   isAuthenticated,
-  checkSession,
+  checkSession, 
   getLossesLeaderboard,
-  getGameLeaderboard
+  getGameLeaderboard,
+  getWinningsByGame,
+  getWinningsByUser,
+  getLootbox
 } from '../controllers/controllers.mjs';
 import {
   getLobbies, getRooms, getHand, getChips,
@@ -34,6 +37,26 @@ routerGet.get('/user/:username',
   isAuthenticated,
   checkRoleOrSelf(['owner', 'admin']),
   getUserByName);
+
+/**
+ * @swagger
+ * /lootbox/{userId}:
+ *   get:
+ *     summary: Get lootbox by userId
+ *     parameters:
+ *       - in: path
+ *         userId: userId
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Lootbox data retrieved successfully
+ */
+routerGet.get('/lootbox/:userId',
+  isAuthenticated,
+  checkRoleOrSelf(['owner', 'admin']),
+  getLootbox);
 
 /**
  * @swagger
@@ -102,7 +125,29 @@ routerGet.get('/leaderboard/:gameId', isAuthenticated, getGameLeaderboard);
 routerGet.get('/winnings/:username/:gameName',
   isAuthenticated,
   checkRoleOrSelf(['owner', 'admin']),
-  getWinnings);
+  getWinningsByGame);
+
+/**
+ * @swagger
+ * /winnings/{userName}:
+ *   get:
+ *     summary: Get winnings for a user in all ganes
+ *     parameters:
+ *       - in: path
+ *         name: userName
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Winnings data retrieved successfully
+ *       401:
+ *         description: Unauthorized, authentication required
+ */
+routerGet.get('/winnings/:username',
+  isAuthenticated,
+  checkRoleOrSelf(['owner', 'admin']),
+  getWinningsByUser);
 
 /**
  * @swagger
