@@ -44,6 +44,10 @@
     max-height: fit-content;
   }
 
+  #header p {
+    font-size: 75%;
+  }
+
   #logo-image, #lootbox-image {
     height: 50px;
   }
