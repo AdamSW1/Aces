@@ -20,22 +20,25 @@ export default function Header() {
   const [globalMessages, setGlobalMessages] = useState(" emssage");
   const [messageVisible, setMessageVisible] = useState(false);
   useEffect(() => {
-    socket.on("GlobalMessageLoot", (receivedMessage) => {
-      const message = receivedMessage 
-      setGlobalMessages(message);
-      setMessageVisible(true);
-
-      setTimeout(() => {
-        setMessageVisible(false);
-        setGlobalMessages("");
-      }, 15000);
-    });
-
-    // Clean up the socket listener when the component unmounts
-    return () => {
-      socket.off("GlobalMessageLoot");
+    const handleGlobalMessage = (receivedMessage) => {
+      if (!messageVisible) {
+        console.log("Message received:", receivedMessage);
+        setGlobalMessages(receivedMessage);
+        setMessageVisible(true);
+  
+        setTimeout(() => {
+          setMessageVisible(false);
+          setGlobalMessages("");
+        }, 10000);
+      }
     };
-  }, []);
+  
+    socket.on("GlobalMessageLoot", handleGlobalMessage);
+  
+    return () => {
+      socket.off("GlobalMessageLoot", handleGlobalMessage);
+    };
+  }, [messageVisible]); 
   return (
     <header id="header">
       <Login />

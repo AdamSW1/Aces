@@ -103,7 +103,7 @@
   
  
   white-space: nowrap;
-  animation: moveText 15s linear infinite;
+  animation: moveText 10s linear infinite;
   color: rgb(218, 27, 202); 
   z-index: 9999;
 }
