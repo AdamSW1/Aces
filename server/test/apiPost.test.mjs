@@ -2,11 +2,8 @@ import request from 'supertest';
 import sinon from 'sinon';
 import * as chai from 'chai';
 import User from '../models/User.mjs';
-import Winning from '../models/Winning.mjs';
-import mongoose from 'mongoose';
 import server from '../app.js';
 import { OAuth2Client } from 'google-auth-library';
-import Lootbox from '../models/Lootboxes.mjs';
 
 const expect = chai.expect;
 const serv = request(server);
