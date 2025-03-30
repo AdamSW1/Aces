@@ -190,7 +190,6 @@ export default function StatsTab() {
             }}
             mt={2}
           >
-            {/* Winnings Section */}
             {winnings == null ? (
               <StatSection title={t("stats.nowins")} />
             ) : (
@@ -209,7 +208,6 @@ export default function StatsTab() {
               </StatSection>
             )}
 
-            {/* Lootbox Section */}
             {lootbox == null ? (
               <StatSection title={t("stats.nobox")} />
             ) : (
@@ -233,7 +231,6 @@ export default function StatsTab() {
               </StatSection>
             )}
 
-            {/* Losses Section */}
             <StatSection title={t("stats.lost")}>
               <Typography
                 color={highlightColor}
@@ -248,7 +245,6 @@ export default function StatsTab() {
             </StatSection>
           </Box>
           
-          {/* Game statistics footer */}
           {game.gameName && (
             <Box 
               display="flex" 

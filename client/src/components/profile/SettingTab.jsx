@@ -109,7 +109,6 @@ export default function SettingTab() {
         {t("settings.title")}
       </Typography>
 
-      {/* Language Selection */}
       <Typography
         variant={isMobile ? "subtitle1" : "h6"}
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
@@ -140,7 +139,7 @@ export default function SettingTab() {
                 color: textColor,
                 backgroundColor: bgColor,
                 fontSize: isMobile ? "0.8rem" : "0.875rem",
-                height: isMobile ? "45px" : "40px", // Slightly taller on mobile for easier tapping
+                height: isMobile ? "45px" : "40px",
               }}
             />
           }
@@ -154,7 +153,6 @@ export default function SettingTab() {
         </Select>
       </FormControl>
 
-      {/* Contrast Selection */}
       <Typography
         variant={isMobile ? "subtitle1" : "h6"}
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
@@ -202,7 +200,6 @@ export default function SettingTab() {
         </Select>
       </FormControl>
 
-      {/* Theme Selection */}
       <Typography
         variant={isMobile ? "subtitle1" : "h6"}
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
