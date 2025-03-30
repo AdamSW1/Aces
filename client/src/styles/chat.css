@@ -16,6 +16,7 @@
 #chat-header h1{
   margin: unset;
   padding: unset;
+  font-size: inherit;
 }
 
 #chat-arrow {

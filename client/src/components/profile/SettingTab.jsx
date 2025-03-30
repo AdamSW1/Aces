@@ -6,6 +6,8 @@ import {
   Typography,
   Box,
   OutlinedInput,
+  useMediaQuery,
+  useTheme,
 } from "@mui/material";
 import themeUtil from "../utils/theme_utils.mjs";
 import { useTranslation } from "react-i18next";
@@ -18,15 +20,16 @@ import { useTranslation } from "react-i18next";
  */
 export default function SettingTab() {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
   const [contrast, setContrast] = useState("Light");
 
   const storedTheme = localStorage.getItem("theme") || "dark";
-  const [theme, setTheme] = useState(storedTheme);
+  const [themeMode, setThemeMode] = useState(storedTheme);
 
   const storedLanguage = localStorage.getItem("language") || "en";
   const [language, setLanguage] = useState(storedLanguage);
-
 
   useEffect(() => {
     i18n.changeLanguage(language);
@@ -34,17 +37,17 @@ export default function SettingTab() {
   }, [language, i18n]);
 
   useEffect(() => {
-    themeUtil(theme);
-    localStorage.setItem("theme", theme);
+    themeUtil(themeMode);
+    localStorage.setItem("theme", themeMode);
     window.dispatchEvent(new Event("themeChange"));
-  }, [theme]);
+  }, [themeMode]);
 
   /**
    * Handles the change of the theme state
-   * @param {String} theme - The new theme
+   * @param {String} themeMode - The new theme
    */
-  const toggleTheme = (theme) => {
-    setTheme(theme);
+  const toggleTheme = (themeMode) => {
+    setThemeMode(themeMode);
   };
 
   /**
@@ -87,7 +90,7 @@ export default function SettingTab() {
   return (
     <Box
       sx={{
-        padding: "2rem",
+        padding: isMobile ? "1rem" : "2rem",
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
@@ -97,13 +100,17 @@ export default function SettingTab() {
         borderRadius: "8px",
       }}
     >
-      <Typography variant="h4" gutterBottom color={textColor}>
+      <Typography 
+        variant={isMobile ? "h5" : "h4"} 
+        gutterBottom 
+        color={textColor}
+        sx={{ mb: isMobile ? 2 : 3 }}
+      >
         {t("settings.title")}
       </Typography>
 
-      {/* Language Selection */}
       <Typography
-        variant="h6"
+        variant={isMobile ? "subtitle1" : "h6"}
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
@@ -112,9 +119,9 @@ export default function SettingTab() {
       <FormControl
         fullWidth
         sx={{
-          marginBottom: "1rem",
+          marginBottom: isMobile ? "1.5rem" : "1rem",
           alignSelf: "flex-start",
-          maxWidth: "400px",
+          maxWidth: isMobile ? "100%" : "400px",
         }}
       >
         <Select
@@ -124,14 +131,15 @@ export default function SettingTab() {
           sx={{
             color: textColor,
             backgroundColor: bgColor,
+            fontSize: isMobile ? "0.8rem" : "0.875rem",
           }}
           input={
             <OutlinedInput
               sx={{
                 color: textColor,
                 backgroundColor: bgColor,
-                fontSize: "0.875rem",
-                height: "40px",
+                fontSize: isMobile ? "0.8rem" : "0.875rem",
+                height: isMobile ? "45px" : "40px",
               }}
             />
           }
@@ -145,9 +153,8 @@ export default function SettingTab() {
         </Select>
       </FormControl>
 
-      {/* Contrast Selection */}
       <Typography
-        variant="h6"
+        variant={isMobile ? "subtitle1" : "h6"}
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
@@ -157,7 +164,8 @@ export default function SettingTab() {
         fullWidth
         sx={{
           alignSelf: "flex-start",
-          maxWidth: "400px",
+          maxWidth: isMobile ? "100%" : "400px",
+          marginBottom: isMobile ? "1.5rem" : "1rem",
         }}
       >
         <Select
@@ -167,7 +175,18 @@ export default function SettingTab() {
           sx={{
             color: textColor,
             backgroundColor: bgColor,
+            fontSize: isMobile ? "0.8rem" : "0.875rem",
           }}
+          input={
+            <OutlinedInput
+              sx={{
+                color: textColor,
+                backgroundColor: bgColor,
+                fontSize: isMobile ? "0.8rem" : "0.875rem",
+                height: isMobile ? "45px" : "40px",
+              }}
+            />
+          }
         >
           <MenuItem value="Light" sx={{ color: "black" }}>
             {t("contrastOptions.default")}
@@ -181,9 +200,8 @@ export default function SettingTab() {
         </Select>
       </FormControl>
 
-      {/* Theme Selection */}
       <Typography
-        variant="h6"
+        variant={isMobile ? "subtitle1" : "h6"}
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
         color={textColor}
       >
@@ -193,18 +211,29 @@ export default function SettingTab() {
         fullWidth
         sx={{
           alignSelf: "flex-start",
-          maxWidth: "400px",
+          maxWidth: isMobile ? "100%" : "400px",
           marginBottom: "0.5rem",
         }}
       >
         <Select
-          value={theme}
+          value={themeMode}
           onChange={(e) => toggleTheme(e.target.value)}
           label={t("settings.theme")}
           sx={{
             color: textColor,
             backgroundColor: bgColor,
+            fontSize: isMobile ? "0.8rem" : "0.875rem",
           }}
+          input={
+            <OutlinedInput
+              sx={{
+                color: textColor,
+                backgroundColor: bgColor,
+                fontSize: isMobile ? "0.8rem" : "0.875rem",
+                height: isMobile ? "45px" : "40px",
+              }}
+            />
+          }
         >
           <MenuItem value="light" sx={{ color: "black" }}>
             {t("themeOptions.light")}

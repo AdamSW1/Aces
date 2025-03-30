@@ -32,7 +32,7 @@
 #game-section {
   flex: 2;
   margin: 0 50px;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 #game-section h2 {
@@ -44,7 +44,8 @@
 }
 
 #game-menu .game img {
-  width: 50%;
+  width: 7vw;
+  height: fit-content;
 }
 
 .column {
@@ -221,8 +222,8 @@ table {
     font-size: 1.2rem;
   }
 
-  .game img {
-    width: 60%;
+  #game-menu .game img {
+    width: 35vw;
   }
 
   #leaderboard {
@@ -250,7 +251,12 @@ table {
     font-size: 1rem;
   }
 
-  .game img {
-    width: 70%;
+  #game-menu .game img {
+    width: 40vw;
+  }
+
+  #leaderboard {
+    margin-top: 5vh;
+    margin-bottom: 5vh;
   }
 }
