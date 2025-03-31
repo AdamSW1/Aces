@@ -140,7 +140,8 @@
       "boxPrice": "La valeur de cette box est de ${boxPrice}, ce qui correspond à la valeur moyenne de tous les objets dans cette box.",
       "deduction": "Chaque fois que vous cliquez sur le bouton de démarrage, ${{boxPrice}} sera déduit de votre compte.",
       "itemSell": "Une fois que vous avez gagné un objet, vous pouvez soit le vendre à 80 % de sa valeur, soit l'ajouter à votre inventaire !"
-    }
+    },
+    "globalMessage": "{{username}} a gagné {{prize}} avec une valeur de {{amount}}$"
   },
   "leaderboard": {
     "loading": "Chargement du classement...",

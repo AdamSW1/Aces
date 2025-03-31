@@ -202,9 +202,10 @@ export default function OpenLoot() {
    */
   function ShowPrize() {
     const prize = prizeList[prizeIndex];
+    const { t } = useTranslation();
 
     useEffect(() => {
-      const prizeMessage = `${username} won ${prize.name} worth ${prize.price}$`;
+      const prizeMessage = t("openlootpage.globalMessage", {username: username, prize: prize.name, amount: prize.price});
       socket.emit("GlobalMessages", prizeMessage);
   
       setIsRunning(false); 
