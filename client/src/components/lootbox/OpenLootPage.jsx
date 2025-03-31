@@ -11,7 +11,7 @@ import { updateLosses, addToInventory, updateLootbox } from "../utils/update_uti
 import { updateBalance } from "../utils/betting_utils.mjs";
 import { useTranslation } from "react-i18next";
 import fetchInfo from "../utils/request_utils";
-
+import {io} from "socket.io-client";
 /**
  * Displays the screen of opening a lootbox and handles all logic
  * @returns lootbox opening UI
@@ -36,7 +36,7 @@ export default function OpenLoot() {
   const [isDisplayed, setIsDisplayed] = useState(false);
   const [isRunning, setIsRunning] = useState(false);
   const [lootbox, setLootbox] = useState([]);
-  
+  const socket = io();
   const watchBox = watchesBox.find((box) => box.id === Number(id));
   const shoeBox = shoesBox.find((box) => box.id === Number(id));
   
@@ -202,7 +202,13 @@ export default function OpenLoot() {
    */
   function ShowPrize() {
     const prize = prizeList[prizeIndex];
-    setIsRunning(false);
+
+    useEffect(() => {
+      const prizeMessage = `${username} won ${prize.name} worth ${prize.price}$`;
+      socket.emit("GlobalMessages", prizeMessage);
+  
+      setIsRunning(false); 
+    }, [prize]); 
     return (
       <>
         <img src={prize.image} alt="prize image" className="popupImage" />

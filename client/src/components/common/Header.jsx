@@ -1,37 +1,71 @@
-import '../../styles/header.css';
-import Login from './Login';
+import "../../styles/header.css";
+import Login from "./Login";
 import { Link } from "react-router-dom";
-import { useAuth } from '../../hooks/useAuth';
-import ToggleTheme from './ToggleTheme';
-import ToggleLanguage from './ToggleLanguage';
-
+import { useAuth } from "../../hooks/useAuth";
+import ToggleTheme from "./ToggleTheme";
+import ToggleLanguage from "./ToggleLanguage";
+import { io } from "socket.io-client";
+import { useEffect, useState } from "react";
 /**
- * A React component that renders a Header containing a logo, a login section, balance section, 
- * links to different routes
- * 
+ * A React component that renders a Header containing a logo, a login section, balance section,
+ * links to different routes`
+ *
  * @component
  * @returns {React.JSX.Element} The rendered Header component.
  */
-export default function Header(){
+export default function Header() {
   const { username } = useAuth();
+  const socket = io();
+  const [globalMessages, setGlobalMessages] = useState(" emssage");
+  const [messageVisible, setMessageVisible] = useState(false);
 
-  return(
+
+
+  useEffect(() => {
+  /**
+   * A use effect to listen on emit messages to display global messages
+   * sets appropriate states for message display
+   * Has a check to prevent spam 
+   */
+    const handleGlobalMessage = (receivedMessage) => {
+      if (!messageVisible) {
+        setGlobalMessages(receivedMessage);
+        setMessageVisible(true);
+  
+        setTimeout(() => {
+          setMessageVisible(false);
+          setGlobalMessages("");
+        }, 10000);
+      }
+    };
+  
+    socket.on("GlobalMessageLoot", handleGlobalMessage);
+  
+    return () => {
+      socket.off("GlobalMessageLoot", handleGlobalMessage);
+    };
+  }, [messageVisible]); 
+  return (
     <header id="header">
-      <Login/>
-      
-      <Link to={"/"} >
-        <img id="logo-image" src="./assets/logo-temp.webp"/>
+      <Login />
+
+      <Link to={"/"}>
+        <img id="logo-image" src="./assets/logo-temp.webp" />
       </Link>
-      <div id="balance-section" style={{
-          visibility:
-            username ? "visible" : "hidden",
-        }}>
-      </div>
+      <div
+        id="balance-section"
+        style={{
+          visibility: username ? "visible" : "hidden",
+        }}
+      ></div>
       <Link to={"/lootboxes"}>
-        <img id="lootbox-image" src="./assets/lootbox.svg"/>
+        <img id="lootbox-image" src="./assets/lootbox.svg" />
       </Link>
-      <ToggleTheme/>
-      <ToggleLanguage/>
+
+      {messageVisible && <div id="global-message">{globalMessages}</div>}
+
+      <ToggleTheme />
+      <ToggleLanguage />
     </header>
   );
 }

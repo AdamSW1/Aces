@@ -23,6 +23,11 @@ function setup(server) {
     io.on('connection', (socket) => {
       console.log('A user connected:', socket.id);
 
+      socket.join('GlobalMessageLoot');
+      socket.on('GlobalMessages', (message) => {    
+        // Emit the message to all clients in the "GlobalMessageLoot" room
+        io.to('GlobalMessageLoot').emit('GlobalMessageLoot', message);
+      });
       socket.on('joinRoom', (roomId, gameName, lobbyNumber, username) => {
         updateLobby(gameName, lobbyNumber, username, 'addPlayer');
         socket.join(roomId);
@@ -98,6 +103,7 @@ function setup(server) {
         //io.to('1').emit('gameResults', winners);  
      
       });
+   
 
       socket.on('joinRoulette', ( user) => {
         const lobby = lobbies.Roulette[0];
