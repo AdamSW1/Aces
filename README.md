@@ -45,7 +45,7 @@ for different kinds of rewards.
 
 ## Azure URL
 
-[Aces on azure - production](http://ace-hnasfuhthbckf9at.canadacentral-01.azurewebsites.net)
+[Aces on azure - production](http://ace-hnasfuhthbckf9at.canadacentral-01.azurewebsites.net)  
 [Aces on azure - development](dev-ace-fnbjdydef8fwhmb9.canadacentral-01.azurewebsites.net)
 ## References
 
