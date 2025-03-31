@@ -90,7 +90,7 @@ We decided to go with [betteruptime](https://betterstack.com/uptime). It's an al
 
 mitchell: performance improvements
 
-danny: translation, Global message when someone wins an expensive item
+danny: translation, Global message when someone wins an item in a lootbox
 
 noah: light mode dark mode, server coverage
 
