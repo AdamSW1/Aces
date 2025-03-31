@@ -72,7 +72,7 @@
     width: 250px;
     gap: 5px;
   }
-  h3, p {
+  #slots-main h3, #slots-main p {
     font-size: 50%;
   }
 
