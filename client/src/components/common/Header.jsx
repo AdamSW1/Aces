@@ -18,33 +18,41 @@ export default function Header() {
   const socket = io();
   const [globalMessages, setGlobalMessages] = useState(" emssage");
   const [messageVisible, setMessageVisible] = useState(false);
-
-
+  const [cooldown, setCooldown] = useState(false);
 
   useEffect(() => {
-  /**
-   * A use effect to listen on emit messages to display global messages
-   * sets appropriate states for message display
-   * Has a check to prevent spam 
-   */
+    /**
+     * A use effect to listen on emit messages to display global messages
+     * sets appropriate states for message display
+     * Has a check to prevent spam 
+     */
     const handleGlobalMessage = (receivedMessage) => {
-      if (!messageVisible) {
+      if (!messageVisible && !cooldown) {
         setGlobalMessages(receivedMessage);
         setMessageVisible(true);
-  
+
+        // Show message for 10 seconds
         setTimeout(() => {
           setMessageVisible(false);
           setGlobalMessages("");
-        }, 10000);
+          setCooldown(true);
+
+          // After 20 seconds of cooldown, allow a new message
+          setTimeout(() => {
+            setCooldown(false);
+          }, 20000); // Cooldown 
+        }, 10000); // Message display duration
       }
     };
-  
+
     socket.on("GlobalMessageLoot", handleGlobalMessage);
-  
+
+    // Cleanup the socket listener when the component unmounts
     return () => {
       socket.off("GlobalMessageLoot", handleGlobalMessage);
     };
-  }, [messageVisible]); 
+  }, [messageVisible, cooldown]); // Now listen to both messageVisible and cooldown
+
   return (
     <header id="header">
       <Login />
