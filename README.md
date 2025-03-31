@@ -82,7 +82,18 @@ Now:
 - **DEV**: To deploy in our dev deployment, create a tag from **YOUR FEATURE BRANCH** called ``dev-<your choice>``. EX. `dev-v1.0.0.0`
 - **PRODUCTION**: To deploy in our production deployment, create a tag from **STAGING** called ``prod-<your choice>``. EX. `prod-v1.0.0.0`
 
-
 ## Health Check choices
 
 We decided to go with [betteruptime](https://betterstack.com/uptime). It's an all-in-one monitoring solution. It has uptime monitoring, incident management and alerting. We were going to go with StatusCake because of it's advanced performance check, however the simple UI setup of betterUptime made us pivot.
+
+## Champion features
+
+mitchell: performance improvements
+
+danny: translation, Global message when someone wins an expensive item
+
+noah: light mode dark mode, server coverage
+
+adam: Setup user roles, protect api endpoints and add an admin UI
+
+rida: mobile css
