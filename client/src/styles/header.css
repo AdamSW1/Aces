@@ -91,7 +91,7 @@
 
 #global-message {
   position: fixed; 
-  top: 10vh; 
+  top: 15vh; 
   left: 50%;
   font-size: 2em;
   font-weight: bolder;
@@ -100,8 +100,6 @@
   background-color: rgba(0, 0, 0, 0); 
   width: 100%; 
   text-align: center;
-  
- 
   white-space: nowrap;
   animation: moveText 10s linear infinite;
   color: rgb(218, 27, 202); 
