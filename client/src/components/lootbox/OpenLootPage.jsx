@@ -202,14 +202,14 @@ export default function OpenLoot() {
    */
   function ShowPrize() {
     const prize = prizeList[prizeIndex];
-
-    useEffect(() => {
-      //this code emits messages to serverio for global messages. Works with the header component
-      // const prizeMessage = `${username} won ${prize.name} worth ${prize.price}$`;
-      // socket.emit("GlobalMessages", prizeMessage);
+    setIsRunning(false);
+    // useEffect(() => {
+    //   //this code emits messages to serverio for global messages. Works with the header component
+    //   // const prizeMessage = `${username} won ${prize.name} worth ${prize.price}$`;
+    //   // socket.emit("GlobalMessages", prizeMessage);
   
-      setIsRunning(false); 
-    }, [prize]); 
+    //   setIsRunning(false); 
+    // }, [prize]); 
     return (
       <>
         <img src={prize.image} alt="prize image" className="popupImage" />
