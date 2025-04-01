@@ -22,9 +22,6 @@ export default function SettingTab() {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-
-  const [contrast, setContrast] = useState("Light");
-
   const storedTheme = localStorage.getItem("theme") || "dark";
   const [themeMode, setThemeMode] = useState(storedTheme);
 
@@ -153,53 +150,7 @@ export default function SettingTab() {
         </Select>
       </FormControl>
 
-      <Typography
-        variant={isMobile ? "subtitle1" : "h6"}
-        sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
-        color={textColor}
-      >
-        {t("settings.contrast")}
-      </Typography>
-      <FormControl
-        fullWidth
-        sx={{
-          alignSelf: "flex-start",
-          maxWidth: isMobile ? "100%" : "400px",
-          marginBottom: isMobile ? "1.5rem" : "1rem",
-        }}
-      >
-        <Select
-          value={contrast}
-          onChange={(e) => setContrast(e.target.value)}
-          label="Contrast"
-          sx={{
-            color: textColor,
-            backgroundColor: bgColor,
-            fontSize: isMobile ? "0.8rem" : "0.875rem",
-          }}
-          input={
-            <OutlinedInput
-              sx={{
-                color: textColor,
-                backgroundColor: bgColor,
-                fontSize: isMobile ? "0.8rem" : "0.875rem",
-                height: isMobile ? "45px" : "40px",
-              }}
-            />
-          }
-        >
-          <MenuItem value="Light" sx={{ color: "black" }}>
-            {t("contrastOptions.default")}
-          </MenuItem>
-          <MenuItem value="Dark" sx={{ color: "black" }}>
-            {t("contrastOptions.high")}
-          </MenuItem>
-          <MenuItem value="Low" sx={{ color: "black" }}>
-            {t("contrastOptions.low")}
-          </MenuItem>
-        </Select>
-      </FormControl>
-
+     
       <Typography
         variant={isMobile ? "subtitle1" : "h6"}
         sx={{ marginBottom: "0.5rem", alignSelf: "flex-start" }}
