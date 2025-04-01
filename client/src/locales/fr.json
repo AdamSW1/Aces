@@ -310,6 +310,15 @@
       "score": "Score : {{score}}"
     },
     "endGameBtn": "Terminer le jeu"
+  },
+  "rouletteRules": {
+    "chooseBet": "Choisissez un pari, puis sélectionnez une case ou un groupe de catégories pour jouer !",
+    "countdown": "Une fois que tous les utilisateurs ont choisi un pari, la roue commencera le compte à rebours",
+    "betLocked": "Une fois la roue lancée, votre argent est pris et vous ne pouvez plus rien choisir.",
+    "payouts": {
+      "redBlackEvenOdd": "Choisir \"ROUGE\", \"NOIR\", \"PAIR\", \"IMPAIR\", \"1 à 18\", \"19 à 36\" rapporte 2x",
+      "dozens": "Choisir \"1er 12\", \"2e 12\", \"3e 12\" rapporte 3x",
+      "singles": "Les numéros uniques rapportent 36x"
+    }
   }
-  
 }

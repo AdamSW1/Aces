@@ -310,6 +310,17 @@
       "score": "Score: {{score}}"
     },
     "endGameBtn": "End Game"
-  }
-
+  },
+  
+    "rouletteRules": {
+      "chooseBet": "Choose a bet and then choose a slot or a category group to play!",
+      "countdown": "Once all users have chosen a bet the Wheel will start counting down",
+      "betLocked": "Once the wheel is spun your money is taken and you cannot choose anything else.",
+      "payouts": {
+        "redBlackEvenOdd": "Choosing \"RED\", \"BLACK\", \"EVEN\", \"ODD\", \"1 to 18\", \"19 to 36\" Pays out 2x",
+        "dozens": "Choosing \"1st 12\", \"2nd 12\", \"3rd 12\" Pays out 3x",
+        "singles": "Singles pay out 36x"
+      }
+    }
+  
 }

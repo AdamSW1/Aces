@@ -13,6 +13,8 @@ import { io } from "socket.io-client";
 import confetti from "canvas-confetti";
 import "../../styles/roulette.css";
 import { useTranslation } from "react-i18next";
+import GameInfo from "../common/GameInfo";
+
 
 /**
  * Shoots confetti when a player wins
@@ -119,6 +121,21 @@ export function RouletteGameScreen() {
 
   const selectedRef = useRef([]);
   const betAmountRef = useRef();
+  const RouletteRules =  (
+      <div>
+        <strong>{t("rouletteRules.chooseBet")}</strong>
+        <br />
+        <strong>{t("rouletteRules.countdown")}</strong>
+        <br />
+        <strong>{t("rouletteRules.betLocked")}</strong>
+        <ul>
+          <li>{t("rouletteRules.payouts.redBlackEvenOdd")}</li>
+          <li>{t("rouletteRules.payouts.dozens")}</li>
+          <li>{t("rouletteRules.payouts.singles")}</li>
+        </ul>
+      </div>
+    );
+  
   useEffect(() => {
     socketRef.current = io();
 
@@ -351,8 +368,12 @@ export function RouletteGameScreen() {
         balance={balance}
       />
       <section id="wheel-cont">
+      <GameInfo rules = {RouletteRules}/>
+
         <h1 className="roulette-title">{t("roulette.title")}</h1>
+        
         <p className="timer-text">
+          
           {t("roulette.nextSpinIn")}{" "}
           <span className="timer-number">{timer}</span> {t("roulette.seconds")}
         </p>
