@@ -40,6 +40,7 @@ const app = express();
 app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, options));
 app.use(express.json());
 app.use(compression());
+app.set('trust proxy', 1);
 
 const server = http.createServer(app);  
   
