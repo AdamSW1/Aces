@@ -238,7 +238,8 @@
       "boxPrice": "The value of this box is ${boxPrice}, which is the average value of all items in this box.",
       "deduction": "Every time you click the start button, ${{boxPrice}} will be deducted from your account.",
       "itemSell": "Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!"
-    }
+    },
+    "globalMessage": "{{username}} won {{prize}} worth {{amount}}$"
   },
   "slots": {
     "title": "The Crazy Monkey!",
