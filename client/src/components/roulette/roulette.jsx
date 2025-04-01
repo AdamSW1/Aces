@@ -16,13 +16,6 @@ import { useTranslation } from "react-i18next";
 import GameInfo from "../common/GameInfo";
 
 
-
-
-
-
-
-
-
 /**
  * Shoots confetti when a player wins
  */
@@ -143,9 +136,6 @@ export function RouletteGameScreen() {
       </div>
     );
   
-
-
-
   useEffect(() => {
     socketRef.current = io();
 

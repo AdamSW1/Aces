@@ -148,7 +148,7 @@ export default function SelectedUser({ user, onUserUpdate }) {
                             <>
                                 <strong>{t("selectedUser.statusBadge.strongStatus")}</strong>
                                 <select name="status" value={updatedUser.status} onChange={handleStatusChange} className="option">
-                                    <option value="timedOut">{t("selectedUser.statusOptions.timedOut")} gfsgd</option>
+                                    <option value="timedOut">{t("selectedUser.statusOptions.timedOut")}</option>
                                     <option value="complete">{t("selectedUser.statusOptions.complete")}</option>
                                 </select>
                             </>
