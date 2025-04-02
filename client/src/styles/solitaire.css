@@ -1,0 +1,131 @@
+#stock {
+    grid-column: 1 / 2;
+    display: flex;
+    gap: 20px;
+}
+
+#foundations {
+    display: flex;
+    gap: 20px;
+    grid-column: 3 / 7;
+}
+
+#tableau {
+    display: flex;
+    gap: 20px;
+    grid-column: 1;
+}
+
+#solitaire-game-end {
+    position: absolute;
+    z-index: 10;
+}
+
+#solitaire-game-end div {
+    width: 90%;
+}
+
+#top-row {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.solitaire-popup {
+    width: 100vw;
+    height: 83vh;
+    background: var(--inverse-text-colour);
+    position: absolute;
+    top: 12%;
+    display: flex;
+    align-items: center;
+    z-index: 5;
+    justify-content: center;
+}
+
+#solitaire-bet {
+    position: absolute;
+    z-index: 10;
+    width: 90%;
+}
+
+.confirmation {
+    height: 10%;
+}
+
+#end-game-btn {
+    width: 10em;
+    background-color: var(--highlight-colour-text);
+    color: var(--inverse-text-colour);
+    font-weight: bold;
+    border-radius: 5px;
+    position: relative;
+    align-self: flex-end;
+    margin-right: 2rem;
+    height: 2em;
+    cursor: pointer;
+}
+
+/* Add overlapping effect for stacked cards */
+.game-section .gameCard:not(:first-child) {
+    margin-top: -120px;
+}
+
+
+@media screen and (orientation: portrait) {
+    #game-page > * {
+        display: none;
+    }
+
+    #game-page::before {
+        content: "Please rotate your device to landscape mode.";
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-size: 1.5rem;
+        text-align: center;
+        padding: 20px;
+        background: white;
+        color: black;
+    }
+}
+
+@media (max-width: 882px) {
+    #top-row {
+        grid-template-columns: repeat(6, minmax(40px, 1fr));
+    }
+
+    #stock, #foundations, #tableau {
+        gap: 5px;
+    }
+
+    .game-board {
+        width: 90%;
+        max-width: 100vw;
+    }
+
+    [id^="tableau-"], [id^="foundation-"] {
+        width: 15%;
+        height: auto;
+    }
+
+    .gameCard {
+        width: 50px;
+    }
+
+    .game-section .gameCard:not(:first-child) {
+        margin-top: -80px;
+    }
+
+    #game-page h1, #game-page h2 {
+        font-size: 50%;
+    }
+
+    #end-game-btn {
+        width: 8em;
+        height: 1.5em;
+        margin-right: 1rem;
+    }
+}
+

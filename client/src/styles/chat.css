@@ -1,6 +1,32 @@
-#chat-buttons{
+#chat-buttons {
   display: flex;
   flex-direction: row;
   justify-content: center;
   gap: 2em;
+}
+
+#chat-header {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 1em;
+}
+
+#chat-header h1{
+  margin: unset;
+  padding: unset;
+  font-size: inherit;
+}
+
+#chat-arrow {
+  width: 2em;
+  height: 2em;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 35%;
+  border: 2px solid var(--highlight-colour-text);
+  box-shadow: 0px 0px 8px var(--box-shadow-colour);
 }

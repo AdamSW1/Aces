@@ -1,17 +1,37 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { AuthProvider } from "./hooks/useAuth.jsx";
 import { RootLayout } from "./components/RootLayout";
+import { disconnectSocket } from "./components/utils/socketService_utils.js";
+import { useEffect } from "react";
+
 import "./App.css";
-import { SolitaireGameScreen } from "./components/common/game/gameScreen.jsx";
-import { RouletteGameScreen } from "./components/common/game/roulette.jsx";
-import MainPage from "./components/MainPage";
-import Setup from "./components/common/Setup.jsx";
+import { SolitaireGameScreen } from "./components/solitaire/solitaireGameScreen.jsx";
+import { RouletteGameScreen } from "./components/roulette/roulette.jsx";
+import MainPage from "./components/MainPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
-import BlackjackPage from "./components/BlackjackPage.jsx";
-import Slots from "./components/Slots.jsx";
-import Poker from "./components/Poker.jsx";
-import NotFound from "./components/NotFound"; 
+import BlackjackPage from "./components/blackjack/BlackjackPage.jsx";
+import Slots from "./components/slots/Slots.jsx";
+import Poker from "./components/poker/Poker.jsx";
+import LootBoxes from "./components/lootbox/LootBoxes.jsx";
+import OpenLoot from "./components/lootbox/OpenLootPage.jsx";
+import NotFound from "./components/NotFound";
+import AdminPage from "./components/adminUI/AdminPage.jsx";
+import Profile from "./components/profile/Profile.jsx";
+
+
+/**
+ * Main App component that sets up routing
+ * @component
+ * @returns {React.JSX.Element} The App component
+ */
 function App() {
+
+  useEffect(() => {
+    // Cleanup function that runs when the app unmounts
+    return () => {
+      disconnectSocket();
+    };
+  }, []);
+
   const router = createBrowserRouter([
     {
       path: "/",
@@ -28,9 +48,15 @@ function App() {
         },
         // add an object for each additional page
         {
-          path: "profile",
-          element: <div>User profile page</div>,
+          path: "admin",
+          element:(
+            <ProtectedRoute authed={true} to={"/"}>
+              <AdminPage />
+            </ProtectedRoute>
+
+          )
         },
+   
         {
           path: "solitaire",
           element: (
@@ -38,10 +64,6 @@ function App() {
               <SolitaireGameScreen />
             </ProtectedRoute>
           ),
-        },
-        {
-          path: "setup",
-          element: <Setup />,
         },
         {
           path: "blackjack",
@@ -61,10 +83,18 @@ function App() {
           ),
         },
         {
-          path: "lootbox",
+          path: "lootboxes",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
-              <h1>Lootbox Page WIP</h1>
+              <LootBoxes/>
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "lootbox/:id/:type",
+          element: (
+            <ProtectedRoute authed={true} to={"/"}>
+              <OpenLoot/>
             </ProtectedRoute>
           ),
         },
@@ -72,7 +102,7 @@ function App() {
           path: "profile",
           element: (
             <ProtectedRoute authed={true} to={"/"}>
-              <h1>Profile page WIP</h1>
+              <Profile />
             </ProtectedRoute>
           ),
         },
@@ -98,9 +128,9 @@ function App() {
   ]);
 
   return (
-    <AuthProvider>
-      <RouterProvider router={router} />
-    </AuthProvider>
+
+    <RouterProvider router={router} />
+    
   );
 }
 

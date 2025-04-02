@@ -1,7 +1,7 @@
 .lobby-select {
   position: absolute;
   top: 0%;
-  height: 112%;
+  height: 100%;
   width: 100%;
   display: flex;
   background: rgb(0 0 0 / 60%);
@@ -17,8 +17,8 @@
   display: inline-block;
   top: 5%;
   right: 5%;
-  width: 30px;
-  height: 30px;
+  width: 5%;
+  min-width: fit-content;
   line-height: 29px;
   text-align: center;
   border-radius: 35%;
@@ -26,12 +26,12 @@
   box-shadow: 0px 0px 8px var(--box-shadow-colour);
 }
 
-#close-lobby-select:hover{
+#close-lobby-select:hover {
   background-color: var(--highlight-colour-text);
-  color: var(--bg-colour-standard)
+  color: var(--bg-colour-standard);
 }
 
-#lobby-list{
+#lobby-list {
   list-style: none;
   padding: 0;
   display: flex;
@@ -43,7 +43,7 @@
   padding: 10px;
   margin: 5px 0;
   font-size: 16px;
-  background-color: #222;
+  background-color: var(--222);
   cursor: pointer;
   display: flex;
   gap: 1em;
@@ -51,6 +51,13 @@
   box-shadow: 0px 0px 10px var(--box-shadow-colour);
 }
 
-.lobby:hover{
-  background-color: #333;
+.lobby:hover {
+  background-color: var(--333);
+}
+
+@media (max-width: 768px) {
+  .lobby-select {
+    position: relative;
+    padding-top: 6rem;
+  }
 }

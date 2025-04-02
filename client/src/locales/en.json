@@ -1,0 +1,326 @@
+{
+  "profile": {
+    "profileTab": "Profile",
+    "settingsTab": "Settings",
+    "statsTab": "Stats",
+    "adminTab": "Admin"
+  },
+  "stats": {
+    "lost": "You've Lost",
+    "lootbox": "Lootbox",
+    "won": "You've Won",
+    "totalWin" : "Total Winnings",
+    "cases" : "Cases Opened",
+    "item" : "Item Value Won",
+    "losses" : "Losses",
+    "statistics" : "Statisically, your best game is",
+    "nobox" : "No Lootboxes Opened Yet!",
+    "nowins" : "No Winnings Yet!"
+  },
+  "settings": {
+    "title": "⚙️ Settings ⚙️",
+    "language": "Language",
+    "contrast": "Contrast",
+    "theme": "Theme",
+    "addBalance": "Add Balance",
+    "addBalanceButton": "Add 1000"
+  },
+  "languages": {
+    "en": "English",
+    "fr": "French"
+  },
+  "contrastOptions": {
+    "default": "Default",
+    "high": "High Contrast",
+    "low": "Low Contrast"
+  },
+  "themeOptions": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "selectedUser": {
+    "header": "User Information",
+    "editButton": "Edit User",
+    "saveButton": "Save",
+    "cancelButton": "Cancel",
+    "status": "Status",
+    "statusBadge": {
+      "strongStatus": "Status"
+    },
+    "statusOptions": {
+      "timedOut": "Timed Out",
+      "complete": "Complete"
+    },
+    "timeoutPrompt": {
+      "label": "Timeout Duration (hours):",
+      "applyButton": "Apply Timeout"
+    },
+    "userInfo": {
+      "email": "Email",
+      "role": "Role",
+      "roleOptions": {
+        "client": "Client",
+        "admin": "Admin",
+        "owner": "Owner"
+      },
+      "balance": "Balance",
+      "losses": "Losses",
+      "timesTimedOut": "Times Timed Out",
+      "timedOutSince": "Timed out since"
+    },
+    "noUserSelected": "No user selected"
+  },
+  "userList": {
+    "username": "Username",
+    "status": "Status",
+    "currentStatus": {
+    "timedOut": "Timed Out",
+    "complete": "Complete",
+    "incomplete": "Incomplete"
+  },
+    "email": "Email",
+    "balance": "Balance",
+    "timeouts": "Timeouts",
+    "edit_user": "Edit User",
+    "save": "Save",
+    "cancel": "Cancel",
+    "no_user_selected": "No user selected",
+    "loading": "Loading users...",
+    "error": "Failed to fetch users",
+    "apply_timeout": "Apply Timeout",
+    "timeout_duration": "Timeout Duration (hours)",
+    "previousPage":"Previous page",
+    "nextPage":"Next page"
+
+  },
+  "profiletab" : {
+  "no_items_in_inventory": "No items in your inventory.",
+  "item_value": "Value: $",
+  "sell_to_us_for_80_percent": "Sell to Us for 80% value!"
+  },
+  "login": {
+    "loginButton": "Login with Google",
+    "logoutButton": "Logout",
+    "profileButton": "Profile",
+    "balance": "Balance: {{balance}}$"
+  },
+    "lobbySelect": {
+      "close": "Close",
+      "lobby": "Lobby",
+      "players": "players",
+      "noRooms": "No rooms available"
+    },
+    "lootBoxes": {
+      "infoTitle": "LootBoxes information",
+      "infoText": "This page offers multiple lootboxes ranging many prices.\nThis box contains {itemsLength} {type} varying in value.\nThe value of this box is ${price}, which is the average value of all items in this box.\nEvery time you click the start button, ${price} will be deducted from your account.\nOnce you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!",
+      "title": "LootBoxes!",
+      "infoTabLoot": "LootBoxes Information",
+      "description": "This page offers multiple lootboxes ranging in many prices.",
+      "itemCount": "Each box contains 20 items varying in value and type.",
+      "valueInfo": "The value of the items in a specific box depends on the value of the box itself.",
+      "backButton": "Back",
+      "watchesBox": "Watches Box",
+      "shoesBox": "Shoes Box"
+    },
+    "leaderboard": {
+      "loading": "Loading Leaderboard...",
+      "toggle": "Toggle Leaderboard",
+      "username": "Username",
+      "gold": "Gold",
+      "silver": "Silver",
+      "bronze": "Bronze",
+      "moneyLost": "Money Lost",
+      "moneyWon": "Money Won"
+    },
+    "mainPage": {
+    "loginMessage": "Must be logged in to play a game!",
+    "games": "Games",
+    "leaderboard": "Leaderboard",
+    "accountSuspended": "Account Temporarily Suspended",
+    "accountSuspendedMessage": "Your account is currently timed out.",
+    "timeRemaining": "Time remaining: ",
+    "timeoutMessage": "You will be able to play again after the timeout period ends.",
+    "close": "Close"
+  },
+  "notFound": {
+    "title": "404 - Page Not Found",
+    "message": "The page you're looking for doesn't exist."
+  },
+  "poker": {
+    "pot": "Pot: ${{pot}}",
+    "communityCards": "Community Cards",
+    "currentTurn": "Current Turn: {{player}}",
+    "yourHand": "Your Hand",
+    "chips": "Chips: ${{chips}}",
+    "payButton": "Pay $1000 to Play",
+    "startButton": "Start Game",
+    "betAmountPlaceholder": "Bet Amount",
+    "call": "Call",
+    "check": "Check",
+    "payToPlay": "Pay to Play",
+    "raise": "Raise",
+    "fold": "Fold",
+    "cashOut": "Cash out",
+    "notEnoughMoney": "Not enough money to play",
+    "paymentFailed": "Payment failed",
+    "allPlayersPaid": "All players must pay 1000 before starting",
+    "betMore": "You have to bet more than the current bet.",
+    "notEnoughChips": "You don't have enough chips to bet this amount.",
+      "objective": "The goal of poker is to win chips by having the best hand or by making other players fold.",
+      "handRankings": "Hand Rankings (Highest to Lowest):",
+      "royalFlush": "Royal Flush: A, K, Q, J, 10 of the same suit.",
+      "straightFlush": "Straight Flush: Five consecutive cards of the same suit.",
+      "fourOfAKind": "Four of a Kind: Four cards of the same rank.",
+      "fullHouse": "Full House: Three of a kind + a pair.",
+      "flush": "Flush: Five cards of the same suit (not in order).",
+      "straight": "Straight: Five consecutive cards (any suits).",
+      "threeOfAKind": "Three of a Kind: Three cards of the same rank.",
+      "twoPair": "Two Pair: Two different pairs.",
+      "onePair": "One Pair: Two cards of the same rank.",
+      "highCard": "High Card: The highest card in hand if no other combinations.",
+      "basicRules": "Basic Rules:",
+      "rule1": "Each player is dealt a hand of cards.",
+      "rule2": "Players take turns betting, calling, raising, or folding.",
+      "rule3": "The best five-card hand at showdown wins the pot.",
+      "rule4": "If all but one player folds, the remaining player wins the pot."
+    
+  }, "roulette": {
+    "title": "Ace's Casino Roulette",
+    "nextSpinIn": "Next spin in: ",
+    "seconds": "seconds",
+    "betAmount": "Bet Amount",
+    "winnings": "Winnings",
+    "readyToBet": "Ready to Bet",
+    "timerText": "Timer",
+    "chat": "Chat",
+    "leaderboard": "Leaderboard",
+    "startSpinButton": "Start Spin",
+    "clearBet": "Clear",
+    "errorMessage": "Bet amount exceeds balance"
+  },
+    "blackjack": {
+    "welcome": "Welcome to Blackjack!",
+    "betAmount": "Bet Amount:",
+    "startGame": "Start Game",
+    "hit": "Hit",
+    "stand": "Stand",
+    "doubleDown": "Double Down",
+    "cardsTitle": "{{name}}'s Cards",
+    "total": "{{name}} Total: {{total}}",
+    "result": {
+      "playerBusts": "Player busts!",
+      "tie": "Player and Dealer tied!",
+      "blackjack": "Player blackjack!",
+      "dealerBusts": "Dealer busts!",
+      "playerWins": "Player wins!",
+      "dealerWins": "Dealer wins!"
+    }
+  },
+  "chat": {
+    "title": "Real-Time Chat"
+  },
+  "openlootpage": {
+    "lootboxInformation": "Lootbox Information",
+    "lootboxDescription": "This lootbox contains a variety of items. Open it to discover what you could win.",
+    "lootboxItems": "{{count}} items available in this lootbox of type {{type}}.",
+    "lootboxValue": "Each spin costs ${{price}}.",
+    "lootboxDeduction": "The amount will be deducted from your balance once you start the spin.",
+    "lootboxOutcome": "Once the spin finishes, you will receive an item based on the outcome.",
+    "lootBoxTitle": "Open Your Lootbox",
+    "pricePerSpin": "Price per spin: ${{boxPrice}}",
+    "startButton": "Start Spin",
+    "sellButton": "Sell for ${{value}}",
+    "addButton": "Add to Inventory",
+    "lootBoxInfo": {
+      "title": "LootBoxes information",
+      "description": "This page offers multiple lootboxes ranging many prices.",
+      "boxItems": "This box contains {itemCount} {type} varying in value.",
+      "boxPrice": "The value of this box is ${boxPrice}, which is the average value of all items in this box.",
+      "deduction": "Every time you click the start button, ${{boxPrice}} will be deducted from your account.",
+      "itemSell": "Once you have won an item, you can either sell it back to us for 80% of the value, or add it to your inventory!"
+    },
+    "globalMessage": "{{username}} won {{prize}} worth {{amount}}$"
+  },
+  "slots": {
+    "title": "The Crazy Monkey!",
+    "startButton": "Start",
+    "minBet": "Cannot bet more than your balance!",
+    "winnerMessages": {
+      "monkeyWin": "CRAAZYYYYY MONKEYYYSSSS",
+      "maxWin": "🎊🎊🎊  BIG WIN!!!  🎊🎊🎊",
+      "win": "You win!",
+      "prize": "Your prize: ${{prize}}!"
+    },
+    "loserMessage": "You lose",
+    "objectiveTitle": "Objective:",
+    "objective": "Press the start button to activate the slot machine and hope you hit the Jackpot!",
+    "prizingChartTitle": "Prizing Chart",
+    "smallWin": "Small win: If any 2 of the same icon are touching sides, you win 0.25x your bet!",
+    "mediumWin": "Medium Win: If any 3 of the same icon are in a row, you win 0.6x your bet!",
+    "bigWin": "Big Win: If any 6 of the same icon are on the board, you win 5x your bet!!",
+    "crazyMonkeyWin": "Crazy Monkey Win 🐵: If there are 6 monkey icons on the board, you win 10x your bet!!!",
+    "prizeChart": "Prize Chart",
+    "monkeyWin": "6x monkeys",
+    "anyIconWin": "6x any icon",
+    "threeInRow": "3x in a row",
+    "twoConnected": "2x connected",
+    "chooseBet": "Choose Bet",
+    "defaultBet": "Default Bet",
+    "currentBet": "Current Bet",
+    "cannotChangeBet": "Cannot change bet while Slots is spinning!",
+    "gifAlt": "My GIF"
+    
+  },
+  
+    "footer": "© est. 2025 Aces by Adam Winter, Danny Hoang, Rida Chaarani, Noah Gelinas, Mitchell Perusse"
+  ,
+"solitaire": {
+    "objective": "Move all cards to the <em>four foundation piles</em>, stacking them in <strong>ascending order (A → K)</strong>.",
+    "setup": {
+      "tableau": "7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.",
+      "stock": "Stock: Remaining cards for drawing.",
+      "foundation": "Foundation piles: Start empty."
+    },
+    "gameplay": {
+      "descending": "Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black)</strong>.",
+      "aces": "Move Aces to the foundation to start building suits.",
+      "draw": "Draw cards from the stockpile 1 at a time.",
+      "emptySpace": "Empty tableau spaces can start with a king."
+    },
+    "winning": {
+      "score": "Your score starts at -52, every card added to a foundation pile adds 5 points.",
+      "profit": "When your score is above 0 you make a profit",
+      "moveCards": "Move as many cards to the foundation as possible."
+    },
+    "gameEnd": {
+      "lost": "You lost",
+      "won": "You won {{payout}}$"
+    },
+    "chooseBet": "Choose Bet",
+    "defaultBet": "Default Bet: $20",
+    "currentBet": "Current Bet: ${{bet}}",
+    "continue": "Continue",
+    "betButtons": {
+      "20": "20$",
+      "50": "50$",
+      "100": "100$"
+    },
+    "gameInfo": {
+      "moves": "Moves: {{moves}}",
+      "score": "Score: {{score}}"
+    },
+    "endGameBtn": "End Game"
+  },
+  
+    "rouletteRules": {
+      "chooseBet": "Choose a bet and then choose a slot or a category group to play!",
+      "countdown": "Once all users have chosen a bet the Wheel will start counting down",
+      "betLocked": "Once the wheel is spun your money is taken and you cannot choose anything else.",
+      "payouts": {
+        "redBlackEvenOdd": "Choosing \"RED\", \"BLACK\", \"EVEN\", \"ODD\", \"1 to 18\", \"19 to 36\" Pays out 2x",
+        "dozens": "Choosing \"1st 12\", \"2nd 12\", \"3rd 12\" Pays out 3x",
+        "singles": "Singles pay out 36x"
+      }
+    }
+  
+}

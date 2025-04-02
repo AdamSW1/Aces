@@ -5,13 +5,13 @@
   text-decoration: none;
   border: none;
   outline: none;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
 }
 
 #game-menu {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
   grid-column-gap: 0px;
   grid-row-gap: 20px;
 }
@@ -19,18 +19,20 @@
 #root {
   width: 100%;
   background-color: var(--bg-colour-standard);
-  color: white;
+  color: var(--text-colour);
 }
 
 #main-flex {
   display: flex;
   justify-content: space-around;
   padding: 2rem;
+  height: 80vh;
 }
 
 #game-section {
   flex: 2;
   margin: 0 50px;
+  overflow-y: auto;
 }
 
 #game-section h2 {
@@ -42,7 +44,8 @@
 }
 
 #game-menu .game img {
-  width: 50%;
+  width: 7vw;
+  height: fit-content;
 }
 
 .column {
@@ -58,7 +61,7 @@
   border-radius: 15px;
   width: 50%;
   text-align: center;
-  background-color: #222;
+  background-color: var(--bg-colour-standard);
   color: white;
   font-size: 1.5rem;
   font-weight: bold;
@@ -69,18 +72,24 @@
 .game:hover {
   transform: translateY(-5px);
   box-shadow: 0px 0px 15px var(--text-shadow-colour);
-  background-color: #333;
+  background-color: var(--333);
   cursor: pointer;
 }
 
 #leaderboard {
   width: 25%;
+  height: fit-content;
   margin: 0 50px;
-  background-color: #222;
+  background-color: var(--bg-colour-standard);
   padding: 1rem;
+  margin-top: 1rem;
   border-radius: 10px;
   border: 2px solid var(--highlight-colour-text);
   box-shadow: 0px 0px 10px var(--box-shadow-colour);
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  justify-content: center;
 }
 
 #leaderboard h2 {
@@ -91,11 +100,30 @@
   margin-bottom: 1rem;
 }
 
+#toggle-leaderboard {
+  background-color: var(--bg-colour-standard);
+  color: var(--highlight-colour-text);
+  padding: 10px 20px;
+  font-size: 1.2em;
+  font-weight: bold;
+  border: 2px solid var(--highlight-colour-text);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0px 4px 8px var(--box-shadow-colour);
+  margin-top: 0.5em;
+}
+
+#toggle-leaderboard:hover {
+  transform: translateY(-2px);
+  background-color: var(--333);
+}
+
 table {
   width: 100%;
   border: 1px solid var(--highlight-colour-text);
   border-collapse: collapse;
-  color: white;
+  color: var(--text-colour);
 }
 
 #table-headers td {
@@ -107,7 +135,7 @@ table {
 }
 
 .gold {
-  background-color: var(--highlight-colour-text);
+  background-color: gold;
   color: black;
 }
 
@@ -119,4 +147,116 @@ table {
 .bronze {
   background-color: #cd7f32;
   color: black;
+}
+
+.blur-background {
+  filter: blur(5px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.setup-overlay {
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.timeout-popup {
+  background-color: var(--bg-colour-standard);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+.timeout-popup h2 {
+  color: var(--highlight-colour-text);
+  text-shadow: 0px 0px 8px var(--text-shadow-colour);
+  margin-top: 0;
+}
+
+.timeout-popup button {
+  background-color: var(--highlight-colour-text);
+  border: none;
+  border-radius: 4px;
+  color: var(--bg-colour-standard);
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  transition: background-color 0.3s;
+}
+
+.timeout-popup button:hover {
+  background-color: var(--text-shadow-colour);
+}
+
+@media (max-width: 768px) {
+  #main-flex {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  #game-section,
+  #leaderboard {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  #game-menu {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .game {
+    width: 80%;
+    font-size: 1.2rem;
+  }
+
+  #game-menu .game img {
+    width: 35vw;
+  }
+
+  #leaderboard {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  #leaderboard table {
+    display: table;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .game {
+    width: 90%;
+    font-size: 1rem;
+  }
+
+  #game-menu .game img {
+    width: 40vw;
+  }
+
+  #leaderboard {
+    margin-top: 5vh;
+    margin-bottom: 5vh;
+  }
 }
