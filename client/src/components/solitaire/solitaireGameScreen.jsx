@@ -518,6 +518,7 @@ export function SolitaireGameScreen() {
         !betConfirmed &&
         <section className="solitaire-popup">
           <div className="prize-chart" id="solitaire-bet">
+        <BackButton route="/" />
             <h3>{t('solitaire.chooseBet')}</h3>
             <p className="bet">{t('solitaire.defaultBet')}</p>
             <p className="bet">{t('solitaire.currentBet', { bet })}</p>
