@@ -7,7 +7,7 @@
   min-height: 80vh;
   height: fit-content;
   flex-direction: column;
-  padding: 1rem;
+  padding: 0.5rem;
 }
 
 #blackjack-main .lucide-log-out {
@@ -16,6 +16,17 @@
 
 #blackjack-main .lucide-log-out:active {
   color: #f56161;
+}
+
+#blackjack-extra-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1vh;
+}
+
+#blackjack-extra-buttons .tooltip .icon {
+  width: 25px;
+  height: 25px;
 }
 
 #blackjack-page {
