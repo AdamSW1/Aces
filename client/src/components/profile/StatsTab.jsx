@@ -198,12 +198,12 @@ export default function StatsTab() {
                   <StatItem 
                     key={index} 
                     label={winning.gameName} 
-                    value={`$${winning.winnings}`} 
+                    value={`$${winning.winnings.toLocaleString()}`} 
                   />
                 ))}
                 <StatItem 
                   label={t("stats.totalWin")} 
-                  value={`$${totalWin}`} 
+                  value={`$${totalWin.toLocaleString()}`} 
                 />
               </StatSection>
             )}
@@ -220,11 +220,11 @@ export default function StatsTab() {
                     />
                     <StatItem 
                       label={t("stats.item")} 
-                      value={`$${box.valueWon}`} 
+                      value={`$${box.valueWon.toLocaleString()}`} 
                     />
                     <StatItem 
                       label={t("stats.losses")} 
-                      value={`$${box.valueLost}`} 
+                      value={`$${box.valueLost.toLocaleString()}`} 
                     />
                   </Box>
                 ))}
@@ -240,7 +240,7 @@ export default function StatsTab() {
                   textAlign: "center",
                 }}
               >
-                ${losses}
+                ${losses.toLocaleString()}
               </Typography>
             </StatSection>
           </Box>
