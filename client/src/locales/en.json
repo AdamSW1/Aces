@@ -102,7 +102,7 @@
     "loginButton": "Login with Google",
     "logoutButton": "Logout",
     "profileButton": "Profile",
-    "balance": "Balance: {{balance}}$"
+    "balance": "Balance: {{formattedBalance}}$"
   },
     "lobbySelect": {
       "close": "Close",

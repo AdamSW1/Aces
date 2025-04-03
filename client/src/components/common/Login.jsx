@@ -13,6 +13,7 @@ export default function Login() {
   const { t } = useTranslation();
   const { login, username, logout, picture, balance } = useAuth();
   const navigate = useNavigate();
+  const formattedBalance = balance.toLocaleString();
 
   /**
    * Prints the error to the console so the dev can know what happened
@@ -36,7 +37,7 @@ export default function Login() {
           <button onClick={() => navigate("/profile")}>
             {t("login.profileButton")}
           </button>
-          <p>{t("login.balance", { balance })}</p>
+          <p>{t("login.balance", { formattedBalance })}</p>
         </>
       )}
     </div>
