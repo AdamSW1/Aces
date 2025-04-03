@@ -101,7 +101,7 @@
     "loginButton": "Se connecter avec Google",
     "logoutButton": "Déconnexion",
     "profileButton": "Profil",
-    "balance": "Solde : {{balance}}$"
+    "balance": "Solde : {{formattedBalance}}$"
   },
   "lobbySelect": {
     "close": "Fermer",
