@@ -130,7 +130,7 @@
     "lootboxOutcome": "Une fois le spin terminé, vous recevrez un objet en fonction du résultat.",
     "lootBoxTitle": "Ouvrez votre Lootbox",
     "pricePerSpin": "Prix par spin : ${{boxPrice}}",
-    "startButton": "Commencer le Spin",
+    "startButton": "Choisissez un pari, un numéro et lancez!",
     "sellButton": "Vendre pour ${{value}}",
     "addButton": "Ajouter à l'inventaire",
     "lootBoxInfo": {
