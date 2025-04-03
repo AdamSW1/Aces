@@ -285,7 +285,7 @@ async function getItemsByType(req, res, next) {
  */
 async function getLossesLeaderboard(req, res, next){
   try {
-    const leaderboardData = await User.find({'losses': { $gt: 0 } }).limit(20).sort({'losses': -1});
+    const leaderboardData = await User.find({'losses': { $gt: 0 } }).limit(10).sort({'losses': -1});
 
     if (leaderboardData.length === 0) {
       const error =  new Error('No Users found for the leaderboard');
@@ -311,7 +311,10 @@ async function getLossesLeaderboard(req, res, next){
 async function getGameLeaderboard(req, res, next){
   const gameId = req.params.gameId;
   try {
-    const winnings = await Winning.find({gameId: gameId}).limit(20).sort({'winning': -1});
+    const winnings = await Winning.
+      find({gameId: gameId, 'winning': { $gt: 0 }}).
+      limit(10).
+      sort({'winning': -1});
     if (!winnings) {
       const error =  new Error('Winnings not found');
       error.status = 404;

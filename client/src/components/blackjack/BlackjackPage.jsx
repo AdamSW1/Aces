@@ -14,6 +14,7 @@ import Chat from "../chat/Chat";
 import BlackjackButtons from "./BlackjackButtons";
 import { updateLosses, updateWinning } from "../utils/update_utils.mjs";
 import { useTranslation } from "react-i18next";
+import GameInfo from "../common/GameInfo";
 /**
  * Holds all the components necessary to play Blackjack. Includign the logic.
  * @param {any} props containing all data passed to the component
@@ -37,6 +38,10 @@ export default function BlackjackPage() {
   const { email, balance, losses, refreshSession, username } = useAuth() ?? {};
 
   /**
+   * This dependency array is a bit long, but around half is from useAuth and never changes 
+   * (refreshSession, email, username are included for lint rule). 
+   * Needed because payout happens automatically when game ends.
+   * 
    * Payout winning bets. If the player loses updates losess. If already paid out does nothing.
    * @param {number} multiplier - A multipler how much the user has won (compared to original bet)
    */
@@ -119,7 +124,6 @@ export default function BlackjackPage() {
     }
   }, [playerTotal]);
 
-  // This useEffect's dependency array is a bit long, maybe refactor.
   // Runs the dealers turn when player's is over. If the dealer can't hit, the game is over.
   useEffect(() => {
     if (isTurnOver && dealerTotal !== undefined) {
@@ -131,7 +135,7 @@ export default function BlackjackPage() {
     }
   }, [isTurnOver, playerTotal, dealerTotal, dealerCards, deck]);
 
-  // Pays out if the game is over and the player won.
+  // Pays out as soon as the game is over.
   useEffect(() => {
     if (isGameOver) {
       const payoutMultiplier = determineWinner(
@@ -146,9 +150,36 @@ export default function BlackjackPage() {
     }
   }, [dealerTotal, isGameOver, payout, playerTotal, t]);
 
+  const blackjackRules = (
+    <div>
+      <strong>{t('blackjack.rules.objective')}</strong>
+      <br /><br />
+      <strong>{t('blackjack.rules.cardValues')}</strong>
+      <ul>
+        <li>{t('blackjack.rules.ace')}</li>
+        <li>{t('blackjack.rules.faceCards')}</li>
+        <li>{t('blackjack.rules.numberCards')}</li>
+      </ul>
+      <br />
+      <strong>{t('blackjack.rules.basicRules')}</strong>
+      <ul>
+        <li>{t('blackjack.rules.rule1')}</li>
+        <li>{t('blackjack.rules.rule2')}</li>
+        <li>{t('blackjack.rules.rule3')}</li>
+        <li>{t('blackjack.rules.rule4')}</li>
+        <li>{t('blackjack.rules.rule5')}</li>
+      </ul>
+      <br />
+      {t('blackjack.rules.payouts')}
+    </div>
+  );
+  
   return (
     <main id="blackjack-main">
-      <BackButton route="/" />
+      <div id="blackjack-extra-buttons">
+        <BackButton route="/" />
+        <GameInfo rules={blackjackRules} />
+      </div>
       <div id="blackjack-flex">
         <section id="blackjack-section">
           <p

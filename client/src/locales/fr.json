@@ -238,7 +238,21 @@
     },
     "chat": {
     "title": "Chat en temps réel"
-  }
+  },
+  "rules": {
+    "objective": "Le but du Blackjack est d'obtenir une main aussi proche de 21 que possible sans dépasser.",
+    "cardValues": "Valeur des cartes:",
+    "ace": "As: vaut 11 ou 1 (si la valeur de 11 fait passer le total au-dessus de 21).",
+    "faceCards": "Roi, Reine, Valet: vaut 10.",
+    "numberCards": "Cartes à numéros: La valeur de leur numéro.",
+    "basicRules": "Règles de base:",
+    "rule1": "Au début du jeu, le dealer et le joueur reçoivent deux cartes, dont l'une est cachée par le dealer.",
+    "rule2": "Joueur peut 'Tirer une carte' ou 'Rester' (terminer son tour).",
+    "rule3": "Joueur peut également 'Doubler' en doublant son pari, en tirant une carte supplémentaire et en restant.",
+    "rule4": "Le dealer doit tirer si son total est inférieur ou égal à 16.",
+    "rule5": "Le joueur gagne si sa main est plus proche de 21 que celle du dealer sans dépasser",
+    "payouts": "Paiements : Retour de pari en cas d'égalité, 0 en cas de perte, 2x en cas de victoire, 2.5x pour le Blackjack (21)."
+}
   },
   "chat": {
     "title": "Chat en temps réel"

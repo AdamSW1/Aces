@@ -214,6 +214,20 @@
       "dealerBusts": "Dealer busts!",
       "playerWins": "Player wins!",
       "dealerWins": "Dealer wins!"
+    },
+    "rules": {
+        "objective": "The goal of Blackjack is to get a hand as close to 21 as possible without going over.",
+        "cardValues": "Card Values:",
+        "ace": "Ace: Worth 11 or 1 (if being worth 11 would push the total over 21).",
+        "faceCards": "King, Queen, Jack: Worth 10.",
+        "numberCards": "Number Cards: Worth their number value.",
+        "basicRules": "Basic Rules:",
+        "rule1": "At the start both dealer and player are dealt two cards, one of the dealer's is face down.",
+        "rule2": "Player can 'Hit' (draw a card) or 'Stand' (end their turn).",
+        "rule3": "Player can also 'Double Down' by doubling their bet, drawing one more card, and standing.",
+        "rule4": "The dealer must hit if their total is 16 or lower.",
+        "rule5": "The player wins if their hand is closer to 21 than the dealer without going over",
+        "payouts": "Payouts: Return bet for tie, 0 for loss, 2x for win, 2.5x for Blackjack (21)."
     }
   },
   "chat": {
