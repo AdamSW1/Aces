@@ -1,5 +1,3 @@
-import fetchInfo from "./request_utils";
-
 /**
  * updates a users winnings in a certain game
  * @param {*} winning the amount they have won

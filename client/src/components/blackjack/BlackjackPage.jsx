@@ -37,6 +37,10 @@ export default function BlackjackPage() {
   const { email, balance, losses, refreshSession, username } = useAuth() ?? {};
 
   /**
+   * This dependency array is a bit long, but around half is from useAuth and never changes 
+   * (refreshSession, email, username are included for lint rule). 
+   * Needed because payout happens automatically when game ends.
+   * 
    * Payout winning bets. If the player loses updates losess. If already paid out does nothing.
    * @param {number} multiplier - A multipler how much the user has won (compared to original bet)
    */
@@ -119,7 +123,6 @@ export default function BlackjackPage() {
     }
   }, [playerTotal]);
 
-  // This useEffect's dependency array is a bit long, maybe refactor.
   // Runs the dealers turn when player's is over. If the dealer can't hit, the game is over.
   useEffect(() => {
     if (isTurnOver && dealerTotal !== undefined) {
@@ -131,7 +134,7 @@ export default function BlackjackPage() {
     }
   }, [isTurnOver, playerTotal, dealerTotal, dealerCards, deck]);
 
-  // Pays out if the game is over and the player won.
+  // Pays out as soon as the game is over.
   useEffect(() => {
     if (isGameOver) {
       const payoutMultiplier = determineWinner(
