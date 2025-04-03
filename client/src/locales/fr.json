@@ -130,7 +130,7 @@
     "lootboxOutcome": "Une fois le spin terminé, vous recevrez un objet en fonction du résultat.",
     "lootBoxTitle": "Ouvrez votre Lootbox",
     "pricePerSpin": "Prix par spin : ${{boxPrice}}",
-    "startButton": "Commencer le Spin",
+    "startButton": "Choisissez un pari, un numéro et lancez!",
     "sellButton": "Vendre pour ${{value}}",
     "addButton": "Ajouter à l'inventaire",
     "lootBoxInfo": {
@@ -275,14 +275,14 @@
 "footer": "© établi en 2025 Aces par Adam Winter, Danny Hoang, Rida Chaarani, Noah Gelinas, Mitchell Perusse"
 ,
 "solitaire": {
-    "objective": "Déplacez toutes les cartes vers les <em>quatre piles de fondation</em>, en les empilant dans un <strong>ordre croissant (A → K)</strong>.",
+    "objective": "Déplacez toutes les cartes vers les quatre piles de fondation, en les empilant dans un ordre croissant (A → K).",
     "setup": {
       "tableau": "7 piles de tableau : La pile la plus à gauche a 1 carte, la suivante en a 2, jusqu'à 7. Seule la carte du dessus de chaque pile est face visible.",
       "stock": "Stock : Cartes restantes pour le tirage.",
       "foundation": "Piles de fondation : Commencez vides."
     },
     "gameplay": {
-      "descending": "Déplacez les cartes dans le tableau dans un <strong>ordre décroissant (K → A)</strong>, <strong>en alternant les couleurs (rouge/noir)</strong>.",
+      "descending": "Déplacez les cartes dans le tableau dans un ordre décroissant (K → A), en alternant les couleurs (rouge/noir).",
       "aces": "Déplacez les As vers la fondation pour commencer à construire les couleurs.",
       "draw": "Tirez des cartes du stock une à une.",
       "emptySpace": "Les espaces vides du tableau peuvent commencer par un roi."
