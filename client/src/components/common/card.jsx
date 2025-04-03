@@ -87,7 +87,8 @@ export default function GameCard({ location, text, rank, suit, visible = true, i
 
   // Choose to display the card or its back
   const cardImage = visible
-    ? `/assets/card/${text}.svg`
+  
+    ? `https://acesblob.blob.core.windows.net/pfpblob/${text}.svg`
     : "/assets/card/Redback.svg";
 
   return <img src={cardImage} key={cardImage} className="gameCard" ref={ref} />;
