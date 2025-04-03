@@ -189,7 +189,7 @@ export default function ProfileTab() {
                 mb: isMobile ? 1 : 0
               }}
             >
-              {balance}$
+              {balance.toLocaleString()}$
             </Typography>
             <Button
               onClick={() => {
@@ -395,7 +395,6 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
-                  // Remove item from inventory array
                   const updatedInventory = inventory.filter(
                     (item) => item.itemData[0]._id !== selectedItem.itemData[0]._id
                   );
