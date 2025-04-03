@@ -396,7 +396,7 @@ export function RouletteGameScreen() {
           perpendicularText={true}
           textDistance={80}
           pointerProps={{
-            src: "https://acesblob.blob.core.windows.net/pfpblob/inter.webp",
+            src: "https://acesblob.blob.core.windows.net/pfpblob/roulette-pointer.webp",
             className: "",
           }}
         />
