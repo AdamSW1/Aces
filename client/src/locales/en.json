@@ -216,7 +216,7 @@
       "dealerWins": "Dealer wins!"
     },
     "rules": {
-        "objective": "The goal of Blackjack is to get a hand as close to 21 as possible without going over",
+        "objective": "The goal of Blackjack is to get a hand as close to 21 as possible without going over.",
         "cardValues": "Card Values:",
         "ace": "Ace: Worth 11 or 1 (if being worth 11 would push the total over 21).",
         "faceCards": "King, Queen, Jack: Worth 10.",
