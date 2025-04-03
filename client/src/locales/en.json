@@ -275,14 +275,14 @@
     "footer": "© est. 2025 Aces by Adam Winter, Danny Hoang, Rida Chaarani, Noah Gelinas, Mitchell Perusse"
   ,
 "solitaire": {
-    "objective": "Move all cards to the <em>four foundation piles</em>, stacking them in <strong>ascending order (A → K)</strong>.",
+    "objective": "Move all cards to the four foundation piles, stacking them in ascending order (A → K).",
     "setup": {
       "tableau": "7 tableau piles: Leftmost pile has 1 card, next has 2, up to 7. Only the top card of each pile is face-up.",
       "stock": "Stock: Remaining cards for drawing.",
       "foundation": "Foundation piles: Start empty."
     },
     "gameplay": {
-      "descending": "Move cards within the tableau in <strong>descending order (K → A)</strong>, <strong>alternating colors (red/black)</strong>.",
+      "descending": "Move cards within the tableau in descending order (K → A), alternating colors (red/black).",
       "aces": "Move Aces to the foundation to start building suits.",
       "draw": "Draw cards from the stockpile 1 at a time.",
       "emptySpace": "Empty tableau spaces can start with a king."
