@@ -53,7 +53,7 @@ export default function Header() {
       <Login />
 
       <Link to={"/"}>
-        <img id="logo-image" src="https://acesblob.blob.core.windows.net/pfpblob/logo-temp.webp" />
+        <img id="logo-image" src="https://acesblob.blob.core.windows.net/pfpblob/monkey.webp" />
       </Link>
       <div
         id="balance-section"
