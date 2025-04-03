@@ -189,7 +189,7 @@ export default function ProfileTab() {
                 mb: isMobile ? 1 : 0
               }}
             >
-              {balance}$
+              {balance.toLocaleString()}$
             </Typography>
             <Button
               onClick={() => {
@@ -240,7 +240,7 @@ export default function ProfileTab() {
                 <Avatar
                   src={
                     item.itemData[0]?.images[0] ||
-                    "../../../public/assets/itemPlaceHolder.webp"
+                    "https://acesblob.blob.core.windows.net/pfpblob/itemPlaceholder.webp"
                   }
                   alt={item.itemData[0]?.name || "Featured Item"}
                   sx={{
@@ -316,7 +316,7 @@ export default function ProfileTab() {
                       <Avatar
                         src={
                           itemImage ||
-                          "../../../public/assets/itemPlaceHolder.webp"
+                          "https://acesblob.blob.core.windows.net/pfpblob/itemPlaceholder.webp"
                         }
                         alt={itemName}
                         sx={{
@@ -374,7 +374,7 @@ export default function ProfileTab() {
               <Avatar
                 src={
                   selectedItem.itemData[0]?.images[0] ||
-                  "../../../public/assets/itemPlaceHolder.webp"
+                  "https://acesblob.blob.core.windows.net/pfpblob/itemPlaceholder.webp"
                 }
                 alt={selectedItem.itemData[0]?.name || "Item"}
                 sx={{
@@ -395,7 +395,6 @@ export default function ProfileTab() {
                 variant="contained"
                 color="secondary"
                 onClick={() => {
-                  // Remove item from inventory array
                   const updatedInventory = inventory.filter(
                     (item) => item.itemData[0]._id !== selectedItem.itemData[0]._id
                   );

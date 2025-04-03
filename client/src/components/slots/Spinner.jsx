@@ -2,12 +2,12 @@ import {useEffect, useState} from 'react';
 import PropTypes from 'prop-types';
 import '../../styles/spinner.css';
 import Wheel from './Wheel';
-import num7 from '../../assets/slots/num7.webp';
-import banana from '../../assets/slots/banana.webp';
-import monkey from '../../assets/slots/monkey.webp';
-import pineapple from '../../assets/slots/pineapple.webp';
-import coconut from '../../assets/slots/coconut.webp';
-import bird from '../../assets/slots/bird.webp';
+const num7 = 'https://acesblob.blob.core.windows.net/pfpblob/num7.webp';
+const banana = 'https://acesblob.blob.core.windows.net/pfpblob/banana.webp';
+const monkey = 'https://acesblob.blob.core.windows.net/pfpblob/monkeySlots.webp';
+const pineapple = 'https://acesblob.blob.core.windows.net/pfpblob/pineapple.webp';
+const coconut = 'https://acesblob.blob.core.windows.net/pfpblob/coconut.webp';
+const bird = 'https://acesblob.blob.core.windows.net/pfpblob/bird.webp';
 
 const images = [num7, banana, monkey, pineapple, coconut, bird];
 

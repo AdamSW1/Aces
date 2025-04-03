@@ -21,7 +21,6 @@ function setup(server) {
     io = new Server(server);
     //Sockets
     io.on('connection', (socket) => {
-      console.log('A user connected:', socket.id);
       //This is commented out due to issues in azures this is to emit back to the header component 
       //for global messages.
       // socket.join('GlobalMessageLoot');
@@ -77,9 +76,7 @@ function setup(server) {
       });
 
 
-      socket.on('disconnect', () => {
-        console.log('A user disconnected');
-        
+      socket.on('disconnect', () => { 
       });
 
       socket.on('getLobbyPlayers', (game)=>{

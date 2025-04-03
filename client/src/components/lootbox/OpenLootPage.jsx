@@ -5,7 +5,7 @@ import { useParams } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import RoulettePro from "react-roulette-pro";
 import "react-roulette-pro/dist/index.css";
-import defaultBox from "../../assets/defaultLootBox.webp";
+const defaultBox = "https://acesblob.blob.core.windows.net/pfpblob/defaultLootBox.webp";
 import GameInfo from "../common/GameInfo";
 import { updateLosses, addToInventory, updateLootbox } from "../utils/update_utils.mjs";
 import { updateBalance } from "../utils/betting_utils.mjs";

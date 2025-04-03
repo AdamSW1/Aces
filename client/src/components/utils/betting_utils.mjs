@@ -12,7 +12,6 @@ export async function updateBalance(email, balance, bet, refreshSession) {
   if (newBalance < 0) {
     throw Error("Balance can't be negative");
   }
-
   const updated = await fetchInfo(`/api/user/update`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
