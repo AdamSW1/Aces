@@ -4,7 +4,8 @@
 }
 
 #blackjack-main {
-  height: 80vh;
+  min-height: 80vh;
+  height: fit-content;
   flex-direction: column;
   padding: 1rem;
 }
@@ -135,6 +136,7 @@ main h1 {
   #blackjack-flex {
     flex-direction: column;
     align-items: center;
+    height: fit-content;
   }
 
   #blackjack-leaderboard-and-chat {
