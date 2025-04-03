@@ -311,7 +311,10 @@ async function getLossesLeaderboard(req, res, next){
 async function getGameLeaderboard(req, res, next){
   const gameId = req.params.gameId;
   try {
-    const winnings = await Winning.find({gameId: gameId}).limit(20).sort({'winning': -1});
+    const winnings = await Winning.
+      find({gameId: gameId, 'winning': { $gt: 0 }}).
+      limit(20).
+      sort({'winning': -1});
     if (!winnings) {
       const error =  new Error('Winnings not found');
       error.status = 404;
