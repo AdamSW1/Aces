@@ -4,7 +4,7 @@ import '../../styles/spinner.css';
 import Wheel from './Wheel';
 import num7 from '../../assets/slots/num7.webp';
 import banana from '../../assets/slots/banana.webp';
-import monkey from '../../assets/slots/monkey.webp';
+import monkey from '../../assets/slots/monkeySlots.webp';
 import pineapple from '../../assets/slots/pineapple.webp';
 import coconut from '../../assets/slots/coconut.webp';
 import bird from '../../assets/slots/bird.webp';
