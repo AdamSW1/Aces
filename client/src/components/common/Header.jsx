@@ -53,7 +53,7 @@ export default function Header() {
       <Login />
 
       <Link to={"/"}>
-        <img id="logo-image" src="./assets/logo-temp.webp" />
+        <img id="logo-image" src="https://acesblob.blob.core.windows.net/pfpblob/logo-temp.webp" />
       </Link>
       <div
         id="balance-section"
@@ -62,10 +62,8 @@ export default function Header() {
         }}
       ></div>
       <Link to={"/lootboxes"}>
-        <img id="lootbox-image" src="./assets/lootbox.svg" />
+        <img id="lootbox-image" src="https://acesblob.blob.core.windows.net/pfpblob/lootbox.svg" />
       </Link>
-
-{/* {messageVisible && <div id="global-message">{globalMessages}</div>} */}
 
       <ToggleTheme />
       <ToggleLanguage />

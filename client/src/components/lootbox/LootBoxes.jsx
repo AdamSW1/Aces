@@ -4,8 +4,8 @@ import GameInfo from "../common/GameInfo";
 import BackButton from "../common/BackButton";
 import LootBox from "./lootBox";
 import { useAuth } from "../../hooks/useAuth";
-import cheaperBox from "../../assets/lessExpenBox.webp";
-import expensiveBox from "../../assets/moreExpenBox.avif";
+const cheaperBox = "https://acesblob.blob.core.windows.net/pfpblob/lessExpenBox.webp";
+const expensiveBox = "https://acesblob.blob.core.windows.net/pfpblob/moreExpenBox.avif";
 import { useTranslation } from "react-i18next";
 
 /**
