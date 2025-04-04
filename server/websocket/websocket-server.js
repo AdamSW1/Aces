@@ -23,11 +23,11 @@ function setup(server) {
     io.on('connection', (socket) => {
       //This is commented out due to issues in azures this is to emit back to the header component 
       //for global messages.
-      // socket.join('GlobalMessageLoot');
-      // socket.on('GlobalMessages', (message) => {    
-      //   // Emit the message to all clients in the "GlobalMessageLoot" room
-      //   io.to('GlobalMessageLoot').emit('GlobalMessageLoot', message);
-      // });
+      socket.join('GlobalMessageLoot');
+      socket.on('GlobalMessages', (message) => {    
+        // Emit the message to all clients in the "GlobalMessageLoot" room
+        io.to('GlobalMessageLoot').emit('GlobalMessageLoot', message);
+      });
       socket.on('joinRoom', (roomId, gameName, lobbyNumber, username) => {
         updateLobby(gameName, lobbyNumber, username, 'addPlayer');
         socket.join(roomId);
