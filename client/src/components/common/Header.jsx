@@ -19,9 +19,8 @@ export default function Header() {
   // this code allows users to recieve global prize messages
   // currently commented out due to socket failures with azure
   const socket = io();
-  const [globalMessages, setGlobalMessages] = useState(" emssage");
+  const [globalMessages, setGlobalMessages] = useState("");
   const [messageVisible, setMessageVisible] = useState(false);
-  const [cooldown, setCooldown] = useState(false);
 
 
 
@@ -32,19 +31,13 @@ export default function Header() {
    * Has a check to prevent spam 
    */
     const handleGlobalMessage = (receivedMessage) => {
-      if (!messageVisible && !cooldown) {
+      if (!messageVisible) {
         setGlobalMessages(receivedMessage);
         setMessageVisible(true);
   
         setTimeout(() => {
           setMessageVisible(false);
           setGlobalMessages("");
-          setCooldown(true);
-
-          // After 20 seconds of cooldown, allow a new message
-          setTimeout(() => {
-            setCooldown(false);
-          }, 20000); // Cooldown 
         }, 10000); // Message display duration
       }
     };
