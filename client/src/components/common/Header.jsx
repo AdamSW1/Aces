@@ -21,6 +21,7 @@ export default function Header() {
   const socket = io();
   const [globalMessages, setGlobalMessages] = useState(" emssage");
   const [messageVisible, setMessageVisible] = useState(false);
+  const [cooldown, setCooldown] = useState(false);
 
 
 
@@ -31,14 +32,20 @@ export default function Header() {
    * Has a check to prevent spam 
    */
     const handleGlobalMessage = (receivedMessage) => {
-      if (!messageVisible) {
+      if (!messageVisible && !cooldown) {
         setGlobalMessages(receivedMessage);
         setMessageVisible(true);
   
         setTimeout(() => {
           setMessageVisible(false);
           setGlobalMessages("");
-        }, 10000);
+          setCooldown(true);
+
+          // After 20 seconds of cooldown, allow a new message
+          setTimeout(() => {
+            setCooldown(false);
+          }, 20000); // Cooldown 
+        }, 10000); // Message display duration
       }
     };
   
